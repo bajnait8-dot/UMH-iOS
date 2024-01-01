@@ -11,6 +11,14 @@ class MainViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        makeMockNavigation()
+    }
+}
+
+extension MainViewController {
+    private func makeMockNavigation() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
+            self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
+        })
     }
 }

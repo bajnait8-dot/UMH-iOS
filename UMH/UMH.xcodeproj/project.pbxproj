@@ -7,6 +7,49 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F12B4363050072F27C /* ViewControllerFactory.swift */; };
+		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
+		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
+		653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653667F82B436A960072F27C /* LanguageSwitchViewController.xib */; };
+		658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
+		658AD0062B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
+		658AD0072B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
+		658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFD2B43233D000029D5 /* Inter-Black.ttf */; };
+		658AD0092B43233D000029D5 /* Inter-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFD2B43233D000029D5 /* Inter-Black.ttf */; };
+		658AD00A2B43233D000029D5 /* Inter-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFD2B43233D000029D5 /* Inter-Black.ttf */; };
+		658AD00B2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */; };
+		658AD00C2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */; };
+		658AD00D2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */; };
+		658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFF2B43233D000029D5 /* Inter-Thin.ttf */; };
+		658AD00F2B43233D000029D5 /* Inter-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFF2B43233D000029D5 /* Inter-Thin.ttf */; };
+		658AD0102B43233D000029D5 /* Inter-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFF2B43233D000029D5 /* Inter-Thin.ttf */; };
+		658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0002B43233D000029D5 /* Inter-Medium.ttf */; };
+		658AD0122B43233D000029D5 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0002B43233D000029D5 /* Inter-Medium.ttf */; };
+		658AD0132B43233D000029D5 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0002B43233D000029D5 /* Inter-Medium.ttf */; };
+		658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0012B43233D000029D5 /* Inter-ExtraBold.ttf */; };
+		658AD0152B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0012B43233D000029D5 /* Inter-ExtraBold.ttf */; };
+		658AD0162B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0012B43233D000029D5 /* Inter-ExtraBold.ttf */; };
+		658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0022B43233D000029D5 /* Inter-SemiBold.ttf */; };
+		658AD0182B43233D000029D5 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0022B43233D000029D5 /* Inter-SemiBold.ttf */; };
+		658AD0192B43233D000029D5 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0022B43233D000029D5 /* Inter-SemiBold.ttf */; };
+		658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0032B43233D000029D5 /* Inter-Bold.ttf */; };
+		658AD01B2B43233D000029D5 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0032B43233D000029D5 /* Inter-Bold.ttf */; };
+		658AD01C2B43233D000029D5 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0032B43233D000029D5 /* Inter-Bold.ttf */; };
+		658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0042B43233D000029D5 /* Inter-Regular.ttf */; };
+		658AD01E2B43233D000029D5 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0042B43233D000029D5 /* Inter-Regular.ttf */; };
+		658AD01F2B43233D000029D5 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0042B43233D000029D5 /* Inter-Regular.ttf */; };
+		658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */; };
+		658AD0222B4326B8000029D5 /* Bundle+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */; };
+		658AD0232B4326B8000029D5 /* Bundle+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */; };
+		658AD0282B435CE9000029D5 /* Localizables.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0272B435CE9000029D5 /* Localizables.xcstrings */; };
+		658AD0292B435CE9000029D5 /* Localizables.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0272B435CE9000029D5 /* Localizables.xcstrings */; };
+		658AD02A2B435CE9000029D5 /* Localizables.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 658AD0272B435CE9000029D5 /* Localizables.xcstrings */; };
+		658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD02B2B435DAB000029D5 /* String+Extensions.swift */; };
+		658AD02D2B435DAB000029D5 /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD02B2B435DAB000029D5 /* String+Extensions.swift */; };
+		658AD02E2B435DAB000029D5 /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD02B2B435DAB000029D5 /* String+Extensions.swift */; };
+		658AD0312B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
+		658AD0322B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
+		658AD0332B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
 		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
@@ -37,6 +80,25 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		653667F12B4363050072F27C /* ViewControllerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerFactory.swift; sourceTree = "<group>"; };
+		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
+		653667F72B436A960072F27C /* LanguageSwitchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchViewController.swift; sourceTree = "<group>"; };
+		653667F82B436A960072F27C /* LanguageSwitchViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LanguageSwitchViewController.xib; sourceTree = "<group>"; };
+		658ACFFC2B43233C000029D5 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
+		658ACFFD2B43233D000029D5 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
+		658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-ExtraLight.ttf"; sourceTree = "<group>"; };
+		658ACFFF2B43233D000029D5 /* Inter-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Thin.ttf"; sourceTree = "<group>"; };
+		658AD0002B43233D000029D5 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.ttf"; sourceTree = "<group>"; };
+		658AD0012B43233D000029D5 /* Inter-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-ExtraBold.ttf"; sourceTree = "<group>"; };
+		658AD0022B43233D000029D5 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.ttf"; sourceTree = "<group>"; };
+		658AD0032B43233D000029D5 /* Inter-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Bold.ttf"; sourceTree = "<group>"; };
+		658AD0042B43233D000029D5 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.ttf"; sourceTree = "<group>"; };
+		658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Extensions.swift"; sourceTree = "<group>"; };
+		658AD0242B435CB3000029D5 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		658AD0252B435CB4000029D5 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/MainViewController.strings"; sourceTree = "<group>"; };
+		658AD0272B435CE9000029D5 /* Localizables.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizables.xcstrings; sourceTree = "<group>"; };
+		658AD02B2B435DAB000029D5 /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
+		658AD0302B435DF9000029D5 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -78,6 +140,54 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		653667F02B4362F90072F27C /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				653667F12B4363050072F27C /* ViewControllerFactory.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		658ACFFA2B432323000029D5 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				658ACFFB2B432332000029D5 /* Inter */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		658ACFFB2B432332000029D5 /* Inter */ = {
+			isa = PBXGroup;
+			children = (
+				658ACFFD2B43233D000029D5 /* Inter-Black.ttf */,
+				658AD0032B43233D000029D5 /* Inter-Bold.ttf */,
+				658AD0012B43233D000029D5 /* Inter-ExtraBold.ttf */,
+				658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */,
+				658ACFFC2B43233C000029D5 /* Inter-Light.ttf */,
+				658AD0002B43233D000029D5 /* Inter-Medium.ttf */,
+				658AD0042B43233D000029D5 /* Inter-Regular.ttf */,
+				658AD0022B43233D000029D5 /* Inter-SemiBold.ttf */,
+				658ACFFF2B43233D000029D5 /* Inter-Thin.ttf */,
+			);
+			path = Inter;
+			sourceTree = "<group>";
+		};
+		658AD0262B435CD1000029D5 /* Localizables */ = {
+			isa = PBXGroup;
+			children = (
+				658AD0272B435CE9000029D5 /* Localizables.xcstrings */,
+			);
+			path = Localizables;
+			sourceTree = "<group>";
+		};
+		658AD02F2B435DF1000029D5 /* Language */ = {
+			isa = PBXGroup;
+			children = (
+				658AD0302B435DF9000029D5 /* Language.swift */,
+			);
+			path = Language;
+			sourceTree = "<group>";
+		};
 		65D055252B43145900735938 = {
 			isa = PBXGroup;
 			children = (
@@ -131,6 +241,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
 				65FBB8562B43162C0051208B /* MainView */,
 			);
 			path = Modules;
@@ -139,6 +250,11 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				653667F02B4362F90072F27C /* Navigation */,
+				658AD02F2B435DF1000029D5 /* Language */,
+				658AD0262B435CD1000029D5 /* Localizables */,
+				658ACFFA2B432323000029D5 /* Fonts */,
+				65FBB8602B43217A0051208B /* Extensions */,
 				65FBB85B2B4319550051208B /* LifeCycle */,
 			);
 			path = Helpers;
@@ -192,6 +308,25 @@
 				65D0553F2B43145B00735938 /* LaunchScreen.storyboard */,
 			);
 			path = LifeCycle;
+			sourceTree = "<group>";
+		};
+		65FBB85C2B431D1E0051208B /* LanguageSwitcher */ = {
+			isa = PBXGroup;
+			children = (
+				653667F72B436A960072F27C /* LanguageSwitchViewController.swift */,
+				653667F82B436A960072F27C /* LanguageSwitchViewController.xib */,
+			);
+			path = LanguageSwitcher;
+			sourceTree = "<group>";
+		};
+		65FBB8602B43217A0051208B /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */,
+				658AD02B2B435DAB000029D5 /* String+Extensions.swift */,
+				653667F32B436A110072F27C /* UIViewController+Extensions.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -280,6 +415,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"es-MX",
 			);
 			mainGroup = 65D055252B43145900735938;
 			productRefGroup = 65D0552F2B43145900735938 /* Products */;
@@ -298,9 +434,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
+				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
+				658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */,
 				65D055412B43145B00735938 /* LaunchScreen.storyboard in Resources */,
+				658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
+				658AD00B2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */,
+				658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
+				658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
+				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
+				658AD0282B435CE9000029D5 /* Localizables.xcstrings in Resources */,
+				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
 				65D055392B43145900735938 /* MainViewController.storyboard in Resources */,
+				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,6 +455,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				658AD00F2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
+				658AD01E2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
+				658AD0062B43233D000029D5 /* Inter-Light.ttf in Resources */,
+				658AD01B2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
+				658AD0292B435CE9000029D5 /* Localizables.xcstrings in Resources */,
+				658AD00C2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */,
+				658AD0122B43233D000029D5 /* Inter-Medium.ttf in Resources */,
+				658AD0092B43233D000029D5 /* Inter-Black.ttf in Resources */,
+				658AD0152B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
+				658AD0182B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,6 +472,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				658AD0102B43233D000029D5 /* Inter-Thin.ttf in Resources */,
+				658AD01F2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
+				658AD0072B43233D000029D5 /* Inter-Light.ttf in Resources */,
+				658AD01C2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
+				658AD02A2B435CE9000029D5 /* Localizables.xcstrings in Resources */,
+				658AD00D2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */,
+				658AD0132B43233D000029D5 /* Inter-Medium.ttf in Resources */,
+				658AD00A2B43233D000029D5 /* Inter-Black.ttf in Resources */,
+				658AD0162B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
+				658AD0192B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,8 +493,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
+				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
+				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
+				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
+				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
+				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,
 				65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */,
+				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -337,6 +510,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				65D0554C2B43145B00735938 /* UMHTests.swift in Sources */,
+				658AD0322B435DF9000029D5 /* Language.swift in Sources */,
+				658AD02D2B435DAB000029D5 /* String+Extensions.swift in Sources */,
+				658AD0222B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -344,7 +520,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				658AD02E2B435DAB000029D5 /* String+Extensions.swift in Sources */,
+				658AD0332B435DF9000029D5 /* Language.swift in Sources */,
 				65D055562B43145B00735938 /* UMHUITests.swift in Sources */,
+				658AD0232B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				65D055582B43145B00735938 /* UMHUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -369,6 +548,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				65D055382B43145900735938 /* Base */,
+				658AD0252B435CB4000029D5 /* es-MX */,
 			);
 			name = MainViewController.storyboard;
 			sourceTree = "<group>";
@@ -377,6 +557,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				65D055402B43145B00735938 /* Base */,
+				658AD0242B435CB3000029D5 /* es-MX */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -389,6 +570,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -452,6 +634,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
