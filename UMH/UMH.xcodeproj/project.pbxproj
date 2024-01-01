@@ -103,7 +103,6 @@
 			children = (
 				65FBB85A2B43190B0051208B /* Delegates */,
 				65FBB8552B4315E20051208B /* Helpers */,
-				65FBB8542B4315DC0051208B /* Utilities */,
 				65FBB8532B4315D20051208B /* Modules */,
 				65D0553D2B43145B00735938 /* Assets.xcassets */,
 				65D055422B43145B00735938 /* Info.plist */,
@@ -135,13 +134,6 @@
 				65FBB8562B43162C0051208B /* MainView */,
 			);
 			path = Modules;
-			sourceTree = "<group>";
-		};
-		65FBB8542B4315DC0051208B /* Utilities */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Utilities;
 			sourceTree = "<group>";
 		};
 		65FBB8552B4315E20051208B /* Helpers */ = {
