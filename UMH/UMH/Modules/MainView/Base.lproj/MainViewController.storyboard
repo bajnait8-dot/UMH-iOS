@@ -16,21 +16,21 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launchImage" translatesAutoresizingMaskIntoConstraints="NO" id="DfS-vy-yqx">
-                                <rect key="frame" x="132" y="292" width="111" height="126"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launchImage" translatesAutoresizingMaskIntoConstraints="NO" id="CS4-6W-9B9">
+                                <rect key="frame" x="132" y="248" width="111" height="170"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="111" id="MPN-kC-of1"/>
-                                    <constraint firstAttribute="height" constant="170" id="qZf-4T-A3t"/>
+                                    <constraint firstAttribute="height" constant="170" id="DTm-6y-k0o"/>
+                                    <constraint firstAttribute="width" constant="111" id="J3z-XM-vAu"/>
                                 </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ebx-ZL-VAY"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="DfS-vy-yqx" firstAttribute="leading" secondItem="ebx-ZL-VAY" secondAttribute="leading" constant="132" id="83S-8y-6Bo"/>
-                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="trailing" secondItem="DfS-vy-yqx" secondAttribute="trailing" constant="132" id="BNe-II-7eM"/>
-                            <constraint firstItem="DfS-vy-yqx" firstAttribute="top" secondItem="ebx-ZL-VAY" secondAttribute="top" constant="228" id="II1-8v-SAP"/>
-                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="bottom" secondItem="DfS-vy-yqx" secondAttribute="bottom" constant="249" id="KW2-4A-56u"/>
+                            <constraint firstItem="CS4-6W-9B9" firstAttribute="top" secondItem="ebx-ZL-VAY" secondAttribute="top" constant="184" id="5bu-aE-efr"/>
+                            <constraint firstItem="CS4-6W-9B9" firstAttribute="leading" secondItem="ebx-ZL-VAY" secondAttribute="leading" constant="132" id="Gn5-1r-P3V"/>
+                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="bottom" secondItem="CS4-6W-9B9" secondAttribute="bottom" constant="249" id="Peh-St-OKO"/>
+                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="trailing" secondItem="CS4-6W-9B9" secondAttribute="trailing" constant="132" id="uhG-IQ-p66"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="ive-Wm-zBx"/>

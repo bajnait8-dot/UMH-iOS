@@ -13,6 +13,7 @@
 		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
 		653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653667F82B436A960072F27C /* LanguageSwitchViewController.xib */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
+		655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97762B449A11006C2718 /* UIApplication+Extensions.swift */; };
 		658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0062B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0072B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
@@ -102,6 +103,7 @@
 		655A97722B448DEA006C2718 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		655A97742B448EAC006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/MainViewController.strings; sourceTree = "<group>"; };
 		655A97752B448F68006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		655A97762B449A11006C2718 /* UIApplication+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extensions.swift"; sourceTree = "<group>"; };
 		658ACFFC2B43233C000029D5 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
 		658ACFFD2B43233D000029D5 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
 		658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-ExtraLight.ttf"; sourceTree = "<group>"; };
@@ -363,6 +365,7 @@
 				658AD02B2B435DAB000029D5 /* String+Extensions.swift */,
 				653667F32B436A110072F27C /* UIViewController+Extensions.swift */,
 				659C71272B43B8DE009C375E /* UIColor+Extensions.swift */,
+				655A97762B449A11006C2718 /* UIApplication+Extensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -667,6 +670,7 @@
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
+				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,

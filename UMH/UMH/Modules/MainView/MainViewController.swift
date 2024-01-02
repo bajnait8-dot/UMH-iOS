@@ -15,9 +15,24 @@ class MainViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        checkConfigurations()
+    }
+}
+
+extension MainViewController {
+    private func checkConfigurations() {
         if !UserDefaults.standard.bool(forKey: "LanguageSwitcherShown") {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
-            showLanguageSelection()
+            if let appWasRestartedManually = UserDefaults.standard.value(forKey: "appWasRestartedManually") as? Bool {
+                if appWasRestartedManually {
+                    showOnboarding()
+                } else {
+                    showLanguageSelection()
+                }
+            } else {
+                showLanguageSelection()
+            }
+
         } else {
             showOnboarding()
         }
