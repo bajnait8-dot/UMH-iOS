@@ -11,11 +11,14 @@ import Foundation
 enum StoryboardFileNames {
     
     case languageSwitcher
+    case launchScreen
     
     var name: String {
         switch self {
         case .languageSwitcher:
             return "LanguageSwitcher"
+        case .launchScreen:
+            return "LaunchScreen"
         }
     }
     
@@ -23,6 +26,8 @@ enum StoryboardFileNames {
         switch self {
         case .languageSwitcher:
             return "LanguageSwitcher"
+        case .launchScreen:
+            return "LaunchScreen"
         }
     }
 }
@@ -31,6 +36,12 @@ class ViewControllerFactory {
     
     class var languageSwitcher: LanguageSwitchViewController {
         return controllerFromNib(type: LanguageSwitchViewController.self)
+    }
+    
+    class var onboarding: OnboardingViewController {
+        let returnable = controllerFromNib(type: OnboardingViewController.self)
+        returnable.model = OnboardingViewModel()
+        return returnable
     }
     
     private class func controllerFromNib<T: UIViewController>(type: T.Type) -> T {
