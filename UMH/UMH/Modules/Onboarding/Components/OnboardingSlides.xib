@@ -19,133 +19,68 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <view contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" id="iN0-l3-epB" customClass="OnboardingSlides" customModule="UMH" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <rect key="frame" x="0.0" y="0.0" width="375" height="450"/>
             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES"/>
             <subviews>
                 <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="kE0-nh-40L">
-                    <rect key="frame" x="129" y="449" width="116.5" height="26"/>
+                    <rect key="frame" x="130" y="404" width="116.5" height="26"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="26" id="czC-Yd-wrL"/>
-                        <constraint firstAttribute="width" constant="116.5" id="iiv-gK-tJo"/>
+                        <constraint firstAttribute="height" constant="26" id="JUe-fd-Thd"/>
+                        <constraint firstAttribute="width" constant="116.5" id="UL4-K5-lHc"/>
                     </constraints>
                 </pageControl>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Guarda tus recuerdos en un lugar especial" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oeb-Go-H7l">
-                    <rect key="frame" x="17" y="293" width="341" height="75"/>
+                    <rect key="frame" x="18" y="248" width="341" height="75"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="75" id="1Z5-Yv-IP5"/>
-                        <constraint firstAttribute="width" constant="341" id="tnA-8s-SqU"/>
+                        <constraint firstAttribute="height" constant="75" id="8oJ-cb-t9P"/>
+                        <constraint firstAttribute="width" constant="341" id="nhK-I6-cZd"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-SemiBold" family="Inter" pointSize="24"/>
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Crea tu perfil para almacenar información importante y momentos especiales." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="6" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bBC-4y-Av7">
-                    <rect key="frame" x="15" y="376" width="343" height="65"/>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="47e-oy-DUX">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="217"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="65" id="2Xy-Gp-Pjh"/>
-                        <constraint firstAttribute="width" constant="343" id="aP3-70-zwY"/>
+                        <constraint firstAttribute="width" constant="375" id="OT6-tX-nMe"/>
+                        <constraint firstAttribute="height" constant="217" id="SoL-hE-LlS"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Crea tu perfil para almacenar información importante y momentos especiales." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="6" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bBC-4y-Av7">
+                    <rect key="frame" x="17" y="338" width="343" height="52"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="52" id="Cxd-CM-TAH"/>
+                        <constraint firstAttribute="width" constant="343" id="HLb-46-54N"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="47e-oy-DUX">
-                    <rect key="frame" x="0.0" y="63" width="375" height="217"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="375" id="SnG-2r-Wt9"/>
-                        <constraint firstAttribute="height" constant="217" id="eZt-6h-EbU"/>
-                    </constraints>
-                </imageView>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="H74-Vh-Gja">
-                    <rect key="frame" x="264" y="20" width="95" height="35"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="95" id="LRx-sR-slz"/>
-                        <constraint firstAttribute="height" constant="35" id="mV1-FS-nqp"/>
-                    </constraints>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Contacto"/>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XQU-Xv-43d">
-                    <rect key="frame" x="27" y="492" width="321" height="40"/>
-                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="40" id="Fml-Oo-2vp"/>
-                        <constraint firstAttribute="width" constant="321" id="kxu-CP-FF9"/>
-                    </constraints>
-                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Crear cuenta"/>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y45-sk-fpF">
-                    <rect key="frame" x="27" y="551" width="321" height="40"/>
-                    <color key="backgroundColor" red="0.50196078431372548" green="0.76862745098039209" blue="0.82745098039215681" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="40" id="NnG-xx-Huf"/>
-                        <constraint firstAttribute="width" constant="321" id="QVX-cj-J0s"/>
-                    </constraints>
-                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Iniciar sesión"/>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rnj-ls-he5">
-                    <rect key="frame" x="179" y="624" width="180" height="35"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="35" id="82l-7D-wmQ"/>
-                        <constraint firstAttribute="width" constant="180" id="fDa-Lj-r7V"/>
-                    </constraints>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Buscar una cuenta..."/>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4gj-k9-e8K">
-                    <rect key="frame" x="16" y="20" width="101" height="35"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="101" id="Tag-wX-Y3T"/>
-                        <constraint firstAttribute="height" constant="35" id="dCJ-C3-Lgp"/>
-                    </constraints>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Acerca de"/>
-                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <constraints>
-                <constraint firstItem="bBC-4y-Av7" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="15" id="1yc-ge-TFZ"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="oeb-Go-H7l" secondAttribute="trailing" constant="17" id="4OI-AY-Ect"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="XQU-Xv-43d" secondAttribute="trailing" constant="27" id="8QL-5l-gdr"/>
-                <constraint firstItem="H74-Vh-Gja" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="9dy-bK-wxa"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="Rnj-ls-he5" secondAttribute="trailing" constant="16" id="DX3-jI-MQy"/>
-                <constraint firstItem="bBC-4y-Av7" firstAttribute="top" secondItem="oeb-Go-H7l" secondAttribute="bottom" constant="8" id="Dfv-iy-ONj"/>
-                <constraint firstItem="4gj-k9-e8K" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="HpK-Dt-gCx"/>
-                <constraint firstItem="4gj-k9-e8K" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="16" id="IYm-L2-BDU"/>
-                <constraint firstItem="kE0-nh-40L" firstAttribute="top" secondItem="bBC-4y-Av7" secondAttribute="bottom" constant="8" id="JbF-jI-prM"/>
-                <constraint firstItem="oeb-Go-H7l" firstAttribute="top" secondItem="47e-oy-DUX" secondAttribute="bottom" constant="13" id="Kqe-gy-ukb"/>
-                <constraint firstItem="oeb-Go-H7l" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="17" id="LIj-CT-Tg5"/>
-                <constraint firstItem="Rnj-ls-he5" firstAttribute="top" secondItem="y45-sk-fpF" secondAttribute="bottom" constant="33" id="N9j-r0-GK5"/>
-                <constraint firstItem="y45-sk-fpF" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="27" id="TzN-7M-ZRu"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="bBC-4y-Av7" secondAttribute="trailing" constant="17" id="UD0-jY-eMq"/>
-                <constraint firstItem="Rnj-ls-he5" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="179" id="YiW-RY-87m"/>
-                <constraint firstItem="XQU-Xv-43d" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="27" id="d8n-ir-Mf7"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="kE0-nh-40L" secondAttribute="trailing" constant="129.5" id="dwu-Sn-L8E"/>
-                <constraint firstItem="47e-oy-DUX" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="qGM-o6-qes"/>
-                <constraint firstItem="kE0-nh-40L" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="129" id="rH4-Rw-AYZ"/>
-                <constraint firstItem="47e-oy-DUX" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="rdd-2S-kwL"/>
-                <constraint firstItem="47e-oy-DUX" firstAttribute="top" secondItem="4gj-k9-e8K" secondAttribute="bottom" constant="8" id="sCX-qM-iul"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="y45-sk-fpF" secondAttribute="trailing" constant="27" id="tGF-pa-Xpz"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="Rnj-ls-he5" secondAttribute="bottom" constant="8" id="uKc-wf-Djt"/>
-                <constraint firstItem="y45-sk-fpF" firstAttribute="top" secondItem="XQU-Xv-43d" secondAttribute="bottom" constant="19" id="wtQ-DM-Jvh"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="H74-Vh-Gja" secondAttribute="trailing" constant="16" id="zR4-rn-4df"/>
+                <constraint firstItem="oeb-Go-H7l" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="18" id="39S-YD-vcv"/>
+                <constraint firstItem="bBC-4y-Av7" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="17" id="3Vt-wp-ExR"/>
+                <constraint firstItem="47e-oy-DUX" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="675-gQ-T4f"/>
+                <constraint firstItem="47e-oy-DUX" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="9mA-Zg-3LB"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="kE0-nh-40L" secondAttribute="trailing" constant="128.5" id="Ae8-EP-bX1"/>
+                <constraint firstItem="kE0-nh-40L" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="130" id="H6H-CG-puA"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="bBC-4y-Av7" secondAttribute="trailing" constant="15" id="NgL-Da-xBk"/>
+                <constraint firstItem="bBC-4y-Av7" firstAttribute="top" secondItem="oeb-Go-H7l" secondAttribute="bottom" constant="15" id="U6I-OM-p2z"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="oeb-Go-H7l" secondAttribute="trailing" constant="16" id="YO8-Lm-Oqa"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="kE0-nh-40L" secondAttribute="bottom" constant="20" id="bMP-iK-lr8"/>
+                <constraint firstItem="47e-oy-DUX" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="d6e-da-tRX"/>
+                <constraint firstItem="kE0-nh-40L" firstAttribute="top" secondItem="bBC-4y-Av7" secondAttribute="bottom" constant="14" id="dNU-tZ-GfA"/>
+                <constraint firstItem="oeb-Go-H7l" firstAttribute="top" secondItem="47e-oy-DUX" secondAttribute="bottom" constant="31" id="gnR-1d-AUM"/>
             </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
-                <outlet property="about" destination="4gj-k9-e8K" id="fD8-R6-BEn"/>
-                <outlet property="contact" destination="H74-Vh-Gja" id="gEP-I7-vs1"/>
-                <outlet property="createAccount" destination="XQU-Xv-43d" id="HhE-3L-mko"/>
-                <outlet property="login" destination="y45-sk-fpF" id="MJ9-ve-dpG"/>
                 <outlet property="pageControl" destination="kE0-nh-40L" id="OxS-7k-qqi"/>
-                <outlet property="searchAccount" destination="Rnj-ls-he5" id="J6C-Ws-0ML"/>
                 <outlet property="sliderImageView" destination="47e-oy-DUX" id="Mns-Ug-5iM"/>
                 <outlet property="subtitleLabel" destination="bBC-4y-Av7" id="nF0-gc-bj9"/>
                 <outlet property="titleLabel" destination="oeb-Go-H7l" id="kX3-98-wuU"/>
             </connections>
-            <point key="canvasLocation" x="56.799999999999997" y="58.020989505247378"/>
+            <point key="canvasLocation" x="60" y="92.653673163418304"/>
         </view>
     </objects>
 </document>

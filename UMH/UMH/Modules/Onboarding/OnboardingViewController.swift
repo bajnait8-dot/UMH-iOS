@@ -17,6 +17,11 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBOutlet weak var pageControl: UIPageControl!
+    @IBOutlet weak var about: UIButton!
+    @IBOutlet weak var contact: UIButton!
+    @IBOutlet weak var createAccount: UIButton!
+    @IBOutlet weak var login: UIButton!
+    @IBOutlet weak var searchAccount: UIButton!
     
     var model:OnboardingViewModel!
     var slides: [OnboardingSlides] = []
@@ -24,6 +29,26 @@ class OnboardingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+    }
+    
+    @IBAction func aboutAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func contactAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func createAccountAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func loginAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func searchAccountAction(_ sender: Any) {
+        
     }
 }
 
@@ -39,6 +64,9 @@ extension OnboardingViewController {
         pageControl.addTarget(self, action: #selector(self.pageControlSelectionAction(_:)), for: .valueChanged)
         view.bringSubviewToFront(pageControl)
         containerScroll.delegate = self
+        
+        createAccount.layer.cornerRadius = 20
+        login.layer.cornerRadius = 20
     }
     
     private func setupUISlides() -> [OnboardingSlides] {
