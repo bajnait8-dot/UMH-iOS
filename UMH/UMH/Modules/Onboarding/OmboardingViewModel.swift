@@ -23,22 +23,22 @@ extension OnboardingSlidesStyle {
 }
 
 struct OnboardingSlideOne: OnboardingSlidesStyle {
-    var slideTitle: String { "Guarda tus recuerdos en un lugar especial" }
-    var slideDescription: String { "Crea tu perfil para almacenar información importante y momentos especiales." }
+    var slideTitle: String { NSLocalizedString("onboardingSlideOneTitle", comment: "") }
+    var slideDescription: String { NSLocalizedString("onboardingSlideOneMessage", comment: "") }
     var slideImage: UIImage? { UIImage(named: "OnboardingOne") }
     var pageControl: Int { 0 }
 }
 
 struct OnboardingSlideTwo: OnboardingSlidesStyle {
-    var slideTitle: String { "Comunica con el corazón" }
-    var slideDescription: String { "Escribe mensajes e instrucciones para tus seres queridos después de tu partida" }
+    var slideTitle: String { NSLocalizedString("onboardingSlideTwoTitle", comment: "") }
+    var slideDescription: String { NSLocalizedString("onboardingSlideTwoMessage", comment: "") }
     var slideImage: UIImage? { UIImage(named: "OnboardingTwo") }
     var pageControl: Int { 1 }
 }
 
 struct OnboardingSlideThree: OnboardingSlidesStyle {
-    var slideTitle: String { "Construye tu legado" }
-    var slideDescription: String { "Revive y comparte recuerdos especiales con tus seres queridos." }
+    var slideTitle: String { NSLocalizedString("onboardingSlideThreeTitle", comment: "") }
+    var slideDescription: String { NSLocalizedString("onboardingSlideThreeMessage", comment: "") }
     var slideImage: UIImage? { UIImage(named: "OnboardingThree") }
     var pageControl: Int { 2 }
 }

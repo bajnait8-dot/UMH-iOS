@@ -1,0 +1,19 @@
+/* 
+  Localization.strings
+  UMH
+
+  Created by Daniel Vázquez on 02/01/24.
+  
+*/
+
+"onBoardingAboutButton" = "About";
+"onBoardingContactButton" = "Contact";
+"onboardingSearchAccountButton" = "Search account...";
+"onboardingSlideOneTitle" = "Save your memories in a special place";
+"onboardingSlideOneMessage" = "Create your profile to store important information and special moments.";
+"onboardingSlideTwoTitle" = "Communicate with the heart";
+"onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you leave";
+"onboardingSlideThreeTitle" = "Build your legacy";
+"onboardingSlideThreeMessage" = "Relive and share special memories with your loved ones.";
+"onboardingCreateAccount" = "Create Account";
+"onboardingCreateAccount" = "Login";
