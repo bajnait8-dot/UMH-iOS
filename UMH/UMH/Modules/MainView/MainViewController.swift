@@ -13,6 +13,11 @@ class MainViewController: UIViewController {
         super.viewDidLoad()
         makeMockNavigation()
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        recoverConfiguration()
+    }
 }
 
 extension MainViewController {
@@ -20,5 +25,9 @@ extension MainViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
             self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
         })
+    }
+    
+    private func recoverConfiguration() {
+        
     }
 }

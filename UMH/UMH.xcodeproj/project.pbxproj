@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1EC413115131E419CB23370C /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */; };
 		653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F12B4363050072F27C /* ViewControllerFactory.swift */; };
 		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
 		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
@@ -50,6 +51,13 @@
 		658AD0312B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
 		658AD0322B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
 		658AD0332B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
+		659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71172B43A434009C375E /* OnboardingViewController.swift */; };
+		659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659C71182B43A434009C375E /* OnboardingViewController.xib */; };
+		659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */; };
+		659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659C711E2B43A523009C375E /* OnboardingSlides.xib */; };
+		659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71202B43A54B009C375E /* OnboardingSlides.swift */; };
+		659C71262B43B873009C375E /* ScreenSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71252B43B873009C375E /* ScreenSize.swift */; };
+		659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71272B43B8DE009C375E /* UIColor+Extensions.swift */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
 		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
@@ -60,6 +68,8 @@
 		65D0554C2B43145B00735938 /* UMHTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D0554B2B43145B00735938 /* UMHTests.swift */; };
 		65D055562B43145B00735938 /* UMHUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055552B43145B00735938 /* UMHUITests.swift */; };
 		65D055582B43145B00735938 /* UMHUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */; };
+		A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */; };
+		FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,6 +90,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
+		1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.release.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.release.xcconfig"; sourceTree = "<group>"; };
+		221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.release.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.release.xcconfig"; sourceTree = "<group>"; };
+		3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
+		5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.debug.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		653667F12B4363050072F27C /* ViewControllerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerFactory.swift; sourceTree = "<group>"; };
 		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
 		653667F72B436A960072F27C /* LanguageSwitchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchViewController.swift; sourceTree = "<group>"; };
@@ -99,6 +115,13 @@
 		658AD0272B435CE9000029D5 /* Localizables.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizables.xcstrings; sourceTree = "<group>"; };
 		658AD02B2B435DAB000029D5 /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
 		658AD0302B435DF9000029D5 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		659C71172B43A434009C375E /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
+		659C71182B43A434009C375E /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
+		659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmboardingViewModel.swift; sourceTree = "<group>"; };
+		659C711E2B43A523009C375E /* OnboardingSlides.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingSlides.xib; sourceTree = "<group>"; };
+		659C71202B43A54B009C375E /* OnboardingSlides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSlides.swift; sourceTree = "<group>"; };
+		659C71252B43B873009C375E /* ScreenSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSize.swift; sourceTree = "<group>"; };
+		659C71272B43B8DE009C375E /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -113,6 +136,9 @@
 		65D055512B43145B00735938 /* UMHUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UMHUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055552B43145B00735938 /* UMHUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHUITests.swift; sourceTree = "<group>"; };
 		65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
+		7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,6 +146,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +154,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,6 +162,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1EC413115131E419CB23370C /* Pods_UMH_UMHUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -188,6 +217,34 @@
 			path = Language;
 			sourceTree = "<group>";
 		};
+		659289A82B43916400D031CA /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				659C711D2B43A502009C375E /* Components */,
+				659C71172B43A434009C375E /* OnboardingViewController.swift */,
+				659C71182B43A434009C375E /* OnboardingViewController.xib */,
+				659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		659C711D2B43A502009C375E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				659C711E2B43A523009C375E /* OnboardingSlides.xib */,
+				659C71202B43A54B009C375E /* OnboardingSlides.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		659C71242B43B869009C375E /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				659C71252B43B873009C375E /* ScreenSize.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
 		65D055252B43145900735938 = {
 			isa = PBXGroup;
 			children = (
@@ -195,6 +252,8 @@
 				65D0554A2B43145B00735938 /* UMHTests */,
 				65D055542B43145B00735938 /* UMHUITests */,
 				65D0552F2B43145900735938 /* Products */,
+				C151433319ED42B7EB48CDE2 /* Pods */,
+				A931B88F0D614951837700D6 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -241,6 +300,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				659289A82B43916400D031CA /* Onboarding */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
 				65FBB8562B43162C0051208B /* MainView */,
 			);
@@ -250,6 +310,7 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				659C71242B43B869009C375E /* Utils */,
 				653667F02B4362F90072F27C /* Navigation */,
 				658AD02F2B435DF1000029D5 /* Language */,
 				658AD0262B435CD1000029D5 /* Localizables */,
@@ -263,34 +324,10 @@
 		65FBB8562B43162C0051208B /* MainView */ = {
 			isa = PBXGroup;
 			children = (
-				65FBB8592B4316520051208B /* ViewController */,
-				65FBB8582B43164D0051208B /* View */,
-				65FBB8572B4316460051208B /* ViewModel */,
-			);
-			path = MainView;
-			sourceTree = "<group>";
-		};
-		65FBB8572B4316460051208B /* ViewModel */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = ViewModel;
-			sourceTree = "<group>";
-		};
-		65FBB8582B43164D0051208B /* View */ = {
-			isa = PBXGroup;
-			children = (
+				65D055352B43145900735938 /* MainViewController.swift */,
 				65D055372B43145900735938 /* MainViewController.storyboard */,
 			);
-			path = View;
-			sourceTree = "<group>";
-		};
-		65FBB8592B4316520051208B /* ViewController */ = {
-			isa = PBXGroup;
-			children = (
-				65D055352B43145900735938 /* MainViewController.swift */,
-			);
-			path = ViewController;
+			path = MainView;
 			sourceTree = "<group>";
 		};
 		65FBB85A2B43190B0051208B /* Delegates */ = {
@@ -325,8 +362,32 @@
 				658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */,
 				658AD02B2B435DAB000029D5 /* String+Extensions.swift */,
 				653667F32B436A110072F27C /* UIViewController+Extensions.swift */,
+				659C71272B43B8DE009C375E /* UIColor+Extensions.swift */,
 			);
 			path = Extensions;
+			sourceTree = "<group>";
+		};
+		A931B88F0D614951837700D6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */,
+				5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */,
+				D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C151433319ED42B7EB48CDE2 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */,
+				6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */,
+				5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */,
+				221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */,
+				3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */,
+				1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */,
+			);
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -336,9 +397,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555B2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMH" */;
 			buildPhases = (
+				804F728AD9E78F59B1AA144C /* [CP] Check Pods Manifest.lock */,
 				65D0552A2B43145900735938 /* Sources */,
 				65D0552B2B43145900735938 /* Frameworks */,
 				65D0552C2B43145900735938 /* Resources */,
+				E58F4F52A53625D9BC516202 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -353,6 +416,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555E2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHTests" */;
 			buildPhases = (
+				F883FE45A7E6361FC9F39945 /* [CP] Check Pods Manifest.lock */,
 				65D055432B43145B00735938 /* Sources */,
 				65D055442B43145B00735938 /* Frameworks */,
 				65D055452B43145B00735938 /* Resources */,
@@ -371,9 +435,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D055612B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHUITests" */;
 			buildPhases = (
+				7ACB4AA06F74B825120C2A40 /* [CP] Check Pods Manifest.lock */,
 				65D0554D2B43145B00735938 /* Sources */,
 				65D0554E2B43145B00735938 /* Frameworks */,
 				65D0554F2B43145B00735938 /* Resources */,
+				6AF4DBA30315760587372105 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -436,6 +502,7 @@
 			files = (
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
+				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */,
 				65D055412B43145B00735938 /* LaunchScreen.storyboard in Resources */,
 				658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
@@ -445,6 +512,7 @@
 				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
 				658AD0282B435CE9000029D5 /* Localizables.xcstrings in Resources */,
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
+				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
 				65D055392B43145900735938 /* MainViewController.storyboard in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
@@ -487,20 +555,128 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		6AF4DBA30315760587372105 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7ACB4AA06F74B825120C2A40 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-UMH-UMHUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		804F728AD9E78F59B1AA144C /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-UMH-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E58F4F52A53625D9BC516202 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F883FE45A7E6361FC9F39945 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-UMHTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		65D0552A2B43145900735938 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
+				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
+				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
+				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
+				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,
 				65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */,
 				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
+				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -688,12 +864,14 @@
 		};
 		65D0555C2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ZSQG2RXQTY;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -717,12 +895,14 @@
 		};
 		65D0555D2B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ZSQG2RXQTY;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -746,6 +926,7 @@
 		};
 		65D0555F2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -766,6 +947,7 @@
 		};
 		65D055602B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -786,6 +968,7 @@
 		};
 		65D055622B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -804,6 +987,7 @@
 		};
 		65D055632B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
