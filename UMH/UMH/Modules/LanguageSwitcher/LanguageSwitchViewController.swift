@@ -24,7 +24,7 @@ class LanguageSwitchViewController: UIViewController {
     }
     
     @IBAction func spanishButtonAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
     }
 }
 

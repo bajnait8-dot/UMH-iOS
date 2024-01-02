@@ -24,13 +24,21 @@ class OnboardingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        slides = setupUISlides()
     }
 }
 
 extension OnboardingViewController {
     private func setupUI() {
-        
+        navigationItem.setHidesBackButton(true, animated: false)
+        slides = setupUISlides()
+        setupSlideScrollView(slides: slides)
+        pageControl.numberOfPages = slides.count
+        pageControl.currentPage = 0
+        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
+        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
+        pageControl.addTarget(self, action: #selector(self.pageControlSelectionAction(_:)), for: .valueChanged)
+        view.bringSubviewToFront(pageControl)
+        containerScroll.delegate = self
     }
     
     private func setupUISlides() -> [OnboardingSlides] {
@@ -47,13 +55,30 @@ extension OnboardingViewController {
         }
         return slides
     }
+    
+    private func setupSlideScrollView(slides: [OnboardingSlides]) {
+        containerScroll.frame = CGRect(x: 0, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
+        containerScroll.contentSize = CGSize(width: (ScreenSize.width * CGFloat(slides.count)), height: 0)
+        containerScroll.isPagingEnabled = true
+        for i in 0 ..< slides.count {
+            slides[i].frame = CGRect(x: ScreenSize.width * CGFloat(i), y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
+            containerScroll.addSubview(slides[i])
+        }
+    }
+    
+    @objc func pageControlSelectionAction(_ sender: UIPageControl) {
+        let currentPage = sender.currentPage
+        let xOffset = ScreenSize.width * CGFloat(currentPage)
+        let contentRect = CGRect(x: xOffset, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
+        containerScroll.scrollRectToVisible(contentRect, animated: true)
+    }
 }
 
 extension OnboardingViewController: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let pageIndex = round(scrollView.contentOffset.x / ScreenSize.width)
         pageControl.currentPage = Int(pageIndex)
-        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#80C4D3")
-        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "D6D6D6")
+        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
+        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
     }
 }
