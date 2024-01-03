@@ -14,6 +14,13 @@
 		653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653667F82B436A960072F27C /* LanguageSwitchViewController.xib */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
 		655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97762B449A11006C2718 /* UIApplication+Extensions.swift */; };
+		655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97A92B44F3F3006C2718 /* MainViewController.storyboard */; };
+		655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */; };
+		655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97B12B44F910006C2718 /* SignUpViewController.swift */; };
+		655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 655A97B22B44F910006C2718 /* SignUpViewController.xib */; };
+		6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6580048E2B44FB49009A7E3C /* NibDesignable.swift */; };
+		658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */; };
+		658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */; };
 		658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0062B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0072B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
@@ -60,10 +67,8 @@
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
 		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
-		65D055392B43145900735938 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 65D055372B43145900735938 /* MainViewController.storyboard */; };
 		65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 65D0553A2B43145900735938 /* UMH.xcdatamodeld */; };
 		65D0553E2B43145B00735938 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 65D0553D2B43145B00735938 /* Assets.xcassets */; };
-		65D055412B43145B00735938 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 65D0553F2B43145B00735938 /* LaunchScreen.storyboard */; };
 		65D0554C2B43145B00735938 /* UMHTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D0554B2B43145B00735938 /* UMHTests.swift */; };
 		65D055562B43145B00735938 /* UMHUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055552B43145B00735938 /* UMHUITests.swift */; };
 		65D055582B43145B00735938 /* UMHUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */; };
@@ -101,9 +106,14 @@
 		653667F82B436A960072F27C /* LanguageSwitchViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LanguageSwitchViewController.xib; sourceTree = "<group>"; };
 		655A97702B448DE8006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		655A97722B448DEA006C2718 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		655A97742B448EAC006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/MainViewController.strings; sourceTree = "<group>"; };
-		655A97752B448F68006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 		655A97762B449A11006C2718 /* UIApplication+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extensions.swift"; sourceTree = "<group>"; };
+		655A97A92B44F3F3006C2718 /* MainViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainViewController.storyboard; sourceTree = "<group>"; };
+		655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		655A97B12B44F910006C2718 /* SignUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewController.swift; sourceTree = "<group>"; };
+		655A97B22B44F910006C2718 /* SignUpViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpViewController.xib; sourceTree = "<group>"; };
+		6580048E2B44FB49009A7E3C /* NibDesignable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibDesignable.swift; sourceTree = "<group>"; };
+		658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpCellPhoneViewController.swift; sourceTree = "<group>"; };
+		658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpCellPhoneViewController.xib; sourceTree = "<group>"; };
 		658ACFFC2B43233C000029D5 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
 		658ACFFD2B43233D000029D5 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
 		658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-ExtraLight.ttf"; sourceTree = "<group>"; };
@@ -114,7 +124,6 @@
 		658AD0032B43233D000029D5 /* Inter-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Bold.ttf"; sourceTree = "<group>"; };
 		658AD0042B43233D000029D5 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.ttf"; sourceTree = "<group>"; };
 		658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Extensions.swift"; sourceTree = "<group>"; };
-		658AD0252B435CB4000029D5 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/MainViewController.strings"; sourceTree = "<group>"; };
 		658AD02B2B435DAB000029D5 /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
 		658AD0302B435DF9000029D5 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
 		659C71172B43A434009C375E /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
@@ -128,10 +137,8 @@
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		65D055352B43145900735938 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
-		65D055382B43145900735938 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/MainViewController.storyboard; sourceTree = "<group>"; };
 		65D0553B2B43145900735938 /* UMH.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = UMH.xcdatamodel; sourceTree = "<group>"; };
 		65D0553D2B43145B00735938 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		65D055402B43145B00735938 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		65D055422B43145B00735938 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		65D055472B43145B00735938 /* UMHTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UMHTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D0554B2B43145B00735938 /* UMHTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHTests.swift; sourceTree = "<group>"; };
@@ -177,6 +184,33 @@
 				653667F12B4363050072F27C /* ViewControllerFactory.swift */,
 			);
 			path = Navigation;
+			sourceTree = "<group>";
+		};
+		655A97AC2B44F436006C2718 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				6580048E2B44FB49009A7E3C /* NibDesignable.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		655A97B02B44F8FD006C2718 /* SignUp */ = {
+			isa = PBXGroup;
+			children = (
+				658004942B4501B3009A7E3C /* FlowComponents */,
+				655A97B12B44F910006C2718 /* SignUpViewController.swift */,
+				655A97B22B44F910006C2718 /* SignUpViewController.xib */,
+			);
+			path = SignUp;
+			sourceTree = "<group>";
+		};
+		658004942B4501B3009A7E3C /* FlowComponents */ = {
+			isa = PBXGroup;
+			children = (
+				658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */,
+				658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */,
+			);
+			path = FlowComponents;
 			sourceTree = "<group>";
 		};
 		658ACFFA2B432323000029D5 /* Fonts */ = {
@@ -302,6 +336,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				655A97B02B44F8FD006C2718 /* SignUp */,
 				659289A82B43916400D031CA /* Onboarding */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
 				65FBB8562B43162C0051208B /* MainView */,
@@ -312,6 +347,7 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				655A97AC2B44F436006C2718 /* Components */,
 				659C71242B43B869009C375E /* Utils */,
 				653667F02B4362F90072F27C /* Navigation */,
 				658AD02F2B435DF1000029D5 /* Language */,
@@ -327,7 +363,7 @@
 			isa = PBXGroup;
 			children = (
 				65D055352B43145900735938 /* MainViewController.swift */,
-				65D055372B43145900735938 /* MainViewController.storyboard */,
+				655A97A92B44F3F3006C2718 /* MainViewController.storyboard */,
 			);
 			path = MainView;
 			sourceTree = "<group>";
@@ -344,7 +380,7 @@
 		65FBB85B2B4319550051208B /* LifeCycle */ = {
 			isa = PBXGroup;
 			children = (
-				65D0553F2B43145B00735938 /* LaunchScreen.storyboard */,
+				655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */,
 			);
 			path = LifeCycle;
 			sourceTree = "<group>";
@@ -507,8 +543,9 @@
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */,
-				65D055412B43145B00735938 /* LaunchScreen.storyboard in Resources */,
+				655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */,
 				655A976F2B448DE8006C2718 /* Localizable.strings in Resources */,
+				655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */,
 				658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
 				658AD00B2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */,
 				658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
@@ -517,7 +554,8 @@
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
-				65D055392B43145900735938 /* MainViewController.storyboard in Resources */,
+				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
+				655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -665,11 +703,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
+				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,
 				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
+				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
@@ -677,6 +717,7 @@
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,
 				65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */,
+				658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */,
 				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
@@ -729,25 +770,6 @@
 				655A97722B448DEA006C2718 /* es-MX */,
 			);
 			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-		65D055372B43145900735938 /* MainViewController.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				65D055382B43145900735938 /* Base */,
-				658AD0252B435CB4000029D5 /* es-MX */,
-				655A97742B448EAC006C2718 /* en */,
-			);
-			name = MainViewController.storyboard;
-			sourceTree = "<group>";
-		};
-		65D0553F2B43145B00735938 /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				65D055402B43145B00735938 /* Base */,
-				655A97752B448F68006C2718 /* en */,
-			);
-			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -891,6 +913,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -922,6 +945,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

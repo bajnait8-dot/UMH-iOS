@@ -1,5 +1,6 @@
 # Uncomment the next line to define a global platform for your project
 platform :ios, '16.0'
+wanted_project_target = 16.0
 
 target 'UMH' do
   # Comment the next line if you don't want to use dynamic frameworks
@@ -7,6 +8,9 @@ target 'UMH' do
 
   # Pods for UMH
   pod 'Alamofire', '~> 5.8'
+  pod 'Material'
+  pod 'Motion'
+  pod 'lottie-ios', '~> 4.3'
 
   target 'UMHTests' do
     inherit! :search_paths
@@ -17,4 +21,17 @@ target 'UMH' do
     # Pods for testing
   end
 
+end
+
+post_install do |installer|
+  installer.generated_projects.each do |project|
+    project.targets.each do |target|
+      target.build_configurations.each do |config|
+        current_project_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f
+        if current_project_target < wanted_project_target
+            config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = wanted_project_target.to_s
+        end
+      end
+    end
+  end
 end

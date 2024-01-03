@@ -12,6 +12,7 @@ enum StoryboardFileNames {
     
     case languageSwitcher
     case launchScreen
+    case mainViewController
     
     var name: String {
         switch self {
@@ -19,6 +20,8 @@ enum StoryboardFileNames {
             return "LanguageSwitcher"
         case .launchScreen:
             return "LaunchScreen"
+        case .mainViewController:
+            return "MainViewController"
         }
     }
     
@@ -28,6 +31,8 @@ enum StoryboardFileNames {
             return "LanguageSwitcher"
         case .launchScreen:
             return "LaunchScreen"
+        case .mainViewController:
+            return "MainViewController"
         }
     }
 }
@@ -35,17 +40,32 @@ enum StoryboardFileNames {
 class ViewControllerFactory {
     
     class var languageSwitcher: LanguageSwitchViewController {
-        return controllerFromNib(type: LanguageSwitchViewController.self)
+        return controllerFromNib(type: LanguageSwitchViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
     class var onboarding: OnboardingViewController {
-        let returnable = controllerFromNib(type: OnboardingViewController.self)
+        let returnable = controllerFromNib(type: OnboardingViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.model = OnboardingViewModel()
         return returnable
     }
     
-    private class func controllerFromNib<T: UIViewController>(type: T.Type) -> T {
-        return T.init(nibName: type.className, bundle: nil)
+    class var signUp: SignUpViewController {
+        return controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var signUpPhone: SignUpCellPhoneViewController {
+        return controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var mainNavigationController: MainViewController {
+        let returnable = viewController(name: .mainViewController, type: MainViewController.self)
+        return returnable
+    }
+    
+    private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
+        let viewController = T.init(nibName: type.className, bundle: nil)
+        viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
+        return viewController
     }
     
     private class func viewController<T>(name storyboardName: StoryboardFileNames, type: T.Type) -> T {

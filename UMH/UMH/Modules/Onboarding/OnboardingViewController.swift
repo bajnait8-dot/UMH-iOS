@@ -40,7 +40,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func createAccountAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.signUp, animated: true)
     }
     
     @IBAction func loginAction(_ sender: Any) {
@@ -81,7 +81,7 @@ extension OnboardingViewController {
         searchAccount.setTitle(NSLocalizedString("onboardingSearchAccountButton", comment: ""), for: .normal)
         
         createAccount.setTitle(NSLocalizedString("onboardingCreateAccount", comment: ""), for: .normal)
-        createAccount.setTitle(NSLocalizedString("onboardingCreateAccount", comment: ""), for: .normal)
+        login.setTitle(NSLocalizedString("onboardingLogin", comment: ""), for: .normal)
     }
     
     private func setupUISlides() -> [OnboardingSlides] {
