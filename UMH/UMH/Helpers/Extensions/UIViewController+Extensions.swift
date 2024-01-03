@@ -35,4 +35,12 @@ extension UIViewController {
         modal.modalTransitionStyle = .crossDissolve
         present(modal, animated: true)
     }
+    
+    func showGenericWhiteModal(type: GenericWhiteModalType, action: UHMGenericVoidAction?) {
+        let modal = ViewControllerFactory.genericWhiteModal(type: type)
+        modal.mainAction = action
+        modal.modalPresentationStyle = .overCurrentContext
+        modal.modalTransitionStyle = .crossDissolve
+        present(modal, animated: true)
+    }
 }

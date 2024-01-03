@@ -39,9 +39,12 @@
 "signUpErrorTitle" = "Something went wrong...";
 "signUpErrorSubTitle" = "Please try again or contact support for help.";
 
+// Generic modals
+"genericNoInternetModalTitle" = "No Internet Connection!";
+"genericNoInternetModalSubTitle" = "You can Login with limited functions by entering your PIN";
 
 // Generic
 "continueButton" = "Continue";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
-"afterButton" = "Later"
+"afterButton" = "Later";

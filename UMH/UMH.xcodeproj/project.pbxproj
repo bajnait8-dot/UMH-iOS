@@ -69,6 +69,9 @@
 		659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */; };
 		659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */; };
 		659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */; };
+		6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */; };
+		6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */; };
+		6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6590403D2B45DFAA00B88105 /* InternetConnection.swift */; };
 		659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71172B43A434009C375E /* OnboardingViewController.swift */; };
 		659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659C71182B43A434009C375E /* OnboardingViewController.xib */; };
 		659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */; };
@@ -152,6 +155,9 @@
 		659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericErrorWhiteModalViewController.xib; sourceTree = "<group>"; };
 		659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericSuccessWhiteModalViewController.swift; sourceTree = "<group>"; };
 		659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericSuccessWhiteModalViewController.xib; sourceTree = "<group>"; };
+		659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericWhiteModalViewController.swift; sourceTree = "<group>"; };
+		6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericWhiteModalViewController.xib; sourceTree = "<group>"; };
+		6590403D2B45DFAA00B88105 /* InternetConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternetConnection.swift; sourceTree = "<group>"; };
 		659C71172B43A434009C375E /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		659C71182B43A434009C375E /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
 		659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmboardingViewModel.swift; sourceTree = "<group>"; };
@@ -297,6 +303,8 @@
 				659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */,
 				659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */,
 				659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */,
+				659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */,
+				6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */,
 			);
 			path = Generic;
 			sourceTree = "<group>";
@@ -325,6 +333,7 @@
 			isa = PBXGroup;
 			children = (
 				659C71252B43B873009C375E /* ScreenSize.swift */,
+				6590403D2B45DFAA00B88105 /* InternetConnection.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -612,6 +621,7 @@
 				658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
 				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
+				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
@@ -776,8 +786,10 @@
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
+				6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
+				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */,

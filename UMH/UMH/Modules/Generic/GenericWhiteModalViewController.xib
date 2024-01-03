@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Inter-Regular.ttf">
+            <string>Inter-Regular</string>
+        </array>
+        <array key="Inter-SemiBold.ttf">
+            <string>Inter-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenericWhiteModalViewController" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="continueButton" destination="5D0-tj-And" id="fkW-9Q-a2v"/>
+                <outlet property="descriptionLabel" destination="pV3-Ir-3rJ" id="r54-AW-LsN"/>
+                <outlet property="imageView" destination="gxS-UY-qSo" id="Mwf-Mw-1PI"/>
+                <outlet property="titleLabel" destination="KXr-Sr-BBj" id="GlQ-Nm-Yj8"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sandClock" translatesAutoresizingMaskIntoConstraints="NO" id="gxS-UY-qSo">
+                    <rect key="frame" x="131" y="165" width="112" height="112"/>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Buscar la cuenta de un ser querido" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KXr-Sr-BBj">
+                    <rect key="frame" x="60" y="388" width="255" height="67"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="67" id="299-hQ-p7r"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Inter-SemiBold" family="Inter" pointSize="20"/>
+                    <color key="textColor" red="0.50196078431372548" green="0.76862745098039209" blue="0.82745098039215681" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Puedes Ingresar con funciones limitadas ingresando tu PIN" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pV3-Ir-3rJ">
+                    <rect key="frame" x="40" y="469" width="295" height="67"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="67" id="KRv-XU-RqJ"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                    <color key="textColor" red="0.50196078430000002" green="0.76862745099999996" blue="0.82745098039999998" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5D0-tj-And">
+                    <rect key="frame" x="27" y="607" width="321" height="40"/>
+                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="oBi-bL-cZH"/>
+                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="taU-12-iVs"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                    <connections>
+                        <action selector="continueAction:" destination="-1" eventType="touchUpInside" id="6VN-RF-Z1l"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="pV3-Ir-3rJ" secondAttribute="trailing" constant="40" id="0Wq-Nf-0hY"/>
+                <constraint firstItem="pV3-Ir-3rJ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="40" id="3g1-r6-Ygp"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5D0-tj-And" secondAttribute="trailing" constant="27" id="5tY-KJ-YMX"/>
+                <constraint firstItem="gxS-UY-qSo" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="131" id="San-wa-za9"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="KXr-Sr-BBj" secondAttribute="trailing" constant="60" id="Ts6-Rx-OmE"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="5D0-tj-And" secondAttribute="bottom" constant="20" id="UAG-gJ-nEf"/>
+                <constraint firstItem="5D0-tj-And" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="eXn-g4-jcH"/>
+                <constraint firstItem="KXr-Sr-BBj" firstAttribute="top" secondItem="gxS-UY-qSo" secondAttribute="bottom" constant="111" id="h8P-89-qeN"/>
+                <constraint firstItem="pV3-Ir-3rJ" firstAttribute="top" secondItem="KXr-Sr-BBj" secondAttribute="bottom" constant="14" id="lP8-px-bo4"/>
+                <constraint firstItem="KXr-Sr-BBj" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="60" id="sRP-Py-sN8"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="gxS-UY-qSo" secondAttribute="trailing" constant="132" id="u0g-vJ-1Nb"/>
+                <constraint firstItem="gxS-UY-qSo" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="145" id="vdf-d6-a3V"/>
+            </constraints>
+            <point key="canvasLocation" x="136.80000000000001" y="20.239880059970016"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="sandClock" width="112" height="112"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

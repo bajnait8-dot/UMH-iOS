@@ -74,14 +74,21 @@ class ViewControllerFactory {
     }
     
     class func genericErrorWhiteModal(type: ErrorwhiteModalType) -> GenericErrorWhiteModalViewController {
-        let returnable = controllerFromNib(type: GenericErrorWhiteModalViewController.self)
+        let returnable = controllerFromNib(type: GenericErrorWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
     
     class func genericSuccessWhiteModal(type: SuccessWhiteModalType) -> GenericSuccessWhiteModalViewController {
-        let returnable = controllerFromNib(type: GenericSuccessWhiteModalViewController.self)
+        let returnable = controllerFromNib(type: GenericSuccessWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
+        return returnable
+    }
+    
+    class func genericWhiteModal(type: GenericWhiteModalType) -> GenericWhiteModalViewController {
+        let returnable = controllerFromNib(type: GenericWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable

@@ -11,6 +11,7 @@ target 'UMH' do
   pod 'Material'
   pod 'Motion'
   pod 'lottie-ios', '~> 4.3'
+  pod 'ReachabilitySwift', '~> 5.0'
 
   target 'UMHTests' do
     inherit! :search_paths
