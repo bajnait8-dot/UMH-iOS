@@ -1,0 +1,58 @@
+//
+//  GenericSuccessWhiteModalViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 03/01/24.
+//
+
+import UIKit
+
+typealias UHMSuccessVoidAction = (() -> Void)
+
+protocol GenericSuccessWhiteModalDelegate: AnyObject {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController)
+}
+
+enum SuccessWhiteModalType {
+    case signUpSuccess
+}
+
+class GenericSuccessWhiteModalViewController: UIViewController {
+    
+    @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var subTitleLabel: UILabel!
+    @IBOutlet weak var continueButtonOutlet: UIButton!
+    
+    var type: SuccessWhiteModalType = .signUpSuccess
+    weak var delegate: GenericSuccessWhiteModalDelegate?
+    var mainAction: UHMSuccessVoidAction?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupModal()
+    }
+    
+    @IBAction func continueButtonAction(_ sender: Any) {
+        guard mainAction != nil else {
+            delegate?.continueButton(self)
+            return
+        }
+        dismiss(animated: true) { [weak self] in
+            self?.mainAction?()
+        }
+    }
+}
+
+extension GenericSuccessWhiteModalViewController {
+    private func setupModal() {
+        continueButtonOutlet.layer.cornerRadius = 20
+        switch type {
+        case .signUpSuccess:
+            titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+        }
+    }
+}

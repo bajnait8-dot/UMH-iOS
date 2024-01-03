@@ -73,12 +73,18 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
-    class var signUpSuccess: SignUpSuccessViewController {
-        return controllerFromNib(type: SignUpSuccessViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func genericErrorWhiteModal(type: ErrorwhiteModalType) -> GenericErrorWhiteModalViewController {
+        let returnable = controllerFromNib(type: GenericErrorWhiteModalViewController.self)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
+        return returnable
     }
     
-    class var signUpError: SignUpErrorViewController {
-        return controllerFromNib(type: SignUpErrorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func genericSuccessWhiteModal(type: SuccessWhiteModalType) -> GenericSuccessWhiteModalViewController {
+        let returnable = controllerFromNib(type: GenericSuccessWhiteModalViewController.self)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
+        return returnable
     }
     
     class var mainNavigationController: MainViewController {

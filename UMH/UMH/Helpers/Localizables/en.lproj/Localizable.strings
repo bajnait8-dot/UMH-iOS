@@ -6,6 +6,7 @@
   
 */
 
+// Onboarding
 "onBoardingAboutButton" = "About";
 "onBoardingContactButton" = "Contact";
 "onboardingSearchAccountButton" = "Search account...";
@@ -17,3 +18,29 @@
 "onboardingSlideThreeMessage" = "Relive and share special memories with your loved ones.";
 "onboardingCreateAccount" = "Create Account";
 "onboardingLogin" = "Login";
+
+// SignUp
+"signUpmailEnterMail" = "Enter your email";
+"signUpmailPlaceHolder" = "email@mail.com";
+"signUpphoneEnterPhone" = "Enter your cell phone number";
+"signUpphonePlaceHolder" = "10 digits";
+"signUpVerificationCode" = "Enter the verification code";
+"signUpVerificationCodePlaceHolder" = "4 digits";
+"signUpVerificationCodeResendCode" = "Resend code in ";
+"signUpCreatePin" = "Create a PIN for Offline access (4 Digits)";
+"signUpCreatePinConfirm" = "Confirm your PIN (4 Digits)";
+"signUpCreatePassword" = "Create your password";
+"signUpCreatePasswordConfirm" = "Confirm your password";
+"signUpTerms" = "By continuing I accept the Terms and Conditions and Privacy Notice.";
+"signUpBiometricsTitle" = "Sign in faster and more securely";
+"signUpBiometricsSubTitle" = "Use your biometrics to sign in next time";
+"signUpSuccessTitle" = "You have created your account!";
+"signUpSuccessSubTitle" = "You can now preserve and share your memories and legacies with your loved ones";
+"signUpErrorTitle" = "Something went wrong...";
+"signUpErrorSubTitle" = "Please try again or contact support for help.";
+
+
+// Generic
+"continueButton" = "Continue";
+"backButton" = "Back";
+"tryAgainButton" = "Try again";

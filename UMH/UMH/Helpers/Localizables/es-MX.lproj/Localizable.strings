@@ -6,6 +6,7 @@
   
 */
 
+// Onboarding
 "onBoardingAboutButton" = "Acerca de";
 "onBoardingContactButton" = "Contacto";
 "onboardingSearchAccountButton" = "Buscar cuenta...";
@@ -17,3 +18,29 @@
 "onboardingSlideThreeMessage" = "Revive y comparte recuerdos especiales con tus seres queridos.";
 "onboardingCreateAccount" = "Crear Cuenta";
 "onboardingLogin" = "Iniciar Sesión";
+
+// SignUp
+"signUpmailEnterMail" = "Ingresa tu correo";
+"signUpmailPlaceHolder" = "email@mail.com";
+"signUpphoneEnterPhone" = "Ingresa tu número celular";
+"signUpphonePlaceHolder" = "10 digitos";
+"signUpVerificationCode" = "Ingresa el código de verificación";
+"signUpVerificationCodePlaceHolder" = "4 digitos";
+"signUpVerificationCodeResendCode" = "Reenviar código en ";
+"signUpCreatePin" = "Crea un PIN para acceso Offline (4 Dígitos)";
+"signUpCreatePinConfirm" = "Confirma tu PIN (4 Dígitos)";
+"signUpCreatePassword" = "Crea tu contraseña";
+"signUpCreatePasswordConfirm" = "Confirma tu contraseña";
+"signUpTerms" = "Al continuar acepto los Términos y Condiciones y Aviso de Privacidad.";
+"signUpBiometricsTitle" = "Ingresa más rapido y seguro";
+"signUpBiometricsSubTitle" = "Utiliza tus biométricos para ingresar la siguiente vez";
+"signUpSuccessTitle" = "¡Haz creado tu cuenta!";
+"signUpSuccessSubTitle" = "Ahora puedes preservar y compartir tus recuerdos y legados con tus seres queridos";
+"signUpErrorTitle" = "Algo Falló...";
+"signUpErrorSubTitle" = "Por favor, inténtalo nuevamente ó contacta a soporte para obtener ayuda.";
+
+
+// Generic
+"continueButton" = "Continuar";
+"backButton" = "Regresar";
+"tryAgainButton" = "Intentar nuevamente";
