@@ -48,5 +48,9 @@ class SignUpBiometricsViewController: UIViewController {
 extension SignUpBiometricsViewController {
     private func setupUI() {
         continueButton.layer.cornerRadius = 20
+        titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+        subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        notNowButton.setTitle(NSLocalizedString("afterButton", comment: "").localized, for: .normal)
     }
 }

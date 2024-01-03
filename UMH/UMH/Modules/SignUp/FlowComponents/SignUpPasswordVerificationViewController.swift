@@ -50,5 +50,9 @@ extension SignUpPasswordVerificationViewController {
         checkBoxButton.layer.borderWidth = 2.0
         checkBoxButton.layer.cornerRadius = 6.0
         checkBoxButton.layer.masksToBounds = true
+        superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
+        verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
+        termnsLabel.text = NSLocalizedString("signUpTerms", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
     }
 }

@@ -39,5 +39,9 @@ extension SignUpCellPhoneViewController {
         textField.keyboardType = .phonePad
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
+        superiorLabel.text = NSLocalizedString("signUpphoneEnterPhone", comment: "").localized
+        textField.placeholder = NSLocalizedString("signUpphonePlaceHolder", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
 }

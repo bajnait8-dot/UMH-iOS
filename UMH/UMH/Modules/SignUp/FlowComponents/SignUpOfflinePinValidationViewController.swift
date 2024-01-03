@@ -45,5 +45,9 @@ extension SignUpOfflinePinValidationViewController {
         verificationCodeHeightConstraint.constant = 50
         textField.isSecureTextEntry = true
         verificationCodeTextField.isSecureTextEntry = true
+        superiorLabel.text = NSLocalizedString("signUpCreatePin", comment: "").localized
+        verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
 }
