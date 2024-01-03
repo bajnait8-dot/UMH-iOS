@@ -26,7 +26,7 @@ class SignUpBiometricsViewController: UIViewController {
         biometricManager.authenticateWithBiometrics { success, message in
             if success {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.navigationController?.pushViewController(ViewControllerFactory.signUpError, animated: true)
+                    self.navigationController?.pushViewController(ViewControllerFactory.signUpSuccess, animated: true)
                 }
             } else {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
