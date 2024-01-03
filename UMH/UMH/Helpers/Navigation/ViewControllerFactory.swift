@@ -73,6 +73,13 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
+    class var signUpSuccess: SignUpSuccessViewController {
+        return controllerFromNib(type: SignUpSuccessViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var signUpError: SignUpErrorViewController {
+        return controllerFromNib(type: SignUpErrorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
     
     class var mainNavigationController: MainViewController {
         let returnable = viewController(name: .mainViewController, type: MainViewController.self)
