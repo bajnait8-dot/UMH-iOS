@@ -36,7 +36,7 @@ class SignUpVeriificationCodeViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

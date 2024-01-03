@@ -61,6 +61,19 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpVeriificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
+    class var signUpOfflinePinVerification: SignUpOfflinePinValidationViewController {
+        return controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var signUpPasswordVerification: SignUpPasswordVerificationViewController {
+        return controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var signUpBiometrics: SignUpBiometricsViewController {
+        return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    
     class var mainNavigationController: MainViewController {
         let returnable = viewController(name: .mainViewController, type: MainViewController.self)
         return returnable
