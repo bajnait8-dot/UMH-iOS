@@ -12,4 +12,11 @@ extension UIViewController {
     class var className: String {
         return String(describing: Self.self)
     }
+    
+    func configureNavigationBar(isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) {
+         self.navigationController?.isNavigationBarHidden = isNavigationBarHidden
+         self.navigationItem.setHidesBackButton(hidesBackButton, animated: false)
+         self.navigationController?.navigationBar.backItem?.title = ""
+         self.navigationController?.navigationBar.tintColor = UIColor.clear
+     }
 }

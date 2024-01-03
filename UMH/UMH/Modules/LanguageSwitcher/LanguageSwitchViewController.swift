@@ -20,11 +20,13 @@ class LanguageSwitchViewController: UIViewController {
     }
     
     @IBAction func englishButtonAction(_ sender: Any) {
-        
+        changeLanguage(to: .english(.us))
+        restartApplication()
     }
     
     @IBAction func spanishButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
+        changeLanguage(to: .spanish(.mx))
+        restartApplication()
     }
 }
 
@@ -33,5 +35,27 @@ extension LanguageSwitchViewController {
         navigationItem.setHidesBackButton(true, animated: false)
         englishButton.layer.cornerRadius = 20
         spanishButton.layer.cornerRadius = 20
+    }
+    
+    private func changeLanguage(to language: Language) {
+         Bundle.set(language: language)
+         let languageCode = language.code
+         UserDefaults.standard.set(languageCode, forKey: "SelectedLanguageCode")
+     }
+    
+    func restartApplication() {
+        UserDefaults.standard.setValue(true, forKey: "appWasRestartedManually")
+        let selectedLanguage = Language(languageCode: UserDefaults.standard.string(forKey: "SelectedLanguageCode") ?? "en")
+        Bundle.set(language: selectedLanguage ?? Language.english(.us))
+        let viewController = MainViewController()
+        let navigationController = UINavigationController(rootViewController: viewController)
+        guard let window = UIApplication.shared.keyWindowInConnectedScenes, let rootViewController = window.rootViewController else {
+            return
+        }
+        navigationController.view.frame = rootViewController.view.frame
+        navigationController.view.layoutIfNeeded()
+        UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: {
+            window.rootViewController = navigationController
+        })
     }
 }

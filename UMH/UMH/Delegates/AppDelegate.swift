@@ -11,14 +11,24 @@ import CoreData
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
+    var window: UIWindow?
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
             delegate.window?.rootViewController = MainViewController()
             delegate.window?.makeKeyAndVisible()
         }
+        
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: "SelectedLanguageCode")
+        if let selectedLanguageCode = selectedLanguageCode {
+            let selectedLanguage = Language(languageCode: selectedLanguageCode) ?? .english(.us)
+            Bundle.set(language: selectedLanguage)
+        } else {
+            Bundle.set(language: .english(.us))
+        }
         return true
     }
-
+    
     // MARK: UISceneSession Lifecycle
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         // Called when a new scene session is being created.

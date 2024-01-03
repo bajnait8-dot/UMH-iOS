@@ -1,0 +1,70 @@
+//
+//  SignUpVeriificationCodeViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 03/01/24.
+//
+
+import UIKit
+
+class SignUpVeriificationCodeViewController: UIViewController {
+    
+    @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var superiorLabel: UILabel!
+    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var continueButton: UIButton!
+    @IBOutlet weak var backButton: UIButton!
+    @IBOutlet weak var verificationCode: UILabel!
+    
+    var countdownTimer: Timer?
+    var remainingTime: Int = 0 {
+        didSet {
+            verificationCode.text = "Reenviar código en \(remainingTime)"
+            verificationCode.font = UIFont(name: "Inter", size: 14)
+            verificationCode.textColor = UIColor(fromHex: "#1B1B3A")
+            if remainingTime == 0 {
+                countdownTimer?.invalidate()
+            }
+        }
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    
+    @IBAction func continueButtonAction(_ sender: Any) {
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+    }
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension SignUpVeriificationCodeViewController {
+    private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        textField.layer.cornerRadius = 25
+        textField.layer.masksToBounds = true
+        textField.keyboardType = .numberPad
+        heightConstraint.constant = 50
+        continueButton.layer.cornerRadius = 20
+        setCountDown(time: 30)
+    }
+    
+    private func setCountDown(time: Int) {
+        verificationCode.isHidden = false
+        remainingTime = time
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] timer in
+            guard let self = self else { return }
+            if self.remainingTime > 0 {
+                self.remainingTime -= 1
+            } else {
+                timer.invalidate()
+            }
+        }
+    }
+}

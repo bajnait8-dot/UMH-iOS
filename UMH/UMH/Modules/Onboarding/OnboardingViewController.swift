@@ -40,7 +40,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func createAccountAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.signUp, animated: true)
     }
     
     @IBAction func loginAction(_ sender: Any) {
@@ -67,6 +67,21 @@ extension OnboardingViewController {
         
         createAccount.layer.cornerRadius = 20
         login.layer.cornerRadius = 20
+        
+        about.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
+        about.tintColor = UIColor(fromHex: "#136578")
+        about.setTitle(NSLocalizedString("onBoardingAboutButton", comment: ""), for: .normal)
+        
+        contact.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
+        contact.tintColor = UIColor(fromHex: "#136578")
+        contact.setTitle(NSLocalizedString("onBoardingContactButton", comment: ""), for: .normal)
+        
+        searchAccount.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
+        searchAccount.tintColor = UIColor(fromHex: "#136578")
+        searchAccount.setTitle(NSLocalizedString("onboardingSearchAccountButton", comment: ""), for: .normal)
+        
+        createAccount.setTitle(NSLocalizedString("onboardingCreateAccount", comment: ""), for: .normal)
+        login.setTitle(NSLocalizedString("onboardingLogin", comment: ""), for: .normal)
     }
     
     private func setupUISlides() -> [OnboardingSlides] {
