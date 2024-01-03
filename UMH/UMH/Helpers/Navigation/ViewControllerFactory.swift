@@ -57,6 +57,10 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
+    class var signUpVerificationCode: SignUpVeriificationCodeViewController {
+        return controllerFromNib(type: SignUpVeriificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
     class var mainNavigationController: MainViewController {
         let returnable = viewController(name: .mainViewController, type: MainViewController.self)
         return returnable

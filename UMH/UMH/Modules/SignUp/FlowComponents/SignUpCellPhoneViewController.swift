@@ -23,7 +23,7 @@ class SignUpCellPhoneViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode, animated: true)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
