@@ -14,7 +14,7 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess
+    case signUpSuccess, accountFound
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -49,6 +49,11 @@ extension GenericSuccessWhiteModalViewController {
         continueButtonOutlet.layer.cornerRadius = 20
         switch type {
         case .signUpSuccess:
+            titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+        case .accountFound:
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)

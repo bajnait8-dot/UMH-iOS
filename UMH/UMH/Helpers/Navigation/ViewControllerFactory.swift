@@ -39,16 +39,19 @@ enum StoryboardFileNames {
 
 class ViewControllerFactory {
     
+    // MARK: - Langauge switcher
     class var languageSwitcher: LanguageSwitchViewController {
         return controllerFromNib(type: LanguageSwitchViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
+    // MARK: - Onboarding
     class var onboarding: OnboardingViewController {
         let returnable = controllerFromNib(type: OnboardingViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.model = OnboardingViewModel()
         return returnable
     }
     
+    // MARK: - SignUP
     class var signUp: SignUpViewController {
         return controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
@@ -65,14 +68,23 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
-    class var signUpPasswordVerification: SignUpPasswordVerificationViewController {
-        return controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func signUpPasswordVerification(_ isOfflineFLow: Bool?) -> SignUpPasswordVerificationViewController {
+        let returnable = controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.isOfflineFlow = isOfflineFLow ?? false
+        return returnable
     }
     
+    // MARK: - Biometrics
     class var signUpBiometrics: SignUpBiometricsViewController {
         return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
+    // MARK: - PIN Verification for offline mode
+    class var pinVerificatorForOnlineMode: OfflinePINModeViewController {
+        return controllerFromNib(type: OfflinePINModeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    // MARK: - Generics modals
     class func genericErrorWhiteModal(type: ErrorwhiteModalType) -> GenericErrorWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericErrorWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
@@ -94,6 +106,7 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Main Navigation
     class var mainNavigationController: MainViewController {
         let returnable = viewController(name: .mainViewController, type: MainViewController.self)
         return returnable

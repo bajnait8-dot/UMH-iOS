@@ -54,3 +54,15 @@ extension SignUpBiometricsViewController {
         notNowButton.setTitle(NSLocalizedString("afterButton", comment: "").localized, for: .normal)
     }
 }
+
+extension SignUpBiometricsViewController: GenericErrorWhiteModalDelegate {
+    func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
+        // Do something here
+    }
+}
+
+extension SignUpBiometricsViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do something
+    }
+}

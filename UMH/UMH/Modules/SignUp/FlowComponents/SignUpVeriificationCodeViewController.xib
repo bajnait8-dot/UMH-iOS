@@ -14,7 +14,7 @@
         </array>
     </customFonts>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpVeriificationCodeViewController" customModule="UMH" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpVerificationCodeViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backButton" destination="iAh-XR-8nz" id="sTQ-ap-QTR"/>
                 <outlet property="continueButton" destination="xeo-ES-7sV" id="ipo-Tq-F3Q"/>

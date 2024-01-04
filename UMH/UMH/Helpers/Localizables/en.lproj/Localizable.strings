@@ -43,6 +43,10 @@
 "genericNoInternetModalTitle" = "No Internet Connection!";
 "genericNoInternetModalSubTitle" = "You can Login with limited functions by entering your PIN";
 
+// Offline flow
+"offlineFlowCreateNewPassword" = "Create a new password";
+"offlineFlowCreateNewPasswordConfirmation" = "Confirm your new password";
+
 // Generic
 "continueButton" = "Continue";
 "backButton" = "Back";

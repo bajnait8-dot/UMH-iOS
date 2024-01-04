@@ -20,6 +20,8 @@ class SignUpPasswordVerificationViewController: UIViewController {
     @IBOutlet weak var checkBoxButton: UIButton!
     @IBOutlet weak var termnsLabel: UILabel!
     
+    var isOfflineFlow: Bool = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -50,9 +52,14 @@ extension SignUpPasswordVerificationViewController {
         checkBoxButton.layer.borderWidth = 2.0
         checkBoxButton.layer.cornerRadius = 6.0
         checkBoxButton.layer.masksToBounds = true
-        superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
-        verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
         termnsLabel.text = NSLocalizedString("signUpTerms", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        if isOfflineFlow {
+            superiorLabel.text = NSLocalizedString("offlineFlowCreateNewPassword", comment: "").localized
+            verificationCodeLabel.text = NSLocalizedString("offlineFlowCreateNewPasswordConfirmation", comment: "").localized
+        } else {
+            superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
+            verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
+        }
     }
 }
