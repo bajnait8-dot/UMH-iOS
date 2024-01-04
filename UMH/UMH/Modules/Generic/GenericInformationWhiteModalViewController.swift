@@ -86,8 +86,8 @@ extension GenericInformationWhiteModalViewController {
             imageView.isHidden = false
             imageView.image = UIImage(named: "unlockMyHeart")
             continueButton.layer.cornerRadius = 20
-            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
-            subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            titleLabel.text = NSLocalizedString("welcomeCreateYourProfileWhiteModalTitle", comment: "").localized
+            subtitleLabel.text = NSLocalizedString("welcomeCreateYourProfileWhiteModalSubTitle", comment: "").localized
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             notNowButton.isHidden = true
         }

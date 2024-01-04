@@ -46,6 +46,8 @@
 "searchFamiliarAccountSubTitle" = "Enter the registered contact information";
 "welcomeWhiteModalSuccessTitle" = "Welcome ";
 "welcomeWhiteModalSuccessSubTitle" = "Now you can preserve and share your memories and legacies with your loved ones";
+"welcomeCreateYourProfileWhiteModalTitle" = "Welcome";
+"welcomeCreateYourProfileWhiteModalSubTitle" = "To set up your profile, tell me more about yourself";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";

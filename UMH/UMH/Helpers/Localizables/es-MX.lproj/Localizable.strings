@@ -46,6 +46,8 @@
 "searchFamiliarAccountSubTitle" = "Ingresa los datos de contacto registrados";
 "welcomeWhiteModalSuccessTitle" = "¡Bienvenido ";
 "welcomeWhiteModalSuccessSubTitle" = "Ahora puedes preservar y compartir tus recuerdos y legados con tus seres queridos";
+"welcomeCreateYourProfileWhiteModalTitle" = "Bienvenido";
+"welcomeCreateYourProfileWhiteModalSubTitle" = "Para configurar tu perfil cuéntame más de ti";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
