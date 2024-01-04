@@ -14,7 +14,7 @@ protocol GenericErrorWhiteModalDelegate: AnyObject {
 }
 
 enum ErrorwhiteModalType {
-    case signUpError
+    case modalErrorFaill
 }
 
 class GenericErrorWhiteModalViewController: UIViewController {
@@ -24,7 +24,7 @@ class GenericErrorWhiteModalViewController: UIViewController {
     @IBOutlet weak var tryAgainButton: UIButton!
     @IBOutlet weak var errorImageView: UIImageView!
     
-    var type: ErrorwhiteModalType = .signUpError
+    var type: ErrorwhiteModalType = .modalErrorFaill
     weak var delegate: GenericErrorWhiteModalDelegate?
     var mainAction: UMHErrorVoidAction?
     
@@ -48,7 +48,7 @@ extension GenericErrorWhiteModalViewController {
     private func setupModal() {
         tryAgainButton.layer.cornerRadius = 20
         switch type {
-        case .signUpError:
+        case .modalErrorFaill:
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpErrorSubTitle", comment: "").localized
             tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)

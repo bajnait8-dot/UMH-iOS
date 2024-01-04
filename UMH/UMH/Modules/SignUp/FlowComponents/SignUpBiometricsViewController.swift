@@ -32,7 +32,7 @@ class SignUpBiometricsViewController: UIViewController {
                 }
             } else {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.showActionableErrorModal(type: .signUpError, action: {
+                    self.showActionableErrorModal(type: .modalErrorFaill, action: {
                         self.navigationController?.dismiss(animated: true)
                     })
                 }
