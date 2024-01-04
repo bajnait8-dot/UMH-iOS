@@ -11,14 +11,14 @@ import LocalAuthentication
 typealias UMHGenericInformationModalsAction = (() -> Void)
 
 protocol GenericInformationWhiteModalDelegate: AnyObject {
-    func didTapContinueButton (_ viewController: SignUpBiometricsViewController)
+    func didTapContinueButton (_ viewController: GenericInformationWhiteModalViewController)
 }
 
 enum GenericInformationWhiteModalType {
     case biometricsModal, welcomeCreateYourProfile
 }
 
-class SignUpBiometricsViewController: UIViewController {
+class GenericInformationWhiteModalViewController: UIViewController {
     
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var imageView: UIImageView!
@@ -72,7 +72,7 @@ class SignUpBiometricsViewController: UIViewController {
     }
 }
 
-extension SignUpBiometricsViewController {
+extension GenericInformationWhiteModalViewController {
     private func setupUI() {
         switch type {
         case .biometricsModal:
@@ -94,13 +94,13 @@ extension SignUpBiometricsViewController {
     }
 }
 
-extension SignUpBiometricsViewController: GenericErrorWhiteModalDelegate {
+extension GenericInformationWhiteModalViewController: GenericErrorWhiteModalDelegate {
     func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
         // Do something here
     }
 }
 
-extension SignUpBiometricsViewController: GenericSuccessWhiteModalDelegate {
+extension GenericInformationWhiteModalViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
         // Do something
     }

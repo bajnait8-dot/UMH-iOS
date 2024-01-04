@@ -16,7 +16,7 @@
         </array>
     </customFonts>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpBiometricsViewController" customModule="UMH" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenericInformationWhiteModalViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="continueButton" destination="dhN-AR-L3k" id="Cwf-mW-rrg"/>
                 <outlet property="imageView" destination="E54-Qj-Jb0" id="axM-vI-i6D"/>

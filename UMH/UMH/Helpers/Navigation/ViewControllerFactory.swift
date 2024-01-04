@@ -75,8 +75,8 @@ class ViewControllerFactory {
     }
     
     // MARK: - Biometrics
-    class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> SignUpBiometricsViewController {
-        let returnable = controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> GenericInformationWhiteModalViewController {
+        let returnable = controllerFromNib(type: GenericInformationWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
