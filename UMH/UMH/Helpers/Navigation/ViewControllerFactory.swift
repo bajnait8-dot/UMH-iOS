@@ -92,9 +92,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func genericSuccessWhiteModal(type: SuccessWhiteModalType) -> GenericSuccessWhiteModalViewController {
+    class func genericSuccessWhiteModal(type: SuccessWhiteModalType, userName: String? = nil) -> GenericSuccessWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericSuccessWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.userName = userName ?? ""
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }

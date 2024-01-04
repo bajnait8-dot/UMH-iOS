@@ -14,7 +14,7 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess, accountFound
+    case signUpSuccess, accountFound, accountWelcome
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -27,6 +27,7 @@ class GenericSuccessWhiteModalViewController: UIViewController {
     var type: SuccessWhiteModalType = .signUpSuccess
     weak var delegate: GenericSuccessWhiteModalDelegate?
     var mainAction: UHMSuccessVoidAction?
+    var userName: String = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,6 +58,11 @@ extension GenericSuccessWhiteModalViewController {
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+        case .accountWelcome:
+            titleLabel.text = "\(NSLocalizedString("welcomeWhiteModalSuccessTitle", comment: "").localized) \(userName)!"
+            subTitleLabel.text = NSLocalizedString("welcomeWhiteModalSuccessSubTitle", comment: "").localized
+            continueButtonOutlet.isHidden = true
             imageView.image = UIImage(named: "SignUpSuccess")
         }
     }

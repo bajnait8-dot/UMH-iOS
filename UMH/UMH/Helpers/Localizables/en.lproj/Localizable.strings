@@ -42,6 +42,10 @@
 // Generic modals
 "genericNoInternetModalTitle" = "No Internet Connection!";
 "genericNoInternetModalSubTitle" = "You can Login with limited functions by entering your PIN";
+"searchFamiliarAccountTitle" = "Search for a loved one's account";
+"searchFamiliarAccountSubTitle" = "Enter the registered contact information";
+"welcomeWhiteModalSuccessTitle" = "Welcome ";
+"welcomeWhiteModalSuccessSubTitle" = "Now you can preserve and share your memories and legacies with your loved ones";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";

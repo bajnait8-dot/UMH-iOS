@@ -14,7 +14,7 @@ protocol GenericWhiteModalDelegate: AnyObject {
 }
 
 enum GenericWhiteModalType {
-    case noInternet
+    case noInternet, searchFamiliarAccount
 }
 
 class GenericWhiteModalViewController: UIViewController {
@@ -51,6 +51,11 @@ extension GenericWhiteModalViewController {
         case .noInternet:
             titleLabel.text = NSLocalizedString("genericNoInternetModalTitle", comment: "").localized
             descriptionLabel.text = NSLocalizedString("genericNoInternetModalSubTitle", comment: "").localized
+            continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "sandClock")
+        case .searchFamiliarAccount:
+            titleLabel.text = NSLocalizedString("searchFamiliarAccountTitle", comment: "").localized
+            descriptionLabel.text = NSLocalizedString("searchFamiliarAccountSubTitle", comment: "").localized
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "sandClock")
         }
