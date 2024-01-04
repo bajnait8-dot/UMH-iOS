@@ -18,13 +18,11 @@
 		655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */; };
 		655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97B12B44F910006C2718 /* SignUpViewController.swift */; };
 		655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 655A97B22B44F910006C2718 /* SignUpViewController.xib */; };
-		656F17212B45B53400332FD8 /* SignUpSuccessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656F171F2B45B53300332FD8 /* SignUpSuccessViewController.swift */; };
-		656F17222B45B53400332FD8 /* SignUpSuccessViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 656F17202B45B53300332FD8 /* SignUpSuccessViewController.xib */; };
 		6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6580048E2B44FB49009A7E3C /* NibDesignable.swift */; };
 		658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */; };
 		658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */; };
-		6580049B2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004992B459AF9009A7E3C /* SignUpVeriificationCodeViewController.swift */; };
-		6580049C2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */; };
+		6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */; };
+		6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */; };
 		6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */; };
 		658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */; };
 		658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */; };
@@ -67,8 +65,15 @@
 		658AD0312B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
 		658AD0322B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
 		658AD0332B435DF9000029D5 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658AD0302B435DF9000029D5 /* Language.swift */; };
-		6590402E2B45B79600B88105 /* SignUpErrorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6590402C2B45B79600B88105 /* SignUpErrorViewController.swift */; };
-		6590402F2B45B79600B88105 /* SignUpErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6590402D2B45B79600B88105 /* SignUpErrorViewController.xib */; };
+		659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040312B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift */; };
+		659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */; };
+		659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */; };
+		659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */; };
+		6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */; };
+		6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */; };
+		6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6590403D2B45DFAA00B88105 /* InternetConnection.swift */; };
+		659040422B45F41700B88105 /* OfflinePINModeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659040402B45F41700B88105 /* OfflinePINModeViewController.swift */; };
+		659040432B45F41700B88105 /* OfflinePINModeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659040412B45F41700B88105 /* OfflinePINModeViewController.xib */; };
 		659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71172B43A434009C375E /* OnboardingViewController.swift */; };
 		659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 659C71182B43A434009C375E /* OnboardingViewController.xib */; };
 		659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */; };
@@ -78,6 +83,8 @@
 		659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71272B43B8DE009C375E /* UIColor+Extensions.swift */; };
 		65A4A9152B45A8260024050D /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65A4A9132B45A81E0024050D /* LocalAuthentication.framework */; };
 		65A4A9192B45AA060024050D /* BiometricAuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */; };
+		65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */; };
+		65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
 		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
@@ -125,13 +132,11 @@
 		655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		655A97B12B44F910006C2718 /* SignUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewController.swift; sourceTree = "<group>"; };
 		655A97B22B44F910006C2718 /* SignUpViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpViewController.xib; sourceTree = "<group>"; };
-		656F171F2B45B53300332FD8 /* SignUpSuccessViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpSuccessViewController.swift; sourceTree = "<group>"; };
-		656F17202B45B53300332FD8 /* SignUpSuccessViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpSuccessViewController.xib; sourceTree = "<group>"; };
 		6580048E2B44FB49009A7E3C /* NibDesignable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibDesignable.swift; sourceTree = "<group>"; };
 		658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpCellPhoneViewController.swift; sourceTree = "<group>"; };
 		658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpCellPhoneViewController.xib; sourceTree = "<group>"; };
-		658004992B459AF9009A7E3C /* SignUpVeriificationCodeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpVeriificationCodeViewController.swift; sourceTree = "<group>"; };
-		6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpVeriificationCodeViewController.xib; sourceTree = "<group>"; };
+		658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpVerificationCodeViewController.swift; sourceTree = "<group>"; };
+		6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpVerificationCodeViewController.xib; sourceTree = "<group>"; };
 		6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpOfflinePinValidationViewController.swift; sourceTree = "<group>"; };
 		6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpOfflinePinValidationViewController.xib; sourceTree = "<group>"; };
 		658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpPasswordVerificationViewController.swift; sourceTree = "<group>"; };
@@ -150,8 +155,15 @@
 		658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Extensions.swift"; sourceTree = "<group>"; };
 		658AD02B2B435DAB000029D5 /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
 		658AD0302B435DF9000029D5 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
-		6590402C2B45B79600B88105 /* SignUpErrorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpErrorViewController.swift; sourceTree = "<group>"; };
-		6590402D2B45B79600B88105 /* SignUpErrorViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpErrorViewController.xib; sourceTree = "<group>"; };
+		659040312B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericErrorWhiteModalViewController.swift; sourceTree = "<group>"; };
+		659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericErrorWhiteModalViewController.xib; sourceTree = "<group>"; };
+		659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericSuccessWhiteModalViewController.swift; sourceTree = "<group>"; };
+		659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericSuccessWhiteModalViewController.xib; sourceTree = "<group>"; };
+		659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericWhiteModalViewController.swift; sourceTree = "<group>"; };
+		6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericWhiteModalViewController.xib; sourceTree = "<group>"; };
+		6590403D2B45DFAA00B88105 /* InternetConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternetConnection.swift; sourceTree = "<group>"; };
+		659040402B45F41700B88105 /* OfflinePINModeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflinePINModeViewController.swift; sourceTree = "<group>"; };
+		659040412B45F41700B88105 /* OfflinePINModeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OfflinePINModeViewController.xib; sourceTree = "<group>"; };
 		659C71172B43A434009C375E /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		659C71182B43A434009C375E /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
 		659C711B2B43A4CE009C375E /* OmboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmboardingViewModel.swift; sourceTree = "<group>"; };
@@ -161,6 +173,8 @@
 		659C71272B43B8DE009C375E /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
 		65A4A9132B45A81E0024050D /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
 		65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticationManager.swift; sourceTree = "<group>"; };
+		65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecoveryPhoneViewController.swift; sourceTree = "<group>"; };
+		65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PasswordRecoveryPhoneViewController.xib; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -236,19 +250,16 @@
 		658004942B4501B3009A7E3C /* FlowComponents */ = {
 			isa = PBXGroup;
 			children = (
-				6590402B2B45B78000B88105 /* Errors */,
 				658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */,
 				658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */,
-				658004992B459AF9009A7E3C /* SignUpVeriificationCodeViewController.swift */,
-				6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */,
+				658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */,
+				6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */,
 				6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */,
 				6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */,
 				658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */,
 				658004A22B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib */,
 				658004A52B45A45A009A7E3C /* SignUpBiometricsViewController.swift */,
 				658004A62B45A45A009A7E3C /* SignUpBiometricsViewController.xib */,
-				656F171F2B45B53300332FD8 /* SignUpSuccessViewController.swift */,
-				656F17202B45B53300332FD8 /* SignUpSuccessViewController.xib */,
 			);
 			path = FlowComponents;
 			sourceTree = "<group>";
@@ -293,13 +304,26 @@
 			path = Language;
 			sourceTree = "<group>";
 		};
-		6590402B2B45B78000B88105 /* Errors */ = {
+		659040302B45BEC700B88105 /* Generic */ = {
 			isa = PBXGroup;
 			children = (
-				6590402C2B45B79600B88105 /* SignUpErrorViewController.swift */,
-				6590402D2B45B79600B88105 /* SignUpErrorViewController.xib */,
+				659040312B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift */,
+				659040322B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib */,
+				659040352B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift */,
+				659040362B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib */,
+				659040392B45DAE300B88105 /* GenericWhiteModalViewController.swift */,
+				6590403A2B45DAE300B88105 /* GenericWhiteModalViewController.xib */,
 			);
-			path = Errors;
+			path = Generic;
+			sourceTree = "<group>";
+		};
+		6590403F2B45F3F200B88105 /* OfflineMode */ = {
+			isa = PBXGroup;
+			children = (
+				659040402B45F41700B88105 /* OfflinePINModeViewController.swift */,
+				659040412B45F41700B88105 /* OfflinePINModeViewController.xib */,
+			);
+			path = OfflineMode;
 			sourceTree = "<group>";
 		};
 		659289A82B43916400D031CA /* Onboarding */ = {
@@ -326,6 +350,7 @@
 			isa = PBXGroup;
 			children = (
 				659C71252B43B873009C375E /* ScreenSize.swift */,
+				6590403D2B45DFAA00B88105 /* InternetConnection.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -336,6 +361,15 @@
 				65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */,
 			);
 			path = Managers;
+			sourceTree = "<group>";
+		};
+		65B781E52B45FDA5007817B0 /* Recovery */ = {
+			isa = PBXGroup;
+			children = (
+				65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */,
+				65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */,
+			);
+			path = Recovery;
 			sourceTree = "<group>";
 		};
 		65D055252B43145900735938 = {
@@ -393,10 +427,13 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				655A97B02B44F8FD006C2718 /* SignUp */,
-				659289A82B43916400D031CA /* Onboarding */,
+				65B781E52B45FDA5007817B0 /* Recovery */,
+				659040302B45BEC700B88105 /* Generic */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
 				65FBB8562B43162C0051208B /* MainView */,
+				6590403F2B45F3F200B88105 /* OfflineMode */,
+				659289A82B43916400D031CA /* Onboarding */,
+				655A97B02B44F8FD006C2718 /* SignUp */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -604,6 +641,7 @@
 				658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */,
 				658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */,
 				655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */,
+				659040432B45F41700B88105 /* OfflinePINModeViewController.xib in Resources */,
 				655A976F2B448DE8006C2718 /* Localizable.strings in Resources */,
 				655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */,
 				658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
@@ -611,17 +649,19 @@
 				658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
 				658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
 				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
-				6590402F2B45B79600B88105 /* SignUpErrorViewController.xib in Resources */,
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
+				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
-				656F17222B45B53400332FD8 /* SignUpSuccessViewController.xib in Resources */,
+				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
+				659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */,
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
 				655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */,
-				6580049C2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib in Resources */,
+				6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 				658004A82B45A45A009A7E3C /* SignUpBiometricsViewController.xib in Resources */,
+				65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -769,17 +809,21 @@
 			files = (
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
 				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,
+				659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */,
 				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
+				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
+				6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
-				6590402E2B45B79600B88105 /* SignUpErrorViewController.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
+				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
+				659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,
@@ -788,10 +832,10 @@
 				658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */,
 				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
-				6580049B2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.swift in Sources */,
-				656F17212B45B53400332FD8 /* SignUpSuccessViewController.swift in Sources */,
+				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
 				658004A72B45A45A009A7E3C /* SignUpBiometricsViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
+				659040422B45F41700B88105 /* OfflinePINModeViewController.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

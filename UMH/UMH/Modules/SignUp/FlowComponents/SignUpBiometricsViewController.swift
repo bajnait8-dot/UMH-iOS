@@ -26,11 +26,15 @@ class SignUpBiometricsViewController: UIViewController {
         biometricManager.authenticateWithBiometrics { success, message in
             if success {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.navigationController?.pushViewController(ViewControllerFactory.signUpSuccess, animated: true)
+                    self.showActionableSuccessModal(type: .signUpSuccess, action: {
+                        self.navigationController?.dismiss(animated: true)
+                    })
                 }
             } else {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.navigationController?.pushViewController(ViewControllerFactory.signUpError, animated: true)
+                    self.showActionableErrorModal(type: .modalErrorFaill, action: {
+                        self.navigationController?.dismiss(animated: true)
+                    })
                 }
             }
         }
@@ -44,5 +48,21 @@ class SignUpBiometricsViewController: UIViewController {
 extension SignUpBiometricsViewController {
     private func setupUI() {
         continueButton.layer.cornerRadius = 20
+        titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+        subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        notNowButton.setTitle(NSLocalizedString("afterButton", comment: "").localized, for: .normal)
+    }
+}
+
+extension SignUpBiometricsViewController: GenericErrorWhiteModalDelegate {
+    func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
+        // Do something here
+    }
+}
+
+extension SignUpBiometricsViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do something
     }
 }

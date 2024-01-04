@@ -19,4 +19,28 @@ extension UIViewController {
          self.navigationController?.navigationBar.backItem?.title = ""
          self.navigationController?.navigationBar.tintColor = UIColor.clear
      }
+    
+    func showActionableErrorModal(type: ErrorwhiteModalType, action: UMHErrorVoidAction?) {
+        let modal = ViewControllerFactory.genericErrorWhiteModal(type: type)
+        modal.mainAction = action
+        modal.modalPresentationStyle = .overCurrentContext
+        modal.modalTransitionStyle = .crossDissolve
+        present(modal, animated: true)
+    }
+    
+    func showActionableSuccessModal(type: SuccessWhiteModalType, action: UHMSuccessVoidAction?) {
+        let modal = ViewControllerFactory.genericSuccessWhiteModal(type: type)
+        modal.mainAction = action
+        modal.modalPresentationStyle = .overCurrentContext
+        modal.modalTransitionStyle = .crossDissolve
+        present(modal, animated: true)
+    }
+    
+    func showGenericWhiteModal(type: GenericWhiteModalType, action: UHMGenericVoidAction?) {
+        let modal = ViewControllerFactory.genericWhiteModal(type: type)
+        modal.mainAction = action
+        modal.modalPresentationStyle = .overCurrentContext
+        modal.modalTransitionStyle = .crossDissolve
+        present(modal, animated: true)
+    }
 }

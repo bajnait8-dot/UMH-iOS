@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SignUpVeriificationCodeViewController: UIViewController {
+class SignUpVerificationCodeViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
@@ -20,7 +20,7 @@ class SignUpVeriificationCodeViewController: UIViewController {
     var countdownTimer: Timer?
     var remainingTime: Int = 0 {
         didSet {
-            verificationCode.text = "Reenviar código en \(remainingTime)"
+            verificationCode.text = "\(NSLocalizedString("signUpVerificationCodeResendCode", comment: "").localized)\(remainingTime)"
             verificationCode.font = UIFont(name: "Inter", size: 14)
             verificationCode.textColor = UIColor(fromHex: "#1B1B3A")
             if remainingTime == 0 {
@@ -44,7 +44,7 @@ class SignUpVeriificationCodeViewController: UIViewController {
     }
 }
 
-extension SignUpVeriificationCodeViewController {
+extension SignUpVerificationCodeViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
@@ -53,6 +53,10 @@ extension SignUpVeriificationCodeViewController {
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         setCountDown(time: 30)
+        superiorLabel.text = NSLocalizedString("signUpVerificationCode", comment: "").localized
+        textField.placeholder = NSLocalizedString("signUpVerificationCodePlaceHolder", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
     private func setCountDown(time: Int) {

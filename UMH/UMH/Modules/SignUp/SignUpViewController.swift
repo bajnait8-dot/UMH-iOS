@@ -39,6 +39,10 @@ extension SignUpViewController {
         textField.keyboardType = .emailAddress
         textFieldHeight.constant = 50
         continueButton.layer.cornerRadius = 20
+        labelMail.text = NSLocalizedString("signUpmailEnterMail", comment: "").localized
+        textField.placeholder = NSLocalizedString("signUpmailPlaceHolder", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
 }
 

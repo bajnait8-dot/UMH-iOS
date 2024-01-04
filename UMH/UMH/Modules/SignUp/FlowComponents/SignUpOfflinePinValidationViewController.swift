@@ -26,7 +26,7 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(false), animated: true)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -45,5 +45,9 @@ extension SignUpOfflinePinValidationViewController {
         verificationCodeHeightConstraint.constant = 50
         textField.isSecureTextEntry = true
         verificationCodeTextField.isSecureTextEntry = true
+        superiorLabel.text = NSLocalizedString("signUpCreatePin", comment: "").localized
+        verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
 }
