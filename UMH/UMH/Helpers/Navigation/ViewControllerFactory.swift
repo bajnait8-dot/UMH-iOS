@@ -75,8 +75,11 @@ class ViewControllerFactory {
     }
     
     // MARK: - Biometrics
-    class var signUpBiometrics: SignUpBiometricsViewController {
-        return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> SignUpBiometricsViewController {
+        let returnable = controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
+        return returnable
     }
     
     // MARK: - PIN Verification for offline mode

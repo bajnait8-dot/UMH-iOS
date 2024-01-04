@@ -8,14 +8,29 @@
 import UIKit
 import LocalAuthentication
 
+typealias UMHGenericInformationModalsAction = (() -> Void)
+
+protocol GenericInformationWhiteModalDelegate: AnyObject {
+    func didTapContinueButton (_ viewController: SignUpBiometricsViewController)
+}
+
+enum GenericInformationWhiteModalType {
+    case biometricsModal, welcomeCreateYourProfile
+}
+
 class SignUpBiometricsViewController: UIViewController {
     
     @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var subtitleLabel: UILabel!
+    @IBOutlet weak var stackView: UIStackView!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     
     private let biometricManager = BiometricAuthenticationManager.shared
+    var type: GenericInformationWhiteModalType = .biometricsModal
+    var mainAction: UMHGenericInformationModalsAction?
+    weak var delegate: GenericInformationWhiteModalDelegate?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,35 +38,59 @@ class SignUpBiometricsViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        biometricManager.authenticateWithBiometrics { success, message in
-            if success {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.showActionableSuccessModal(type: .signUpSuccess, action: {
-                        self.navigationController?.dismiss(animated: true)
-                    })
-                }
-            } else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.showActionableErrorModal(type: .modalErrorFaill, action: {
-                        self.navigationController?.dismiss(animated: true)
-                    })
+        switch type {
+        case .biometricsModal:
+            biometricManager.authenticateWithBiometrics { success, message in
+                if success {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        self.showActionableSuccessModal(type: .signUpSuccess, action: {
+                            self.navigationController?.dismiss(animated: true)
+                        })
+                    }
+                } else {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        self.showActionableErrorModal(type: .modalErrorFaill, action: {
+                            self.navigationController?.dismiss(animated: true)
+                        })
+                    }
                 }
             }
+        case .welcomeCreateYourProfile:
+            // MARK: - Define welcome action
+            break
         }
     }
     
     @IBAction func notNowAction(_ sender: Any) {
-        
+        switch type {
+        case .biometricsModal:
+            // MARK: - Define action
+            break
+        case .welcomeCreateYourProfile:
+            break
+        }
     }
 }
 
 extension SignUpBiometricsViewController {
     private func setupUI() {
-        continueButton.layer.cornerRadius = 20
-        titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
-        subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
-        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
-        notNowButton.setTitle(NSLocalizedString("afterButton", comment: "").localized, for: .normal)
+        switch type {
+        case .biometricsModal:
+            imageView.isHidden = true
+            continueButton.layer.cornerRadius = 20
+            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+            subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            notNowButton.setTitle(NSLocalizedString("afterButton", comment: "").localized, for: .normal)
+        case .welcomeCreateYourProfile:
+            imageView.isHidden = false
+            imageView.image = UIImage(named: "unlockMyHeart")
+            continueButton.layer.cornerRadius = 20
+            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+            subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            notNowButton.isHidden = true
+        }
     }
 }
 

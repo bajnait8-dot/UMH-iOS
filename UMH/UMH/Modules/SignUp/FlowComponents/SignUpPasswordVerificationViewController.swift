@@ -29,7 +29,7 @@ class SignUpPasswordVerificationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpBiometrics, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .welcomeCreateYourProfile), animated: true)
     }
     
     @IBAction func checkBoxAction(_ sender: Any) {
