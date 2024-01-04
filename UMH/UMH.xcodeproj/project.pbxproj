@@ -22,7 +22,7 @@
 		658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */; };
 		658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */; };
 		6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */; };
-		6580049C2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */; };
+		6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */; };
 		6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */; };
 		658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */; };
 		658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */; };
@@ -136,7 +136,7 @@
 		658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpCellPhoneViewController.swift; sourceTree = "<group>"; };
 		658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpCellPhoneViewController.xib; sourceTree = "<group>"; };
 		658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpVerificationCodeViewController.swift; sourceTree = "<group>"; };
-		6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpVeriificationCodeViewController.xib; sourceTree = "<group>"; };
+		6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpVerificationCodeViewController.xib; sourceTree = "<group>"; };
 		6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpOfflinePinValidationViewController.swift; sourceTree = "<group>"; };
 		6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpOfflinePinValidationViewController.xib; sourceTree = "<group>"; };
 		658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpPasswordVerificationViewController.swift; sourceTree = "<group>"; };
@@ -253,7 +253,7 @@
 				658004952B4501DF009A7E3C /* SignUpCellPhoneViewController.swift */,
 				658004962B4501DF009A7E3C /* SignUpCellPhoneViewController.xib */,
 				658004992B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift */,
-				6580049A2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib */,
+				6580049A2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib */,
 				6580049D2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift */,
 				6580049E2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib */,
 				658004A12B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift */,
@@ -658,7 +658,7 @@
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
 				655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */,
-				6580049C2B459AF9009A7E3C /* SignUpVeriificationCodeViewController.xib in Resources */,
+				6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 				658004A82B45A45A009A7E3C /* SignUpBiometricsViewController.xib in Resources */,
 				65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */,

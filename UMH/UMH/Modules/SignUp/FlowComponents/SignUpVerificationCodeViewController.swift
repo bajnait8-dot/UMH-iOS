@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SignUpVeriificationCodeViewController: UIViewController {
+class SignUpVerificationCodeViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
@@ -44,7 +44,7 @@ class SignUpVeriificationCodeViewController: UIViewController {
     }
 }
 
-extension SignUpVeriificationCodeViewController {
+extension SignUpVerificationCodeViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25

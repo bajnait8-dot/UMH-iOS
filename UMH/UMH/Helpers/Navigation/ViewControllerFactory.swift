@@ -60,8 +60,8 @@ class ViewControllerFactory {
         return controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
-    class var signUpVerificationCode: SignUpVeriificationCodeViewController {
-        return controllerFromNib(type: SignUpVeriificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class var signUpVerificationCode: SignUpVerificationCodeViewController {
+        return controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
     }
     
     class var signUpOfflinePinVerification: SignUpOfflinePinValidationViewController {
