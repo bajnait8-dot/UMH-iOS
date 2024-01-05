@@ -30,18 +30,16 @@ extension Bundle {
     
     static func set(language: Language) {
         Bundle.once
-        let isLanguageRTL = Locale.characterDirection(forLanguage: language.code) == .rightToLeft
+        let isLanguageRTL = Locale.Language(identifier: language.code).characterDirection == .rightToLeft
         UIView.appearance().semanticContentAttribute = isLanguageRTL == true ? .forceRightToLeft : .forceLeftToRight
-        UserDefaults.standard.set(isLanguageRTL,   forKey: "AppleTe  zxtDirection")
-        UserDefaults.standard.set(isLanguageRTL,   forKey: "NSForceRightToLeftWritingDirection")
+        UserDefaults.standard.set(isLanguageRTL, forKey: "AppleTextDirection")
+        UserDefaults.standard.set(isLanguageRTL, forKey: "NSForceRightToLeftWritingDirection")
         UserDefaults.standard.set([language.code], forKey: "AppleLanguages")
         UserDefaults.standard.synchronize()
-        
         guard let path = Bundle.main.path(forResource: language.code, ofType: "lproj") else {
             return
         }
-        
-        objc_setAssociatedObject(Bundle.main, &bundleKey, Bundle(path: path), objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(Bundle.main, &bundleKey, Bundle(path: path), objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     }
     
     static func setLanguage(_ language: String) {

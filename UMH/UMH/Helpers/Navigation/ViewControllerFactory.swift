@@ -74,6 +74,15 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Profile creation
+    class var nameProfileCreation: ProfileCreationNameViewController {
+        return controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var profileCreationBirthDay: ProfileCreationBirthdayViewController {
+        return controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
     // MARK: - Biometrics
     class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> GenericInformationWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericInformationWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)

@@ -39,6 +39,16 @@
 "signUpErrorTitle" = "Algo Falló...";
 "signUpErrorSubTitle" = "Por favor, inténtalo nuevamente ó contacta a soporte para obtener ayuda.";
 
+// SignUp profile creation
+"signUpProfileCreationNameTitle" = "¿Cúal es tú nombre?";
+"signUpProfileCreationNamePlaceholder" = "Ingresa tu nombre completo";
+"signUpProfileCreationBirthdayTitle" = "¿Tú fecha de Nacimiento?";
+"signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yyyy";
+"signUpProfileCreationPhotoTitle" = "Querémos conocerte, carga una foto para
+tu perfil";
+"signUpProfileCreationPhotoSelectPhoto" = "Seleccionar de mi Galería";
+"signUpProfileCreationPhotoTakeSelfie" = "Tomar Selfie";
+
 // Generic modals
 "genericNoInternetModalTitle" = "¡Sin Conexión a Internet!";
 "genericNoInternetModalSubTitle" = "Puedes Ingresar con funciones limitadas ingresando tu PIN";
