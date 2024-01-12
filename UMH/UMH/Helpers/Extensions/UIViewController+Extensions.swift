@@ -8,7 +8,11 @@
 import UIKit
 import Foundation
 
-extension UIViewController {
+protocol Navigatable {
+    func configureNavigationBar(isNavigationBarHidden: Bool, hidesBackButton: Bool)
+}
+
+extension UIViewController: Navigatable {
     class var className: String {
         return String(describing: Self.self)
     }

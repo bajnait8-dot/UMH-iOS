@@ -12,6 +12,7 @@ typealias UMHGenericInformationModalsAction = (() -> Void)
 
 protocol GenericInformationWhiteModalDelegate: AnyObject {
     func didTapContinueButton (_ viewController: GenericInformationWhiteModalViewController)
+    func didTapLaterButton(_ viewController: GenericInformationWhiteModalViewController)
 }
 
 enum GenericInformationWhiteModalType {
@@ -44,7 +45,7 @@ class GenericInformationWhiteModalViewController: UIViewController {
                 if success {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                         self.showActionableSuccessModal(type: .signUpSuccess, action: {
-                            self.navigationController?.dismiss(animated: true)
+                            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
                         })
                     }
                 } else {
@@ -102,6 +103,6 @@ extension GenericInformationWhiteModalViewController: GenericErrorWhiteModalDele
 
 extension GenericInformationWhiteModalViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        // Do something
+        
     }
 }
