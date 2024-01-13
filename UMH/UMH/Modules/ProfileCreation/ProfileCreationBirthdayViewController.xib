@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Inter-Regular.ttf">
+            <string>Inter-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileCreationBirthdayViewController" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="XsR-yo-WGM" id="Rm9-Ro-z1H"/>
+                <outlet property="continueButton" destination="Jbm-8C-ZFH" id="4Fn-qv-ZjO"/>
+                <outlet property="heightConstraint" destination="bXv-Th-YzY" id="qI9-VL-0md"/>
+                <outlet property="imageView" destination="lPf-hh-5HL" id="ujy-Mf-jk4"/>
+                <outlet property="textField" destination="PZf-vL-eOv" id="9nc-EV-vsX"/>
+                <outlet property="titleLabel" destination="8y1-c1-hJX" id="YeS-36-KlK"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OnboardingThree" translatesAutoresizingMaskIntoConstraints="NO" id="lPf-hh-5HL">
+                    <rect key="frame" x="115" y="79" width="145" height="145"/>
+                </imageView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jbm-8C-ZFH">
+                    <rect key="frame" x="27" y="509" width="321" height="40"/>
+                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="PX2-hY-j6d"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                    <connections>
+                        <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="F54-8a-u1d"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XsR-yo-WGM">
+                    <rect key="frame" x="27" y="578" width="321" height="35"/>
+                    <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
+                    <connections>
+                        <action selector="backButtonAction:" destination="-1" eventType="touchUpInside" id="56D-MB-WAY"/>
+                    </connections>
+                </button>
+                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="dd/mm/yyyy" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PZf-vL-eOv">
+                    <rect key="frame" x="16" y="332" width="343" height="34"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="34" id="bXv-Th-YzY"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <textInputTraits key="textInputTraits"/>
+                </textField>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿Tú fecha de Nacimiento?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8y1-c1-hJX">
+                    <rect key="frame" x="32" y="303" width="316" height="20"/>
+                    <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                    <color key="textColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Jbm-8C-ZFH" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="0Vr-Sl-Iep"/>
+                <constraint firstItem="Jbm-8C-ZFH" firstAttribute="leading" secondItem="XsR-yo-WGM" secondAttribute="leading" id="6Tw-qz-cVG"/>
+                <constraint firstItem="lPf-hh-5HL" firstAttribute="centerX" secondItem="PZf-vL-eOv" secondAttribute="centerX" id="Dbv-cg-dgI"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="XsR-yo-WGM" secondAttribute="bottom" constant="54" id="F9f-MV-fuP"/>
+                <constraint firstItem="8y1-c1-hJX" firstAttribute="trailing" secondItem="Jbm-8C-ZFH" secondAttribute="trailing" id="Gph-TV-SgG"/>
+                <constraint firstItem="8y1-c1-hJX" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="H1R-Nt-0Nu"/>
+                <constraint firstItem="lPf-hh-5HL" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="59" id="L9g-Tl-Zh9"/>
+                <constraint firstItem="PZf-vL-eOv" firstAttribute="top" secondItem="8y1-c1-hJX" secondAttribute="bottom" constant="9" id="MIb-qm-2hC"/>
+                <constraint firstItem="PZf-vL-eOv" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leadingMargin" id="VDB-Uh-fJQ"/>
+                <constraint firstItem="PZf-vL-eOv" firstAttribute="centerX" secondItem="Jbm-8C-ZFH" secondAttribute="centerX" id="aQb-4Y-l8f"/>
+                <constraint firstItem="Jbm-8C-ZFH" firstAttribute="trailing" secondItem="XsR-yo-WGM" secondAttribute="trailing" id="bTk-pn-T9W"/>
+                <constraint firstItem="XsR-yo-WGM" firstAttribute="top" secondItem="Jbm-8C-ZFH" secondAttribute="bottom" constant="29" id="h7P-Qd-u8x"/>
+                <constraint firstItem="8y1-c1-hJX" firstAttribute="top" secondItem="lPf-hh-5HL" secondAttribute="bottom" constant="79" id="nlo-75-tpv"/>
+                <constraint firstItem="PZf-vL-eOv" firstAttribute="trailing" secondItem="i5M-Pr-FkT" secondAttribute="trailingMargin" id="qy9-35-FCL"/>
+            </constraints>
+            <point key="canvasLocation" x="140" y="21"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="OnboardingThree" width="145" height="145"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

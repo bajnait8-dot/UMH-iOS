@@ -13,6 +13,7 @@ enum StoryboardFileNames {
     case languageSwitcher
     case launchScreen
     case mainViewController
+    case homeTabBarViewController
     
     var name: String {
         switch self {
@@ -22,6 +23,8 @@ enum StoryboardFileNames {
             return "LaunchScreen"
         case .mainViewController:
             return "MainViewController"
+        case .homeTabBarViewController:
+            return "HomeTabBarViewController"
         }
     }
     
@@ -33,6 +36,8 @@ enum StoryboardFileNames {
             return "LaunchScreen"
         case .mainViewController:
             return "MainViewController"
+        case .homeTabBarViewController:
+            return "HomeTabBarViewController"
         }
     }
 }
@@ -74,9 +79,21 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Profile creation
+    class var nameProfileCreation: ProfileCreationNameViewController {
+        return controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
+    class var profileCreationBirthDay: ProfileCreationBirthdayViewController {
+        return controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    }
+    
     // MARK: - Biometrics
-    class var signUpBiometrics: SignUpBiometricsViewController {
-        return controllerFromNib(type: SignUpBiometricsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> GenericInformationWhiteModalViewController {
+        let returnable = controllerFromNib(type: GenericInformationWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
+        return returnable
     }
     
     // MARK: - PIN Verification for offline mode
@@ -113,13 +130,19 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Home
+    class var homeTabBar: HomeTabBarViewController {
+        let returnable = viewController(name: .homeTabBarViewController, type: HomeTabBarViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
         return viewController
     }
     
-    private class func viewController<T>(name storyboardName: StoryboardFileNames, type: T.Type) -> T {
+    private class func viewController<T: UIViewController & Navigatable>(name storyboardName: StoryboardFileNames, type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let name = storyboardName.name
         let identifier = storyboardName.identifier
         let storyboard = UIStoryboard(name: name, bundle: nil)
@@ -132,6 +155,7 @@ class ViewControllerFactory {
         guard let returnable = viewController else {
             preconditionFailure("Couldn't load initial view controller for " + name)
         }
+        returnable.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
         return returnable
     }
 }
