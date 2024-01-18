@@ -68,3 +68,7 @@ your profile";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
 "afterButton" = "Later";
+
+// TabBar
+"profileTabBar" = "Profile";
+"homeTabBar" = "Home";

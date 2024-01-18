@@ -11,5 +11,22 @@ class HomeTabBarViewController: UITabBarController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupTabBar()
+    }
+}
+
+extension HomeTabBarViewController {
+    private func setupTabBar() {
+        let homeMain = HomeMainViewController()
+        let profileMain = ProfileMainViewController()
+        self.setViewControllers([profileMain, homeMain], animated: false)
+        guard let items = self.tabBar.items else { return }
+        let images = ["profileImageHome", "homeImage"]
+        for x in 0..<min(items.count, images.count) {
+            items[x].image = UIImage(named: images[x])
+            items[x].title = (x == 0) ? "\(NSLocalizedString("profileTabBar", comment: ""))" : "\(NSLocalizedString("homeTabBar", comment: ""))"
+        }
+        self.tabBar.backgroundColor = .white
+        self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
     }
 }

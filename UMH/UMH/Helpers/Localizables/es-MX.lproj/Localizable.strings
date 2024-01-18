@@ -68,3 +68,7 @@ tu perfil";
 "backButton" = "Regresar";
 "tryAgainButton" = "Intentar nuevamente";
 "afterButton" = "Después";
+
+// TabBar
+"profileTabBar" = "Perfil";
+"homeTabBar" = "Inicio";
