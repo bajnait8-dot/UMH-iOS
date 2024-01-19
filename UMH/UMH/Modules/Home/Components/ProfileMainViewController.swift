@@ -30,7 +30,7 @@ class ProfileMainViewController: UIViewController {
     
     // MARK: - Actions
     @IBAction func profileAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
     }
     
     @IBAction func pinProviderAction(_ sender: Any) {

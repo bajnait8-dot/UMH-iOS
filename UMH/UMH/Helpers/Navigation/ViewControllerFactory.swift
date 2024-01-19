@@ -136,6 +136,17 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var profileMain: ProfileMainViewController {
+        let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.modalPresentationStyle = .automatic
+        return returnable
+    }
+    
+    class var profileDetails: ProfileDetailsViewController {
+        let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
+        return returnable
+    }
+    
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)

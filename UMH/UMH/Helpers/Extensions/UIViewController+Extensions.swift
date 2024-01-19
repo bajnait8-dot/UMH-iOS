@@ -13,16 +13,24 @@ protocol Navigatable {
 }
 
 extension UIViewController: Navigatable {
+    
+    // Removing Back title
+    open override func awakeAfter(using coder: NSCoder) -> Any? {
+        navigationItem.backButtonDisplayMode = .minimal
+        UIBarButtonItem.appearance().tintColor = UIColor(fromHex: "#4A4A4A")
+        return super.awakeAfter(using: coder)
+    }
+    
     class var className: String {
         return String(describing: Self.self)
     }
     
     func configureNavigationBar(isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) {
-         self.navigationController?.isNavigationBarHidden = isNavigationBarHidden
-         self.navigationItem.setHidesBackButton(hidesBackButton, animated: false)
-         self.navigationController?.navigationBar.backItem?.title = ""
-         self.navigationController?.navigationBar.tintColor = UIColor.clear
-     }
+        self.navigationController?.isNavigationBarHidden = isNavigationBarHidden
+        self.navigationItem.setHidesBackButton(hidesBackButton, animated: false)
+        self.navigationController?.navigationBar.backItem?.title = ""
+        self.navigationController?.navigationBar.tintColor = UIColor.clear
+    }
     
     func showActionableErrorModal(type: ErrorwhiteModalType, action: UMHErrorVoidAction?) {
         let modal = ViewControllerFactory.genericErrorWhiteModal(type: type)
@@ -46,5 +54,16 @@ extension UIViewController: Navigatable {
         modal.modalPresentationStyle = .overCurrentContext
         modal.modalTransitionStyle = .crossDissolve
         present(modal, animated: true)
+    }
+    
+    func setCurrentBackButton(title: String) {
+        guard let vcCount = self.navigationController?.viewControllers.count else {
+            return
+        }
+        let priorVCPosition = vcCount - 2
+        guard priorVCPosition >= 0 else {
+            return
+        }
+        self.navigationController?.viewControllers[priorVCPosition].navigationItem.backBarButtonItem = UIBarButtonItem(title: title, style: .plain, target: self, action: nil)
     }
 }
