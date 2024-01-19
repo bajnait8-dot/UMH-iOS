@@ -11,6 +11,18 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileMainViewController" customModule="UMH" customModuleProvider="target">
             <connections>
+                <outlet property="faqButton" destination="YCD-Gi-6bm" id="b6w-Np-ZRg"/>
+                <outlet property="goProfileIcon" destination="aOf-rL-787" id="5Cn-RT-BP0"/>
+                <outlet property="importantContactsButton" destination="9GB-Qp-oew" id="AFW-qu-bpf"/>
+                <outlet property="logoutButton" destination="RP4-fV-sA9" id="j50-sO-bsq"/>
+                <outlet property="mainStackView" destination="TTT-Qi-YQX" id="DU3-uW-JEJ"/>
+                <outlet property="pinProviderButton" destination="ZQc-TQ-OXw" id="1pc-PD-Q7q"/>
+                <outlet property="privacyButton" destination="QNs-dq-6uf" id="PTX-O7-njC"/>
+                <outlet property="profileButton" destination="XZe-j2-1aj" id="7v3-lQ-Qqs"/>
+                <outlet property="profileIcon" destination="Gb7-kG-qYP" id="rLo-Lo-MIb"/>
+                <outlet property="supportContactButton" destination="YE2-dF-Ht3" id="9Ob-2P-ETH"/>
+                <outlet property="termsAndConditionsButton" destination="o2W-xH-lI8" id="SqB-Fm-Sq7"/>
+                <outlet property="umhPlanButton" destination="dNp-CA-VGy" id="9lg-ea-XQn"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -29,6 +41,9 @@
                             <buttonConfiguration key="configuration" style="plain" title="Preguntas frecuentes">
                                 <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="S3P-OT-gDh"/>
+                            </connections>
                         </button>
                     </subviews>
                     <constraints>
@@ -53,6 +68,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="Mi Perfil">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="profileAction:" destination="-1" eventType="touchUpInside" id="abn-jc-1w8"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="aOf-rL-787">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -74,6 +92,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="PIN Provider">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="pinProviderAction:" destination="-1" eventType="touchUpInside" id="NxZ-rc-ajm"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="t7K-Ie-Jxm">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -116,6 +137,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="Contactos importantes">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="importantContactsAction:" destination="-1" eventType="touchUpInside" id="KE5-be-NoP"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="WlV-L0-Opj">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -137,6 +161,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="Contactar al Soporte">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="supportContactAction:" destination="-1" eventType="touchUpInside" id="QKS-g4-AgW"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="njG-0X-Lg4">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -158,6 +185,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="UMH Plan">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="umhPlanAction:" destination="-1" eventType="touchUpInside" id="Ijh-ne-OZE"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="sbw-u3-lfW">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -185,6 +215,9 @@
                             <buttonConfiguration key="configuration" style="plain" title="Términos y condiciones">
                                 <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="12"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="termsAction:" destination="-1" eventType="touchUpInside" id="fqy-wC-8bo"/>
+                            </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" verticalCompressionResistancePriority="749" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QNs-dq-6uf">
                             <rect key="frame" x="0.0" y="45" width="343" height="15"/>
@@ -193,6 +226,9 @@
                             <buttonConfiguration key="configuration" style="plain" title="Aviso de privacidad">
                                 <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="12"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="privacyAction:" destination="-1" eventType="touchUpInside" id="Hrb-37-gUM"/>
+                            </connections>
                         </button>
                     </subviews>
                     <constraints>
@@ -210,6 +246,9 @@
                     <buttonConfiguration key="configuration" style="plain" title="Cerrar sesión">
                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     </buttonConfiguration>
+                    <connections>
+                        <action selector="logoutAction:" destination="-1" eventType="touchUpInside" id="qcy-uU-KH1"/>
+                    </connections>
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
