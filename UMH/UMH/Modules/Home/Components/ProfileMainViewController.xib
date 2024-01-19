@@ -250,6 +250,14 @@
                         <action selector="logoutAction:" destination="-1" eventType="touchUpInside" id="qcy-uU-KH1"/>
                     </connections>
                 </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SdI-eH-qzW">
+                    <rect key="frame" x="26" y="340" width="238" height="1"/>
+                    <color key="backgroundColor" red="0.83921568627450982" green="0.83921568627450982" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="1" id="QIG-gh-tvk"/>
+                        <constraint firstAttribute="width" constant="238" id="TzI-g8-VGz"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -258,9 +266,13 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="TTT-Qi-YQX" secondAttribute="trailing" constant="16" id="4p5-id-N6t"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RP4-fV-sA9" secondAttribute="trailing" constant="162" id="4r6-px-q8a"/>
                 <constraint firstItem="RP4-fV-sA9" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="6gF-Ng-3fx"/>
+                <constraint firstItem="Kzw-6f-w0f" firstAttribute="top" secondItem="SdI-eH-qzW" secondAttribute="bottom" constant="9" id="CFr-XG-0RI"/>
                 <constraint firstItem="Kzw-6f-w0f" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="GfV-9c-mga"/>
                 <constraint firstItem="CkF-QT-LNG" firstAttribute="top" secondItem="Kzw-6f-w0f" secondAttribute="bottom" constant="12" id="Hy0-JW-HH1"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="CkF-QT-LNG" secondAttribute="trailing" constant="16" id="bGu-tv-h7a"/>
+                <constraint firstAttribute="trailing" secondItem="SdI-eH-qzW" secondAttribute="trailing" constant="111" id="dd9-KO-A9p"/>
+                <constraint firstItem="SdI-eH-qzW" firstAttribute="top" secondItem="TTT-Qi-YQX" secondAttribute="bottom" constant="8" id="i0t-zc-oRL"/>
+                <constraint firstItem="SdI-eH-qzW" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="26" id="jvW-FM-QXn"/>
                 <constraint firstItem="CkF-QT-LNG" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="k5L-aH-VgZ"/>
                 <constraint firstItem="Kzw-6f-w0f" firstAttribute="top" secondItem="TTT-Qi-YQX" secondAttribute="bottom" constant="18" id="pb8-Qh-bou"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="RP4-fV-sA9" secondAttribute="bottom" constant="20" id="qK0-90-OCL"/>
