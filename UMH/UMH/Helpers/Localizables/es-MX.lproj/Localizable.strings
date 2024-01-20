@@ -72,3 +72,24 @@ tu perfil";
 // TabBar
 "profileTabBar" = "Perfil";
 "homeTabBar" = "Inicio";
+
+// Profile
+"myProfileTitle" = "Mi Perfil";
+"profilePINProvider" = "PIN Provider";
+"profilePINOffline" = "PIN Offline";
+"profileImportantContacts" = "Contactos importantes";
+"profileContactSupport" = "Contactar al Soporte";
+"profileUMHPlan" = "UMH Plan";
+"profileFAQ" = "Preguntas frecuentes";
+"profileTyC" = "Términos y condiciones";
+"profilePrivacy" = "Aviso de privacidad";
+"profileLogout" = "Cerrar sesión";
+
+// Profile Detail
+"profileDetailMyData" = "Mis datos";
+"profileDetailEdit" = "Editar";
+"profileDetailName" = "Nombre completo";
+"profileDetailEmail" = "Correo electrónico";
+"profileDetailPhone" = "Celular a 10 dígitos";
+"profileDetailInsurance" = "Poliza de Seguro";
+"profileDetailWill" = "Testamento";

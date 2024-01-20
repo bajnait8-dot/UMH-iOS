@@ -15,6 +15,7 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var profileIcon: UIImageView!
     @IBOutlet weak var goProfileIcon: UIImageView!
     @IBOutlet weak var pinProviderButton: UIButton!
+    @IBOutlet weak var offlineButton: UIButton!
     @IBOutlet weak var importantContactsButton: UIButton!
     @IBOutlet weak var supportContactButton: UIButton!
     @IBOutlet weak var umhPlanButton: UIButton!
@@ -37,7 +38,12 @@ class ProfileMainViewController: UIViewController {
         
     }
     
+    @IBAction func offlineAction(_ sender: Any) {
+        
+    }
+    
     @IBAction func importantContactsAction(_ sender: Any) {
+        
     }
     
     @IBAction func supportContactAction(_ sender: Any) {
@@ -67,6 +73,15 @@ class ProfileMainViewController: UIViewController {
 
 extension ProfileMainViewController {
     private func setupUI() {
-        
+        profileButton.setTitle(NSLocalizedString("myProfileTitle", comment: ""), for: .normal)
+        pinProviderButton.setTitle(NSLocalizedString("profilePINProvider", comment: ""), for: .normal)
+        offlineButton.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
+        importantContactsButton.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
+        supportContactButton.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
+        umhPlanButton.setTitle(NSLocalizedString("profileUMHPlan", comment: ""), for: .normal)
+        faqButton.setTitle(NSLocalizedString("profileFAQ", comment: ""), for: .normal)
+        termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
+        privacyButton.setTitle(NSLocalizedString("profilePrivacy", comment: ""), for: .normal)
+        logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
     }
 }

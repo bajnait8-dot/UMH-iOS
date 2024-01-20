@@ -56,6 +56,15 @@ class ProfileDetailsViewController: UIViewController {
 
 extension ProfileDetailsViewController {
     private func setupUI() {
+        miProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
+        myDataLabel.text = NSLocalizedString("profileDetailMyData", comment: "")
+        editButton.setTitle(NSLocalizedString("profileDetailEdit", comment: ""), for: .normal)
+        nameLabel.text = NSLocalizedString("profileDetailName", comment: "")
+        emailLabel.text = NSLocalizedString("profileDetailEmail", comment: "")
+        cellPhoneLabel.text = NSLocalizedString("profileDetailPhone", comment: "")
+        insurancePolicyLabel.text = NSLocalizedString("profileDetailInsurance", comment: "")
+        wilLabel.text = NSLocalizedString("profileDetailWill", comment: "")
+        
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
         configureStackView(nameStack, borderColor: "#EEEEF2")
         configureTextField(nameTextField, placeholder: "Nombre y apellido")

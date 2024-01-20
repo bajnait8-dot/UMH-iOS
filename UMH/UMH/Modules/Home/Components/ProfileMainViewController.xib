@@ -16,6 +16,7 @@
                 <outlet property="importantContactsButton" destination="9GB-Qp-oew" id="AFW-qu-bpf"/>
                 <outlet property="logoutButton" destination="RP4-fV-sA9" id="j50-sO-bsq"/>
                 <outlet property="mainStackView" destination="TTT-Qi-YQX" id="DU3-uW-JEJ"/>
+                <outlet property="offlineButton" destination="BJF-ws-XpD" id="54b-bx-Hcy"/>
                 <outlet property="pinProviderButton" destination="ZQc-TQ-OXw" id="1pc-PD-Q7q"/>
                 <outlet property="privacyButton" destination="QNs-dq-6uf" id="PTX-O7-njC"/>
                 <outlet property="profileButton" destination="XZe-j2-1aj" id="7v3-lQ-Qqs"/>
@@ -116,6 +117,9 @@
                                     <buttonConfiguration key="configuration" style="plain" title="PIN Offline">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
+                                    <connections>
+                                        <action selector="offlineAction:" destination="-1" eventType="touchUpInside" id="rZG-Mq-igj"/>
+                                    </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="gyp-Jf-82U">
                                     <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
@@ -209,7 +213,7 @@
                     <rect key="frame" x="16" y="414" width="343" height="60"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o2W-xH-lI8">
-                            <rect key="frame" x="0.0" y="0.0" width="343" height="29"/>
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="28"/>
                             <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Términos y condiciones">
@@ -220,7 +224,7 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" verticalCompressionResistancePriority="749" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QNs-dq-6uf">
-                            <rect key="frame" x="0.0" y="45" width="343" height="15"/>
+                            <rect key="frame" x="0.0" y="44" width="343" height="16"/>
                             <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Aviso de privacidad">
