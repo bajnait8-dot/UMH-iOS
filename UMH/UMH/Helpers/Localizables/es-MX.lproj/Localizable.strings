@@ -58,6 +58,7 @@ tu perfil";
 "welcomeWhiteModalSuccessSubTitle" = "Ahora puedes preservar y compartir tus recuerdos y legados con tus seres queridos";
 "welcomeCreateYourProfileWhiteModalTitle" = "Bienvenido";
 "welcomeCreateYourProfileWhiteModalSubTitle" = "Para configurar tu perfil cuéntame más de ti";
+"signToUserAtYourAccount" = "Registra un usuario que\npueda solicitar acceso a tu\ninformación";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";

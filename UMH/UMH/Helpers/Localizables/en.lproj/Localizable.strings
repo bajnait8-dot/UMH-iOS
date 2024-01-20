@@ -58,6 +58,7 @@ your profile";
 "welcomeWhiteModalSuccessSubTitle" = "Now you can preserve and share your memories and legacies with your loved ones";
 "welcomeCreateYourProfileWhiteModalTitle" = "Welcome";
 "welcomeCreateYourProfileWhiteModalSubTitle" = "To set up your profile, tell me more about yourself";
+"signToUserAtYourAccount" = "Register a user who\ncan request access to your\ninformation";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
