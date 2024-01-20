@@ -136,6 +136,8 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Profile
+    
     class var profileMain: ProfileMainViewController {
         let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.modalPresentationStyle = .automatic
@@ -144,6 +146,17 @@ class ViewControllerFactory {
     
     class var profileDetails: ProfileDetailsViewController {
         let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
+        return returnable
+    }
+    
+    // MARK: - Cards
+    class var cardsList: CardsListViewController {
+        let returnable = controllerFromNib(type: CardsListViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class var newCard1sthStep: NewCardInformationViewController {
+        let returnable = controllerFromNib(type: NewCardInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         return returnable
     }
     
