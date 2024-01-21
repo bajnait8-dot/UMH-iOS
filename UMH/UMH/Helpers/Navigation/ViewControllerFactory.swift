@@ -137,7 +137,6 @@ class ViewControllerFactory {
     }
     
     // MARK: - Profile
-    
     class var profileMain: ProfileMainViewController {
         let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.modalPresentationStyle = .automatic
