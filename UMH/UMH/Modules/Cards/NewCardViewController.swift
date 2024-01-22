@@ -47,9 +47,18 @@ extension NewCardViewController {
         cardTextView.layer.borderWidth = 2.0
         cardTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         cardTextView.text = "\n"
+        charactersCountLabel.text = "0/250"
     }
 }
 
 extension NewCardViewController: UITextViewDelegate {
-    
+    func textViewDidChange(_ textView: UITextView) {
+        let currentCount = textView.text.count
+        charactersCountLabel.text = "\(currentCount)/250"
+        if currentCount > 250 {
+            let index = textView.text.index(textView.text.startIndex, offsetBy: 250)
+            textView.text = String(textView.text.prefix(upTo: index))
+            charactersCountLabel.text = "250/250"
+        }
+    }
 }

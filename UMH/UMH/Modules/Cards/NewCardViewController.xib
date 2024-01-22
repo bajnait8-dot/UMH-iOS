@@ -21,7 +21,7 @@
             <connections>
                 <outlet property="addfileButton" destination="91S-1O-a8a" id="PHo-Ql-Izr"/>
                 <outlet property="cardForLabel" destination="bze-se-lqn" id="NUz-cA-gH3"/>
-                <outlet property="cardTextField" destination="LTw-Kv-tql" id="Smi-Dc-olj"/>
+                <outlet property="cardTextView" destination="LTw-Kv-tql" id="eTP-ij-0XL"/>
                 <outlet property="charactersCountLabel" destination="Az6-Fn-cTE" id="ZWq-GC-DkE"/>
                 <outlet property="continueButton" destination="kzh-ED-vlL" id="vru-rp-QBX"/>
                 <outlet property="newCardHeader" destination="b3S-Os-nuq" id="l4d-jN-wtQ"/>
