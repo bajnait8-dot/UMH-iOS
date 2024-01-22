@@ -159,6 +159,11 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var newCardSecondStep: NewCardViewController {
+        let returnbale = controllerFromNib(type: NewCardViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnbale
+    }
+    
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
