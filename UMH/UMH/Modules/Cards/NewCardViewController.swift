@@ -40,6 +40,7 @@ class NewCardViewController: UIViewController {
 
 extension NewCardViewController {
     private func setupUI() {
+        self.hideKeyboardWhenTappedAround()
         continueButton.layer.cornerRadius = 20
         notNowButton.tintColor = UIColor(fromHex: "#1B1B3A")
         cardTextView.layer.cornerRadius = 25
@@ -84,7 +85,7 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
         let separatorView = UIView(frame: CGRect(x: 0, y: 0, width: alert.view.frame.size.width, height: 0.5))
         separatorView.backgroundColor = .gray
         alert.view.addSubview(separatorView)
-        alert.addAction(UIAlertAction(title: "Cancel", style: .destructive, handler: nil))
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
         self.present(alert, animated: true, completion: nil)
     }
 
@@ -105,9 +106,12 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        // Handle the selected document from iCloud Drive
-//        guard let selectedURL = urls.first else { return }
-        // Implement logic to handle the selected document URL
+        guard let selectedURL = urls.first, selectedURL.pathExtension.lowercased() == "pdf" else { return }
+        let pdfViewerVC = PDFViewerViewController()
+        pdfViewerVC.pdfURL = selectedURL
+        let navController = UINavigationController(rootViewController: pdfViewerVC)
+        navController.modalPresentationStyle = .fullScreen
+        controller.present(navController, animated: true, completion: nil)
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
