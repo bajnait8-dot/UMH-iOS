@@ -21,6 +21,18 @@
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>We use Face ID/Touch ID to enhance the security of your app and protect your personal information.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to take photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library to select photos.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need access to your microphone for certain features.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need access to add photos to your photo library.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>We need access to your documents for certain features.</string>
+	<key>NSDocumentPickerUsageDescription</key>
+	<string>We need access to your documents for certain features.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Inter-Bold</string>
