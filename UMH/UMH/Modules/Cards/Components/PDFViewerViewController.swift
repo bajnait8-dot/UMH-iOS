@@ -24,6 +24,11 @@ class PDFViewerViewController: UIViewController {
         loadPDF()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+    
     @IBAction func uploadFileAction(_ sender: Any) {
         
     }
@@ -35,7 +40,12 @@ class PDFViewerViewController: UIViewController {
 
 extension PDFViewerViewController {
     private func setupUI() {
-        
+        let cornerRadius: CGFloat = 15
+        let maskPath = UIBezierPath(roundedRect: pdfView.bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+        let maskLayer = CAShapeLayer()
+        maskLayer.frame = pdfView.bounds
+        maskLayer.path = maskPath.cgPath
+        pdfView.layer.mask = maskLayer
     }
     
     private func loadPDF() {
