@@ -10,15 +10,26 @@ import PDFKit
 
 class PDFViewerViewController: UIViewController {
     
-    @IBOutlet weak var pdfView: PDFView!
+    @IBOutlet weak var pdfView: UIView!
+    @IBOutlet weak var uploadFileButton: UIButton!
+    @IBOutlet weak var closeButton: UIButton!
+    @IBOutlet weak var fileNameLabel: UILabel!
     
     var pdfURL: URL?
+    var pdfViewer: PDFView?
     
-
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         loadPDF()
+    }
+    
+    @IBAction func uploadFileAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func closeAction(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
@@ -29,10 +40,14 @@ extension PDFViewerViewController {
     
     private func loadPDF() {
         if let pdfURL = pdfURL {
-            let pdfView = PDFView(frame: view.bounds)
-            pdfView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            pdfView.document = PDFDocument(url: pdfURL)
-            view.addSubview(pdfView)
+            pdfViewer = PDFView(frame: pdfView.bounds)
+            pdfViewer?.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            pdfViewer?.document = PDFDocument(url: pdfURL)
+            pdfView.addSubview(pdfViewer!)
+            let fileNameWithoutExtension = pdfURL.deletingPathExtension().lastPathComponent
+            let uppercaseExtension = pdfURL.pathExtension.uppercased()
+            let formattedFileName = fileNameWithoutExtension + "." + uppercaseExtension
+            fileNameLabel.text = formattedFileName
         }
     }
 }

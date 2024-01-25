@@ -107,11 +107,14 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         guard let selectedURL = urls.first, selectedURL.pathExtension.lowercased() == "pdf" else { return }
-        let pdfViewerVC = PDFViewerViewController()
-        pdfViewerVC.pdfURL = selectedURL
-        let navController = UINavigationController(rootViewController: pdfViewerVC)
-        navController.modalPresentationStyle = .fullScreen
-        controller.present(navController, animated: true, completion: nil)
+        let pdfViewerVC = ViewControllerFactory.pdfViewer(url: selectedURL)
+        if let navigationController = self.navigationController {
+            navigationController.pushViewController(pdfViewerVC, animated: true)
+        } else {
+            let navController = UINavigationController(rootViewController: pdfViewerVC)
+            navController.modalPresentationStyle = .fullScreen
+            self.present(navController, animated: true, completion: nil)
+        }
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {

@@ -164,6 +164,13 @@ class ViewControllerFactory {
         return returnbale
     }
     
+    // PDF Loader
+    class func pdfViewer(url: URL?) -> PDFViewerViewController {
+        let returnable = controllerFromNib(type: PDFViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.pdfURL = url
+        return returnable
+    }
+    
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
