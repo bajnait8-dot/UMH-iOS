@@ -8,7 +8,8 @@
 import UIKit
 
 protocol InformationCardGenericCellDelegate: AnyObject {
-    func didTapCellButton()
+    func didTapCardListButton()
+    func didTapLovedButton()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -38,7 +39,12 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     }
     
     @IBAction func cellButtonAction(_ sender: Any) {
-        delegate?.didTapCellButton()
+        switch type {
+        case .yourCardsList:
+            delegate?.didTapCardListButton()
+        case .yourLovedOnes:
+            delegate?.didTapLovedButton()
+        }
     }
 }
 
@@ -52,11 +58,21 @@ extension InformationCardGenericCell {
         case .yourCardsList:
             initialsView.isHidden = true
             initialsLabel.isHidden = true
+            imageView.image = UIImage(named: "cardImageLock")
         case .yourLovedOnes:
             imageView.isHidden = true
             initialsView.isHidden = false
             initialsLabel.isHidden = false
-            initialsLabel.text = "H"
+            initialsLabel.text = "D"
+            initialsView.layoutIfNeeded()
+            initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
+            initialsLabel.clipsToBounds = true
+            initialsView.backgroundColor = UIColor(fromHex: "#80C4D3")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+            initialsLabel.font = UIFont(name: "Inter", size: 14.0)
+            initialsLabel.textColor = .white
         }
     }
     

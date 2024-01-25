@@ -57,16 +57,17 @@ extension InformationListGenericViewController {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .vertical
         cardsCollectionView.collectionViewLayout = layout
-        
         switch type {
         case .yourCardsList:
             yourCardsLabel.text = NSLocalizedString("yourCardsMainTitle", comment: "")
             newCardButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addCard")
         case .yourLovedOnes:
             yourCardsLabel.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
             newCardButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addLoved")
         }
     }
     
@@ -95,13 +96,18 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         return CGSize(width: cellWidth, height: cellHeight)
     }
     
+    // Cell separation
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 5.0
     }
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
-    func didTapCellButton() {
+    func didTapCardListButton() {
+        // Define here another action
+    }
+    
+    func didTapLovedButton() {
         // Check tapped here
     }
 }
