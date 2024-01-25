@@ -14,7 +14,7 @@
         </array>
     </customFonts>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CardsListViewController" customModule="UMH" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="InformationListGenericViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backButton" destination="4k6-Rm-r4n" id="3sH-iK-opU"/>
                 <outlet property="cardsCollectionView" destination="kkT-Ea-6dy" id="KkO-z8-R99"/>
@@ -41,7 +41,7 @@
                     <nil key="highlightedColor"/>
                 </label>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="kkT-Ea-6dy">
-                    <rect key="frame" x="16" y="141" width="343" height="463"/>
+                    <rect key="frame" x="0.0" y="141" width="375" height="463"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="lgA-Tw-Wm6">
                         <size key="itemSize" width="128" height="128"/>
@@ -90,7 +90,7 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="kkT-Ea-6dy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="0a4-v5-n8O"/>
+                <constraint firstItem="kkT-Ea-6dy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="0a4-v5-n8O"/>
                 <constraint firstItem="kkT-Ea-6dy" firstAttribute="top" secondItem="GHo-8h-Qu3" secondAttribute="bottom" constant="8" id="4gu-M8-qDF"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="4k6-Rm-r4n" secondAttribute="trailing" constant="27" id="7nk-h6-xpa"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="33" id="D9i-6Z-faH"/>
@@ -98,7 +98,7 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="GHo-8h-Qu3" secondAttribute="trailing" constant="16" id="QRA-ek-fIa"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="24" id="QWR-cu-CFZ"/>
                 <constraint firstItem="4k6-Rm-r4n" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="QwF-8i-ayr"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="kkT-Ea-6dy" secondAttribute="trailing" constant="16" id="V9R-yo-egm"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="kkT-Ea-6dy" secondAttribute="trailing" id="V9R-yo-egm"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="4k6-Rm-r4n" secondAttribute="bottom" constant="20" id="b33-Mv-OrD"/>
                 <constraint firstItem="4k6-Rm-r4n" firstAttribute="top" secondItem="kkT-Ea-6dy" secondAttribute="bottom" constant="8" id="i0n-EF-5CN"/>
                 <constraint firstItem="GHo-8h-Qu3" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="otU-Na-pgT"/>
