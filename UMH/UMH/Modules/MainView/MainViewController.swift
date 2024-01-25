@@ -54,7 +54,7 @@ extension MainViewController {
     
     private func showHome() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.cardsList(type: .yourCardsList), animated: true)
         })
     }
 }

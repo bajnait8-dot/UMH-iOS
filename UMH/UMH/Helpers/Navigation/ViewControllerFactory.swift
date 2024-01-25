@@ -148,9 +148,11 @@ class ViewControllerFactory {
         return returnable
     }
     
-    // MARK: - Cards
-    class var cardsList: CardsListViewController {
-        let returnable = controllerFromNib(type: CardsListViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    // MARK: - Cards or loved ones type of modal
+    class func cardsList(type: InformationListGenericType) -> InformationListGenericViewController {
+        let returnable = controllerFromNib(type: InformationListGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
     
