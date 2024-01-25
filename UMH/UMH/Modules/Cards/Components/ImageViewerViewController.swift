@@ -40,6 +40,8 @@ extension ImageViewerViewController {
     private func setupUI() {
         fileNameLabel.isHidden = true
         imageViewer.enableZoom()
+        continueButtonOutlet.setTitle(NSLocalizedString("yourCardsUploadFile", comment: ""), for: .normal)
+        continueButtonOutlet.layer.cornerRadius = 20.0
     }
     
     private func loadImage() {

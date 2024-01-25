@@ -51,6 +51,11 @@ extension NewCardViewController {
         cardTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         cardTextView.text = "\n"
         charactersCountLabel.text = "0/250"
+        newCardHeader.text = NSLocalizedString("yourCardsMainTitle", comment: "")
+        cardForLabel.text = NSLocalizedString("yourCardsCardFor", comment: "")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        addfileButton.setTitle(NSLocalizedString("yourCardsAddFile", comment: ""), for: .normal)
     }
 }
 

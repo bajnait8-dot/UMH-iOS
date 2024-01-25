@@ -94,3 +94,16 @@ your profile";
 "profileDetailPhone" = "10-digit cell phone";
 "profileDetailInsurance" = "Insurance Policy";
 "profileDetailWill" = "Will";
+
+// Cards
+"yourCardsMainTitle" = "Your Cards";
+"yourCardsNewCard" = "New Card";
+"yourCardsEnterTitle" = "Enter a title:";
+"yourCardsSelectDestination" = "Select who it is addressed to:";
+"yourCardsTitle" = "Title";
+"yourCardsDestination" = "Recipient";
+"yourCardsCardFor" = "Card for ";
+"yourCardsAddFile" = "Add file";
+"yourCardsCardType" = "Card type:";
+"yourCardsCreateCardUploadDocument" = "Compose letter / Upload document";
+"yourCardsUploadFile" = "Upload File";

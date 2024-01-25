@@ -94,3 +94,16 @@ tu perfil";
 "profileDetailPhone" = "Celular a 10 dígitos";
 "profileDetailInsurance" = "Poliza de Seguro";
 "profileDetailWill" = "Testamento";
+
+// Cards
+"yourCardsMainTitle" = "Tus Cartas";
+"yourCardsNewCard" = "Nueva Carta";
+"yourCardsEnterTitle" = "Ingresa un titulo:";
+"yourCardsSelectDestination" = "Selecciona a quien va dirigida:";
+"yourCardsTitle" = "Titulo";
+"yourCardsDestination" = "Destinatario";
+"yourCardsCardFor" = "Carta para ";
+"yourCardsAddFile" = "Agregar archivo";
+"yourCardsCardType" = "Tipo de carta:";
+"yourCardsCreateCardUploadDocument" = "Redactar carta / Cargar documento ";
+"yourCardsUploadFile" = "Subir Archivo";

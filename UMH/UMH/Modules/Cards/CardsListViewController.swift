@@ -32,6 +32,8 @@ class CardsListViewController: UIViewController {
 
 extension CardsListViewController {
     private func setupUI() {
-        
+        yourCardsLabel.text = NSLocalizedString("yourCardsMainTitle", comment: "")
+        newCardButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
 }

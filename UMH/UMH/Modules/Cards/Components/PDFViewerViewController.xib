@@ -41,7 +41,7 @@
                     </constraints>
                     <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Subir Archivo"/>
                     <connections>
                         <action selector="uploadFileAction:" destination="-1" eventType="touchUpInside" id="6Re-2D-LAi"/>
                     </connections>
@@ -54,7 +54,7 @@
                     </constraints>
                     <color key="tintColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
                     <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
+                    <buttonConfiguration key="configuration" style="plain" image="closeX"/>
                     <connections>
                         <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="0QM-sc-YmC"/>
                     </connections>
@@ -90,7 +90,7 @@
         </view>
     </objects>
     <resources>
-        <image name="xmark" catalog="system" width="128" height="113"/>
+        <image name="closeX" width="24" height="24"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
