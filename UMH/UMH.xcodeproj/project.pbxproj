@@ -19,6 +19,7 @@
 		651526AD2B5B7B2D000176A0 /* UMHDropDown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651526AC2B5B7B2D000176A0 /* UMHDropDown.swift */; };
 		6529C36C2B61F02800B11CDF /* ImageViewerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C36A2B61F02800B11CDF /* ImageViewerViewController.swift */; };
 		6529C36D2B61F02800B11CDF /* ImageViewerViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6529C36B2B61F02800B11CDF /* ImageViewerViewController.xib */; };
+		6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */; };
 		653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F12B4363050072F27C /* ViewControllerFactory.swift */; };
 		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
 		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
@@ -158,6 +159,7 @@
 		651526AC2B5B7B2D000176A0 /* UMHDropDown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHDropDown.swift; sourceTree = "<group>"; };
 		6529C36A2B61F02800B11CDF /* ImageViewerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageViewerViewController.swift; sourceTree = "<group>"; };
 		6529C36B2B61F02800B11CDF /* ImageViewerViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageViewerViewController.xib; sourceTree = "<group>"; };
+		6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Extension.swift"; sourceTree = "<group>"; };
 		653667F12B4363050072F27C /* ViewControllerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerFactory.swift; sourceTree = "<group>"; };
 		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
 		653667F72B436A960072F27C /* LanguageSwitchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchViewController.swift; sourceTree = "<group>"; };
@@ -582,16 +584,16 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
-				651526AB2B5B7B18000176A0 /* DropDown */,
-				65A4A9102B45A6A20024050D /* Managers */,
 				655A97AC2B44F436006C2718 /* Components */,
-				659C71242B43B869009C375E /* Utils */,
-				653667F02B4362F90072F27C /* Navigation */,
-				658AD02F2B435DF1000029D5 /* Language */,
-				658AD0262B435CD1000029D5 /* Localizables */,
-				658ACFFA2B432323000029D5 /* Fonts */,
+				651526AB2B5B7B18000176A0 /* DropDown */,
 				65FBB8602B43217A0051208B /* Extensions */,
+				658ACFFA2B432323000029D5 /* Fonts */,
+				658AD02F2B435DF1000029D5 /* Language */,
 				65FBB85B2B4319550051208B /* LifeCycle */,
+				658AD0262B435CD1000029D5 /* Localizables */,
+				65A4A9102B45A6A20024050D /* Managers */,
+				653667F02B4362F90072F27C /* Navigation */,
+				659C71242B43B869009C375E /* Utils */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -639,6 +641,7 @@
 				653667F32B436A110072F27C /* UIViewController+Extensions.swift */,
 				659C71272B43B8DE009C375E /* UIColor+Extensions.swift */,
 				655A97762B449A11006C2718 /* UIApplication+Extensions.swift */,
+				6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -980,6 +983,7 @@
 				657A2DA22B5F3A4B00E11B90 /* PDFViewerViewController.swift in Sources */,
 				651526A92B5B77B1000176A0 /* NewCardInformationViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
+				6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,

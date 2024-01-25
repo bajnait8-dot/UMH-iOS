@@ -39,6 +39,7 @@ class ImageViewerViewController: UIViewController {
 extension ImageViewerViewController {
     private func setupUI() {
         fileNameLabel.isHidden = true
+        imageViewer.enableZoom()
     }
     
     private func loadImage() {
