@@ -59,6 +59,8 @@ your profile";
 "welcomeCreateYourProfileWhiteModalTitle" = "Welcome";
 "welcomeCreateYourProfileWhiteModalSubTitle" = "To set up your profile, tell me more about yourself";
 "signToUserAtYourAccount" = "Register a user who\ncan request access to your\ninformation";
+"genericAccountCanAccessToYourInformationTitle" = "Done!";
+"genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
