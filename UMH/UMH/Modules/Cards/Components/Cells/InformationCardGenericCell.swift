@@ -17,7 +17,10 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var cellButton: UIButton!
+    @IBOutlet weak var initialsView: UIView!
+    @IBOutlet weak var initialsLabel: UILabel!
     
+    var type: InformationListGenericType = .yourCardsList
     weak var delegate: InformationCardGenericCellDelegate?
     
     override class func awakeFromNib() {
@@ -41,10 +44,24 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
 
 extension InformationCardGenericCell {
     func configure(with object: Any?) {
-        
+        setupUI()
     }
     
     private func setupUI() {
-        
+        switch type {
+        case .yourCardsList:
+            initialsView.isHidden = true
+            initialsLabel.isHidden = true
+        case .yourLovedOnes:
+            imageView.isHidden = true
+            initialsView.isHidden = false
+            initialsLabel.isHidden = false
+            initialsLabel.text = "H"
+        }
+    }
+    
+    func updateType(_ newType: InformationListGenericType) {
+        type = newType
+        setupUI()
     }
 }

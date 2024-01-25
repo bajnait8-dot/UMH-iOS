@@ -85,6 +85,7 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "InformationCardGenericCell", for: indexPath)
         (cell as? InformationCardGenericCell)?.delegate = self
+        (cell as? InformationCardGenericCell)?.updateType(type)
         return cell
     }
     
