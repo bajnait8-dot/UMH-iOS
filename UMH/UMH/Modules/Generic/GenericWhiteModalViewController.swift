@@ -14,7 +14,7 @@ protocol GenericWhiteModalDelegate: AnyObject {
 }
 
 enum GenericWhiteModalType {
-    case noInternet, searchFamiliarAccount
+    case noInternet, searchFamiliarAccount, signUserToAccessAtYourInformation
 }
 
 class GenericWhiteModalViewController: UIViewController {
@@ -56,6 +56,11 @@ extension GenericWhiteModalViewController {
         case .searchFamiliarAccount:
             titleLabel.text = NSLocalizedString("searchFamiliarAccountTitle", comment: "").localized
             descriptionLabel.text = NSLocalizedString("searchFamiliarAccountSubTitle", comment: "").localized
+            continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "sandClock")
+        case .signUserToAccessAtYourInformation:
+            titleLabel.text = NSLocalizedString("signToUserAtYourAccount", comment: "").localized
+            descriptionLabel.isHidden = true
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "sandClock")
         }

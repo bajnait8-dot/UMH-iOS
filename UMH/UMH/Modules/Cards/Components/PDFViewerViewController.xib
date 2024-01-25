@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Inter-Medium.ttf">
+            <string>Inter-Medium</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PDFViewerViewController" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="E9E-dj-QEK" id="4Zx-S7-5pR"/>
+                <outlet property="fileNameLabel" destination="EdF-QL-Cab" id="yPR-jo-zrr"/>
+                <outlet property="pdfView" destination="lvL-ks-JMK" id="fUO-4y-RrU"/>
+                <outlet property="uploadFileButton" destination="lFT-Ek-ttS" id="Bu3-Hx-Be0"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lvL-ks-JMK">
+                    <rect key="frame" x="0.0" y="57" width="375" height="542"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lFT-Ek-ttS">
+                    <rect key="frame" x="27" y="607" width="321" height="40"/>
+                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="1zR-4v-7Rs"/>
+                        <constraint firstAttribute="width" constant="321" id="7d4-jr-cKy"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                    <connections>
+                        <action selector="uploadFileAction:" destination="-1" eventType="touchUpInside" id="6Re-2D-LAi"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="E9E-dj-QEK">
+                    <rect key="frame" x="335" y="25" width="24" height="24"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="24" id="czI-zB-1qX"/>
+                        <constraint firstAttribute="width" constant="24" id="h8G-jt-NX5"/>
+                    </constraints>
+                    <color key="tintColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
+                    <connections>
+                        <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="0QM-sc-YmC"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="nombre del archivo.PDF" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EdF-QL-Cab">
+                    <rect key="frame" x="67" y="25" width="240" height="24"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="24" id="Mfi-cl-Yq7"/>
+                        <constraint firstAttribute="width" constant="240" id="uh5-Jm-Jjo"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Inter-Medium" family="Inter" pointSize="14"/>
+                    <color key="textColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="lvL-ks-JMK" firstAttribute="top" secondItem="EdF-QL-Cab" secondAttribute="bottom" constant="8" id="8Fg-nv-tWJ"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="E9E-dj-QEK" secondAttribute="trailing" constant="16" id="9OY-bZ-G9y"/>
+                <constraint firstItem="E9E-dj-QEK" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="5" id="HU5-n4-e9H"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="lFT-Ek-ttS" secondAttribute="trailing" constant="27" id="IH8-vF-gSL"/>
+                <constraint firstItem="EdF-QL-Cab" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="67" id="Sqt-lT-4q8"/>
+                <constraint firstItem="lFT-Ek-ttS" firstAttribute="top" secondItem="lvL-ks-JMK" secondAttribute="bottom" constant="8" id="WA3-Qu-CMg"/>
+                <constraint firstItem="EdF-QL-Cab" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="5" id="Xev-Mf-LLa"/>
+                <constraint firstItem="lvL-ks-JMK" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="Y52-sB-sot"/>
+                <constraint firstItem="lvL-ks-JMK" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="crv-Xa-2a3"/>
+                <constraint firstItem="E9E-dj-QEK" firstAttribute="leading" secondItem="EdF-QL-Cab" secondAttribute="trailing" constant="28" id="r4V-A0-opW"/>
+                <constraint firstItem="lFT-Ek-ttS" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="sza-RJ-0go"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="lFT-Ek-ttS" secondAttribute="bottom" constant="20" id="wth-Pq-yid"/>
+            </constraints>
+            <point key="canvasLocation" x="23.199999999999999" y="20.239880059970016"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="xmark" catalog="system" width="128" height="113"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

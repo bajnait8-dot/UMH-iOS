@@ -136,6 +136,41 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Profile
+    class var profileMain: ProfileMainViewController {
+        let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.modalPresentationStyle = .automatic
+        return returnable
+    }
+    
+    class var profileDetails: ProfileDetailsViewController {
+        let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
+        return returnable
+    }
+    
+    // MARK: - Cards
+    class var cardsList: CardsListViewController {
+        let returnable = controllerFromNib(type: CardsListViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class var newCard1sthStep: NewCardInformationViewController {
+        let returnable = controllerFromNib(type: NewCardInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class var newCardSecondStep: NewCardViewController {
+        let returnbale = controllerFromNib(type: NewCardViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnbale
+    }
+    
+    // PDF Loader
+    class func pdfViewer(url: URL?) -> PDFViewerViewController {
+        let returnable = controllerFromNib(type: PDFViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.pdfURL = url
+        return returnable
+    }
+    
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)

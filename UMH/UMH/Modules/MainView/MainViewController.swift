@@ -25,7 +25,8 @@ extension MainViewController {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
             if let appWasRestartedManually = UserDefaults.standard.value(forKey: "appWasRestartedManually") as? Bool {
                 if appWasRestartedManually {
-                    showOnboarding()
+//                    showOnboarding()
+                    showHome()
                 } else {
                     showLanguageSelection()
                 }
@@ -34,7 +35,8 @@ extension MainViewController {
             }
 
         } else {
-            showOnboarding()
+            showHome()
+//            showOnboarding()
         }
     }
     
@@ -47,6 +49,12 @@ extension MainViewController {
     private func showOnboarding() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
             self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
+        })
+    }
+    
+    private func showHome() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
+            self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep, animated: true)
         })
     }
 }

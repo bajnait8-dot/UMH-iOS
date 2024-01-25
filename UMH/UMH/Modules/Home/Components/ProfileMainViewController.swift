@@ -1,0 +1,87 @@
+//
+//  ProfileMainViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 18/01/24.
+//
+
+import UIKit
+
+class ProfileMainViewController: UIViewController {
+    
+    // MARK: - Outlets
+    @IBOutlet weak var mainStackView: UIStackView!
+    @IBOutlet weak var profileButton: UIButton!
+    @IBOutlet weak var profileIcon: UIImageView!
+    @IBOutlet weak var goProfileIcon: UIImageView!
+    @IBOutlet weak var pinProviderButton: UIButton!
+    @IBOutlet weak var offlineButton: UIButton!
+    @IBOutlet weak var importantContactsButton: UIButton!
+    @IBOutlet weak var supportContactButton: UIButton!
+    @IBOutlet weak var umhPlanButton: UIButton!
+    @IBOutlet weak var faqButton: UIButton!
+    @IBOutlet weak var termsAndConditionsButton: UIButton!
+    @IBOutlet weak var privacyButton: UIButton!
+    @IBOutlet weak var logoutButton: UIButton!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    // MARK: - Actions
+    @IBAction func profileAction(_ sender: Any) {
+        self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
+    }
+    
+    @IBAction func pinProviderAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func offlineAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func importantContactsAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func supportContactAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func umhPlanAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func faqAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func termsAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func privacyAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func logoutAction(_ sender: Any) {
+        
+    }
+}
+
+extension ProfileMainViewController {
+    private func setupUI() {
+        profileButton.setTitle(NSLocalizedString("myProfileTitle", comment: ""), for: .normal)
+        pinProviderButton.setTitle(NSLocalizedString("profilePINProvider", comment: ""), for: .normal)
+        offlineButton.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
+        importantContactsButton.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
+        supportContactButton.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
+        umhPlanButton.setTitle(NSLocalizedString("profileUMHPlan", comment: ""), for: .normal)
+        faqButton.setTitle(NSLocalizedString("profileFAQ", comment: ""), for: .normal)
+        termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
+        privacyButton.setTitle(NSLocalizedString("profilePrivacy", comment: ""), for: .normal)
+        logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
+    }
+}
