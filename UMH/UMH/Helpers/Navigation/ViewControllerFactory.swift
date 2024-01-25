@@ -164,10 +164,17 @@ class ViewControllerFactory {
         return returnbale
     }
     
-    // PDF Loader
+    // MARK: - PDF Loader
     class func pdfViewer(url: URL?) -> PDFViewerViewController {
         let returnable = controllerFromNib(type: PDFViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.pdfURL = url
+        return returnable
+    }
+    
+    // MARK: - ImageViewer
+    class func imageViewer(image: UIImage?) -> ImageViewerViewController {
+        let returnable = controllerFromNib(type: ImageViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.image = image
         return returnable
     }
     
