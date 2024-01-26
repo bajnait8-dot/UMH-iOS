@@ -111,3 +111,14 @@ your profile";
 "yourCardsUploadFile" = "Upload File";
 "yourCardsYourLovedOnesTitle" = "Your loved ones";
 "yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
+
+// Record member
+"recordMemberTitle" = "Record loved one";
+"recordMemberEnterMail" = "Enter your email";
+"recordMemberEntermailPlaceHolder" = "email@mail.com";
+"recordMemberEnterPhone" = "Enter your cell phone number";
+"recordMemberEnterPhonePlaceholder" = "10 digits";
+"recordMemberName" = "Enter your full name";
+"recordMemberNamePlaceholder" = "Full name";
+"recordMemberRelationship" = "Enter relationship";
+"recordMemberRelationshipPlaceholder" = "Ex. Child";

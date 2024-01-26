@@ -111,3 +111,14 @@ tu perfil";
 "yourCardsUploadFile" = "Subir Archivo";
 "yourCardsYourLovedOnesTitle" = "Tus seres queridos";
 "yourCardsYourLovedOnesAddLovedOne" = "Agregar Ser Querido";
+
+// Record member
+"recordMemberTitle" = "Registrar ser querido";
+"recordMemberEnterMail" = "Ingresa su correo";
+"recordMemberEntermailPlaceHolder" = "email@mail.com";
+"recordMemberEnterPhone" = "Ingresa su número celular";
+"recordMemberEnterPhonePlaceholder" = "10 digitos";
+"recordMemberName" = "Ingresa su nombre completo";
+"recordMemberNamePlaceholder" = "Nombre completo";
+"recordMemberRelationship" = "Ingresa parentezco";
+"recordMemberRelationshipPlaceholder" = "Ej. Hijo";
