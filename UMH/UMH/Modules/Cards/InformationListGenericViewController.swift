@@ -15,16 +15,16 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case yourCardsList, yourLovedOnes, yourRegisteredContacts
+    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions
 }
 
 class InformationListGenericViewController: UIViewController {
     
     @IBOutlet var mainView: UIView!
-    @IBOutlet weak var yourCardsLabel: UILabel!
+    @IBOutlet weak var headerTitle: UILabel!
     @IBOutlet weak var plusImageView: UIImageView!
-    @IBOutlet weak var newCardButton: UIButton!
-    @IBOutlet weak var cardsCollectionView: UICollectionView!
+    @IBOutlet weak var newElementButton: UIButton!
+    @IBOutlet weak var elementsCollectionView: UICollectionView!
     @IBOutlet weak var backButton: UIButton!
     
     var type: InformationListGenericType = .yourCardsList
@@ -32,8 +32,8 @@ class InformationListGenericViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        cardsCollectionView.delegate = self
-        cardsCollectionView.dataSource = self
+        elementsCollectionView.delegate = self
+        elementsCollectionView.dataSource = self
         registercell()
         setupUI()
     }
@@ -56,29 +56,34 @@ extension InformationListGenericViewController {
     private func setupUI() {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .vertical
-        cardsCollectionView.collectionViewLayout = layout
+        elementsCollectionView.collectionViewLayout = layout
         switch type {
         case .yourCardsList:
-            yourCardsLabel.text = NSLocalizedString("yourCardsMainTitle", comment: "")
-            newCardButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
+            headerTitle.text = NSLocalizedString("yourCardsMainTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         case .yourLovedOnes:
-            yourCardsLabel.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
-            newCardButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
+            headerTitle.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .yourRegisteredContacts:
-            yourCardsLabel.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
-            newCardButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
+            headerTitle.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
+            newElementButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
+        case .distributions:
+            headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addCard")
         }
     }
     
     
     private func registercell() {
-        cardsCollectionView.register(InformationCardGenericCell.self, forCellWithReuseIdentifier: "InformationCardGenericCell")
+        elementsCollectionView.register(InformationCardGenericCell.self, forCellWithReuseIdentifier: "InformationCardGenericCell")
     }
 }
 
@@ -117,6 +122,10 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapRegisteredContactsAddContact() {
+        // Check tapped here
+    }
+    
+    func didTapNewDistribution() {
         // Check tapped here
     }
 }

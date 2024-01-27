@@ -137,3 +137,7 @@ tu perfil";
 "yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Adress 2";
 "yourRegisteredContactsContactType" = "Tipo de Contacto";
 "yourRegisteredContactsContactTypePlaceholder" = "Ej. Familiar, Negocio, Abogado, Dr";
+
+// Distributions
+"distributionTitle" = "Distribuciones";
+"distributionNewDistribution" = "Nueva distribución";

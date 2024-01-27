@@ -11,6 +11,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapCardListButton()
     func didTapLovedButton()
     func didTapRegisteredContactsAddContact()
+    func didTapNewDistribution()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -47,6 +48,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapLovedButton()
         case .yourRegisteredContacts:
             delegate?.didTapRegisteredContactsAddContact()
+        case .distributions:
+            delegate?.didTapNewDistribution()
         }
     }
 }
@@ -85,6 +88,19 @@ extension InformationCardGenericCell {
             initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
             initialsLabel.clipsToBounds = true
             initialsView.backgroundColor = UIColor(fromHex: "#80C4D3")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+            initialsLabel.font = UIFont(name: "Inter", size: 14.0)
+            initialsLabel.textColor = .white
+        case .distributions:
+            imageView.isHidden = true
+            initialsView.isHidden = false
+            initialsLabel.isHidden = false
+            initialsView.layoutIfNeeded()
+            initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
+            initialsLabel.clipsToBounds = true
+            initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
             initialsView.layoutIfNeeded()
             initialsView.layer.cornerRadius = initialsView.bounds.width / 2
             initialsView.clipsToBounds = true

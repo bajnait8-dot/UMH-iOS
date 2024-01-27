@@ -17,12 +17,12 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="InformationListGenericViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backButton" destination="4k6-Rm-r4n" id="3sH-iK-opU"/>
-                <outlet property="cardsCollectionView" destination="kkT-Ea-6dy" id="KkO-z8-R99"/>
+                <outlet property="elementsCollectionView" destination="kkT-Ea-6dy" id="KkO-z8-R99"/>
+                <outlet property="headerTitle" destination="T4S-kK-qnT" id="uHE-Dw-6rr"/>
                 <outlet property="mainView" destination="i5M-Pr-FkT" id="xcF-j6-T5L"/>
-                <outlet property="newCardButton" destination="b53-mi-8dv" id="mkS-Mm-9Ij"/>
+                <outlet property="newElementButton" destination="b53-mi-8dv" id="mkS-Mm-9Ij"/>
                 <outlet property="plusImageView" destination="NiC-ZV-nzY" id="DpX-JN-grZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
-                <outlet property="yourCardsLabel" destination="T4S-kK-qnT" id="uHE-Dw-6rr"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
