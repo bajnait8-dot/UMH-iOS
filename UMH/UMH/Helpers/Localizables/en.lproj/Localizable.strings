@@ -122,3 +122,7 @@ your profile";
 "recordMemberNamePlaceholder" = "Full name";
 "recordMemberRelationship" = "Enter relationship";
 "recordMemberRelationshipPlaceholder" = "Ex. Child";
+
+//ContactsRegistered
+"yourRegisteredContactsTitle" = "Your registered contacts";
+"yourRegisteredContacts" = "Add Contact";

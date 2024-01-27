@@ -31,9 +31,9 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tus Cartas" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T4S-kK-qnT">
-                    <rect key="frame" x="24" y="53" width="199" height="30"/>
+                    <rect key="frame" x="24" y="53" width="335" height="30"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="199" id="0fI-xX-iLK"/>
+                        <constraint firstAttribute="width" constant="335" id="0fI-xX-iLK"/>
                         <constraint firstAttribute="height" constant="30" id="Nh1-a3-41E"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="24"/>
@@ -94,7 +94,7 @@
                 <constraint firstItem="kkT-Ea-6dy" firstAttribute="top" secondItem="GHo-8h-Qu3" secondAttribute="bottom" constant="8" id="4gu-M8-qDF"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="4k6-Rm-r4n" secondAttribute="trailing" constant="27" id="7nk-h6-xpa"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="33" id="D9i-6Z-faH"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="T4S-kK-qnT" secondAttribute="trailing" constant="152" id="FOq-ku-MR4"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="T4S-kK-qnT" secondAttribute="trailing" constant="16" id="FOq-ku-MR4"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="GHo-8h-Qu3" secondAttribute="trailing" constant="16" id="QRA-ek-fIa"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="24" id="QWR-cu-CFZ"/>
                 <constraint firstItem="4k6-Rm-r4n" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="QwF-8i-ayr"/>

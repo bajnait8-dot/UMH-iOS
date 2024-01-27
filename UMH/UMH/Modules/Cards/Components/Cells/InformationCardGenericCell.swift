@@ -10,6 +10,7 @@ import UIKit
 protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapCardListButton()
     func didTapLovedButton()
+    func didTapRegisteredContactsAddContact()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -44,6 +45,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapCardListButton()
         case .yourLovedOnes:
             delegate?.didTapLovedButton()
+        case .yourRegisteredContacts:
+            delegate?.didTapRegisteredContactsAddContact()
         }
     }
 }
@@ -60,6 +63,20 @@ extension InformationCardGenericCell {
             initialsLabel.isHidden = true
             imageView.image = UIImage(named: "cardImageLock")
         case .yourLovedOnes:
+            imageView.isHidden = true
+            initialsView.isHidden = false
+            initialsLabel.isHidden = false
+            initialsLabel.text = "D"
+            initialsView.layoutIfNeeded()
+            initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
+            initialsLabel.clipsToBounds = true
+            initialsView.backgroundColor = UIColor(fromHex: "#80C4D3")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+            initialsLabel.font = UIFont(name: "Inter", size: 14.0)
+            initialsLabel.textColor = .white
+        case .yourRegisteredContacts:
             imageView.isHidden = true
             initialsView.isHidden = false
             initialsLabel.isHidden = false

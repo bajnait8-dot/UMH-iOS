@@ -122,3 +122,7 @@ tu perfil";
 "recordMemberNamePlaceholder" = "Nombre completo";
 "recordMemberRelationship" = "Ingresa parentezco";
 "recordMemberRelationshipPlaceholder" = "Ej. Hijo";
+
+// ContactsRegistered
+"yourRegisteredContactsTitle" = "Tus contactos registrados";
+"yourRegisteredContacts" = "Agregar Contacto";

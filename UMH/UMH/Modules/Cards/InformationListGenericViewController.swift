@@ -15,7 +15,7 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case yourCardsList, yourLovedOnes
+    case yourCardsList, yourLovedOnes, yourRegisteredContacts
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -68,6 +68,11 @@ extension InformationListGenericViewController {
             newCardButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
+        case .yourRegisteredContacts:
+            yourCardsLabel.text = NSLocalizedString("yourRegisteredContactsTitle", comment: "")
+            newCardButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addLoved")
         }
     }
     
@@ -108,6 +113,10 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapLovedButton() {
+        // Check tapped here
+    }
+    
+    func didTapRegisteredContactsAddContact() {
         // Check tapped here
     }
 }
