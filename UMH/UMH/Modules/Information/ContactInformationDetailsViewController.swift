@@ -1,5 +1,5 @@
 //
-//  ContactInformationViewController.swift
+//  ContactInformationDetailsViewController.swift
 //  UMH
 //
 //  Created by Daniel Vázquez on 25/01/24.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ContactInformationViewController: UIViewController {
+class ContactInformationDetailsViewController: UIViewController {
     
     @IBOutlet weak var contactNameLabel: UILabel!
     @IBOutlet weak var contactInformationLabel: UILabel!
@@ -31,7 +31,7 @@ class ContactInformationViewController: UIViewController {
     }
 }
 
-extension ContactInformationViewController {
+extension ContactInformationDetailsViewController {
     private func setupUI() {
         
     }

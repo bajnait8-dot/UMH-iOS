@@ -17,7 +17,7 @@
         </array>
     </customFonts>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ContactInformationViewController" customModule="UMH" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ContactInformationDetailsViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="addressLabel" destination="7CU-N6-STX" id="zJW-W9-9ed"/>
                 <outlet property="addressTitleLabel" destination="MzJ-Rd-WYb" id="aTA-TM-YQQ"/>

@@ -22,7 +22,7 @@
 		6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */; };
 		6529C3792B6327B200B11CDF /* RecordMemberViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C3772B6327B200B11CDF /* RecordMemberViewController.swift */; };
 		6529C37A2B6327B200B11CDF /* RecordMemberViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6529C3782B6327B200B11CDF /* RecordMemberViewController.xib */; };
-		6529C37E2B633E9600B11CDF /* ContactInformationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C37C2B633E9600B11CDF /* ContactInformationViewController.swift */; };
+		6529C37E2B633E9600B11CDF /* ContactInformationDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C37C2B633E9600B11CDF /* ContactInformationDetailsViewController.swift */; };
 		6529C37F2B633E9600B11CDF /* ContactInformationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6529C37D2B633E9600B11CDF /* ContactInformationViewController.xib */; };
 		653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F12B4363050072F27C /* ViewControllerFactory.swift */; };
 		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
@@ -166,7 +166,7 @@
 		6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Extension.swift"; sourceTree = "<group>"; };
 		6529C3772B6327B200B11CDF /* RecordMemberViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordMemberViewController.swift; sourceTree = "<group>"; };
 		6529C3782B6327B200B11CDF /* RecordMemberViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecordMemberViewController.xib; sourceTree = "<group>"; };
-		6529C37C2B633E9600B11CDF /* ContactInformationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactInformationViewController.swift; sourceTree = "<group>"; };
+		6529C37C2B633E9600B11CDF /* ContactInformationDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactInformationDetailsViewController.swift; sourceTree = "<group>"; };
 		6529C37D2B633E9600B11CDF /* ContactInformationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ContactInformationViewController.xib; sourceTree = "<group>"; };
 		653667F12B4363050072F27C /* ViewControllerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerFactory.swift; sourceTree = "<group>"; };
 		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
@@ -338,7 +338,7 @@
 		6529C37B2B633E7C00B11CDF /* Information */ = {
 			isa = PBXGroup;
 			children = (
-				6529C37C2B633E9600B11CDF /* ContactInformationViewController.swift */,
+				6529C37C2B633E9600B11CDF /* ContactInformationDetailsViewController.swift */,
 				6529C37D2B633E9600B11CDF /* ContactInformationViewController.xib */,
 			);
 			path = Information;
@@ -1001,7 +1001,7 @@
 				656DC3922B477EDB00817898 /* ProfileCreationBirthdayViewController.swift in Sources */,
 				659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */,
 				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
-				6529C37E2B633E9600B11CDF /* ContactInformationViewController.swift in Sources */,
+				6529C37E2B633E9600B11CDF /* ContactInformationDetailsViewController.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
 				656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */,
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,

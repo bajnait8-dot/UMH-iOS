@@ -185,8 +185,8 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class var informationContact: ContactInformationViewController {
-        let returnable = controllerFromNib(type: ContactInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class var informationContact: ContactInformationDetailsViewController {
+        let returnable = controllerFromNib(type: ContactInformationDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         return returnable
     }
     
