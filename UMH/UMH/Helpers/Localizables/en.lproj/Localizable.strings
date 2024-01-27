@@ -138,6 +138,18 @@ your profile";
 "yourRegisteredContactsContactType" = "Contact Type";
 "yourRegisteredContactsContactTypePlaceholder" = "Ex. Family, Business, Lawyer, Dr";
 
+// Favorites
+"newFavoriteTitleHeader" = "My Favourites";
+"newFavoriteNewFavoriteButton" = "New favorite";
+"newFavoriteFavouriteElementType" = "Element type:";
+"newFavoriteFavouriteElementTypePlaceholder" = "Book / Song / Movie";
+"newFavoriteEnterTitle" = "Enter title";
+"newFavoriteEnterTitlePlaceholder" = "Title";
+"newFavoriteFavouriteSample" = "Author/Singer/Director:";
+"newFavoriteFavouriteSamplePlaceholder" = "Author/Singer/Director:";
+"newFavoriteLink" = "Link";
+"newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
+
 // Distributions
 "distributionTitle" = "Distributions";
 "distributionNewDistribution" = "New distribution";
