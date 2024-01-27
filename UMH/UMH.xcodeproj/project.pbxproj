@@ -28,6 +28,8 @@
 		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
 		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
 		653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653667F82B436A960072F27C /* LanguageSwitchViewController.xib */; };
+		653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653F6A7A2B64852A003CC632 /* NewContactViewController.swift */; };
+		653F6A7D2B64852A003CC632 /* NewContactViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653F6A7B2B64852A003CC632 /* NewContactViewController.xib */; };
 		654658B72B51949800AE3E46 /* HomeTabBarViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */; };
 		654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
@@ -172,6 +174,8 @@
 		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
 		653667F72B436A960072F27C /* LanguageSwitchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchViewController.swift; sourceTree = "<group>"; };
 		653667F82B436A960072F27C /* LanguageSwitchViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LanguageSwitchViewController.xib; sourceTree = "<group>"; };
+		653F6A7A2B64852A003CC632 /* NewContactViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewContactViewController.swift; sourceTree = "<group>"; };
+		653F6A7B2B64852A003CC632 /* NewContactViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewContactViewController.xib; sourceTree = "<group>"; };
 		654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = HomeTabBarViewController.storyboard; sourceTree = "<group>"; };
 		654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabBarViewController.swift; sourceTree = "<group>"; };
 		655A97702B448DE8006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -331,6 +335,8 @@
 			children = (
 				6529C3772B6327B200B11CDF /* RecordMemberViewController.swift */,
 				6529C3782B6327B200B11CDF /* RecordMemberViewController.xib */,
+				653F6A7A2B64852A003CC632 /* NewContactViewController.swift */,
+				653F6A7B2B64852A003CC632 /* NewContactViewController.xib */,
 			);
 			path = Records;
 			sourceTree = "<group>";
@@ -829,6 +835,7 @@
 				658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
 				658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
 				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
+				653F6A7D2B64852A003CC632 /* NewContactViewController.xib in Resources */,
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
 				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
 				656DC3932B477EDB00817898 /* ProfileCreationBirthdayViewController.xib in Resources */,
@@ -1006,6 +1013,7 @@
 				656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */,
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
+				653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				651526A42B5B6693000176A0 /* InformationCardGenericCell.swift in Sources */,

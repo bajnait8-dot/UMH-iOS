@@ -69,7 +69,7 @@ extension InformationListGenericViewController {
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .yourRegisteredContacts:
-            yourCardsLabel.text = NSLocalizedString("yourRegisteredContactsTitle", comment: "")
+            yourCardsLabel.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
             newCardButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")

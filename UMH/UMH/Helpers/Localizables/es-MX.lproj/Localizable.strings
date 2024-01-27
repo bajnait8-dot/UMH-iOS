@@ -125,4 +125,15 @@ tu perfil";
 
 // ContactsRegistered
 "yourRegisteredContactsTitle" = "Tus contactos registrados";
-"yourRegisteredContacts" = "Agregar Contacto";
+"yourRegisteredContactsAddContact" = "Agregar Contacto";
+"yourRegisteredContactsNewContactTitle" = "Nuevo contacto";
+"yourRegisteredContactsEnterName" = "Ingresa su nombre ";
+"yourRegisteredContactsEnterNamePlaceholder" = "Nombre completo";
+"yourRegisteredContactsPhone" = "Ingresa su número celular";
+"yourRegisteredContactsPhonePlaceholder" = "10 digitos";
+"yourRegisteredContactsEmail" = "Ingresa su correo";
+"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsAddress" = "Domicilio:";
+"yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Adress 2";
+"yourRegisteredContactsContactType" = "Tipo de Contacto";
+"yourRegisteredContactsContactTypePlaceholder" = "Ej. Familiar, Negocio, Abogado, Dr";

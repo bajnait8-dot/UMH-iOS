@@ -125,4 +125,15 @@ your profile";
 
 //ContactsRegistered
 "yourRegisteredContactsTitle" = "Your registered contacts";
-"yourRegisteredContacts" = "Add Contact";
+"yourRegisteredContactsAddContact" = "Add Contact";
+"yourRegisteredContactsNewContactTitle" = "New contact";
+"yourRegisteredContactsEnterName" = "Enter your name";
+"yourRegisteredContactsEnterNamePlaceholder" = "Full Name";
+"yourRegisteredContactsPhone" = "Enter your cell phone number";
+"yourRegisteredContactsPhonePlaceholder" = "10 digits";
+"yourRegisteredContactsEmail" = "Enter your email";
+"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsAddress" = "Address:";
+"yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Address 2";
+"yourRegisteredContactsContactType" = "Contact Type";
+"yourRegisteredContactsContactTypePlaceholder" = "Ex. Family, Business, Lawyer, Dr";

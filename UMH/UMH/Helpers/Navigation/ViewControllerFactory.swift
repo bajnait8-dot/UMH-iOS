@@ -190,6 +190,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var newContact: NewContactViewController {
+        let returnabel = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnabel
+    }
+    
+    // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)
