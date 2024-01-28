@@ -207,6 +207,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func favouriteAndDistributionDetail(type: MyFavouritesAndDistributionsDetailsType) -> MyFavouritesAndDistributionsDetailsViewController {
+        let returnable = controllerFromNib(type: MyFavouritesAndDistributionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        return returnable
+    }
+    
     // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)

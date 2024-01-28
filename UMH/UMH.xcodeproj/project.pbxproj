@@ -109,8 +109,6 @@
 		659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71272B43B8DE009C375E /* UIColor+Extensions.swift */; };
 		65A4A9152B45A8260024050D /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65A4A9132B45A81E0024050D /* LocalAuthentication.framework */; };
 		65A4A9192B45AA060024050D /* BiometricAuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */; };
-		65A8DE3A2B66DFB3005012FA /* MyFavouritesDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A8DE382B66DFB3005012FA /* MyFavouritesDetailsViewController.swift */; };
-		65A8DE3B2B66DFB3005012FA /* MyFavouritesDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65A8DE392B66DFB3005012FA /* MyFavouritesDetailsViewController.xib */; };
 		65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */; };
 		65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
@@ -128,10 +126,12 @@
 		65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F175212B596A1200B31373 /* HomeMainViewController.xib */; };
 		65F175262B596AB900B31373 /* ProfileMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F175242B596AB900B31373 /* ProfileMainViewController.swift */; };
 		65F175272B596AB900B31373 /* ProfileMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F175252B596AB900B31373 /* ProfileMainViewController.xib */; };
+		65F4BF0F2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F4BF0B2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib */; };
+		65F4BF102B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0C2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift */; };
+		65F4BF112B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F4BF0D2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib */; };
+		65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */; };
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
-		65FA654D2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */; };
-		65FA654E2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */; };
 		A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */; };
 		FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */; };
 /* End PBXBuildFile section */
@@ -238,8 +238,6 @@
 		659C71272B43B8DE009C375E /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
 		65A4A9132B45A81E0024050D /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
 		65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticationManager.swift; sourceTree = "<group>"; };
-		65A8DE382B66DFB3005012FA /* MyFavouritesDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFavouritesDetailsViewController.swift; sourceTree = "<group>"; };
-		65A8DE392B66DFB3005012FA /* MyFavouritesDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MyFavouritesDetailsViewController.xib; sourceTree = "<group>"; };
 		65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecoveryPhoneViewController.swift; sourceTree = "<group>"; };
 		65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PasswordRecoveryPhoneViewController.xib; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -261,10 +259,12 @@
 		65F175212B596A1200B31373 /* HomeMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeMainViewController.xib; sourceTree = "<group>"; };
 		65F175242B596AB900B31373 /* ProfileMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainViewController.swift; sourceTree = "<group>"; };
 		65F175252B596AB900B31373 /* ProfileMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileMainViewController.xib; sourceTree = "<group>"; };
+		65F4BF0B2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MyFavouritesSelectionViewController.xib; sourceTree = "<group>"; };
+		65F4BF0C2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyFavouritesAndDistributionsDetailsViewController.swift; sourceTree = "<group>"; };
+		65F4BF0D2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MyFavouritesAndDistributionsDetailsViewController.xib; sourceTree = "<group>"; };
+		65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
-		65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
-		65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MyFavouritesSelectionViewController.xib; sourceTree = "<group>"; };
 		6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
 		7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -608,6 +608,17 @@
 			path = DetailsComponents;
 			sourceTree = "<group>";
 		};
+		65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */ = {
+			isa = PBXGroup;
+			children = (
+				65F4BF0C2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift */,
+				65F4BF0D2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib */,
+				65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */,
+				65F4BF0B2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib */,
+			);
+			path = FavoritesDistributions;
+			sourceTree = "<group>";
+		};
 		65FA65452B653463008AF80E /* Distributions */ = {
 			isa = PBXGroup;
 			children = (
@@ -617,21 +628,10 @@
 			path = Distributions;
 			sourceTree = "<group>";
 		};
-		65FA654A2B6534BA008AF80E /* Favorites */ = {
-			isa = PBXGroup;
-			children = (
-				65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */,
-				65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */,
-				65A8DE382B66DFB3005012FA /* MyFavouritesDetailsViewController.swift */,
-				65A8DE392B66DFB3005012FA /* MyFavouritesDetailsViewController.xib */,
-			);
-			path = Favorites;
-			sourceTree = "<group>";
-		};
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				65FA654A2B6534BA008AF80E /* Favorites */,
+				65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */,
 				65FA65452B653463008AF80E /* Distributions */,
 				6515269C2B5B633A000176A0 /* Cards */,
 				659040302B45BEC700B88105 /* Generic */,
@@ -851,7 +851,7 @@
 				651526A02B5B635C000176A0 /* InformationListGenericViewController.xib in Resources */,
 				6507ACF52B5EAE8D003E8BA2 /* NewCardViewController.xib in Resources */,
 				6529C36D2B61F02800B11CDF /* ImageViewerViewController.xib in Resources */,
-				65A8DE3B2B66DFB3005012FA /* MyFavouritesDetailsViewController.xib in Resources */,
+				65F4BF112B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib in Resources */,
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
@@ -880,8 +880,8 @@
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
 				659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */,
 				656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */,
-				65FA654E2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib in Resources */,
 				6529C37F2B633E9600B11CDF /* ContactInformationViewController.xib in Resources */,
+				65F4BF0F2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib in Resources */,
 				65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */,
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
@@ -1040,7 +1040,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
-				65A8DE3A2B66DFB3005012FA /* MyFavouritesDetailsViewController.swift in Sources */,
 				6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */,
 				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,
 				656DC3922B477EDB00817898 /* ProfileCreationBirthdayViewController.swift in Sources */,
@@ -1062,7 +1061,6 @@
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
-				65FA654D2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift in Sources */,
 				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
 				6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */,
@@ -1070,7 +1068,9 @@
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */,
 				659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */,
+				65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
+				65F4BF102B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift in Sources */,
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */,
 				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,

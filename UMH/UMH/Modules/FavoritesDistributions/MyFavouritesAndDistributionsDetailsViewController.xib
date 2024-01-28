@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Inter-Bold.ttf">
+            <string>Inter-Bold</string>
+        </array>
+        <array key="Inter-Regular.ttf">
+            <string>Inter-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MyFavouritesAndDistributionsDetailsViewController" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="wBM-R8-wIu" id="kfE-LK-FE4"/>
+                <outlet property="firstStack" destination="Rp0-pR-nGt" id="kJs-6Y-iCH"/>
+                <outlet property="firstTitle" destination="dNE-J3-RjU" id="SGa-mb-oUX"/>
+                <outlet property="firstTitleDescription" destination="tHW-p5-auX" id="K5U-GU-APV"/>
+                <outlet property="fourthDescription" destination="bAw-k2-6XZ" id="jCl-SI-pDa"/>
+                <outlet property="fourthStack" destination="IGc-e9-y7B" id="BUb-yf-llD"/>
+                <outlet property="fourthTitle" destination="wXe-1Z-LmU" id="9ef-01-Ttl"/>
+                <outlet property="secondDescription" destination="vqV-ri-2Uo" id="gJh-sP-zN9"/>
+                <outlet property="secondStack" destination="kcw-G7-z2g" id="u93-Cg-2DU"/>
+                <outlet property="secondTitle" destination="GCY-mq-uyE" id="aQ6-PK-9FZ"/>
+                <outlet property="thirdDescription" destination="ESH-os-G46" id="1i4-SK-Gwl"/>
+                <outlet property="thirdStack" destination="03S-zt-OSv" id="tPU-4c-7lY"/>
+                <outlet property="thirdTitle" destination="MDD-Ml-dpS" id="f0r-Cp-BE9"/>
+                <outlet property="titleHeader" destination="d5v-KL-cRJ" id="Jzn-7E-NeU"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mis Favoritos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d5v-KL-cRJ">
+                    <rect key="frame" x="16" y="20" width="343" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="28" id="gUm-Mj-Gkx"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="24"/>
+                    <color key="textColor" red="0.27058823529999998" green="0.2784313725" blue="0.30196078430000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wBM-R8-wIu">
+                    <rect key="frame" x="16" y="612.5" width="343" height="34.5"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="34.5" id="X70-jE-FRg"/>
+                    </constraints>
+                    <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
+                    <connections>
+                        <action selector="backAction:" destination="-1" eventType="touchUpInside" id="iLI-TP-Qct"/>
+                    </connections>
+                </button>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Rp0-pR-nGt" userLabel="TitleStack">
+                    <rect key="frame" x="16" y="78" width="343" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Título:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dNE-J3-RjU">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
+                            <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tHW-p5-auX">
+                            <rect key="frame" x="0.0" y="20.5" width="343" height="19.5"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="19.5" id="ZVj-pm-93b"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="343" id="J6C-wW-7vw"/>
+                        <constraint firstAttribute="height" constant="40" id="dHY-Uw-vrp"/>
+                    </constraints>
+                </stackView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="kcw-G7-z2g" userLabel="Singer">
+                    <rect key="frame" x="16" y="155" width="343" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cantante:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GCY-mq-uyE">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
+                            <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vqV-ri-2Uo">
+                            <rect key="frame" x="0.0" y="20.5" width="343" height="19.5"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="19.5" id="ClQ-QA-i4a"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="Ba1-ut-OtD"/>
+                        <constraint firstAttribute="width" constant="343" id="nBN-8M-1Bh"/>
+                    </constraints>
+                </stackView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="03S-zt-OSv" userLabel="Link">
+                    <rect key="frame" x="16" y="232" width="343" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Link:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MDD-Ml-dpS">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
+                            <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ESH-os-G46">
+                            <rect key="frame" x="0.0" y="20.5" width="343" height="19.5"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="19.5" id="Rsz-e2-qRZ"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="343" id="IBV-Oc-AgB"/>
+                        <constraint firstAttribute="height" constant="40" id="xiH-bc-0Wf"/>
+                    </constraints>
+                </stackView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="IGc-e9-y7B" userLabel="Reason">
+                    <rect key="frame" x="16" y="309" width="343" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Motivo:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wXe-1Z-LmU">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
+                            <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bAw-k2-6XZ">
+                            <rect key="frame" x="0.0" y="20.5" width="343" height="19.5"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="19.5" id="C5Y-19-VKL"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="JYz-L8-wlx"/>
+                        <constraint firstAttribute="width" constant="343" id="he7-3L-p3L"/>
+                    </constraints>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="kcw-G7-z2g" firstAttribute="top" secondItem="Rp0-pR-nGt" secondAttribute="bottom" constant="37" id="0VT-Rf-b6P"/>
+                <constraint firstItem="IGc-e9-y7B" firstAttribute="top" secondItem="03S-zt-OSv" secondAttribute="bottom" constant="37" id="1C8-sQ-GuV"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="IGc-e9-y7B" secondAttribute="trailing" constant="16" id="1HP-iU-gM6"/>
+                <constraint firstItem="Rp0-pR-nGt" firstAttribute="top" secondItem="d5v-KL-cRJ" secondAttribute="bottom" constant="30" id="1I9-T5-Gea"/>
+                <constraint firstItem="kcw-G7-z2g" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="8nG-re-dgd"/>
+                <constraint firstItem="d5v-KL-cRJ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="9QT-iP-Nb8"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="wBM-R8-wIu" secondAttribute="trailing" constant="16" id="COQ-8i-haf"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="wBM-R8-wIu" secondAttribute="bottom" constant="20" id="JCC-t4-LIH"/>
+                <constraint firstItem="Rp0-pR-nGt" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="XKd-Lh-daU"/>
+                <constraint firstItem="wBM-R8-wIu" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Zcx-jv-qNU"/>
+                <constraint firstItem="03S-zt-OSv" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="b6z-Aq-vH6"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="d5v-KL-cRJ" secondAttribute="trailing" constant="16" id="d2v-KL-ViU"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="kcw-G7-z2g" secondAttribute="trailing" constant="16" id="hL0-ZW-l62"/>
+                <constraint firstItem="d5v-KL-cRJ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="iYa-4E-AjE"/>
+                <constraint firstItem="03S-zt-OSv" firstAttribute="top" secondItem="kcw-G7-z2g" secondAttribute="bottom" constant="37" id="piZ-4w-e8V"/>
+                <constraint firstItem="IGc-e9-y7B" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="rd6-pg-hlg"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="03S-zt-OSv" secondAttribute="trailing" constant="16" id="rui-QL-aKj"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Rp0-pR-nGt" secondAttribute="trailing" constant="16" id="zpE-Ce-seU"/>
+            </constraints>
+            <point key="canvasLocation" x="23.199999999999999" y="20.239880059970016"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -149,7 +149,16 @@ tu perfil";
 "newFavoriteFavouriteSamplePlaceholder" = "Autor/Cantante/Director:";
 "newFavoriteLink" = "Link";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
+"favoriteDetailTitle" = "Mis Favoritos";
+"favoriteDetailFirstOptionTitle" = "Titulo:";
+"favoriteDetailSecondOptionTItle" = "Cantante:";
+"favoriteDetailThirdOptiionTitle" = "Link:";
 
 // Distributions
 "distributionTitle" = "Distribuciones";
 "distributionNewDistribution" = "Nueva distribución";
+"distributionDetailTitle" = "Detalle de distribución";
+"distributionDetailFirstOptionTItle" = "Beneficiario:";
+"distributionDetailSecondOptionTitle" = "Parentesco:";
+"distributionDetailThirdOptionTitle" = "Monto:";
+"distributionDetailFourthOptionTItle" = "Motivo:";
