@@ -13,6 +13,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapRegisteredContactsAddContact()
     func didTapNewDistribution()
     func didTapNewFavourite()
+    func didTapNewGift()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -53,6 +54,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapNewDistribution()
         case .newFavourite:
             delegate?.didTapNewFavourite()
+        case .newGift:
+            delegate?.didTapNewGift()
         }
     }
 }
@@ -122,6 +125,10 @@ extension InformationCardGenericCell {
             initialsView.clipsToBounds = true
             initialsLabel.font = UIFont(name: "Inter", size: 14.0)
             initialsLabel.textColor = .white
+        case .newGift:
+            imageView.image = UIImage(named: "addCard")
+            initialsView.isHidden = true
+            initialsLabel.isHidden = true
         }
     }
     

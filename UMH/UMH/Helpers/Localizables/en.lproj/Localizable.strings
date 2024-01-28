@@ -162,3 +162,7 @@ your profile";
 "distributionDetailSecondOptionTitle" = "Relationship:";
 "distributionDetailThirdOptionTitle" = "Amount:";
 "distributionDetailFourthOptionTItle" = "Reason:";
+
+// Gifts
+"newGiftTitle" = "Gift of a lifetime";
+"newGiftNewGiftButton" = "New Gift";
