@@ -129,7 +129,7 @@
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
 		65FA654D2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */; };
-		65FA654E2B6534D9008AF80E /* MyFavoritesSelectionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA654C2B6534D9008AF80E /* MyFavoritesSelectionViewController.xib */; };
+		65FA654E2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */; };
 		A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */; };
 		FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */; };
 /* End PBXBuildFile section */
@@ -260,7 +260,7 @@
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
 		65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
-		65FA654C2B6534D9008AF80E /* MyFavoritesSelectionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MyFavoritesSelectionViewController.xib; sourceTree = "<group>"; };
+		65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MyFavouritesSelectionViewController.xib; sourceTree = "<group>"; };
 		6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
 		7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -617,7 +617,7 @@
 			isa = PBXGroup;
 			children = (
 				65FA654B2B6534D9008AF80E /* MyFavouritesSelectionViewController.swift */,
-				65FA654C2B6534D9008AF80E /* MyFavoritesSelectionViewController.xib */,
+				65FA654C2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib */,
 			);
 			path = Favorites;
 			sourceTree = "<group>";
@@ -873,7 +873,7 @@
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
 				659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */,
 				656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */,
-				65FA654E2B6534D9008AF80E /* MyFavoritesSelectionViewController.xib in Resources */,
+				65FA654E2B6534D9008AF80E /* MyFavouritesSelectionViewController.xib in Resources */,
 				6529C37F2B633E9600B11CDF /* ContactInformationViewController.xib in Resources */,
 				65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */,
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,

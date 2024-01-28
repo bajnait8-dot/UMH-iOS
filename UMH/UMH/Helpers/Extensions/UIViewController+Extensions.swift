@@ -35,13 +35,12 @@ extension UIViewController: Navigatable {
     }
     
     func configureNavigationBar(isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) {
-        self.navigationController?.isNavigationBarHidden = isNavigationBarHidden
-        
-        // Check if this line of code works
-        self.navigationController?.setNavigationBarHidden(isNavigationBarHidden, animated: false)
-        self.navigationItem.setHidesBackButton(hidesBackButton, animated: false)
-        self.navigationController?.navigationBar.backItem?.title = ""
-        self.navigationController?.navigationBar.tintColor = UIColor.clear
+        DispatchQueue.main.async {
+            self.navigationController?.isNavigationBarHidden = isNavigationBarHidden
+            self.navigationItem.setHidesBackButton(hidesBackButton, animated: false)
+            self.navigationController?.navigationBar.backItem?.title = ""
+            self.navigationController?.navigationBar.tintColor = UIColor.clear
+        }
     }
     
     func showActionableErrorModal(type: ErrorwhiteModalType, action: UMHErrorVoidAction?) {
