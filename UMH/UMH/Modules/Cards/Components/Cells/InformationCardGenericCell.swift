@@ -12,6 +12,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapLovedButton()
     func didTapRegisteredContactsAddContact()
     func didTapNewDistribution()
+    func didTapNewFavourite()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -50,6 +51,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapRegisteredContactsAddContact()
         case .distributions:
             delegate?.didTapNewDistribution()
+        case .newFavourite:
+            delegate?.didTapNewFavourite()
         }
     }
 }
@@ -94,6 +97,19 @@ extension InformationCardGenericCell {
             initialsLabel.font = UIFont(name: "Inter", size: 14.0)
             initialsLabel.textColor = .white
         case .distributions:
+            imageView.isHidden = true
+            initialsView.isHidden = false
+            initialsLabel.isHidden = false
+            initialsView.layoutIfNeeded()
+            initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
+            initialsLabel.clipsToBounds = true
+            initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+            initialsLabel.font = UIFont(name: "Inter", size: 14.0)
+            initialsLabel.textColor = .white
+        case .newFavourite:
             imageView.isHidden = true
             initialsView.isHidden = false
             initialsLabel.isHidden = false

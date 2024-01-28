@@ -149,7 +149,7 @@ class ViewControllerFactory {
     }
     
     // MARK: - Cards or loved ones type of modal
-    class func cardsList(type: InformationListGenericType) -> InformationListGenericViewController {
+    class func informationListTypeSelector(type: InformationListGenericType) -> InformationListGenericViewController {
         let returnable = controllerFromNib(type: InformationListGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
         returnable.modalPresentationStyle = .overCurrentContext
