@@ -15,7 +15,7 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions
+    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions, newFavourite
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -26,6 +26,9 @@ class InformationListGenericViewController: UIViewController {
     @IBOutlet weak var newElementButton: UIButton!
     @IBOutlet weak var elementsCollectionView: UICollectionView!
     @IBOutlet weak var backButton: UIButton!
+    @IBOutlet weak var principalStackView: UIStackView!
+    @IBOutlet weak var newElementStackView: UIStackView!
+    @IBOutlet weak var filterSelectionTextField: UITextField!
     
     var type: InformationListGenericType = .yourCardsList
     weak var delegate: InformationListGenericViewControllerDelegate?
@@ -59,21 +62,31 @@ extension InformationListGenericViewController {
         elementsCollectionView.collectionViewLayout = layout
         switch type {
         case .yourCardsList:
+            filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourCardsMainTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         case .yourLovedOnes:
+            filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .yourRegisteredContacts:
+            filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .distributions:
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addCard")
+        case .newFavourite:
+            filterSelectionTextField.isHidden = false
             headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
@@ -113,6 +126,10 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
+    func didTapNewFavourite() {
+        // Define here another action
+    }
+    
     func didTapCardListButton() {
         // Define here another action
     }

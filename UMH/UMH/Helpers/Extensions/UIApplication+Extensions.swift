@@ -13,5 +13,4 @@ extension UIApplication {
         let windows: [UIWindow] = windowScenes.flatMap({ $0.windows })
         return windows.first(where: { $0.isKeyWindow })
     }
-    
 }
