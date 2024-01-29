@@ -49,5 +49,12 @@ class NewGiftViewController: UIViewController {
 extension NewGiftViewController {
     private func setupUI() {
         continueButton.layer.cornerRadius = 20.0
+        sixthTextView.layer.cornerRadius = 25
+        sixthTextView.textAlignment = .left
+        sixthTextView.font = UIFont.systemFont(ofSize: 16)
+        sixthTextView.layer.borderWidth = 2.0
+        sixthTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
+        sixthTextView.text = "\n"
+        sixthTextView.textContainerInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
     }
 }
