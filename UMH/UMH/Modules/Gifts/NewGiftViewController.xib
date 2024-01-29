@@ -140,6 +140,38 @@
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
                                 </button>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="A8J-jN-i5h" userLabel="FirstStack">
+                                    <rect key="frame" x="8" y="513.5" width="359" height="420.5"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Descripción" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="el2-gj-pcC">
+                                            <rect key="frame" x="0.0" y="0.0" width="359" height="20.5"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Qe5-M7-9PH">
+                                            <rect key="frame" x="0.0" y="20.5" width="359" height="365"/>
+                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="359" id="Olb-Ra-V5L"/>
+                                                <constraint firstAttribute="height" constant="365" id="vVa-cG-8eW"/>
+                                            </constraints>
+                                            <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                            <color key="textColor" systemColor="labelColor"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                        </textView>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="VHS-zN-K9M">
+                                            <rect key="frame" x="0.0" y="385.5" width="359" height="35"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="35" id="gpH-I8-AlL"/>
+                                                <constraint firstAttribute="width" constant="343" id="rvC-fR-pUt"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Seleccionar Archivo"/>
+                                        </button>
+                                    </subviews>
+                                </stackView>
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
@@ -149,6 +181,7 @@
                                 <constraint firstItem="Qqp-Hf-hJI" firstAttribute="top" secondItem="UoO-tf-xQp" secondAttribute="bottom" constant="26" id="9dk-2E-XuQ"/>
                                 <constraint firstItem="86U-0H-Rt9" firstAttribute="top" secondItem="CCy-xN-4dx" secondAttribute="bottom" constant="26" id="AFR-1f-iPX"/>
                                 <constraint firstItem="HR6-PE-ocY" firstAttribute="leading" secondItem="G2d-zs-myQ" secondAttribute="leading" constant="16" id="DVI-Cd-gx5"/>
+                                <constraint firstItem="A8J-jN-i5h" firstAttribute="trailing" secondItem="86U-0H-Rt9" secondAttribute="trailing" id="Ew9-cm-wQ8"/>
                                 <constraint firstItem="CCy-xN-4dx" firstAttribute="leading" secondItem="G2d-zs-myQ" secondAttribute="leading" constant="8" id="LJR-ho-WCE"/>
                                 <constraint firstItem="Qqp-Hf-hJI" firstAttribute="leading" secondItem="G2d-zs-myQ" secondAttribute="leading" constant="8" id="PYV-2G-0SC"/>
                                 <constraint firstAttribute="trailing" secondItem="CCy-xN-4dx" secondAttribute="trailing" constant="8" id="Q0E-yY-FM5"/>
@@ -161,7 +194,9 @@
                                 <constraint firstAttribute="trailing" secondItem="TsK-DI-5X0" secondAttribute="trailing" constant="8" id="bqD-8T-THH"/>
                                 <constraint firstItem="mlK-gg-tj1" firstAttribute="leading" secondItem="G2d-zs-myQ" secondAttribute="leading" constant="16" id="cPU-69-uVV"/>
                                 <constraint firstItem="UoO-tf-xQp" firstAttribute="leading" secondItem="G2d-zs-myQ" secondAttribute="leading" constant="8" id="dXa-Yj-0t6"/>
+                                <constraint firstItem="A8J-jN-i5h" firstAttribute="top" secondItem="86U-0H-Rt9" secondAttribute="bottom" constant="26" id="dv7-1g-2TT"/>
                                 <constraint firstAttribute="trailing" secondItem="Qqp-Hf-hJI" secondAttribute="trailing" constant="8" id="e3Z-cU-VGs"/>
+                                <constraint firstItem="A8J-jN-i5h" firstAttribute="leading" secondItem="86U-0H-Rt9" secondAttribute="leading" id="iIC-9Z-bny"/>
                                 <constraint firstItem="7fe-IO-xfS" firstAttribute="top" secondItem="TsK-DI-5X0" secondAttribute="bottom" constant="53" id="iX6-k7-Rzf"/>
                                 <constraint firstItem="UoO-tf-xQp" firstAttribute="top" secondItem="7fe-IO-xfS" secondAttribute="bottom" constant="26" id="mwd-Cq-j71"/>
                                 <constraint firstItem="HR6-PE-ocY" firstAttribute="top" secondItem="mlK-gg-tj1" secondAttribute="bottom" constant="10" id="pNF-Gi-pKa"/>
@@ -193,6 +228,9 @@
         </view>
     </objects>
     <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
