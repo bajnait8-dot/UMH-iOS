@@ -16,6 +16,28 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NewGiftViewController" customModule="UMH" customModuleProvider="target">
             <connections>
+                <outlet property="backButton" destination="HR6-PE-ocY" id="aJd-Rv-qUG"/>
+                <outlet property="continueButton" destination="mlK-gg-tj1" id="Wb6-fh-hfJ"/>
+                <outlet property="fifthLabel" destination="YcO-bw-hEK" id="jMn-Af-Tfj"/>
+                <outlet property="fifthStack" destination="86U-0H-Rt9" id="jjP-n2-oYj"/>
+                <outlet property="fifthTextField" destination="JVC-pm-sqk" id="cTq-hF-AKB"/>
+                <outlet property="firstLabel" destination="XaZ-oW-x5Y" id="4OH-FH-YMl"/>
+                <outlet property="firstStack" destination="7fe-IO-xfS" id="DUH-cR-BEw"/>
+                <outlet property="firstTextField" destination="Pq9-9a-2MF" id="c2J-YH-PID"/>
+                <outlet property="fourhtStack" destination="CCy-xN-4dx" id="VXl-c7-AFx"/>
+                <outlet property="fourthLabel" destination="Kxf-k9-1Yp" id="aJ0-ox-LON"/>
+                <outlet property="fourthTextField" destination="X6W-nT-scO" id="rqO-5I-MUz"/>
+                <outlet property="secondLabel" destination="gbI-9k-khl" id="EVS-hV-nm1"/>
+                <outlet property="secondStack" destination="UoO-tf-xQp" id="wsg-iK-1yu"/>
+                <outlet property="secondTextField" destination="22G-wK-E4h" id="fWL-Mn-j7I"/>
+                <outlet property="selectFileButton" destination="VHS-zN-K9M" id="g52-0n-pDi"/>
+                <outlet property="sixthLabel" destination="el2-gj-pcC" id="5AT-1Y-qU4"/>
+                <outlet property="sixthStack" destination="A8J-jN-i5h" id="XD3-Wg-iNX"/>
+                <outlet property="sixthTextView" destination="Qe5-M7-9PH" id="ZLy-8u-NPF"/>
+                <outlet property="thirdLabel" destination="bnV-HY-zZ8" id="cis-Q9-adD"/>
+                <outlet property="thirdStack" destination="Qqp-Hf-hJI" id="ti1-If-xTt"/>
+                <outlet property="thirdTextField" destination="yoG-3z-RRA" id="Kdb-gw-riE"/>
+                <outlet property="titleHeader" destination="TsK-DI-5X0" id="VmC-Zg-gGn"/>
                 <outlet property="view" destination="LBv-zg-JNl" id="Qeg-c6-Z0a"/>
             </connections>
         </placeholder>
@@ -55,7 +77,7 @@
                                         </textField>
                                     </subviews>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="UoO-tf-xQp" userLabel="FirstStack">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="UoO-tf-xQp" userLabel="SecondStack">
                                     <rect key="frame" x="8" y="191.5" width="359" height="54.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tipo de regalo:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gbI-9k-khl">
@@ -71,7 +93,7 @@
                                         </textField>
                                     </subviews>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Qqp-Hf-hJI" userLabel="FirstStack">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Qqp-Hf-hJI" userLabel="ThirdStack">
                                     <rect key="frame" x="8" y="272" width="359" height="54.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Objeto personal / Dinero / Detalle:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bnV-HY-zZ8">
@@ -87,7 +109,7 @@
                                         </textField>
                                     </subviews>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="CCy-xN-4dx" userLabel="FirstStack">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="CCy-xN-4dx" userLabel="FourthStack">
                                     <rect key="frame" x="8" y="352.5" width="359" height="54.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Motivo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kxf-k9-1Yp">
@@ -103,7 +125,7 @@
                                         </textField>
                                     </subviews>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="86U-0H-Rt9" userLabel="FirstStack">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="86U-0H-Rt9" userLabel="FifthStack">
                                     <rect key="frame" x="8" y="433" width="359" height="54.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cumplimiento" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YcO-bw-hEK">
@@ -129,6 +151,9 @@
                                     <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                                    <connections>
+                                        <action selector="continueAction:" destination="-1" eventType="touchUpInside" id="VY1-7O-hWG"/>
+                                    </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HR6-PE-ocY">
                                     <rect key="frame" x="16" y="1098" width="343" height="34.5"/>
@@ -139,8 +164,11 @@
                                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
+                                    <connections>
+                                        <action selector="backaction:" destination="-1" eventType="touchUpInside" id="NE5-xu-Gg7"/>
+                                    </connections>
                                 </button>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="A8J-jN-i5h" userLabel="FirstStack">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="A8J-jN-i5h" userLabel="SixthStack">
                                     <rect key="frame" x="8" y="513.5" width="359" height="420.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Descripción" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="el2-gj-pcC">
