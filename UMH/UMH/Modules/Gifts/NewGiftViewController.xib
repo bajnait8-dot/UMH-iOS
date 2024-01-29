@@ -192,6 +192,9 @@
                                             <rect key="frame" x="0.0" y="385.5" width="359" height="34.5"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Seleccionar Archivo"/>
+                                            <connections>
+                                                <action selector="selectFileAction:" destination="-1" eventType="touchUpInside" id="y0o-jS-uQG"/>
+                                            </connections>
                                         </button>
                                     </subviews>
                                 </stackView>
