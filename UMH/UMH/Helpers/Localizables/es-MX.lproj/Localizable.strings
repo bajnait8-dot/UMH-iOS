@@ -166,3 +166,16 @@ tu perfil";
 // Gifts
 "newGiftTitle" = "Regalo de toda la vida";
 "newGiftNewGiftButton" = "Nueva regalo";
+"newGiftNewGiftTile" = "Nuevo regalo";
+"newGiftToBeLoved" = "Ser querido";
+"newGiftToBeLovedPlaceHolder" = "Selecciona un ser querido";
+"newGiftGiftType" = "Tipo de regalo";
+"newGiftGiftTypePlaceholder" = "Objeto personal / Dinero / Detalle";
+"newGiftGiftFirstDescription" = "Objeto personal / Dinero / Detalle";
+"newGiftGiftFirstDescriptionPlaceholder" = "Descripción";
+"newGiftReason" = "Motivo";
+"newGiftReasonPlaceholder" = "Regalo de graduación";
+"newGiftCompliance" = "Cumplimiento";
+"newGiftCompliancePlaceholder" = "Graduación/Regalo Aniversario/ Boda";
+"newGiftDescriptionSecondElement" = "Descripción";
+"newGiftSelectFile" = "Seleccionar Archivo";

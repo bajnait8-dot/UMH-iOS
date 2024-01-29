@@ -166,3 +166,16 @@ your profile";
 // Gifts
 "newGiftTitle" = "Gift of a lifetime";
 "newGiftNewGiftButton" = "New Gift";
+"newGiftNewGiftTile" = "New Gift";
+"newGiftToBeLoved" = "Loved One";
+"newGiftToBeLovedPlaceHolder" = "Select a loved one";
+"newGiftGiftType" = "Gift Type";
+"newGiftGiftTypePlaceholder" = "Personal Item / Money / Detail";
+"newGiftGiftFirstDescription" = "Personal Item / Money / Detail";
+"newGiftGiftFirstDescriptionPlaceholder" = "Description";
+"newGiftReason" = "Reason";
+"newGiftReasonPlaceholder" = "Graduation Gift";
+"newGiftCompliance" = "Compliance";
+"newGiftCompliancePlaceholder" = "Graduation/Anniversary Gift/Wedding";
+"newGiftDescriptionSecondElement" = "Description";
+"newGiftSelectFile" = "Select File";

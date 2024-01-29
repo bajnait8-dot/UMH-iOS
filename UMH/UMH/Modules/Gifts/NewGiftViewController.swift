@@ -56,5 +56,22 @@ extension NewGiftViewController {
         sixthTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         sixthTextView.text = "\n"
         sixthTextView.textContainerInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
+        titleHeader.text = NSLocalizedString("newGiftNewGiftTile", comment: "")
+        firstLabel.text = NSLocalizedString("newGiftToBeLoved", comment: "")
+        firstTextField.placeholder = NSLocalizedString("newGiftToBeLovedPlaceHolder", comment: "")
+        secondLabel.text = NSLocalizedString("newGiftGiftType", comment: "")
+        secondTextField.placeholder = NSLocalizedString("newGiftGiftTypePlaceholder", comment: "")
+        thirdLabel.text = NSLocalizedString("newGiftGiftFirstDescription", comment: "")
+        thirdTextField.placeholder = NSLocalizedString("newGiftGiftFirstDescriptionPlaceholder", comment: "")
+        fourthLabel.text = NSLocalizedString("newGiftReason", comment: "")
+        fourthTextField.placeholder = NSLocalizedString("newGiftReasonPlaceholder", comment: "")
+        fifthLabel.text = NSLocalizedString("newGiftCompliance", comment: "")
+        fifthTextField.placeholder = NSLocalizedString("newGiftCompliancePlaceholder", comment: "")
+        sixthLabel.text = NSLocalizedString("newGiftDescriptionSecondElement", comment: "")
+        selectFileButton.setTitle(NSLocalizedString("newGiftSelectFile", comment: ""), for: .normal)
+        selectFileButton.titleLabel?.font = UIFont(name: "Inter", size: 12.0)
+        selectFileButton.tintColor = UIColor(fromHex: "#4A4A4A")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
 }
