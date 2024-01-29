@@ -111,6 +111,8 @@
 		65A4A9192B45AA060024050D /* BiometricAuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */; };
 		65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */; };
 		65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */; };
+		65CBD11B2B6831B200526E95 /* NewGiftViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65CBD1192B6831B200526E95 /* NewGiftViewController.swift */; };
+		65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
 		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
@@ -240,6 +242,8 @@
 		65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticationManager.swift; sourceTree = "<group>"; };
 		65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecoveryPhoneViewController.swift; sourceTree = "<group>"; };
 		65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PasswordRecoveryPhoneViewController.xib; sourceTree = "<group>"; };
+		65CBD1192B6831B200526E95 /* NewGiftViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGiftViewController.swift; sourceTree = "<group>"; };
+		65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewGiftViewController.xib; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -546,6 +550,15 @@
 			path = Recovery;
 			sourceTree = "<group>";
 		};
+		65CBD1182B68319C00526E95 /* Gifts */ = {
+			isa = PBXGroup;
+			children = (
+				65CBD1192B6831B200526E95 /* NewGiftViewController.swift */,
+				65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */,
+			);
+			path = Gifts;
+			sourceTree = "<group>";
+		};
 		65D055252B43145900735938 = {
 			isa = PBXGroup;
 			children = (
@@ -631,6 +644,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				65CBD1182B68319C00526E95 /* Gifts */,
 				65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */,
 				65FA65452B653463008AF80E /* Distributions */,
 				6515269C2B5B633A000176A0 /* Cards */,
@@ -853,6 +867,7 @@
 				6529C36D2B61F02800B11CDF /* ImageViewerViewController.xib in Resources */,
 				65F4BF112B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib in Resources */,
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
+				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */,
@@ -1039,6 +1054,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				65CBD11B2B6831B200526E95 /* NewGiftViewController.swift in Sources */,
 				65D055362B43145900735938 /* MainViewController.swift in Sources */,
 				6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */,
 				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,

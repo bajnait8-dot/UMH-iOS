@@ -213,6 +213,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - New gift
+    class var newGift: NewGiftViewController {
+        let returnable = controllerFromNib(type: NewGiftViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
     // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
