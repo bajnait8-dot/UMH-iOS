@@ -24,7 +24,9 @@ class InformationListGenericViewController: UIViewController {
     @IBOutlet weak var headerTitle: UILabel!
     @IBOutlet weak var plusImageView: UIImageView!
     @IBOutlet weak var newElementButton: UIButton!
+    @IBOutlet weak var collectionViewStack: UIStackView!
     @IBOutlet weak var elementsCollectionView: UICollectionView!
+    @IBOutlet weak var totalLabel: UILabel!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var principalStackView: UIStackView!
     @IBOutlet weak var newElementStackView: UIStackView!
@@ -62,36 +64,42 @@ extension InformationListGenericViewController {
         elementsCollectionView.collectionViewLayout = layout
         switch type {
         case .yourCardsList:
+            totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourCardsMainTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         case .yourLovedOnes:
+            totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .yourRegisteredContacts:
+            totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
             newElementButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addLoved")
         case .distributions:
+            totalLabel.isHidden = false
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         case .newFavourite:
+            totalLabel.isHidden = true
             filterSelectionTextField.isHidden = false
             headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         case .newGift:
+            totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("newGiftTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("newGiftNewGiftButton", comment: ""), for: .normal)
@@ -108,7 +116,7 @@ extension InformationListGenericViewController {
 
 extension InformationListGenericViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 1
+        return 50
     }
     
     
