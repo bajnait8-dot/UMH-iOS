@@ -14,6 +14,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewDistribution()
     func didTapNewFavourite()
     func didTapNewGift()
+    func didTapNotesAndMoreStuffButton()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -56,13 +57,15 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapNewFavourite()
         case .newGift:
             delegate?.didTapNewGift()
+        case .notesAndMoreStuff:
+            delegate?.didTapNotesAndMoreStuffButton()
         }
     }
 }
 
 extension InformationCardGenericCell {
     func configure(with object: Any?) {
-        setupUI()
+        // Pass data configurations here
     }
     
     private func setupUI() {
@@ -129,6 +132,10 @@ extension InformationCardGenericCell {
             imageView.image = UIImage(named: "addCard")
             initialsView.isHidden = true
             initialsLabel.isHidden = true
+        case .notesAndMoreStuff:
+            imageView.image = UIImage(named: "addCard")
+            initialsLabel.isHidden = true
+            initialsView.isHidden = true
         }
     }
     

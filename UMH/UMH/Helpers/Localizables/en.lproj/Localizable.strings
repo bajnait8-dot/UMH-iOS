@@ -179,3 +179,7 @@ your profile";
 "newGiftCompliancePlaceholder" = "Graduation/Anniversary Gift/Wedding";
 "newGiftDescriptionSecondElement" = "Description";
 "newGiftSelectFile" = "Select File";
+
+// Notes and more stuff
+"notesAndMoreStuffTitle" = "Notes, thoughts and beliefs";
+"notesAndMoreStuffButtonTitle" = "New note";
