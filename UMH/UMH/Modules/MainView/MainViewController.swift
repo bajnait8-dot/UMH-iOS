@@ -11,15 +11,25 @@ class MainViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        checkConfigurations()
+        checkInternetConnection()
     }
 }
 
 extension MainViewController {
+    private func checkInternetConnection() {
+        if InternetConnection.isReachable() {
+            // Go for flow online
+            checkConfigurations()
+        } else {
+            // Go for offline flow
+        }
+    }
+    
     private func checkConfigurations() {
         if !UserDefaults.standard.bool(forKey: "LanguageSwitcherShown") {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")

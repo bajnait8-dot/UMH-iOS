@@ -6,23 +6,23 @@ inhibit_all_warnings!
 target 'UMH' do
   # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
-
+  
   # Pods for UMH
   pod 'Alamofire', '~> 5.8'
   pod 'Material'
   pod 'Motion'
   pod 'lottie-ios', '~> 4.3'
   pod 'ReachabilitySwift', '~> 5.0'
-
+  
   target 'UMHTests' do
     inherit! :search_paths
     # Pods for testing
   end
-
+  
   target 'UMHUITests' do
     # Pods for testing
   end
-
+  
 end
 
 post_install do |installer|
@@ -32,7 +32,7 @@ post_install do |installer|
         config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = "YES"
         current_project_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f
         if current_project_target < wanted_project_target
-            config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = wanted_project_target.to_s
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = wanted_project_target.to_s
         end
       end
     end
