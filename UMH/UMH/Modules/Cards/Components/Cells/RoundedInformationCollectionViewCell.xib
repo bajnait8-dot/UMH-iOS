@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Inter-Bold.ttf">
+            <string>Inter-Bold</string>
+        </array>
+        <array key="Inter-Regular.ttf">
+            <string>Inter-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RoundedInformationCollectionViewCell" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="backgroundMainView" destination="yns-SC-dbz" id="Wna-Tc-SUT"/>
+                <outlet property="mainView" destination="8JK-F8-ueu" id="8kC-92-KPd"/>
+                <outlet property="messageLabel" destination="VwZ-Zf-H5B" id="Tn4-uK-fE2"/>
+                <outlet property="titleLabel" destination="JFz-fC-S4g" id="ML5-RN-YTt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="nYX-xJ-Zp3">
+            <rect key="frame" x="0.0" y="0.0" width="359" height="98"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="8JK-F8-ueu">
+                <rect key="frame" x="0.0" y="0.0" width="359" height="98"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yns-SC-dbz">
+                        <rect key="frame" x="8" y="8" width="343" height="77"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hoy me desperté con un sentimiento de agradecimiento por las pequeñas cosas...." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VwZ-Zf-H5B">
+                                <rect key="frame" x="15" y="32" width="328" height="31"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="31" id="O8r-ii-5wr"/>
+                                    <constraint firstAttribute="width" constant="328" id="txS-SR-GOZ"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="12"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Reflexiones Diarias" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JFz-fC-S4g">
+                                <rect key="frame" x="14" y="8" width="329" height="20"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="20" id="HQL-50-UlZ"/>
+                                    <constraint firstAttribute="width" constant="329" id="I7J-Er-Elg"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="77" id="Hxn-ZF-nfb"/>
+                            <constraint firstAttribute="bottom" secondItem="VwZ-Zf-H5B" secondAttribute="bottom" constant="14" id="I47-Ko-Vz6"/>
+                            <constraint firstAttribute="trailing" secondItem="JFz-fC-S4g" secondAttribute="trailing" id="JB8-wY-aFs"/>
+                            <constraint firstItem="JFz-fC-S4g" firstAttribute="leading" secondItem="yns-SC-dbz" secondAttribute="leading" constant="14" id="T2t-SG-OiF"/>
+                            <constraint firstItem="VwZ-Zf-H5B" firstAttribute="leading" secondItem="yns-SC-dbz" secondAttribute="leading" constant="15" id="Uim-Fl-xws"/>
+                            <constraint firstAttribute="trailing" secondItem="VwZ-Zf-H5B" secondAttribute="trailing" id="Zeg-fc-CCw"/>
+                            <constraint firstAttribute="width" constant="343" id="dAh-tK-uaq"/>
+                            <constraint firstItem="JFz-fC-S4g" firstAttribute="top" secondItem="yns-SC-dbz" secondAttribute="top" constant="8" id="dZV-KZ-D19"/>
+                            <constraint firstItem="VwZ-Zf-H5B" firstAttribute="top" secondItem="JFz-fC-S4g" secondAttribute="bottom" constant="4" id="mZY-Rf-i4g"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="yns-SC-dbz" secondAttribute="bottom" constant="13" id="8CR-Dr-hBn"/>
+                    <constraint firstItem="yns-SC-dbz" firstAttribute="top" secondItem="8JK-F8-ueu" secondAttribute="top" constant="8" id="RmO-uh-UpE"/>
+                    <constraint firstAttribute="trailing" secondItem="yns-SC-dbz" secondAttribute="trailing" constant="8" id="c7l-dy-Xwb"/>
+                    <constraint firstItem="yns-SC-dbz" firstAttribute="leading" secondItem="8JK-F8-ueu" secondAttribute="leading" constant="8" id="mUy-ct-M0U"/>
+                </constraints>
+            </collectionViewCellContentView>
+            <size key="customSize" width="359" height="135"/>
+            <point key="canvasLocation" x="214.50381679389312" y="-236.61971830985917"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

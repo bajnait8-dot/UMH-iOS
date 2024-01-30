@@ -111,6 +111,7 @@ extension InformationListGenericViewController {
     
     private func registercell() {
         elementsCollectionView.register(InformationCardGenericCell.self, forCellWithReuseIdentifier: "InformationCardGenericCell")
+        elementsCollectionView.register(RoundedInformationCollectionViewCell.self, forCellWithReuseIdentifier: "RoundedInformationCollectionViewCell")
     }
 }
 
@@ -121,15 +122,15 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "InformationCardGenericCell", for: indexPath)
-        (cell as? InformationCardGenericCell)?.delegate = self
-        (cell as? InformationCardGenericCell)?.updateType(type)
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RoundedInformationCollectionViewCell", for: indexPath)
+//        (cell as? RoundedInformationCollectionViewCell)?.delegate = self
+//        (cell as? InformationCardGenericCell)?.updateType(type)
         return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let cellWidth = collectionView.bounds.width
-        let cellHeight: CGFloat = 65.0
+        let cellHeight: CGFloat = 100.0
         return CGSize(width: cellWidth, height: cellHeight)
     }
     

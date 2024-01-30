@@ -29,6 +29,7 @@ post_install do |installer|
   installer.generated_projects.each do |project|
     project.targets.each do |target|
       target.build_configurations.each do |config|
+        config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = "YES"
         current_project_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f
         if current_project_target < wanted_project_target
             config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = wanted_project_target.to_s

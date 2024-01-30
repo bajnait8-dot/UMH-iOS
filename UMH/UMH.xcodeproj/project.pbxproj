@@ -17,6 +17,8 @@
 		651526A92B5B77B1000176A0 /* NewCardInformationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651526A72B5B77B1000176A0 /* NewCardInformationViewController.swift */; };
 		651526AA2B5B77B1000176A0 /* NewCardInformationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 651526A82B5B77B1000176A0 /* NewCardInformationViewController.xib */; };
 		651526AD2B5B7B2D000176A0 /* UMHDropDown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651526AC2B5B7B2D000176A0 /* UMHDropDown.swift */; };
+		6523CFFF2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6523CFFD2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift */; };
+		6523D0002B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6523CFFE2B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib */; };
 		6529C36C2B61F02800B11CDF /* ImageViewerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C36A2B61F02800B11CDF /* ImageViewerViewController.swift */; };
 		6529C36D2B61F02800B11CDF /* ImageViewerViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6529C36B2B61F02800B11CDF /* ImageViewerViewController.xib */; };
 		6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */; };
@@ -171,6 +173,8 @@
 		651526A72B5B77B1000176A0 /* NewCardInformationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCardInformationViewController.swift; sourceTree = "<group>"; };
 		651526A82B5B77B1000176A0 /* NewCardInformationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewCardInformationViewController.xib; sourceTree = "<group>"; };
 		651526AC2B5B7B2D000176A0 /* UMHDropDown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHDropDown.swift; sourceTree = "<group>"; };
+		6523CFFD2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedInformationCollectionViewCell.swift; sourceTree = "<group>"; };
+		6523CFFE2B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RoundedInformationCollectionViewCell.xib; sourceTree = "<group>"; };
 		6529C36A2B61F02800B11CDF /* ImageViewerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageViewerViewController.swift; sourceTree = "<group>"; };
 		6529C36B2B61F02800B11CDF /* ImageViewerViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageViewerViewController.xib; sourceTree = "<group>"; };
 		6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Extension.swift"; sourceTree = "<group>"; };
@@ -334,6 +338,8 @@
 			children = (
 				651526A22B5B6693000176A0 /* InformationCardGenericCell.swift */,
 				651526A32B5B6693000176A0 /* InformationCardGenericCell.xib */,
+				6523CFFD2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift */,
+				6523CFFE2B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -869,6 +875,7 @@
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
 				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
+				6523D0002B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */,
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
@@ -1065,6 +1072,7 @@
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
 				656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */,
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
+				6523CFFF2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
 				653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
