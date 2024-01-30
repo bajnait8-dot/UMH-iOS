@@ -23,7 +23,6 @@ class MainViewController: UIViewController {
 extension MainViewController {
     private func checkInternetConnection() {
         if InternetConnection.isReachable() {
-            // Go for flow online
             checkConfigurations()
         } else {
             // Go for offline flow
@@ -64,7 +63,7 @@ extension MainViewController {
     
     private func showHome() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .notesAndMoreStuff), animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.addNote, animated: true)
         })
     }
 }

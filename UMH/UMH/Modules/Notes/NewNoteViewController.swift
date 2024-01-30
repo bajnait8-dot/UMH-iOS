@@ -23,7 +23,7 @@ class NewNoteViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        setupUI()
     }
     
     @IBAction func addFileAction(_ sender: Any) {
