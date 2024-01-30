@@ -125,6 +125,8 @@
 		65D055582B43145B00735938 /* UMHUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */; };
 		65D87E942B5ABC840088B5C6 /* ProfileDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D87E922B5ABC840088B5C6 /* ProfileDetailsViewController.swift */; };
 		65D87E952B5ABC840088B5C6 /* ProfileDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65D87E932B5ABC840088B5C6 /* ProfileDetailsViewController.xib */; };
+		65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DE579C2B69397C00FBFFF7 /* NewNoteViewController.swift */; };
+		65DE579F2B69397C00FBFFF7 /* NewNoteViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65DE579D2B69397C00FBFFF7 /* NewNoteViewController.xib */; };
 		65F1751F2B58BB2F00B31373 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 65F1751E2B58BB2F00B31373 /* README.md */; };
 		65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F175202B596A1200B31373 /* HomeMainViewController.swift */; };
 		65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F175212B596A1200B31373 /* HomeMainViewController.xib */; };
@@ -262,6 +264,8 @@
 		65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		65D87E922B5ABC840088B5C6 /* ProfileDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDetailsViewController.swift; sourceTree = "<group>"; };
 		65D87E932B5ABC840088B5C6 /* ProfileDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileDetailsViewController.xib; sourceTree = "<group>"; };
+		65DE579C2B69397C00FBFFF7 /* NewNoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewNoteViewController.swift; sourceTree = "<group>"; };
+		65DE579D2B69397C00FBFFF7 /* NewNoteViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewNoteViewController.xib; sourceTree = "<group>"; };
 		65F1751E2B58BB2F00B31373 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		65F175202B596A1200B31373 /* HomeMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMainViewController.swift; sourceTree = "<group>"; };
 		65F175212B596A1200B31373 /* HomeMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeMainViewController.xib; sourceTree = "<group>"; };
@@ -627,6 +631,15 @@
 			path = DetailsComponents;
 			sourceTree = "<group>";
 		};
+		65DE579B2B69396900FBFFF7 /* Notes */ = {
+			isa = PBXGroup;
+			children = (
+				65DE579C2B69397C00FBFFF7 /* NewNoteViewController.swift */,
+				65DE579D2B69397C00FBFFF7 /* NewNoteViewController.xib */,
+			);
+			path = Notes;
+			sourceTree = "<group>";
+		};
 		65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */ = {
 			isa = PBXGroup;
 			children = (
@@ -650,6 +663,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				65DE579B2B69396900FBFFF7 /* Notes */,
 				65CBD1182B68319C00526E95 /* Gifts */,
 				65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */,
 				65FA65452B653463008AF80E /* Distributions */,
@@ -906,6 +920,7 @@
 				65F4BF0F2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib in Resources */,
 				65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */,
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
+				65DE579F2B69397C00FBFFF7 /* NewNoteViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
 				65F175272B596AB900B31373 /* ProfileMainViewController.xib in Resources */,
 				655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */,
@@ -1106,6 +1121,7 @@
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
 				658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */,
+				65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */,
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
 				659040422B45F41700B88105 /* OfflinePINModeViewController.swift in Sources */,
