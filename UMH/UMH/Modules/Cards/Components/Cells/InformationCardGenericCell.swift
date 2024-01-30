@@ -15,6 +15,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewFavourite()
     func didTapNewGift()
     func didTapNotesAndMoreStuffButton()
+    func didTapUnfinishedTasks()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -59,6 +60,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapNewGift()
         case .notesAndMoreStuff:
             delegate?.didTapNotesAndMoreStuffButton()
+        case .unfinishedTasks:
+            delegate?.didTapUnfinishedTasks()
         }
     }
 }
@@ -133,9 +136,15 @@ extension InformationCardGenericCell {
             initialsView.isHidden = true
             initialsLabel.isHidden = true
         case .notesAndMoreStuff:
-            imageView.image = UIImage(named: "addCard")
+            break
+        case .unfinishedTasks:
+            initialsView.isHidden = false
             initialsLabel.isHidden = true
-            initialsView.isHidden = true
+            imageView.isHidden = true
+            initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
         }
     }
     
