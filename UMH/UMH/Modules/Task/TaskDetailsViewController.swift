@@ -43,7 +43,7 @@ extension TaskDetailsViewController {
     private func setupUI() {
         taskImageView.layer.cornerRadius = 20
         taskImageView.layer.masksToBounds = true
-        
+        continueButton.layer.cornerRadius = 20.0
     }
 }
 
