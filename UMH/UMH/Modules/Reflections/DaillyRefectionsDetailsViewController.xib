@@ -18,6 +18,7 @@
             <connections>
                 <outlet property="back" destination="0ns-Uw-IiM" id="Dhg-OW-sWB"/>
                 <outlet property="containerView" destination="aMH-5k-TnL" id="qEM-0x-j0c"/>
+                <outlet property="imageView" destination="ImB-3f-z6Z" id="ZkU-Kw-SnU"/>
                 <outlet property="selectFiles" destination="qtk-cW-t8P" id="iRE-BJ-a1k"/>
                 <outlet property="stackContainer" destination="lGi-7E-3bn" id="ddR-S2-tcB"/>
                 <outlet property="textView" destination="6xS-3d-5hJ" id="R9v-eP-WzS"/>
@@ -45,11 +46,17 @@
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="lGi-7E-3bn">
                     <rect key="frame" x="16" y="71" width="343" height="700"/>
                     <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="daillyReflection" translatesAutoresizingMaskIntoConstraints="NO" id="ImB-3f-z6Z">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="214"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="214" id="rDU-ol-LTY"/>
+                            </constraints>
+                        </imageView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aMH-5k-TnL">
-                            <rect key="frame" x="0.0" y="0.0" width="343" height="665"/>
+                            <rect key="frame" x="0.0" y="214" width="343" height="451"/>
                             <subviews>
                                 <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="6xS-3d-5hJ">
-                                    <rect key="frame" x="8" y="8" width="327" height="649"/>
+                                    <rect key="frame" x="8" y="8" width="327" height="435"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="327" id="oeN-kl-Aer"/>
@@ -130,6 +137,7 @@ Recuerda que esta nota personal extendida es un ejemplo ficticio, y puedes adapt
         </view>
     </objects>
     <resources>
+        <image name="daillyReflection" width="321" height="214"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

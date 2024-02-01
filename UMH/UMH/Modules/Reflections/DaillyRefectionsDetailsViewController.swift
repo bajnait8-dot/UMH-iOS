@@ -13,6 +13,7 @@ class DaillyRefectionsDetailsViewController: UIViewController {
     
     @IBOutlet weak var titleHeader: UILabel!
     @IBOutlet weak var stackContainer: UIStackView!
+    @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var textView: UITextView!
     @IBOutlet weak var selectFiles: UIButton!
@@ -43,6 +44,15 @@ extension DaillyRefectionsDetailsViewController {
         selectFiles.titleLabel?.font = UIFont(name: "Inter", size: 14.0)
         selectFiles.tintColor = UIColor(fromHex: "#4A4A4A")
         selectFiles.setTitle(NSLocalizedString("unfinishedTask", comment: ""), for: .normal)
+        imageView.layer.cornerRadius = 20
+        imageView.layer.masksToBounds = true
+        stackContainer.setCustomSpacing(25, after: imageView)
+        stackContainer.setCustomSpacing(13, after: selectFiles)
+    }
+    
+    private func showOrhideElements(isHidden: Bool) {
+        imageView.isHidden = isHidden
+        selectFiles.isHidden = !isHidden
     }
 }
 
