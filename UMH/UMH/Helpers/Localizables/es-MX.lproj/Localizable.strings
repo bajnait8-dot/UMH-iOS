@@ -188,3 +188,9 @@ tu perfil";
 "unfinishedTaskTitleHeader" = "Tareas inconclusas";
 "unfinishedTaskNewTask" = "Nueva tarea";
 "unfinishedTask" = "Visualizar mis archivos";
+
+// New Task
+"newTaskTitleHeader" = "Nueva Tarea";
+"newTaskTitleLabel" = "Titulo";
+"newTaskDetailLabel" = "Detalle";
+"newTaskSelectFile" = "Seleccionar Archivo";

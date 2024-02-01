@@ -231,6 +231,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - New task
+    class var newTask: NewTaskViewController {
+        let returnable = controllerFromNib(type: NewTaskViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
     // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)

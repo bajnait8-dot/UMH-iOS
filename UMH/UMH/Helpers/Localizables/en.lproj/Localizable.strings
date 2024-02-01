@@ -188,3 +188,9 @@ your profile";
 "unfinishedTaskTitleHeader" = "Unfinished Tasks";
 "unfinishedTaskNewTask" = "New Task";
 "unfinishedTask" = "View my files";
+
+// New Task
+"newTaskTitleHeader" = "New Task";
+"newTaskTitleLabel" = "Title";
+"newTaskDetailLabel" = "Detail";
+"newTaskSelectFile" = "Select File";
