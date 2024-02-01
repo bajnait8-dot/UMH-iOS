@@ -183,3 +183,8 @@ tu perfil";
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notas, pensamientos y creencias.";
 "notesAndMoreStuffButtonTitle" = "Nueva nota";
+
+// Unfinished task
+"unfinishedTaskTitleHeader" = "Tareas inconclusas";
+"unfinishedTaskNewTask" = "Nueva tarea";
+"unfinishedTask" = "Visualizar mis archivos";

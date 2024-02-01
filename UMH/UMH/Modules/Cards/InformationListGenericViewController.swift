@@ -115,6 +115,8 @@ extension InformationListGenericViewController {
         case .unfinishedTasks:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("unfinishedTaskTitleHeader", comment: "")
+            newElementButton.setTitle(NSLocalizedString("unfinishedTaskNewTask", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
         }
