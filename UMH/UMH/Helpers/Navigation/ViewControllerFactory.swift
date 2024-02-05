@@ -148,9 +148,11 @@ class ViewControllerFactory {
         return returnable
     }
     
-    // MARK: - Cards
-    class var cardsList: CardsListViewController {
-        let returnable = controllerFromNib(type: CardsListViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    // MARK: - Cards or loved ones type of modal
+    class func informationListTypeSelector(type: InformationListGenericType) -> InformationListGenericViewController {
+        let returnable = controllerFromNib(type: InformationListGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
     
@@ -164,13 +166,84 @@ class ViewControllerFactory {
         return returnbale
     }
     
-    // PDF Loader
+    // MARK: - PDF Loader
     class func pdfViewer(url: URL?) -> PDFViewerViewController {
         let returnable = controllerFromNib(type: PDFViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.pdfURL = url
         return returnable
     }
     
+    // MARK: - ImageViewer
+    class func imageViewer(image: UIImage?) -> ImageViewerViewController {
+        let returnable = controllerFromNib(type: ImageViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.image = image
+        return returnable
+    }
+    
+    class var recordMemberLoved: RecordMemberViewController {
+        let returnable = controllerFromNib(type: RecordMemberViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class var informationContact: ContactInformationDetailsViewController {
+        let returnable = controllerFromNib(type: ContactInformationDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class var newContact: NewContactViewController {
+        let returnabel = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnabel
+    }
+    
+    // MARK: - New distribution
+    class var newDistribution: NewDistributionViewController {
+        let returnable = controllerFromNib(type: NewDistributionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - Favorites creation
+    class var newFavorite: MyFavouritesSelectionViewController {
+        let returnable = controllerFromNib(type: MyFavouritesSelectionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    class func favouriteAndDistributionDetail(type: MyFavouritesAndDistributionsDetailsType) -> MyFavouritesAndDistributionsDetailsViewController {
+        let returnable = controllerFromNib(type: MyFavouritesAndDistributionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        return returnable
+    }
+    
+    // MARK: - New gift
+    class var newGift: NewGiftViewController {
+        let returnable = controllerFromNib(type: NewGiftViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - Add note
+    class var addNote: NewNoteViewController {
+        let returnable = controllerFromNib(type: NewNoteViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - Dailly reflections
+    class var daillyReflectionsDetail: DaillyRefectionsDetailsViewController {
+        let returnable = controllerFromNib(type: DaillyRefectionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - New task
+    class var newTask: NewTaskViewController {
+        let returnable = controllerFromNib(type: NewTaskViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - Task details
+    class var taskDetails: TaskDetailsViewController {
+        let returnable = controllerFromNib(type: TaskDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
+    // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)
         viewController.configureNavigationBar(isNavigationBarHidden: isNavigationBarHidden, hidesBackButton: hidesBackButton)

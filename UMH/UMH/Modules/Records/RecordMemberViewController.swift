@@ -1,0 +1,131 @@
+//
+//  RecordMemberViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 25/01/24.
+//
+
+import UIKit
+
+class RecordMemberViewController: UIViewController {
+    
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var enterMailLabel: UILabel!
+    @IBOutlet weak var mailtextField: UITextField!
+    @IBOutlet weak var cellPhoneLabel: UILabel!
+    @IBOutlet weak var cellPhoneTextField: UITextField!
+    @IBOutlet weak var nameLabel: UILabel!
+    @IBOutlet weak var nameTextField: UITextField!
+    @IBOutlet weak var relationshipLabel: UILabel!
+    @IBOutlet weak var relationshipTextField: UITextField!
+    @IBOutlet weak var continueButton: UIButton!
+    @IBOutlet weak var notNowButton: UIButton!
+    
+    private let relationshipTags = [
+        "Hijo", "Hija",
+        "Padre", "Madre",
+        "Abuelo", "Abuela",
+        "Nieto", "Nieta",
+        "Hermano", "Hermana",
+        "Tío", "Tía",
+        "Sobrino", "Sobrina",
+        "Primo", "Prima",
+        "Esposo", "Esposa",
+        "Cuñado", "Cuñada",
+        "Yerno", "Nuera",
+        "Suegro", "Suegra",
+        "Padrastro", "Madrastra",
+        "Hijastro", "Hijastra",
+        "Otro"
+    ]
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+    
+    @IBAction func continueButtonAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func notNowAction(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension RecordMemberViewController {
+    private func setupUI() {
+        setupTapGesture()
+        let relationshipPickerView = UIPickerView()
+        relationshipPickerView.delegate = self
+        relationshipTextField.isEnabled = true
+        relationshipTextField.placeholder = "Seleccione una relación"
+        relationshipTextField.inputView = relationshipPickerView
+        let firstPickerImageView = UIImageView(image: UIImage(named: "pickerImage"))
+        firstPickerImageView.contentMode = .center
+        firstPickerImageView.frame = CGRect(x: 0, y: 0, width: firstPickerImageView.frame.width + 43, height: firstPickerImageView.frame.height)
+        relationshipTextField.rightView = firstPickerImageView
+        relationshipTextField.rightViewMode = .always
+        let relationshipPickerToolbar = UIToolbar()
+        relationshipPickerToolbar.sizeToFit()
+        let relationshipPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let relationshipPickerTitleButton = UIBarButtonItem(title: "Seleccione una relación", style: .plain, target: nil, action: nil)
+        let relationshipPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
+        relationshipPickerToolbar.setItems([relationshipPickerFlexibleSpace, relationshipPickerTitleButton, relationshipPickerFlexibleSpace, relationshipPickerDoneButton], animated: true)
+        relationshipTextField.inputAccessoryView = relationshipPickerToolbar
+        continueButton.layer.cornerRadius = 20
+        notNowButton.layer.cornerRadius = 20
+        
+        titleLabel.text = NSLocalizedString("recordMemberTitle", comment: "")
+        enterMailLabel.text = NSLocalizedString("recordMemberEnterMail", comment: "")
+        mailtextField.placeholder = NSLocalizedString("recordMemberEntermailPlaceHolder", comment: "")
+        cellPhoneLabel.text = NSLocalizedString("recordMemberEnterPhone", comment: "")
+        cellPhoneTextField.placeholder = NSLocalizedString("recordMemberEnterPhonePlaceholder", comment: "")
+        nameLabel.text = NSLocalizedString("recordMemberName", comment: "")
+        nameTextField.placeholder = NSLocalizedString("recordMemberNamePlaceholder", comment: "")
+        relationshipLabel.text = NSLocalizedString("recordMemberRelationship", comment: "")
+        relationshipTextField.placeholder = NSLocalizedString("recordMemberRelationshipPlaceholder", comment: "")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+    }
+    
+    private func setupTapGesture() {
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        tapGesture.cancelsTouchesInView = false
+        view.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc private func handleTap() {
+        relationshipTextField.resignFirstResponder()
+    }
+    
+    @objc func doneButtonPressed() {
+        relationshipTextField.resignFirstResponder()
+        relationshipTextField.resignFirstResponder()
+    }
+}
+
+extension RecordMemberViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        return pickerView == relationshipTextField.inputView ? relationshipTags.count : 0
+    }
+
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return pickerView == relationshipTextField.inputView ? relationshipTags[row] : nil
+    }
+
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        if pickerView == relationshipTextField.inputView {
+            relationshipTextField.text = relationshipTags[row]
+        }
+    }
+}

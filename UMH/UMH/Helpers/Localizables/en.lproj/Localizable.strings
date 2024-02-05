@@ -59,6 +59,8 @@ your profile";
 "welcomeCreateYourProfileWhiteModalTitle" = "Welcome";
 "welcomeCreateYourProfileWhiteModalSubTitle" = "To set up your profile, tell me more about yourself";
 "signToUserAtYourAccount" = "Register a user who\ncan request access to your\ninformation";
+"genericAccountCanAccessToYourInformationTitle" = "Done!";
+"genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
@@ -94,3 +96,101 @@ your profile";
 "profileDetailPhone" = "10-digit cell phone";
 "profileDetailInsurance" = "Insurance Policy";
 "profileDetailWill" = "Will";
+
+// Cards
+"yourCardsMainTitle" = "Your Cards";
+"yourCardsNewCard" = "New Card";
+"yourCardsEnterTitle" = "Enter a title:";
+"yourCardsSelectDestination" = "Select who it is addressed to:";
+"yourCardsTitle" = "Title";
+"yourCardsDestination" = "Recipient";
+"yourCardsCardFor" = "Card for ";
+"yourCardsAddFile" = "Add file";
+"yourCardsCardType" = "Card type:";
+"yourCardsCreateCardUploadDocument" = "Compose letter / Upload document";
+"yourCardsUploadFile" = "Upload File";
+"yourCardsYourLovedOnesTitle" = "Your loved ones";
+"yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
+
+// Record member
+"recordMemberTitle" = "Record loved one";
+"recordMemberEnterMail" = "Enter your email";
+"recordMemberEntermailPlaceHolder" = "email@mail.com";
+"recordMemberEnterPhone" = "Enter your cell phone number";
+"recordMemberEnterPhonePlaceholder" = "10 digits";
+"recordMemberName" = "Enter your full name";
+"recordMemberNamePlaceholder" = "Full name";
+"recordMemberRelationship" = "Enter relationship";
+"recordMemberRelationshipPlaceholder" = "Ex. Child";
+
+//ContactsRegistered
+"yourRegisteredContactsTitle" = "Your registered contacts";
+"yourRegisteredContactsAddContact" = "Add Contact";
+"yourRegisteredContactsNewContactTitle" = "New contact";
+"yourRegisteredContactsEnterName" = "Enter your name";
+"yourRegisteredContactsEnterNamePlaceholder" = "Full Name";
+"yourRegisteredContactsPhone" = "Enter your cell phone number";
+"yourRegisteredContactsPhonePlaceholder" = "10 digits";
+"yourRegisteredContactsEmail" = "Enter your email";
+"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsAddress" = "Address:";
+"yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Address 2";
+"yourRegisteredContactsContactType" = "Contact Type";
+"yourRegisteredContactsContactTypePlaceholder" = "Ex. Family, Business, Lawyer, Dr";
+
+// Favorites
+"newFavoriteTitleHeader" = "My Favourites";
+"newFavoriteNewFavoriteButton" = "New favorite";
+"newFavoriteFavouriteElementType" = "Element type:";
+"newFavoriteFavouriteElementTypePlaceholder" = "Book / Song / Movie";
+"newFavoriteEnterTitle" = "Enter title";
+"newFavoriteEnterTitlePlaceholder" = "Title";
+"newFavoriteFavouriteSample" = "Author/Singer/Director:";
+"newFavoriteFavouriteSamplePlaceholder" = "Author/Singer/Director:";
+"newFavoriteLink" = "Link";
+"newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
+"favoriteDetailTitle" = "My Favorites";
+"favoriteDetailFirstOptionTitle" = "Title:";
+"favoriteDetailSecondOptionTItle" = "Singer:";
+"favoriteDetailThirdOptiionTitle" = "Link:";
+
+// Distributions
+"distributionTitle" = "Distributions";
+"distributionNewDistribution" = "New distribution";
+"distributionDetailTitle" = "Distribution Detail";
+"distributionDetailFirstOptionTItle" = "Beneficiary:";
+"distributionDetailSecondOptionTitle" = "Relationship:";
+"distributionDetailThirdOptionTitle" = "Amount:";
+"distributionDetailFourthOptionTItle" = "Reason:";
+
+// Gifts
+"newGiftTitle" = "Gift of a lifetime";
+"newGiftNewGiftButton" = "New Gift";
+"newGiftNewGiftTile" = "New Gift";
+"newGiftToBeLoved" = "Loved One";
+"newGiftToBeLovedPlaceHolder" = "Select a loved one";
+"newGiftGiftType" = "Gift Type";
+"newGiftGiftTypePlaceholder" = "Personal Item / Money / Detail";
+"newGiftGiftFirstDescription" = "Personal Item / Money / Detail";
+"newGiftGiftFirstDescriptionPlaceholder" = "Description";
+"newGiftReason" = "Reason";
+"newGiftReasonPlaceholder" = "Graduation Gift";
+"newGiftCompliance" = "Compliance";
+"newGiftCompliancePlaceholder" = "Graduation/Anniversary Gift/Wedding";
+"newGiftDescriptionSecondElement" = "Description";
+"newGiftSelectFile" = "Select File";
+
+// Notes and more stuff
+"notesAndMoreStuffTitle" = "Notes, thoughts and beliefs";
+"notesAndMoreStuffButtonTitle" = "New note";
+
+// Unfinished task
+"unfinishedTaskTitleHeader" = "Unfinished Tasks";
+"unfinishedTaskNewTask" = "New Task";
+"unfinishedTask" = "View my files";
+
+// New Task
+"newTaskTitleHeader" = "New Task";
+"newTaskTitleLabel" = "Title";
+"newTaskDetailLabel" = "Detail";
+"newTaskSelectFile" = "Select File";

@@ -9,6 +9,7 @@ import UIKit
 
 class NewCardInformationViewController: UIViewController {
 
+    @IBOutlet weak var newCardHeader: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var titleTextField: UITextField!
     @IBOutlet weak var destinationLabel: UILabel!
@@ -79,6 +80,15 @@ extension NewCardInformationViewController {
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         setupTapGesture()
+        newCardHeader.text = NSLocalizedString("yourCardsNewCard", comment: "")
+        titleLabel.text = NSLocalizedString("yourCardsEnterTitle", comment: "")
+        destinationLabel.text = NSLocalizedString("yourCardsSelectDestination", comment: "")
+        cardType.text = NSLocalizedString("yourCardsCardType", comment: "")
+        continueButton.setTitle("continueButton", for: .normal)
+        laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        titleTextField.placeholder = NSLocalizedString("yourCardsTitle", comment: "")
+        cardFirstPicker.placeholder = NSLocalizedString("yourCardsDestination", comment: "")
+        cardTypeTextField.placeholder = NSLocalizedString("yourCardsCreateCardUploadDocument", comment: "")
     }
     
     private func setupTapGesture() {

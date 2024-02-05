@@ -1,6 +1,6 @@
 PODS:
   - Alamofire (5.8.1)
-  - lottie-ios (4.3.4)
+  - lottie-ios (4.4.0)
   - Material (3.1.8):
     - Material/Core (= 3.1.8)
   - Material/Core (3.1.8):
@@ -27,11 +27,11 @@ SPEC REPOS:
 
 SPEC CHECKSUMS:
   Alamofire: 3ca42e259043ee0dc5c0cdd76c4bc568b8e42af7
-  lottie-ios: 3d98679b41fa6fd6aff2352b3953dbd3df8a397e
+  lottie-ios: ef1be1f90d54255f08e09d767950e43714661178
   Material: a2a3f400a3b549d53ef89e56c58c4535b29db387
   Motion: cf1e060e489f6661126374d5c60dbd2ed991605c
   ReachabilitySwift: 985039c6f7b23a1da463388634119492ff86c825
 
-PODFILE CHECKSUM: b7b7d4337f36d7d74fb96922f72cfd890e10cc93
+PODFILE CHECKSUM: 6dac9cc240fc1708977c8369f64f86eb869dcfe3
 
-COCOAPODS: 1.14.2
+COCOAPODS: 1.15.0

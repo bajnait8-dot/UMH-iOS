@@ -51,6 +51,11 @@ extension NewCardViewController {
         cardTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         cardTextView.text = "\n"
         charactersCountLabel.text = "0/250"
+        newCardHeader.text = NSLocalizedString("yourCardsMainTitle", comment: "")
+        cardForLabel.text = NSLocalizedString("yourCardsCardFor", comment: "")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        addfileButton.setTitle(NSLocalizedString("yourCardsAddFile", comment: ""), for: .normal)
     }
 }
 
@@ -67,7 +72,6 @@ extension NewCardViewController: UITextViewDelegate {
 }
 
 extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIDocumentPickerDelegate {
-
     private func showAlert() {
         let alert = UIAlertController(title: "Select file or image", message: "Choose the source of your file", preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: "Camera", style: .default, handler: {(action: UIAlertAction) in
@@ -123,8 +127,9 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         self.dismiss(animated: true) {
-//            guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-            // Handle the selected image
+            guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
+            let imageViewerVC = ViewControllerFactory.imageViewer(image: image)
+            self.navigationController?.pushViewController(imageViewerVC, animated: true)
         }
     }
 

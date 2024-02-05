@@ -11,15 +11,24 @@ class MainViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        checkConfigurations()
+        checkInternetConnection()
     }
 }
 
 extension MainViewController {
+    private func checkInternetConnection() {
+        if InternetConnection.isReachable() {
+            checkConfigurations()
+        } else {
+            // Go for offline flow
+        }
+    }
+    
     private func checkConfigurations() {
         if !UserDefaults.standard.bool(forKey: "LanguageSwitcherShown") {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
@@ -54,7 +63,7 @@ extension MainViewController {
     
     private func showHome() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.taskDetails, animated: true)
         })
     }
 }

@@ -46,6 +46,8 @@ extension PDFViewerViewController {
         maskLayer.frame = pdfView.bounds
         maskLayer.path = maskPath.cgPath
         pdfView.layer.mask = maskLayer
+        uploadFileButton.setTitle(NSLocalizedString("yourCardsUploadFile", comment: ""), for: .normal)
+        uploadFileButton.layer.cornerRadius = 20
     }
     
     private func loadPDF() {

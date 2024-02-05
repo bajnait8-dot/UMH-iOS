@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol CellConfigurable {
+    func configure(with object: Any?)
+}
+
 public protocol NibDesignableProtocol: NSObjectProtocol {
     var nibContainerView: UIView { get }
     func loadNib() -> UIView
