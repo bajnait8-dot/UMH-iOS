@@ -56,21 +56,31 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Login
+    class var loginMain: LoginMainViewController {
+        let returnable = controllerFromNib(type: LoginMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
     // MARK: - SignUP
     class var signUp: SignUpViewController {
-        return controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class var signUpPhone: SignUpCellPhoneViewController {
-        return controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class var signUpVerificationCode: SignUpVerificationCodeViewController {
-        return controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class var signUpOfflinePinVerification: SignUpOfflinePinValidationViewController {
-        return controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class func signUpPasswordVerification(_ isOfflineFLow: Bool?) -> SignUpPasswordVerificationViewController {
@@ -81,11 +91,13 @@ class ViewControllerFactory {
     
     // MARK: - Profile creation
     class var nameProfileCreation: ProfileCreationNameViewController {
-        return controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class var profileCreationBirthDay: ProfileCreationBirthdayViewController {
-        return controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     // MARK: - Biometrics
@@ -98,7 +110,8 @@ class ViewControllerFactory {
     
     // MARK: - PIN Verification for offline mode
     class var pinVerificatorForOnlineMode: OfflinePINModeViewController {
-        return controllerFromNib(type: OfflinePINModeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: OfflinePINModeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     // MARK: - Generics modals

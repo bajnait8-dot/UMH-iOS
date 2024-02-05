@@ -30,10 +30,14 @@
 		653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F32B436A110072F27C /* UIViewController+Extensions.swift */; };
 		653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653667F72B436A960072F27C /* LanguageSwitchViewController.swift */; };
 		653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653667F82B436A960072F27C /* LanguageSwitchViewController.xib */; };
+		653869532B7152DB00F4F88B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 653869522B7152DB00F4F88B /* GoogleService-Info.plist */; };
 		653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653F6A7A2B64852A003CC632 /* NewContactViewController.swift */; };
 		653F6A7D2B64852A003CC632 /* NewContactViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653F6A7B2B64852A003CC632 /* NewContactViewController.xib */; };
 		654658B72B51949800AE3E46 /* HomeTabBarViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */; };
 		654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */; };
+		654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99D82B7171F700B6083E /* LoginMainViewController.swift */; };
+		654E99DB2B7171F700B6083E /* LoginMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 654E99D92B7171F700B6083E /* LoginMainViewController.xib */; };
+		654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99DC2B71751A00B6083E /* FirebaseManager.swift */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
 		655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97762B449A11006C2718 /* UIApplication+Extensions.swift */; };
 		655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97A92B44F3F3006C2718 /* MainViewController.storyboard */; };
@@ -194,10 +198,14 @@
 		653667F32B436A110072F27C /* UIViewController+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extensions.swift"; sourceTree = "<group>"; };
 		653667F72B436A960072F27C /* LanguageSwitchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchViewController.swift; sourceTree = "<group>"; };
 		653667F82B436A960072F27C /* LanguageSwitchViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LanguageSwitchViewController.xib; sourceTree = "<group>"; };
+		653869522B7152DB00F4F88B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		653F6A7A2B64852A003CC632 /* NewContactViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewContactViewController.swift; sourceTree = "<group>"; };
 		653F6A7B2B64852A003CC632 /* NewContactViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewContactViewController.xib; sourceTree = "<group>"; };
 		654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = HomeTabBarViewController.storyboard; sourceTree = "<group>"; };
 		654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabBarViewController.swift; sourceTree = "<group>"; };
+		654E99D82B7171F700B6083E /* LoginMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginMainViewController.swift; sourceTree = "<group>"; };
+		654E99D92B7171F700B6083E /* LoginMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoginMainViewController.xib; sourceTree = "<group>"; };
+		654E99DC2B71751A00B6083E /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
 		655A97702B448DE8006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		655A97722B448DEA006C2718 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		655A97762B449A11006C2718 /* UIApplication+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extensions.swift"; sourceTree = "<group>"; };
@@ -398,6 +406,23 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		653869512B7152CE00F4F88B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				653869522B7152DB00F4F88B /* GoogleService-Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		654E99D72B7171E700B6083E /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				654E99D82B7171F700B6083E /* LoginMainViewController.swift */,
+				654E99D92B7171F700B6083E /* LoginMainViewController.xib */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
 		655A97AC2B44F436006C2718 /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -570,6 +595,7 @@
 			isa = PBXGroup;
 			children = (
 				65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */,
+				654E99DC2B71751A00B6083E /* FirebaseManager.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -618,6 +644,7 @@
 		65D055302B43145900735938 /* UMH */ = {
 			isa = PBXGroup;
 			children = (
+				653869512B7152CE00F4F88B /* Config */,
 				65FBB85A2B43190B0051208B /* Delegates */,
 				65FBB8552B4315E20051208B /* Helpers */,
 				65FBB8532B4315D20051208B /* Modules */,
@@ -695,7 +722,6 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				6563A3542B6B569C00171880 /* Task */,
 				6515269C2B5B633A000176A0 /* Cards */,
 				65FA65452B653463008AF80E /* Distributions */,
 				65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */,
@@ -704,6 +730,7 @@
 				656DC3942B4782B500817898 /* Home */,
 				6529C37B2B633E7C00B11CDF /* Information */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
+				654E99D72B7171E700B6083E /* Login */,
 				65FBB8562B43162C0051208B /* MainView */,
 				65DE579B2B69396900FBFFF7 /* Notes */,
 				6590403F2B45F3F200B88105 /* OfflineMode */,
@@ -713,6 +740,7 @@
 				65B781E52B45FDA5007817B0 /* Recovery */,
 				65DE57A02B6B457000FBFFF7 /* Reflections */,
 				655A97B02B44F8FD006C2718 /* SignUp */,
+				6563A3542B6B569C00171880 /* Task */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -947,6 +975,7 @@
 				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
 				656DC3932B477EDB00817898 /* ProfileCreationBirthdayViewController.xib in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
+				654E99DB2B7171F700B6083E /* LoginMainViewController.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
 				654658B72B51949800AE3E46 /* HomeTabBarViewController.storyboard in Resources */,
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
@@ -956,6 +985,7 @@
 				65F4BF0F2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib in Resources */,
 				65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */,
 				658004982B4501DF009A7E3C /* SignUpCellPhoneViewController.xib in Resources */,
+				653869532B7152DB00F4F88B /* GoogleService-Info.plist in Resources */,
 				65DE579F2B69397C00FBFFF7 /* NewNoteViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
 				65F175272B596AB900B31373 /* ProfileMainViewController.xib in Resources */,
@@ -1126,6 +1156,7 @@
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
 				6523CFFF2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
+				654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */,
 				653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
@@ -1160,6 +1191,7 @@
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
 				658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */,
+				654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */,
 				65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */,
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
@@ -1356,6 +1388,13 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
@@ -1368,7 +1407,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mx.ninjabit.UMH;
+				PRODUCT_BUNDLE_IDENTIFIER = com.umh.umhios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1376,7 +1415,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1392,6 +1431,13 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
@@ -1404,7 +1450,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mx.ninjabit.UMH;
+				PRODUCT_BUNDLE_IDENTIFIER = com.umh.umhios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1412,7 +1458,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

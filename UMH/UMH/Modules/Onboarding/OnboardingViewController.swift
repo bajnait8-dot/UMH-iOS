@@ -44,7 +44,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func loginAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.loginMain, animated: true)
     }
     
     @IBAction func searchAccountAction(_ sender: Any) {

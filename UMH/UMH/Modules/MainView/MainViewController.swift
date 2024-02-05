@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAuth
 
 class MainViewController: UIViewController {
 
@@ -23,6 +24,12 @@ class MainViewController: UIViewController {
 extension MainViewController {
     private func checkInternetConnection() {
         if InternetConnection.isReachable() {
+            Auth.auth().addStateDidChangeListener() { auth, user in
+                if user != nil {
+                    // Redirect to user to login screen
+                    self.showLoginScreeen()
+                }
+            }
             checkConfigurations()
         } else {
             // Go for offline flow
@@ -34,8 +41,8 @@ extension MainViewController {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
             if let appWasRestartedManually = UserDefaults.standard.value(forKey: "appWasRestartedManually") as? Bool {
                 if appWasRestartedManually {
-//                    showOnboarding()
-                    showHome()
+                    showOnboarding()
+//                    showHome()
                 } else {
                     showLanguageSelection()
                 }
@@ -44,8 +51,8 @@ extension MainViewController {
             }
 
         } else {
-            showHome()
-//            showOnboarding()
+//            showHome()
+            showOnboarding()
         }
     }
     
@@ -63,7 +70,13 @@ extension MainViewController {
     
     private func showHome() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.taskDetails, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+        })
+    }
+    
+    private func showLoginScreeen() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPhone, animated: true)
         })
     }
 }
