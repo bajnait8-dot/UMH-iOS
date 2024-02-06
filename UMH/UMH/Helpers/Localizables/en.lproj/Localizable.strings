@@ -63,6 +63,12 @@ your profile";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 
 // Search account
+"searchAccountEnterMail" = "Enter an email";
+"searchAccountEmailPlaceHolder" = "email@mail.com";
+"searchAccountEnterPhone" = "Enter a cell phone number";
+"searchAccountEnterPhonePlaceholder" = "10 digits";
+"searchAccountEnterYourName" = "Enter your full name";
+"searchAccountEnterYourNamePlaceHolder" = "Full Name";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";

@@ -67,10 +67,8 @@ tu perfil";
 "searchAccountEmailPlaceHolder" = "email@mail.com";
 "searchAccountEnterPhone" = "Ingresa un número celular";
 "searchAccountEnterPhonePlaceholder" = "10 digitos";
-"searchAccount" = "";
-"searchAccount" = "";
-"searchAccount" = "";
-"searchAccount" = "";
+"searchAccountEnterYourName" = "Ingresa el nombre completo";
+"searchAccountEnterYourNamePlaceHolder" = "Nombre completo";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
