@@ -48,7 +48,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func searchAccountAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
     }
 }
 
@@ -123,5 +123,11 @@ extension OnboardingViewController: UIScrollViewDelegate {
         pageControl.currentPage = Int(pageIndex)
         pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
         pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
+    }
+}
+
+extension OnboardingViewController: GenericWhiteModalDelegate {
+    func continueButton(_ viewController: GenericWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric, animated: true)
     }
 }

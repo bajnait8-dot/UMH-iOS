@@ -6,10 +6,11 @@
 //
 
 import UIKit
-import FirebaseAuth
 
 class MainViewController: UIViewController {
-
+    
+    private var model = MainViewModel()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -24,25 +25,25 @@ class MainViewController: UIViewController {
 extension MainViewController {
     private func checkInternetConnection() {
         if InternetConnection.isReachable() {
-            Auth.auth().addStateDidChangeListener() { auth, user in
-                if user != nil {
-                    // Redirect to user to login screen
-                    self.showLoginScreeen()
+            model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
+                if auth.currentUser?.uid != nil {
+                    self.showHome()
+                } else {
+                    self.showOnboarding()
                 }
             }
-            checkConfigurations()
         } else {
-            // Go for offline flow
+            noInternet()
         }
     }
     
+    // MARK: - This method pretend to check app's langauge
     private func checkConfigurations() {
         if !UserDefaults.standard.bool(forKey: "LanguageSwitcherShown") {
             UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
             if let appWasRestartedManually = UserDefaults.standard.value(forKey: "appWasRestartedManually") as? Bool {
                 if appWasRestartedManually {
                     showOnboarding()
-//                    showHome()
                 } else {
                     showLanguageSelection()
                 }
@@ -51,7 +52,6 @@ extension MainViewController {
             }
 
         } else {
-//            showHome()
             showOnboarding()
         }
     }
@@ -77,6 +77,12 @@ extension MainViewController {
     private func showLoginScreeen() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
             self.navigationController?.pushViewController(ViewControllerFactory.signUpPhone, animated: true)
+        })
+    }
+    
+    private func noInternet() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
+            self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .noInternet), animated: true)
         })
     }
 }

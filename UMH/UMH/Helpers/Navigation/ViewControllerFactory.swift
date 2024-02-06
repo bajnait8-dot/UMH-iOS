@@ -59,6 +59,7 @@ class ViewControllerFactory {
     // MARK: - Login
     class var loginMain: LoginMainViewController {
         let returnable = controllerFromNib(type: LoginMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = LoginViewModel()
         return returnable
     }
     
@@ -86,6 +87,12 @@ class ViewControllerFactory {
     class func signUpPasswordVerification(_ isOfflineFLow: Bool?) -> SignUpPasswordVerificationViewController {
         let returnable = controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.isOfflineFlow = isOfflineFLow ?? false
+        return returnable
+    }
+    
+    // MARK: - Search Account
+    class var searchAccountGeneric: SearchAccountViewController {
+        let returnable = controllerFromNib(type: SearchAccountViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         return returnable
     }
     
@@ -130,9 +137,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func genericWhiteModal(type: GenericWhiteModalType) -> GenericWhiteModalViewController {
+    class func genericWhiteModal(type: GenericWhiteModalType, delegate: GenericWhiteModalDelegate? = nil) -> GenericWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.delegate = delegate
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }

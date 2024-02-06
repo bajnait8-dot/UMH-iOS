@@ -18,6 +18,8 @@ class LoginMainViewController: UIViewController {
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var back: UIButton!
     
+    var model: LoginViewModel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()

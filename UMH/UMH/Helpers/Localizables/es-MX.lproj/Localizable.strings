@@ -62,12 +62,23 @@ tu perfil";
 "genericAccountCanAccessToYourInformationTitle" = "¡Listo!";
 "genericAccountCanAccessToYourInformationMessage" = "Este contacto podrá solicitar acceso a tu\ninformación";
 
+// Search account
+"searchAccountEnterMail" = "Ingresa un correo";
+"searchAccountEmailPlaceHolder" = "email@mail.com";
+"searchAccountEnterPhone" = "Ingresa un número celular";
+"searchAccountEnterPhonePlaceholder" = "10 digitos";
+"searchAccount" = "";
+"searchAccount" = "";
+"searchAccount" = "";
+"searchAccount" = "";
+
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
 "offlineFlowCreateNewPasswordConfirmation" = "Confirma tu nueva contraseña";
 
 // Generic
 "continueButton" = "Continuar";
+"searchButton" = "Buscar";
 "backButton" = "Regresar";
 "tryAgainButton" = "Intentar nuevamente";
 "afterButton" = "Después";

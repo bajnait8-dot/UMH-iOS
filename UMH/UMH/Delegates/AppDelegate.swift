@@ -15,11 +15,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        FirebaseApp.configure()
+        let mainViewController = MainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
-            delegate.window?.rootViewController = MainViewController()
+            delegate.window?.rootViewController = mainViewController
             delegate.window?.makeKeyAndVisible()
         }
-        FirebaseApp.configure()
         let selectedLanguageCode = UserDefaults.standard.string(forKey: "SelectedLanguageCode")
         if let selectedLanguageCode = selectedLanguageCode {
             let selectedLanguage = Language(languageCode: selectedLanguageCode) ?? .english(.us)
@@ -27,6 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         } else {
             Bundle.set(language: .english(.us))
         }
+        
         return true
     }
     

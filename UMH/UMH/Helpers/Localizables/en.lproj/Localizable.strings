@@ -62,6 +62,8 @@ your profile";
 "genericAccountCanAccessToYourInformationTitle" = "Done!";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 
+// Search account
+
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
 "offlineFlowCreateNewPasswordConfirmation" = "Confirm your new password";

@@ -38,6 +38,10 @@
 		654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99D82B7171F700B6083E /* LoginMainViewController.swift */; };
 		654E99DB2B7171F700B6083E /* LoginMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 654E99D92B7171F700B6083E /* LoginMainViewController.xib */; };
 		654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99DC2B71751A00B6083E /* FirebaseManager.swift */; };
+		654E99DF2B717A8800B6083E /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99DE2B717A8800B6083E /* LoginViewModel.swift */; };
+		654E99E12B717B5B00B6083E /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99E02B717B5A00B6083E /* MainViewModel.swift */; };
+		654E99E52B71AF2E00B6083E /* SearchAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */; };
+		654E99E62B71AF2E00B6083E /* SearchAccountViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
 		655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97762B449A11006C2718 /* UIApplication+Extensions.swift */; };
 		655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97A92B44F3F3006C2718 /* MainViewController.storyboard */; };
@@ -206,6 +210,10 @@
 		654E99D82B7171F700B6083E /* LoginMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginMainViewController.swift; sourceTree = "<group>"; };
 		654E99D92B7171F700B6083E /* LoginMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoginMainViewController.xib; sourceTree = "<group>"; };
 		654E99DC2B71751A00B6083E /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
+		654E99DE2B717A8800B6083E /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		654E99E02B717B5A00B6083E /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountViewController.swift; sourceTree = "<group>"; };
+		654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SearchAccountViewController.xib; sourceTree = "<group>"; };
 		655A97702B448DE8006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		655A97722B448DEA006C2718 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		655A97762B449A11006C2718 /* UIApplication+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extensions.swift"; sourceTree = "<group>"; };
@@ -419,8 +427,18 @@
 			children = (
 				654E99D82B7171F700B6083E /* LoginMainViewController.swift */,
 				654E99D92B7171F700B6083E /* LoginMainViewController.xib */,
+				654E99DE2B717A8800B6083E /* LoginViewModel.swift */,
 			);
 			path = Login;
+			sourceTree = "<group>";
+		};
+		654E99E22B71AF0B00B6083E /* SearchAccount */ = {
+			isa = PBXGroup;
+			children = (
+				654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */,
+				654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */,
+			);
+			path = SearchAccount;
 			sourceTree = "<group>";
 		};
 		655A97AC2B44F436006C2718 /* Components */ = {
@@ -739,6 +757,7 @@
 				6529C3762B63278500B11CDF /* Records */,
 				65B781E52B45FDA5007817B0 /* Recovery */,
 				65DE57A02B6B457000FBFFF7 /* Reflections */,
+				654E99E22B71AF0B00B6083E /* SearchAccount */,
 				655A97B02B44F8FD006C2718 /* SignUp */,
 				6563A3542B6B569C00171880 /* Task */,
 			);
@@ -767,6 +786,7 @@
 			children = (
 				65D055352B43145900735938 /* MainViewController.swift */,
 				655A97A92B44F3F3006C2718 /* MainViewController.storyboard */,
+				654E99E02B717B5A00B6083E /* MainViewModel.swift */,
 			);
 			path = MainView;
 			sourceTree = "<group>";
@@ -952,6 +972,7 @@
 				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				6523D0002B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib in Resources */,
+				654E99E62B71AF2E00B6083E /* SearchAccountViewController.xib in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */,
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
@@ -1176,8 +1197,10 @@
 				654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */,
 				659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */,
 				65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */,
+				654E99E52B71AF2E00B6083E /* SearchAccountViewController.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
 				65F4BF102B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift in Sources */,
+				654E99E12B717B5B00B6083E /* MainViewModel.swift in Sources */,
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */,
 				6563A3522B6B506000171880 /* NewTaskViewController.swift in Sources */,
@@ -1188,6 +1211,7 @@
 				658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */,
 				6563A3582B6B56AE00171880 /* TaskDetailsViewController.swift in Sources */,
 				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
+				654E99DF2B717A8800B6083E /* LoginViewModel.swift in Sources */,
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
 				658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */,
