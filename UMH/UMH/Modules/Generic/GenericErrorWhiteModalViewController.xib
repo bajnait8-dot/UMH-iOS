@@ -19,8 +19,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenericErrorWhiteModalViewController" customModule="UMH" customModuleProvider="target">
             <connections>
+                <outlet property="buttonsStack" destination="xQ8-xx-ss0" id="yYl-z3-b2L"/>
                 <outlet property="errorImageView" destination="C9S-yW-8la" id="i9R-Jy-iG2"/>
                 <outlet property="subTitleLabel" destination="WXe-PH-HFq" id="jUw-2a-TrD"/>
+                <outlet property="supportContact" destination="HTV-H3-OwT" id="Bf9-2u-31w"/>
                 <outlet property="titleLabel" destination="uoW-ts-BGq" id="vgX-1c-Y0Q"/>
                 <outlet property="tryAgainButton" destination="p3P-EP-50j" id="Xbg-hH-Ym8"/>
                 <outlet property="view" destination="eMC-Ie-AnT" id="7xg-An-cOw"/>
@@ -74,25 +76,45 @@ contacta a soporte para obtener ayuda."</string>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p3P-EP-50j">
-                    <rect key="frame" x="27" y="248" width="321" height="40"/>
-                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="xQ8-xx-ss0" userLabel="ButtonContainer">
+                    <rect key="frame" x="16" y="218" width="343" height="89"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p3P-EP-50j">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="40"/>
+                            <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="40" id="YAq-L3-HkE"/>
+                            </constraints>
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Intentar nuevamente"/>
+                            <connections>
+                                <action selector="tryAgainButton:" destination="-1" eventType="touchUpInside" id="lJP-az-MD1"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HTV-H3-OwT">
+                            <rect key="frame" x="0.0" y="40" width="343" height="49"/>
+                            <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Contactar a Soporte">
+                                <fontDescription key="titleFontDescription" name="Inter-Medium" family="Inter" pointSize="14"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="supportContactAction:" destination="-1" eventType="touchUpInside" id="q1V-2L-hlr"/>
+                            </connections>
+                        </button>
+                    </subviews>
                     <constraints>
-                        <constraint firstAttribute="width" constant="321" id="J1c-Y9-3wF"/>
-                        <constraint firstAttribute="height" constant="40" id="yt1-h5-fXS"/>
+                        <constraint firstAttribute="height" constant="89" id="BBw-Pc-s7j"/>
+                        <constraint firstAttribute="width" constant="343" id="fX3-RG-wrz"/>
                     </constraints>
-                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Intentar nuevamente"/>
-                    <connections>
-                        <action selector="tryAgainButton:" destination="-1" eventType="touchUpInside" id="lJP-az-MD1"/>
-                    </connections>
-                </button>
+                </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="rjP-9L-cGH"/>
             <color key="backgroundColor" red="0.50196078430000002" green="0.76862745099999996" blue="0.82745098039999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
-                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="p3P-EP-50j" secondAttribute="trailing" constant="27" id="8fw-K2-Qu9"/>
+                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="xQ8-xx-ss0" secondAttribute="trailing" constant="16" id="29l-P8-BBp"/>
+                <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="xQ8-xx-ss0" secondAttribute="bottom" constant="16" id="7Dy-KX-KjA"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="bottom" secondItem="rjP-9L-cGH" secondAttribute="bottom" constant="37" id="Ht6-NY-mf0"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="trailing" secondItem="rjP-9L-cGH" secondAttribute="trailing" constant="18" id="RDd-dl-ZT9"/>
                 <constraint firstItem="WXe-PH-HFq" firstAttribute="top" secondItem="uoW-ts-BGq" secondAttribute="bottom" constant="8" id="XtM-6Y-wJg"/>
@@ -100,12 +122,11 @@ contacta a soporte para obtener ayuda."</string>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="WXe-PH-HFq" secondAttribute="trailing" constant="35" id="g8r-uv-VVh"/>
                 <constraint firstItem="WXe-PH-HFq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="34" id="iJ7-Sf-4HA"/>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="uoW-ts-BGq" secondAttribute="trailing" constant="16" id="jPQ-qF-53M"/>
+                <constraint firstItem="xQ8-xx-ss0" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="16" id="kCT-NG-J22"/>
                 <constraint firstItem="uoW-ts-BGq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="16" id="kfc-Py-TnK"/>
                 <constraint firstItem="uoW-ts-BGq" firstAttribute="top" secondItem="rjP-9L-cGH" secondAttribute="top" constant="3" id="mV5-PY-dZ0"/>
-                <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="p3P-EP-50j" secondAttribute="bottom" constant="35" id="mmo-Xs-Rcs"/>
-                <constraint firstItem="p3P-EP-50j" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="27" id="vvG-P4-YFM"/>
             </constraints>
-            <point key="canvasLocation" x="136.64122137404578" y="19.718309859154932"/>
+            <point key="canvasLocation" x="135.19999999999999" y="19.340329835082461"/>
         </view>
     </objects>
     <resources>

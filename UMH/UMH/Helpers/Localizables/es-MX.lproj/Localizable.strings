@@ -69,6 +69,10 @@ tu perfil";
 "searchAccountEnterPhonePlaceholder" = "10 digitos";
 "searchAccountEnterYourName" = "Ingresa el nombre completo";
 "searchAccountEnterYourNamePlaceHolder" = "Nombre completo";
+"searchAccountAccountFoundTitle" = "¡Se ha encontrado una cuenta!";
+"searchAccountAccountFoundMessage" = "Ahora puedes consultar si hay algo de información para ti";
+"searchAccountAccountNoResultsTitle" = "Sin Resultados...";
+"searchAccountAccountNoResultsMessage" = "Por favor, inténtalo nuevamente\nó\ncontacta a soporte para obtener ayuda.";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
@@ -80,6 +84,7 @@ tu perfil";
 "backButton" = "Regresar";
 "tryAgainButton" = "Intentar nuevamente";
 "afterButton" = "Después";
+"supportContact" = "Contactar a Soporte";
 
 // TabBar
 "profileTabBar" = "Perfil";

@@ -69,6 +69,10 @@ your profile";
 "searchAccountEnterPhonePlaceholder" = "10 digits";
 "searchAccountEnterYourName" = "Enter your full name";
 "searchAccountEnterYourNamePlaceHolder" = "Full Name";
+"searchAccountAccountFoundTitle" = "An account has been found!";
+"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you";
+"searchAccountAccountNoResultsTitle" = "No Results...";
+"searchAccountAccountNoResultsMessage" = "Please try again\ndo\ncontact support for help.";
 
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
@@ -76,9 +80,11 @@ your profile";
 
 // Generic
 "continueButton" = "Continue";
+"searchButton" = "Search";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
 "afterButton" = "Later";
+"supportContact" = "Contact support";
 
 // TabBar
 "profileTabBar" = "Profile";

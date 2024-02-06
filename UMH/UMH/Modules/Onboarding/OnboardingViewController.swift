@@ -128,6 +128,6 @@ extension OnboardingViewController: UIScrollViewDelegate {
 
 extension OnboardingViewController: GenericWhiteModalDelegate {
     func continueButton(_ viewController: GenericWhiteModalViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email), animated: true)
     }
 }
