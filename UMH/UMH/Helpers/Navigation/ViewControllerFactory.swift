@@ -66,16 +66,20 @@ class ViewControllerFactory {
     // MARK: - SignUP
     class var signUp: SignUpViewController {
         let returnable = controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     
     class var signUpPhone: SignUpCellPhoneViewController {
         let returnable = controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     
-    class var signUpVerificationCode: SignUpVerificationCodeViewController {
+    class func signUpVerificationCode(phoneNumer: String) -> SignUpVerificationCodeViewController {
         let returnable = controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
+        returnable.phoneNumer = phoneNumer
         return returnable
     }
     
@@ -84,9 +88,8 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func signUpPasswordVerification(_ isOfflineFLow: Bool?) -> SignUpPasswordVerificationViewController {
+    class func signUpPasswordVerification() -> SignUpPasswordVerificationViewController {
         let returnable = controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.isOfflineFlow = isOfflineFLow ?? false
         return returnable
     }
     

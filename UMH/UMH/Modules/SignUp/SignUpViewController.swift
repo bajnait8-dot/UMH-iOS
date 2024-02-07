@@ -16,14 +16,19 @@ class SignUpViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var model: SignUpViewModel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        let vc = ViewControllerFactory.signUpPhone
-        self.navigationController?.pushViewController(vc, animated: true)
+        if let email = textField.text, email.isValidEmail() {
+            model.email = email
+            let vc = ViewControllerFactory.signUpPhone
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -33,6 +38,7 @@ class SignUpViewController: UIViewController {
 
 extension SignUpViewController {
     private func setupUI() {
+        textField.delegate = self
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
@@ -42,10 +48,20 @@ extension SignUpViewController {
         labelMail.text = NSLocalizedString("signUpmailEnterMail", comment: "").localized
         textField.placeholder = NSLocalizedString("signUpmailPlaceHolder", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        continueButton.setTitleColor(.white, for: .disabled)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
 }
 
 extension SignUpViewController: UITextFieldDelegate {
-    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
+        continueButton.isEnabled = !updatedText.isEmpty
+        if updatedText.isValidEmail() {
+            continueButton.isEnabled = true
+        } else {
+            continueButton.isEnabled = false
+        }
+        return true
+    }
 }

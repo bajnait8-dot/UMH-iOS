@@ -8,19 +8,23 @@
 import UIKit
 
 class SignUpPasswordVerificationViewController: UIViewController {
-
+    
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var verificationCodeLabel: UILabel!
     @IBOutlet weak var verificationCodeTextField: UITextField!
-    @IBOutlet weak var verificationCodeHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var checkBoxButton: UIButton!
     @IBOutlet weak var termnsLabel: UILabel!
     
-    var isOfflineFlow: Bool = false
+    private let checkColor = UIColor(named: "#1B1B3A") ?? .black
+    private var isCheckBoxChecked = false {
+        didSet {
+            updateCheckBoxAppearance()
+            updateContinueButtonState()
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,33 +37,41 @@ class SignUpPasswordVerificationViewController: UIViewController {
     }
     
     @IBAction func checkBoxAction(_ sender: Any) {
-        
+        isCheckBoxChecked.toggle()
+        print("CheckBox is checked: \(isCheckBoxChecked)")
     }
 }
 
 extension SignUpPasswordVerificationViewController {
     private func setupUI() {
+        continueButton.isEnabled = isCheckBoxChecked
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
-        heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
-        verificationCodeHeightConstraint.constant = 50
         textField.isSecureTextEntry = true
         verificationCodeTextField.isSecureTextEntry = true
-        checkBoxButton.layer.borderColor = UIColor(fromHex: "#1B1B3A").cgColor
+        checkBoxButton.layer.borderColor = UIColor(named: "#1B1B3A")?.cgColor
         checkBoxButton.layer.borderWidth = 2.0
         checkBoxButton.layer.cornerRadius = 6.0
         checkBoxButton.layer.masksToBounds = true
         termnsLabel.text = NSLocalizedString("signUpTerms", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
-        if isOfflineFlow {
-            superiorLabel.text = NSLocalizedString("offlineFlowCreateNewPassword", comment: "").localized
-            verificationCodeLabel.text = NSLocalizedString("offlineFlowCreateNewPasswordConfirmation", comment: "").localized
+        superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
+        verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
+        continueButton.setTitleColor(.white, for: .disabled)
+    }
+    
+    private func updateCheckBoxAppearance() {
+        if isCheckBoxChecked {
+            checkBoxButton.backgroundColor = checkColor
         } else {
-            superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
-            verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
+            checkBoxButton.backgroundColor = UIColor.clear
         }
+    }
+    
+    private func updateContinueButtonState() {
+        continueButton.isEnabled = isCheckBoxChecked
     }
 }

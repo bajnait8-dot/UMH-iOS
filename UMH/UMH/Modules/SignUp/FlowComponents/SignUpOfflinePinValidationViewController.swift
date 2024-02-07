@@ -26,7 +26,7 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(false), animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

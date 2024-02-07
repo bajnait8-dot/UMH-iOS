@@ -29,8 +29,24 @@ final class FirebaseManager: NSObject {
         super.init()
     }
     
-    public final func registerUser(email: String) {
-        
+    public final func registerUser(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
+        auth.createUser(withEmail: email, password: password) { authResult, error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
+    }
+    
+    public final func verifyPhoneNumber(phone: String, completion: @escaping (Bool, Error?) -> Void) {
+        phoneProvider.verifyPhoneNumber(phone, uiDelegate: nil) { verificationID, error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
     }
     
     public final func loginUserWithPhone() {

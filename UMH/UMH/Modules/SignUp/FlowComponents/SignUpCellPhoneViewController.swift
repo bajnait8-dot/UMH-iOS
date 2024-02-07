@@ -16,6 +16,8 @@ class SignUpCellPhoneViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var model: SignUpViewModel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -23,7 +25,10 @@ class SignUpCellPhoneViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode, animated: true)
+        if let phone = textField.text, phone.isValidPhoneNumber() {
+            model.phone = phone
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumer: phone), animated: true)
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -33,6 +38,8 @@ class SignUpCellPhoneViewController: UIViewController {
 
 extension SignUpCellPhoneViewController {
     private func setupUI() {
+        textField.delegate = self
+        continueButton.isEnabled = false
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
@@ -43,5 +50,14 @@ extension SignUpCellPhoneViewController {
         textField.placeholder = NSLocalizedString("signUpphonePlaceHolder", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
+        continueButton.setTitleColor(.white, for: .disabled)
+    }
+}
+
+extension SignUpCellPhoneViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
+        continueButton.isEnabled = updatedText.isValidPhoneNumber()
+        return true
     }
 }

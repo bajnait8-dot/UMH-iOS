@@ -15,6 +15,19 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>GoogleIdentifier</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.854945044736-kig5gpf5fdr7dum3038g39vsjpflfbcm</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSDocumentPickerUsageDescription</key>
 	<string>We need access to your documents for certain features.</string>
 	<key>UIAppFonts</key>

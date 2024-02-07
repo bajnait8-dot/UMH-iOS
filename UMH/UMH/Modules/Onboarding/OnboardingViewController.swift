@@ -23,8 +23,8 @@ class OnboardingViewController: UIViewController {
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var searchAccount: UIButton!
     
-    var model:OnboardingViewModel!
-    var slides: [OnboardingSlides] = []
+    var model: OnboardingViewModel!
+    private var slides: [OnboardingSlides] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,11 +32,11 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func aboutAction(_ sender: Any) {
-        
+        openPrivacyAndTerms()
     }
     
     @IBAction func contactAction(_ sender: Any) {
-        
+        openPrivacyAndTerms()
     }
     
     @IBAction func createAccountAction(_ sender: Any) {
@@ -114,6 +114,12 @@ extension OnboardingViewController {
         let xOffset = ScreenSize.width * CGFloat(currentPage)
         let contentRect = CGRect(x: xOffset, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
         containerScroll.scrollRectToVisible(contentRect, animated: true)
+    }
+    
+    private func openPrivacyAndTerms() {
+        if let url = URL(string: Constants.PrivacyAndContactURL.privacyURL) {
+            UIApplication.shared.open(url)
+        }
     }
 }
 
