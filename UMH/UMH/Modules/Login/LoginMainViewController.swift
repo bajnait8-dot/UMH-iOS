@@ -30,7 +30,13 @@ class LoginMainViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        guard let email = mailTextField.text else { return }
+        guard let password = passwordTextField.text else { return }
+        model.firebaseManager.signIn(email: email, password: password, completion: { success, error in
+            if success {
+                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+            }
+        })
     }
     
     @IBAction func backAction(_ sender: Any) {
