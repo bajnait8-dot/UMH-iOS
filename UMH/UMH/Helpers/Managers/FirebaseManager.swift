@@ -49,11 +49,23 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func loginUserWithPhone() {
-        
+    public final func signIn(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
+        auth.signIn(withEmail: email, password: password) { authResult, error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
     }
     
-    public final func loginUserWithEmail() {
-        
+    public final func signOut(completion: @escaping (Bool, Error?) -> Void) {
+        do {
+            try auth.signOut()
+            completion(true, nil)
+        } catch let error {
+            print("Error al cerrar sesión: \(error.localizedDescription)")
+            completion(false, error)
+        }
     }
 }

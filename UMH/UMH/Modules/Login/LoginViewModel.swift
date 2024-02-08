@@ -9,4 +9,5 @@ import Foundation
 
 class LoginViewModel {
     
+    let firebaseManager = FirebaseManager()
 }

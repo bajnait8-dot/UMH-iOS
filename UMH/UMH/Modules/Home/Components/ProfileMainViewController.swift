@@ -24,6 +24,8 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var privacyButton: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
     
+    private let firebaseManager = FirebaseManager()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -67,7 +69,11 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func logoutAction(_ sender: Any) {
-        
+        firebaseManager.signOut(completion: { success, error in
+            if success {
+                self.navigationController?.popToRootViewController(animated: true)
+            }
+        })
     }
 }
 

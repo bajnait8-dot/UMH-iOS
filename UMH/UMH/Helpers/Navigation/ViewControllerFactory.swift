@@ -85,11 +85,13 @@ class ViewControllerFactory {
     
     class var signUpOfflinePinVerification: SignUpOfflinePinValidationViewController {
         let returnable = controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     
     class func signUpPasswordVerification() -> SignUpPasswordVerificationViewController {
         let returnable = controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     

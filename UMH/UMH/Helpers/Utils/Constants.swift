@@ -12,4 +12,10 @@ struct Constants {
     struct PrivacyAndContactURL {
         static let privacyURL = "https://www.google.com/"
     }
+    
+    struct UserDefaultsKeys {
+        struct TemporarySignUpUpKeys {
+            static let signUpEmail = "SignUpEmail"
+        }
+    }
 }

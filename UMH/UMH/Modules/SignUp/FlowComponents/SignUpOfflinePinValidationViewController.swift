@@ -19,6 +19,8 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var model: SignUpViewModel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()

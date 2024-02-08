@@ -11,12 +11,14 @@ class SignUpPasswordVerificationViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var passwordTextField: UITextField!
     @IBOutlet weak var verificationCodeLabel: UILabel!
-    @IBOutlet weak var verificationCodeTextField: UITextField!
+    @IBOutlet weak var passwordVerificationTextField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var checkBoxButton: UIButton!
     @IBOutlet weak var termnsLabel: UILabel!
+    
+    var model: SignUpViewModel!
     
     private let checkColor = UIColor(named: "#1B1B3A") ?? .black
     private var isCheckBoxChecked = false {
@@ -33,12 +35,21 @@ class SignUpPasswordVerificationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+        guard let password = passwordTextField.text,
+              let confirmPassword = passwordVerificationTextField.text,
+              password == confirmPassword else {
+            return
+        }
+        guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
+        model.firebaseManager.registerUser(email: temporaryMail, password: password, completion: { success, error in
+            if success {
+                self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+            }
+        })
     }
     
     @IBAction func checkBoxAction(_ sender: Any) {
         isCheckBoxChecked.toggle()
-        print("CheckBox is checked: \(isCheckBoxChecked)")
     }
 }
 
@@ -46,12 +57,11 @@ extension SignUpPasswordVerificationViewController {
     private func setupUI() {
         continueButton.isEnabled = isCheckBoxChecked
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
-        textField.layer.cornerRadius = 25
-        textField.layer.masksToBounds = true
-        textField.keyboardType = .numberPad
+        passwordTextField.layer.cornerRadius = 25
+        passwordTextField.layer.masksToBounds = true
         continueButton.layer.cornerRadius = 20
-        textField.isSecureTextEntry = true
-        verificationCodeTextField.isSecureTextEntry = true
+        passwordTextField.isSecureTextEntry = true
+        passwordVerificationTextField.isSecureTextEntry = true
         checkBoxButton.layer.borderColor = UIColor(named: "#1B1B3A")?.cgColor
         checkBoxButton.layer.borderWidth = 2.0
         checkBoxButton.layer.cornerRadius = 6.0
@@ -61,6 +71,8 @@ extension SignUpPasswordVerificationViewController {
         superiorLabel.text = NSLocalizedString("signUpCreatePassword", comment: "").localized
         verificationCodeLabel.text = NSLocalizedString("signUpCreatePasswordConfirm", comment: "").localized
         continueButton.setTitleColor(.white, for: .disabled)
+        passwordTextField.isUserInteractionEnabled = true
+        passwordVerificationTextField.isUserInteractionEnabled = true
     }
     
     private func updateCheckBoxAppearance() {

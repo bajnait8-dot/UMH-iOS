@@ -17,5 +17,4 @@ class SignUpViewModel {
     var password: String = ""
     var verificationCode: String = ""
     
-    
 }
