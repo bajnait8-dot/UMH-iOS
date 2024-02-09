@@ -3,32 +3,32 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>854945044736-kig5gpf5fdr7dum3038g39vsjpflfbcm.apps.googleusercontent.com</string>
+	<string>854945044736-s6ajrhnttvge03lsnh39trbij78k7f1s.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.854945044736-kig5gpf5fdr7dum3038g39vsjpflfbcm</string>
+	<string>com.googleusercontent.apps.854945044736-s6ajrhnttvge03lsnh39trbij78k7f1s</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCZ6DMFmvjb6kt_w2S1srXA4Sei4KgZqK4</string>
+	<string>AIzaSyAjaMHeafQcrqoGPhSyhehzx6fQ-kqpcKs</string>
 	<key>GCM_SENDER_ID</key>
 	<string>854945044736</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.umh.umhios</string>
+	<string>life.unlockmyheart.ios</string>
 	<key>PROJECT_ID</key>
 	<string>umhbackend</string>
 	<key>STORAGE_BUCKET</key>
 	<string>umhbackend.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_GCM_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:854945044736:ios:50789364df1e14353afbe5</string>
+	<string>1:854945044736:ios:4a626b122e8c5b523afbe5</string>
 </dict>
 </plist>
