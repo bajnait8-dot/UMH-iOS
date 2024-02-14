@@ -18,4 +18,8 @@ struct Constants {
             static let signUpEmail = "SignUpEmail"
         }
     }
+    
+    struct CoreDataKeys {
+        static let offlineEntityName = "OfflineUserData"
+    }
 }

@@ -20,6 +20,8 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     @IBOutlet weak var backButton: UIButton!
     
     var model: SignUpViewModel!
+    private let coreDataManager = CoreDataManager.shared
+    private let userDataManager = OfflineUserDataManager.shared
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,6 +30,12 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
+        guard let pin = textField.text, let verificationPin = verificationCodeTextField.text, pin == verificationPin else {
+            showAlert(message: "Los códigos no coinciden.")
+            return
+        }
+        let attributes = ["offlinePin": pin]
+        coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
         self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
     }
     
@@ -38,6 +46,8 @@ class SignUpOfflinePinValidationViewController: UIViewController {
 
 extension SignUpOfflinePinValidationViewController {
     private func setupUI() {
+        textField.delegate = self
+        verificationCodeTextField.delegate = self
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
@@ -51,5 +61,20 @@ extension SignUpOfflinePinValidationViewController {
         verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
+    }
+    
+    private func showAlert(message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+        alert.addAction(okAction)
+        present(alert, animated: true, completion: nil)
+    }
+}
+
+extension SignUpOfflinePinValidationViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currentText = textField.text ?? ""
+        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        return newText.count <= 4
     }
 }
