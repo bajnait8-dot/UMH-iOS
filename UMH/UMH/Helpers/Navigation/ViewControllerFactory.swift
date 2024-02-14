@@ -22,7 +22,7 @@ enum StoryboardFileNames {
         case .launchScreen:
             return "LaunchScreen"
         case .mainViewController:
-            return "MainViewController"
+            return "UMHMainViewController"
         case .homeTabBarViewController:
             return "HomeTabBarViewController"
         }
@@ -35,7 +35,7 @@ enum StoryboardFileNames {
         case .launchScreen:
             return "LaunchScreen"
         case .mainViewController:
-            return "MainViewController"
+            return "UMHMainViewController"
         case .homeTabBarViewController:
             return "HomeTabBarViewController"
         }
@@ -153,8 +153,8 @@ class ViewControllerFactory {
     }
     
     // MARK: - Main Navigation
-    class var mainNavigationController: MainViewController {
-        let returnable = viewController(name: .mainViewController, type: MainViewController.self)
+    class var mainNavigationController: UMHMainViewController {
+        let returnable = viewController(name: .mainViewController, type: UMHMainViewController.self)
         return returnable
     }
     

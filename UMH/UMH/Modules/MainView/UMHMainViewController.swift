@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MainViewController: UIViewController {
+class UMHMainViewController: UIViewController {
     
     private var model = MainViewModel()
     
@@ -22,7 +22,7 @@ class MainViewController: UIViewController {
     }
 }
 
-extension MainViewController {
+extension UMHMainViewController {
     private func checkInternetConnection() {
         if InternetConnection.isReachable() {
             model.firebaseManager.auth.addStateDidChangeListener() { auth, user in

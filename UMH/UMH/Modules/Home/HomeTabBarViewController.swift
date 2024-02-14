@@ -17,7 +17,7 @@ class HomeTabBarViewController: UITabBarController {
 
 extension HomeTabBarViewController {
     private func setupTabBar() {
-        let homeMain = NewCardViewController()
+        let homeMain = HomeMainViewController()
         let profileMain = ProfileMainViewController()
         self.setViewControllers([profileMain, homeMain], animated: false)
         guard let items = self.tabBar.items else { return }
