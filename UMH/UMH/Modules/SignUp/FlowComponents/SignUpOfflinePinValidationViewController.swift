@@ -21,7 +21,6 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     var model: SignUpViewModel!
     private let coreDataManager = CoreDataManager.shared
-    private let userDataManager = OfflineUserDataManager.shared
     
     override func viewDidLoad() {
         super.viewDidLoad()

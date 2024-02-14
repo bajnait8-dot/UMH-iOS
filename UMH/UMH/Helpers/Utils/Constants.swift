@@ -22,4 +22,16 @@ struct Constants {
     struct CoreDataKeys {
         static let offlineEntityName = "OfflineUserData"
     }
+    
+    struct FirestoreKeys {
+        // Main collection
+        static let mobileUser = "mobile_user"
+        
+        // SignUP Data
+        static let name = "fullName"
+        static let mail = "email"
+        static let password = "password"
+        static let phoneNumber = "phoneNumber"
+        static let offlinePin = "offlinePIN"
+    }
 }

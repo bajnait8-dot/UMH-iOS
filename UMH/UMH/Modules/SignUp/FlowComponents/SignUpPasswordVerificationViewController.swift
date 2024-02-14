@@ -19,6 +19,7 @@ class SignUpPasswordVerificationViewController: UIViewController {
     @IBOutlet weak var termnsLabel: UILabel!
     
     var model: SignUpViewModel!
+    private let coreDataManager = CoreDataManager.shared
     
     private let checkColor = UIColor(named: "#1B1B3A") ?? .black
     private var isCheckBoxChecked = false {
@@ -33,19 +34,8 @@ class SignUpPasswordVerificationViewController: UIViewController {
         setupUI()
     }
     
-    
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let password = passwordTextField.text,
-              let confirmPassword = passwordVerificationTextField.text,
-              password == confirmPassword else {
-            return
-        }
-        guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
-        model.firebaseManager.registerUser(email: temporaryMail, password: password, completion: { success, error in
-            if success {
-                self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
-            }
-        })
+        registerUser()
     }
     
     @IBAction func checkBoxAction(_ sender: Any) {
@@ -85,5 +75,43 @@ extension SignUpPasswordVerificationViewController {
     
     private func updateContinueButtonState() {
         continueButton.isEnabled = isCheckBoxChecked
+    }
+    
+    private func registerUser() {
+        guard let password = passwordTextField.text,
+              let confirmPassword = passwordVerificationTextField.text,
+              password == confirmPassword else {
+            return
+        }
+        guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
+        
+        let offlinePIN = NSPredicate(format: "offlinePin == %@", "")
+        let coreDataObject = coreDataManager.getObject(entityName: Constants.CoreDataKeys.offlineEntityName, predicate: offlinePIN)
+        let offlinePinStrings = coreDataObject.compactMap { $0.value(forKey: "offlinePin") as? String }
+        
+        model.firebaseManager.registerUser(email: temporaryMail, password: password) { [self] uid, error in
+            if let uid = uid {
+                if let firstOfflinePin = offlinePinStrings.first {
+                    model.firebaseManager.addMobileUser(uid: uid, email: temporaryMail, password: password, offlinePin: firstOfflinePin) { success, error in
+                        if success {
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+                        } else {
+                            self.showAlert(message: "No user to insert")
+                        }
+                    }
+                } else {
+                    print("No offline pins found")
+                }
+            } else {
+                self.showAlert(message: "Error al registrar el usuario")
+            }
+        }
+    }
+    
+    private func showAlert(message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+        alert.addAction(okAction)
+        present(alert, animated: true, completion: nil)
     }
 }
