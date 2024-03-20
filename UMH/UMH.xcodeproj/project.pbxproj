@@ -52,6 +52,7 @@
 		6563A3532B6B506000171880 /* NewTaskViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6563A3512B6B506000171880 /* NewTaskViewController.xib */; };
 		6563A3582B6B56AE00171880 /* TaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563A3562B6B56AE00171880 /* TaskDetailsViewController.swift */; };
 		6563A3592B6B56AE00171880 /* TaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6563A3572B6B56AE00171880 /* TaskDetailsViewController.xib */; };
+		656B413A2BAB2B22003F1E4C /* LocalSecurityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */; };
 		656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656DC38C2B46FCC400817898 /* ProfileCreationNameViewController.swift */; };
 		656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 656DC38D2B46FCC400817898 /* ProfileCreationNameViewController.xib */; };
 		656DC3922B477EDB00817898 /* ProfileCreationBirthdayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656DC3902B477EDB00817898 /* ProfileCreationBirthdayViewController.swift */; };
@@ -232,6 +233,7 @@
 		6563A3512B6B506000171880 /* NewTaskViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewTaskViewController.xib; sourceTree = "<group>"; };
 		6563A3562B6B56AE00171880 /* TaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailsViewController.swift; sourceTree = "<group>"; };
 		6563A3572B6B56AE00171880 /* TaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskDetailsViewController.xib; sourceTree = "<group>"; };
+		656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSecurityManager.swift; sourceTree = "<group>"; };
 		656DC38C2B46FCC400817898 /* ProfileCreationNameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationNameViewController.swift; sourceTree = "<group>"; };
 		656DC38D2B46FCC400817898 /* ProfileCreationNameViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationNameViewController.xib; sourceTree = "<group>"; };
 		656DC3902B477EDB00817898 /* ProfileCreationBirthdayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationBirthdayViewController.swift; sourceTree = "<group>"; };
@@ -640,6 +642,7 @@
 			children = (
 				65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */,
 				654E99DC2B71751A00B6083E /* FirebaseManager.swift */,
+				656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -1230,6 +1233,7 @@
 				651526A92B5B77B1000176A0 /* NewCardInformationViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */,
+				656B413A2BAB2B22003F1E4C /* LocalSecurityManager.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
@@ -1478,7 +1482,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.iosV2;
+				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1522,7 +1526,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.iosV2;
+				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

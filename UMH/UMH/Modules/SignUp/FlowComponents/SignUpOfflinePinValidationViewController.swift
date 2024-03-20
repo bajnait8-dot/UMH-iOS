@@ -21,6 +21,7 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     var model: SignUpViewModel!
     private let coreDataManager = CoreDataManager.shared
+    private let pinManager = LocalSecurityManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,9 +34,14 @@ class SignUpOfflinePinValidationViewController: UIViewController {
             showAlert(message: "Los códigos no coinciden.")
             return
         }
-        let attributes = ["offlinePin": pin]
-        coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
+        let savedPin = pinManager.savePIN(pin)
+        if savedPin {
+            let attributes = ["offlinePin": pin]
+            coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
+        } else {
+            showAlert(message: "Los códigos no coinciden.")
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

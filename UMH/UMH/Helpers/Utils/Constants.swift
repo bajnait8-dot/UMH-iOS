@@ -34,4 +34,8 @@ struct Constants {
         static let phoneNumber = "phoneNumber"
         static let offlinePin = "offlinePIN"
     }
+    
+    struct KeyChainKeys {
+        static let offlinePinServiceAuth = "life.unlockmyheart.ios.pinsecurity"
+    }
 }

@@ -81,8 +81,14 @@ extension UMHMainViewController {
     }
     
     private func noInternet() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .noInternet), animated: true)
-        })
+        let vc = ViewControllerFactory.genericWhiteModal(type: .noInternet)
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension UMHMainViewController: GenericWhiteModalDelegate {
+    func continueButton(_ viewController: GenericWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
     }
 }
