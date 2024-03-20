@@ -89,6 +89,10 @@ extension UMHMainViewController {
 
 extension UMHMainViewController: GenericWhiteModalDelegate {
     func continueButton(_ viewController: GenericWhiteModalViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
+        if !InternetConnection.isReachable() {
+            self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
+        } else {
+            self.navigationController?.popToRootViewController(animated: true)
+        }
     }
 }
