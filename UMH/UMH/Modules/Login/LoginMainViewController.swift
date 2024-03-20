@@ -46,6 +46,7 @@ class LoginMainViewController: UIViewController {
 
 extension LoginMainViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         login.layer.cornerRadius = 20
     }
 }

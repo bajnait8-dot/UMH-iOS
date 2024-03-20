@@ -41,6 +41,7 @@ class NewNoteViewController: UIViewController {
 
 extension NewNoteViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         continueButton.layer.cornerRadius = 20.0
         descriptionTextView.layer.cornerRadius = 25
         descriptionTextView.textAlignment = .left

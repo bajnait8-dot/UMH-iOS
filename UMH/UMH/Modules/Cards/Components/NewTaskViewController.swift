@@ -43,6 +43,7 @@ class NewTaskViewController: UIViewController {
 
 extension NewTaskViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         containerDescription.backgroundColor = UIColor.white
         containerDescription.layer.cornerRadius = 20
         descriptionTextView.backgroundColor = .clear

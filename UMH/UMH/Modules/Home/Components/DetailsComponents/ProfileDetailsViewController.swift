@@ -56,6 +56,7 @@ class ProfileDetailsViewController: UIViewController {
 
 extension ProfileDetailsViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         miProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
         myDataLabel.text = NSLocalizedString("profileDetailMyData", comment: "")
         editButton.setTitle(NSLocalizedString("profileDetailEdit", comment: ""), for: .normal)

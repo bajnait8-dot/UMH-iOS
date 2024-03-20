@@ -59,6 +59,7 @@ class InformationListGenericViewController: UIViewController {
 
 extension InformationListGenericViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .vertical
         elementsCollectionView.collectionViewLayout = layout
