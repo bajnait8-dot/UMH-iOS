@@ -101,6 +101,10 @@ your profile";
 "profileTyC" = "Terms and conditions";
 "profilePrivacy" = "Privacy Notice";
 "profileLogout" = "Logout";
+"nameAndLastNameProfile" = "First and Last Name";
+"emailProfile" = "Email";
+"phoneProfile" = "Phone number";
+"yesnoProfileOptions" = "YES/NO";
 
 // Profile Detail
 "profileDetailMyData" = "My Data";
