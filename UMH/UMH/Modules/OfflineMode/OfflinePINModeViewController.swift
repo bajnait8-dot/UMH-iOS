@@ -50,12 +50,26 @@ extension OfflinePINModeViewController {
     }
     
     private func validateOfflinePin() {
-        if ((textField.text?.isEmpty) == nil) {
-            guard let enteredPin = textField.text else { return }
-            if localSecurityManager.verifyPIN(enteredPin) {
-                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
-            }
+        guard let enteredPinString = textField.text, let enteredPin = Int(enteredPinString) else {
+            return
         }
+        
+        guard let savedPinString = localSecurityManager.readPIN(), let savedPin = Int(savedPinString) else {
+            return
+        }
+        
+        if enteredPin == savedPin {
+            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+        } else {
+            showAlert(message: "El PIN ingresado no es correcto")
+        }
+    }
+    
+    private func showAlert(message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+        alert.addAction(okAction)
+        present(alert, animated: true, completion: nil)
     }
 }
 

@@ -14,6 +14,10 @@ struct Constants {
     }
     
     struct UserDefaultsKeys {
+        
+        static let languageSwitcherShow = "LanguageSwitcherShown"
+        static let appRestartedManually = "appWasRestartedManually"
+        
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
         }

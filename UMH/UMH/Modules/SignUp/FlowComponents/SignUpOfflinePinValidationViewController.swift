@@ -30,17 +30,23 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let pin = textField.text, let verificationPin = verificationCodeTextField.text, pin == verificationPin else {
-            showAlert(message: "Los códigos no coinciden.")
+        guard let pinString = textField.text,
+              let verificationPinString = verificationCodeTextField.text,
+              let pin = Int(pinString),
+              let verificationPin = Int(verificationPinString),
+              pin == verificationPin
+        else {
+            showAlert(message: "Los códigos no coinciden o no son números válidos.")
             return
         }
-        let savedPin = pinManager.savePIN(pin)
+        
+        let savedPin = pinManager.savePIN(pinString)
         if savedPin {
-            let attributes = ["offlinePin": pin]
+            let attributes = ["offlinePin": pinString]
             coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
             self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
         } else {
-            showAlert(message: "Los códigos no coinciden.")
+            showAlert(message: "No se pudo guardar el PIN.")
         }
     }
     
@@ -57,6 +63,7 @@ extension SignUpOfflinePinValidationViewController {
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
+        verificationCodeTextField.keyboardType = .numberPad
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         verificationCodeHeightConstraint.constant = 50

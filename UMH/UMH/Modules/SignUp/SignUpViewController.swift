@@ -34,6 +34,11 @@ class SignUpViewController: UIViewController {
     @IBAction func backButtonAction(_ sender: Any) {
         self.navigationController?.popViewController(animated: true)
     }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        validateEmailAndContinue()
+    }
 }
 
 extension SignUpViewController {
@@ -51,17 +56,20 @@ extension SignUpViewController {
         continueButton.setTitleColor(.white, for: .disabled)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
     }
+    
+    private func validateEmailAndContinue() {
+        if let email = textField.text, email.isValidEmail() {
+            UserDefaults.standard.set(email, forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail)
+        } else {
+            // Handle invalid email, show an error message or take appropriate action
+        }
+    }
 }
 
 extension SignUpViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
         continueButton.isEnabled = !updatedText.isEmpty
-        if updatedText.isValidEmail() {
-            continueButton.isEnabled = true
-        } else {
-            continueButton.isEnabled = false
-        }
         return true
     }
 }

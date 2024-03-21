@@ -34,9 +34,9 @@ extension UMHMainViewController {
     
     // MARK: - This method pretend to check app's langauge
     private func checkConfigurations() {
-        if !UserDefaults.standard.bool(forKey: "LanguageSwitcherShown") {
-            UserDefaults.standard.set(true, forKey: "LanguageSwitcherShown")
-            if let appWasRestartedManually = UserDefaults.standard.value(forKey: "appWasRestartedManually") as? Bool {
+        if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
+            if let appWasRestartedManually = UserDefaults.standard.value(forKey: Constants.UserDefaultsKeys.appRestartedManually) as? Bool {
                 if appWasRestartedManually {
                     showOnboarding()
                 } else {
