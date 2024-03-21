@@ -41,6 +41,10 @@ extension OfflinePINModeViewController {
         textField.keyboardType = .phonePad
         textFieldHeightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
+        superiorLabel.text = NSLocalizedString("offlineModeEnterPINTitle", comment: "")
+        textField.placeholder = NSLocalizedString("offlineModeEnterPINPlaceHolder", comment: "")
+        backButton.setTitle(NSLocalizedString("offlineModeEnterPINBackAndTry", comment: ""), for: .normal)
+        continueButton.setTitle(NSLocalizedString("offlineModeEnterPINStartOfflineModeButton", comment: ""), for: .normal)
     }
     
     private func tryToReconnectToInternet() {

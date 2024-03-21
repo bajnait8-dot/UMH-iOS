@@ -77,6 +77,10 @@ tu perfil";
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
 "offlineFlowCreateNewPasswordConfirmation" = "Confirma tu nueva contraseña";
+"offlineModeEnterPINTitle" = "Ingresa tu PIN (4 Dígitos)";
+"offlineModeEnterPINPlaceHolder" = "****";
+"offlineModeEnterPINBackAndTry" = "Regresar e intentar conectarme a internet";
+"offlineModeEnterPINStartOfflineModeButton" = "Iniciar Modo Offline";
 
 // Generic
 "continueButton" = "Continuar";
