@@ -61,7 +61,7 @@ extension OfflinePINModeViewController {
         if enteredPin == savedPin {
             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
         } else {
-            showAlert(message: "El PIN ingresado no es correcto")
+            showAlert(message: NSLocalizedString("wrongPin", comment: ""))
         }
     }
     

@@ -212,3 +212,8 @@ your profile";
 "newTaskTitleLabel" = "Title";
 "newTaskDetailLabel" = "Detail";
 "newTaskSelectFile" = "Select File";
+
+// Alerts
+"pinValidationCreationFailed" = "The codes do not match or are not valid numbers.";
+"pinCreationFailed" = "The PIN could not be saved.";
+"wrongPin" = "The PIN entered is not correct";

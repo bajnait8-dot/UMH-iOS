@@ -36,7 +36,7 @@ class SignUpOfflinePinValidationViewController: UIViewController {
               let verificationPin = Int(verificationPinString),
               pin == verificationPin
         else {
-            showAlert(message: "Los códigos no coinciden o no son números válidos.")
+            showAlert(message: NSLocalizedString("pinValidationCreationFailed", comment: ""))
             return
         }
         
@@ -46,7 +46,7 @@ class SignUpOfflinePinValidationViewController: UIViewController {
             coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
             self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
         } else {
-            showAlert(message: "No se pudo guardar el PIN.")
+            showAlert(message: NSLocalizedString("pinCreationFailed", comment: ""))
         }
     }
     
