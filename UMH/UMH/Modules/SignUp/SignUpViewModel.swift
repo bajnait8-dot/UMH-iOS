@@ -32,6 +32,7 @@ class SignUpViewModel {
         }
     }
     
+    // MARK: - This method allows to save data into model and UserDefaults
     func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel) {
         guard let value = value else {
             return
