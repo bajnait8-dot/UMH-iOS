@@ -8,8 +8,8 @@
 import Foundation
 
 struct SignUpModel {
-    var email: String
-    var phoneNumber: String
-    var offlinePINAccess: Int
-    var password: String
+    var email: String?
+    var phoneNumber: String?
+    var offlinePINAccess: Int?
+    var password: String?
 }

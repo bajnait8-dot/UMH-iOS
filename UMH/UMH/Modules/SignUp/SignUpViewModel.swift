@@ -10,11 +10,43 @@ import Foundation
 class SignUpViewModel {
     
     let firebaseManager = FirebaseManager()
+    var signUpModel = SignUpModel()
     
-    // MARK: - Variables to register user
-    var email: String = ""
-    var phone: String = ""
-    var password: String = ""
-    var verificationCode: String = ""
+    enum UserKeyModel {
+        case email
+        case phoneNumber
+        case offlinePINAccess
+        case password
+        
+        func key() -> String {
+            switch self {
+            case .email:
+                return "email"
+            case .phoneNumber:
+                return "phoneNumber"
+            case .offlinePINAccess:
+                return "offlinePINAccess"
+            case .password:
+                return "password"
+            }
+        }
+    }
     
+    func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel) {
+        guard let value = value else {
+            return
+        }
+        switch key {
+        case .email:
+            signUpModel.email = value
+        case .phoneNumber:
+            signUpModel.phoneNumber = value
+        case .offlinePINAccess:
+            signUpModel.offlinePINAccess = Int(value)
+        case .password:
+            signUpModel.password = value
+        }
+        let defaults = UserDefaults.standard
+        defaults.set(value, forKey: key.key())
+    }
 }

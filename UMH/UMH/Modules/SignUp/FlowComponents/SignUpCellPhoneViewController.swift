@@ -26,7 +26,7 @@ class SignUpCellPhoneViewController: UIViewController {
     
     @IBAction func continueButtonAction(_ sender: Any) {
         if let phone = textField.text, phone.isValidPhoneNumber() {
-            model.phone = phone
+            self.model.saveDataToModelAndUserDefaults(value: phone, forKey: .phoneNumber)
             self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumer: phone), animated: true)
         }
     }
