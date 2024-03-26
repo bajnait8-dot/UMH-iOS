@@ -14,7 +14,7 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation
+    case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation, accountFoundAfterCheckAccountExistence
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -67,6 +67,10 @@ extension GenericSuccessWhiteModalViewController {
         case .accountCanAccessToYourInformation:
             titleLabel.text = "\(NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "").localized) \(userName)!"
             subTitleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationMessage", comment: "").localized
+            imageView.image = UIImage(named: "SignUpSuccess")
+        case .accountFoundAfterCheckAccountExistence:
+            titleLabel.text = NSLocalizedString("searchAccountAccountFoundTitle", comment: "")
+            subTitleLabel.text = NSLocalizedString("searchAccountAccountFoundMessage", comment: "")
             imageView.image = UIImage(named: "SignUpSuccess")
         }
     }

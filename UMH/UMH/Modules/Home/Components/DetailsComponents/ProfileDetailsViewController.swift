@@ -56,6 +56,7 @@ class ProfileDetailsViewController: UIViewController {
 
 extension ProfileDetailsViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         miProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
         myDataLabel.text = NSLocalizedString("profileDetailMyData", comment: "")
         editButton.setTitle(NSLocalizedString("profileDetailEdit", comment: ""), for: .normal)
@@ -67,19 +68,19 @@ extension ProfileDetailsViewController {
         
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
         configureStackView(nameStack, borderColor: "#EEEEF2")
-        configureTextField(nameTextField, placeholder: "Nombre y apellido")
+        configureTextField(nameTextField, placeholder: NSLocalizedString("nameAndLastNameProfile", comment: ""))
         
         configureStackView(emailStack, borderColor: "#EEEEF2")
-        configureTextField(emailTextField, placeholder: "Correo electrónico")
+        configureTextField(emailTextField, placeholder: NSLocalizedString("emailProfile", comment: ""))
         
         configureStackView(cellPhoneStack, borderColor: "#EEEEF2")
-        configureTextField(cellPhoneTextField, placeholder: "Número de teléfono")
+        configureTextField(cellPhoneTextField, placeholder: NSLocalizedString("phoneProfile", comment: ""))
         
         configureStackView(insurancePolicyStack, borderColor: "#EEEEF2")
         configureTextField(insurancePolicyTextfield, placeholder: "00000000")
         
         configureStackView(willStack, borderColor: "#EEEEF2")
-        configureTextField(willTextField, placeholder: "SI/NO")
+        configureTextField(willTextField, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
     
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {

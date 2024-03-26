@@ -60,6 +60,7 @@ class RecordMemberViewController: UIViewController {
 
 extension RecordMemberViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         setupTapGesture()
         let relationshipPickerView = UIPickerView()
         relationshipPickerView.delegate = self

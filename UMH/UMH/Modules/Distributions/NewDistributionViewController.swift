@@ -38,6 +38,6 @@ class NewDistributionViewController: UIViewController {
 
 extension NewDistributionViewController {
     private func setupUI() {
-        
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
     }
 }

@@ -62,15 +62,33 @@ tu perfil";
 "genericAccountCanAccessToYourInformationTitle" = "¡Listo!";
 "genericAccountCanAccessToYourInformationMessage" = "Este contacto podrá solicitar acceso a tu\ninformación";
 
+// Search account
+"searchAccountEnterMail" = "Ingresa un correo";
+"searchAccountEmailPlaceHolder" = "email@mail.com";
+"searchAccountEnterPhone" = "Ingresa un número celular";
+"searchAccountEnterPhonePlaceholder" = "10 digitos";
+"searchAccountEnterYourName" = "Ingresa el nombre completo";
+"searchAccountEnterYourNamePlaceHolder" = "Nombre completo";
+"searchAccountAccountFoundTitle" = "¡Se ha encontrado una cuenta!";
+"searchAccountAccountFoundMessage" = "Ahora puedes consultar si hay algo de información para ti";
+"searchAccountAccountNoResultsTitle" = "Sin Resultados...";
+"searchAccountAccountNoResultsMessage" = "Por favor, inténtalo nuevamente\nó\ncontacta a soporte para obtener ayuda.";
+
 // Offline flow
 "offlineFlowCreateNewPassword" = "Crea una nueva contraseña";
 "offlineFlowCreateNewPasswordConfirmation" = "Confirma tu nueva contraseña";
+"offlineModeEnterPINTitle" = "Ingresa tu PIN (4 Dígitos)";
+"offlineModeEnterPINPlaceHolder" = "****";
+"offlineModeEnterPINBackAndTry" = "Regresar e intentar conectarme a internet";
+"offlineModeEnterPINStartOfflineModeButton" = "Iniciar Modo Offline";
 
 // Generic
 "continueButton" = "Continuar";
+"searchButton" = "Buscar";
 "backButton" = "Regresar";
 "tryAgainButton" = "Intentar nuevamente";
 "afterButton" = "Después";
+"supportContact" = "Contactar a Soporte";
 
 // TabBar
 "profileTabBar" = "Perfil";
@@ -87,6 +105,10 @@ tu perfil";
 "profileTyC" = "Términos y condiciones";
 "profilePrivacy" = "Aviso de privacidad";
 "profileLogout" = "Cerrar sesión";
+"nameAndLastNameProfile" = "Nombre y apellido";
+"emailProfile" = "Correo electrónico";
+"phoneProfile" = "Número de teléfono";
+"yesnoProfileOptions" = "SI/NO";
 
 // Profile Detail
 "profileDetailMyData" = "Mis datos";
@@ -194,3 +216,8 @@ tu perfil";
 "newTaskTitleLabel" = "Titulo";
 "newTaskDetailLabel" = "Detalle";
 "newTaskSelectFile" = "Seleccionar Archivo";
+
+// Alerts
+"pinValidationCreationFailed" = "Los códigos no coinciden o no son números válidos.";
+"pinCreationFailed" = "No se pudo guardar el PIN.";
+"wrongPin" = "El PIN ingresado no es correcto";

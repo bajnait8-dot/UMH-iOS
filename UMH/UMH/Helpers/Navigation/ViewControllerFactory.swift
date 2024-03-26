@@ -22,7 +22,7 @@ enum StoryboardFileNames {
         case .launchScreen:
             return "LaunchScreen"
         case .mainViewController:
-            return "MainViewController"
+            return "UMHMainViewController"
         case .homeTabBarViewController:
             return "HomeTabBarViewController"
         }
@@ -35,7 +35,7 @@ enum StoryboardFileNames {
         case .launchScreen:
             return "LaunchScreen"
         case .mainViewController:
-            return "MainViewController"
+            return "UMHMainViewController"
         case .homeTabBarViewController:
             return "HomeTabBarViewController"
         }
@@ -56,36 +56,62 @@ class ViewControllerFactory {
         return returnable
     }
     
+    // MARK: - Login
+    class var loginMain: LoginMainViewController {
+        let returnable = controllerFromNib(type: LoginMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = LoginViewModel()
+        return returnable
+    }
+    
     // MARK: - SignUP
     class var signUp: SignUpViewController {
-        return controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
+        return returnable
     }
     
     class var signUpPhone: SignUpCellPhoneViewController {
-        return controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpCellPhoneViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
+        return returnable
     }
     
-    class var signUpVerificationCode: SignUpVerificationCodeViewController {
-        return controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class func signUpVerificationCode(phoneNumer: String) -> SignUpVerificationCodeViewController {
+        let returnable = controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
+        returnable.phoneNumer = phoneNumer
+        return returnable
     }
     
     class var signUpOfflinePinVerification: SignUpOfflinePinValidationViewController {
-        return controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: SignUpOfflinePinValidationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
+        return returnable
     }
     
-    class func signUpPasswordVerification(_ isOfflineFLow: Bool?) -> SignUpPasswordVerificationViewController {
+    class func signUpPasswordVerification() -> SignUpPasswordVerificationViewController {
         let returnable = controllerFromNib(type: SignUpPasswordVerificationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.isOfflineFlow = isOfflineFLow ?? false
+        returnable.model = SignUpViewModel()
+        return returnable
+    }
+    
+    // MARK: - Search Account
+    class func searchAccountGeneric(type: SearchAccountType, delegate: SearchAccountDelegate? = nil) ->  SearchAccountViewController {
+        let returnable = controllerFromNib(type: SearchAccountViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.delegate = delegate
         return returnable
     }
     
     // MARK: - Profile creation
     class var nameProfileCreation: ProfileCreationNameViewController {
-        return controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     class var profileCreationBirthDay: ProfileCreationBirthdayViewController {
-        return controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     // MARK: - Biometrics
@@ -98,7 +124,8 @@ class ViewControllerFactory {
     
     // MARK: - PIN Verification for offline mode
     class var pinVerificatorForOnlineMode: OfflinePINModeViewController {
-        return controllerFromNib(type: OfflinePINModeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        let returnable = controllerFromNib(type: OfflinePINModeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
     }
     
     // MARK: - Generics modals
@@ -117,16 +144,17 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func genericWhiteModal(type: GenericWhiteModalType) -> GenericWhiteModalViewController {
+    class func genericWhiteModal(type: GenericWhiteModalType, delegate: GenericWhiteModalDelegate? = nil) -> GenericWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.delegate = delegate
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
     
     // MARK: - Main Navigation
-    class var mainNavigationController: MainViewController {
-        let returnable = viewController(name: .mainViewController, type: MainViewController.self)
+    class var mainNavigationController: UMHMainViewController {
+        let returnable = viewController(name: .mainViewController, type: UMHMainViewController.self)
         return returnable
     }
     
@@ -242,7 +270,9 @@ class ViewControllerFactory {
         let returnable = controllerFromNib(type: TaskDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         return returnable
     }
-    
+}
+
+extension ViewControllerFactory {
     // MARK: - Methods to present views
     private class func controllerFromNib<T: UIViewController>(type: T.Type, isNavigationBarHidden: Bool = false, hidesBackButton: Bool = false) -> T {
         let viewController = T.init(nibName: type.className, bundle: nil)

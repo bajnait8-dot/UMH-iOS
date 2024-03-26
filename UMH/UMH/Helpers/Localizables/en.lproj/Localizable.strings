@@ -62,15 +62,33 @@ your profile";
 "genericAccountCanAccessToYourInformationTitle" = "Done!";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 
+// Search account
+"searchAccountEnterMail" = "Enter an email";
+"searchAccountEmailPlaceHolder" = "email@mail.com";
+"searchAccountEnterPhone" = "Enter a cell phone number";
+"searchAccountEnterPhonePlaceholder" = "10 digits";
+"searchAccountEnterYourName" = "Enter your full name";
+"searchAccountEnterYourNamePlaceHolder" = "Full Name";
+"searchAccountAccountFoundTitle" = "An account has been found!";
+"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you";
+"searchAccountAccountNoResultsTitle" = "No Results...";
+"searchAccountAccountNoResultsMessage" = "Please try again\ndo\ncontact support for help.";
+
 // Offline flow
 "offlineFlowCreateNewPassword" = "Create a new password";
 "offlineFlowCreateNewPasswordConfirmation" = "Confirm your new password";
+"offlineModeEnterPINTitle" = "Enter your PIN (4 Digits)";
+"offlineModeEnterPINPlaceHolder" = "****";
+"offlineModeEnterPINBackAndTry" = "Go back and try to connect to the internet";
+"offlineModeEnterPINStartOfflineModeButton" = "Start Offline Mode";
 
 // Generic
 "continueButton" = "Continue";
+"searchButton" = "Search";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
 "afterButton" = "Later";
+"supportContact" = "Contact support";
 
 // TabBar
 "profileTabBar" = "Profile";
@@ -87,6 +105,10 @@ your profile";
 "profileTyC" = "Terms and conditions";
 "profilePrivacy" = "Privacy Notice";
 "profileLogout" = "Logout";
+"nameAndLastNameProfile" = "First and Last Name";
+"emailProfile" = "Email";
+"phoneProfile" = "Phone number";
+"yesnoProfileOptions" = "YES/NO";
 
 // Profile Detail
 "profileDetailMyData" = "My Data";
@@ -194,3 +216,8 @@ your profile";
 "newTaskTitleLabel" = "Title";
 "newTaskDetailLabel" = "Detail";
 "newTaskSelectFile" = "Select File";
+
+// Alerts
+"pinValidationCreationFailed" = "The codes do not match or are not valid numbers.";
+"pinCreationFailed" = "The PIN could not be saved.";
+"wrongPin" = "The PIN entered is not correct";

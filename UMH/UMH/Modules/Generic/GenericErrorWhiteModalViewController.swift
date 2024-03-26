@@ -14,7 +14,7 @@ protocol GenericErrorWhiteModalDelegate: AnyObject {
 }
 
 enum ErrorwhiteModalType {
-    case modalErrorFaill
+    case modalErrorFaill, accountNotFound
 }
 
 class GenericErrorWhiteModalViewController: UIViewController {
@@ -23,6 +23,8 @@ class GenericErrorWhiteModalViewController: UIViewController {
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var tryAgainButton: UIButton!
     @IBOutlet weak var errorImageView: UIImageView!
+    @IBOutlet weak var buttonsStack: UIStackView!
+    @IBOutlet weak var supportContact: UIButton!
     
     var type: ErrorwhiteModalType = .modalErrorFaill
     weak var delegate: GenericErrorWhiteModalDelegate?
@@ -42,6 +44,10 @@ class GenericErrorWhiteModalViewController: UIViewController {
             self?.mainAction?()
         }
     }
+    
+    @IBAction func supportContactAction(_ sender: Any) {
+        
+    }
 }
 
 extension GenericErrorWhiteModalViewController {
@@ -53,6 +59,14 @@ extension GenericErrorWhiteModalViewController {
             subTitleLabel.text = NSLocalizedString("signUpErrorSubTitle", comment: "").localized
             tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)
             errorImageView.image = UIImage(named: "SignUpError")
+            supportContact.isHidden = true
+        case .accountNotFound:
+            titleLabel.text = NSLocalizedString("searchAccountAccountNoResultsTitle", comment: "")
+            subTitleLabel.text = NSLocalizedString("searchAccountAccountNoResultsMessage", comment: "")
+            errorImageView.image = UIImage(named: "SignUpError")
+            tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)
+            supportContact.setTitle(NSLocalizedString("supportContact", comment: ""), for: .normal)
+            supportContact.isHidden = false
         }
     }
 }

@@ -7,7 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1EC413115131E419CB23370C /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */; };
+		04D975EE271E6D472C3D168E /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */; };
+		4C354C5F776F6811DB20148A /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */; };
 		6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6507ACF22B5EAE8D003E8BA2 /* NewCardViewController.swift */; };
 		6507ACF52B5EAE8D003E8BA2 /* NewCardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6507ACF32B5EAE8D003E8BA2 /* NewCardViewController.xib */; };
 		6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6515269D2B5B635C000176A0 /* InformationListGenericViewController.swift */; };
@@ -34,16 +35,25 @@
 		653F6A7D2B64852A003CC632 /* NewContactViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 653F6A7B2B64852A003CC632 /* NewContactViewController.xib */; };
 		654658B72B51949800AE3E46 /* HomeTabBarViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */; };
 		654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */; };
+		654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99D82B7171F700B6083E /* LoginMainViewController.swift */; };
+		654E99DB2B7171F700B6083E /* LoginMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 654E99D92B7171F700B6083E /* LoginMainViewController.xib */; };
+		654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99DC2B71751A00B6083E /* FirebaseManager.swift */; };
+		654E99DF2B717A8800B6083E /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99DE2B717A8800B6083E /* LoginViewModel.swift */; };
+		654E99E12B717B5B00B6083E /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99E02B717B5A00B6083E /* MainViewModel.swift */; };
+		654E99E52B71AF2E00B6083E /* SearchAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */; };
+		654E99E62B71AF2E00B6083E /* SearchAccountViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */; };
 		655A976F2B448DE8006C2718 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 655A97712B448DE8006C2718 /* Localizable.strings */; };
 		655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97762B449A11006C2718 /* UIApplication+Extensions.swift */; };
-		655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97A92B44F3F3006C2718 /* MainViewController.storyboard */; };
+		655A97A82B44F3F3006C2718 /* UMHMainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97A92B44F3F3006C2718 /* UMHMainViewController.storyboard */; };
 		655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */; };
 		655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655A97B12B44F910006C2718 /* SignUpViewController.swift */; };
 		655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 655A97B22B44F910006C2718 /* SignUpViewController.xib */; };
+		655C7EF52B7D0653005B38BD /* SignUpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655C7EF42B7D0653005B38BD /* SignUpModel.swift */; };
 		6563A3522B6B506000171880 /* NewTaskViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563A3502B6B506000171880 /* NewTaskViewController.swift */; };
 		6563A3532B6B506000171880 /* NewTaskViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6563A3512B6B506000171880 /* NewTaskViewController.xib */; };
 		6563A3582B6B56AE00171880 /* TaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563A3562B6B56AE00171880 /* TaskDetailsViewController.swift */; };
 		6563A3592B6B56AE00171880 /* TaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6563A3572B6B56AE00171880 /* TaskDetailsViewController.xib */; };
+		656B413A2BAB2B22003F1E4C /* LocalSecurityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */; };
 		656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656DC38C2B46FCC400817898 /* ProfileCreationNameViewController.swift */; };
 		656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 656DC38D2B46FCC400817898 /* ProfileCreationNameViewController.xib */; };
 		656DC3922B477EDB00817898 /* ProfileCreationBirthdayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656DC3902B477EDB00817898 /* ProfileCreationBirthdayViewController.swift */; };
@@ -61,6 +71,15 @@
 		658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 658004A22B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib */; };
 		658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658004A52B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift */; };
 		658004A82B45A45A009A7E3C /* GenericInformationWhiteModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 658004A62B45A45A009A7E3C /* GenericInformationWhiteModalViewController.xib */; };
+		658775202BACFB460030643F /* UMHMainUserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6587751F2BACFB460030643F /* UMHMainUserModel.swift */; };
+		658775222BACFC750030643F /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658775212BACFC750030643F /* CardModel.swift */; };
+		658775242BACFDA80030643F /* RecordMemberModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658775232BACFDA80030643F /* RecordMemberModel.swift */; };
+		658775262BACFE120030643F /* ContectRecordModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658775252BACFE120030643F /* ContectRecordModel.swift */; };
+		658775282BACFE850030643F /* MyFavouritesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658775272BACFE850030643F /* MyFavouritesModel.swift */; };
+		6587752A2BACFEE30030643F /* DistributionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658775292BACFEE30030643F /* DistributionModel.swift */; };
+		6587752C2BACFF4E0030643F /* GiftModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6587752B2BACFF4E0030643F /* GiftModel.swift */; };
+		6587752E2BAD009E0030643F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6587752D2BAD009E0030643F /* NoteModel.swift */; };
+		658775302BAD00E80030643F /* TaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6587752F2BAD00E80030643F /* TaskModel.swift */; };
 		658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0062B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
 		658AD0072B43233D000029D5 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 658ACFFC2B43233C000029D5 /* Inter-Light.ttf */; };
@@ -113,26 +132,34 @@
 		659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71202B43A54B009C375E /* OnboardingSlides.swift */; };
 		659C71262B43B873009C375E /* ScreenSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71252B43B873009C375E /* ScreenSize.swift */; };
 		659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659C71272B43B8DE009C375E /* UIColor+Extensions.swift */; };
+		659F93D02B7271D10048BE31 /* SignUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659F93CF2B7271D10048BE31 /* SignUpViewModel.swift */; };
+		659F93D72B73CA9A0048BE31 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659F93D62B73CA9A0048BE31 /* Constants.swift */; };
 		65A4A9152B45A8260024050D /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65A4A9132B45A81E0024050D /* LocalAuthentication.framework */; };
 		65A4A9192B45AA060024050D /* BiometricAuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */; };
 		65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */; };
 		65B781E92B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */; };
+		65C9A3502B7D213200704246 /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C9A34F2B7D213200704246 /* CoreDataManager.swift */; };
+		65C9A3532B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 65C9A3512B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld */; };
+		65C9A3572B7D274400704246 /* OfflineUserDataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C9A3562B7D274400704246 /* OfflineUserDataModel.swift */; };
+		65C9A3592B7D284100704246 /* OfflineUserDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C9A3582B7D284100704246 /* OfflineUserDataManager.swift */; };
 		65CBD11B2B6831B200526E95 /* NewGiftViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65CBD1192B6831B200526E95 /* NewGiftViewController.swift */; };
 		65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */; };
 		65D055322B43145900735938 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055312B43145900735938 /* AppDelegate.swift */; };
 		65D055342B43145900735938 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055332B43145900735938 /* SceneDelegate.swift */; };
-		65D055362B43145900735938 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* MainViewController.swift */; };
+		65D055362B43145900735938 /* UMHMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055352B43145900735938 /* UMHMainViewController.swift */; };
 		65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 65D0553A2B43145900735938 /* UMH.xcdatamodeld */; };
 		65D0553E2B43145B00735938 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 65D0553D2B43145B00735938 /* Assets.xcassets */; };
 		65D0554C2B43145B00735938 /* UMHTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D0554B2B43145B00735938 /* UMHTests.swift */; };
 		65D055562B43145B00735938 /* UMHUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055552B43145B00735938 /* UMHUITests.swift */; };
 		65D055582B43145B00735938 /* UMHUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */; };
+		65D2A3AC2B75D9A100F16A97 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 65D2A3AB2B75D9A100F16A97 /* GoogleService-Info.plist */; };
 		65D87E942B5ABC840088B5C6 /* ProfileDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D87E922B5ABC840088B5C6 /* ProfileDetailsViewController.swift */; };
 		65D87E952B5ABC840088B5C6 /* ProfileDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65D87E932B5ABC840088B5C6 /* ProfileDetailsViewController.xib */; };
 		65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DE579C2B69397C00FBFFF7 /* NewNoteViewController.swift */; };
 		65DE579F2B69397C00FBFFF7 /* NewNoteViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65DE579D2B69397C00FBFFF7 /* NewNoteViewController.xib */; };
 		65DE57A32B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DE57A12B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift */; };
 		65DE57A42B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65DE57A22B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib */; };
+		65E05CB42BB1BA4A002E97C1 /* SearchAccountViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E05CB32BB1BA4A002E97C1 /* SearchAccountViewModel.swift */; };
 		65F1751F2B58BB2F00B31373 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 65F1751E2B58BB2F00B31373 /* README.md */; };
 		65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F175202B596A1200B31373 /* HomeMainViewController.swift */; };
 		65F175232B596A1200B31373 /* HomeMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65F175212B596A1200B31373 /* HomeMainViewController.xib */; };
@@ -144,8 +171,7 @@
 		65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */; };
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
-		A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */; };
-		FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */; };
+		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -166,12 +192,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
-		1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.release.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.release.xcconfig"; sourceTree = "<group>"; };
-		221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.release.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.release.xcconfig"; sourceTree = "<group>"; };
-		3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.debug.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.release.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.release.xcconfig"; sourceTree = "<group>"; };
+		386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
+		3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.release.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.release.xcconfig"; sourceTree = "<group>"; };
+		3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.debug.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6507ACF22B5EAE8D003E8BA2 /* NewCardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCardViewController.swift; sourceTree = "<group>"; };
 		6507ACF32B5EAE8D003E8BA2 /* NewCardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewCardViewController.xib; sourceTree = "<group>"; };
 		6515269D2B5B635C000176A0 /* InformationListGenericViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationListGenericViewController.swift; sourceTree = "<group>"; };
@@ -198,17 +224,26 @@
 		653F6A7B2B64852A003CC632 /* NewContactViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewContactViewController.xib; sourceTree = "<group>"; };
 		654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = HomeTabBarViewController.storyboard; sourceTree = "<group>"; };
 		654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabBarViewController.swift; sourceTree = "<group>"; };
+		654E99D82B7171F700B6083E /* LoginMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginMainViewController.swift; sourceTree = "<group>"; };
+		654E99D92B7171F700B6083E /* LoginMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoginMainViewController.xib; sourceTree = "<group>"; };
+		654E99DC2B71751A00B6083E /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
+		654E99DE2B717A8800B6083E /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		654E99E02B717B5A00B6083E /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountViewController.swift; sourceTree = "<group>"; };
+		654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SearchAccountViewController.xib; sourceTree = "<group>"; };
 		655A97702B448DE8006C2718 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		655A97722B448DEA006C2718 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		655A97762B449A11006C2718 /* UIApplication+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extensions.swift"; sourceTree = "<group>"; };
-		655A97A92B44F3F3006C2718 /* MainViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainViewController.storyboard; sourceTree = "<group>"; };
+		655A97A92B44F3F3006C2718 /* UMHMainViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = UMHMainViewController.storyboard; sourceTree = "<group>"; };
 		655A97AB2B44F3F9006C2718 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		655A97B12B44F910006C2718 /* SignUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewController.swift; sourceTree = "<group>"; };
 		655A97B22B44F910006C2718 /* SignUpViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpViewController.xib; sourceTree = "<group>"; };
+		655C7EF42B7D0653005B38BD /* SignUpModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpModel.swift; sourceTree = "<group>"; };
 		6563A3502B6B506000171880 /* NewTaskViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTaskViewController.swift; sourceTree = "<group>"; };
 		6563A3512B6B506000171880 /* NewTaskViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewTaskViewController.xib; sourceTree = "<group>"; };
 		6563A3562B6B56AE00171880 /* TaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailsViewController.swift; sourceTree = "<group>"; };
 		6563A3572B6B56AE00171880 /* TaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskDetailsViewController.xib; sourceTree = "<group>"; };
+		656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSecurityManager.swift; sourceTree = "<group>"; };
 		656DC38C2B46FCC400817898 /* ProfileCreationNameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationNameViewController.swift; sourceTree = "<group>"; };
 		656DC38D2B46FCC400817898 /* ProfileCreationNameViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationNameViewController.xib; sourceTree = "<group>"; };
 		656DC3902B477EDB00817898 /* ProfileCreationBirthdayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationBirthdayViewController.swift; sourceTree = "<group>"; };
@@ -226,6 +261,15 @@
 		658004A22B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SignUpPasswordVerificationViewController.xib; sourceTree = "<group>"; };
 		658004A52B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericInformationWhiteModalViewController.swift; sourceTree = "<group>"; };
 		658004A62B45A45A009A7E3C /* GenericInformationWhiteModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenericInformationWhiteModalViewController.xib; sourceTree = "<group>"; };
+		6587751F2BACFB460030643F /* UMHMainUserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHMainUserModel.swift; sourceTree = "<group>"; };
+		658775212BACFC750030643F /* CardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModel.swift; sourceTree = "<group>"; };
+		658775232BACFDA80030643F /* RecordMemberModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordMemberModel.swift; sourceTree = "<group>"; };
+		658775252BACFE120030643F /* ContectRecordModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContectRecordModel.swift; sourceTree = "<group>"; };
+		658775272BACFE850030643F /* MyFavouritesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFavouritesModel.swift; sourceTree = "<group>"; };
+		658775292BACFEE30030643F /* DistributionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionModel.swift; sourceTree = "<group>"; };
+		6587752B2BACFF4E0030643F /* GiftModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftModel.swift; sourceTree = "<group>"; };
+		6587752D2BAD009E0030643F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
+		6587752F2BAD00E80030643F /* TaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModel.swift; sourceTree = "<group>"; };
 		658ACFFC2B43233C000029D5 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
 		658ACFFD2B43233D000029D5 /* Inter-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Black.ttf"; sourceTree = "<group>"; };
 		658ACFFE2B43233D000029D5 /* Inter-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-ExtraLight.ttf"; sourceTree = "<group>"; };
@@ -254,16 +298,23 @@
 		659C71202B43A54B009C375E /* OnboardingSlides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSlides.swift; sourceTree = "<group>"; };
 		659C71252B43B873009C375E /* ScreenSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSize.swift; sourceTree = "<group>"; };
 		659C71272B43B8DE009C375E /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
+		659F93CF2B7271D10048BE31 /* SignUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewModel.swift; sourceTree = "<group>"; };
+		659F93D52B728A720048BE31 /* UMH.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = UMH.entitlements; sourceTree = "<group>"; };
+		659F93D62B73CA9A0048BE31 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		65A4A9132B45A81E0024050D /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
 		65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricAuthenticationManager.swift; sourceTree = "<group>"; };
 		65B781E62B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecoveryPhoneViewController.swift; sourceTree = "<group>"; };
 		65B781E72B462E85007817B0 /* PasswordRecoveryPhoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PasswordRecoveryPhoneViewController.xib; sourceTree = "<group>"; };
+		65C9A34F2B7D213200704246 /* CoreDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataManager.swift; sourceTree = "<group>"; };
+		65C9A3522B7D218F00704246 /* UMHOfflineDataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = UMHOfflineDataModel.xcdatamodel; sourceTree = "<group>"; };
+		65C9A3562B7D274400704246 /* OfflineUserDataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineUserDataModel.swift; sourceTree = "<group>"; };
+		65C9A3582B7D284100704246 /* OfflineUserDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineUserDataManager.swift; sourceTree = "<group>"; };
 		65CBD1192B6831B200526E95 /* NewGiftViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGiftViewController.swift; sourceTree = "<group>"; };
 		65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewGiftViewController.xib; sourceTree = "<group>"; };
 		65D0552E2B43145900735938 /* UMH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UMH.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055312B43145900735938 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		65D055332B43145900735938 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		65D055352B43145900735938 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		65D055352B43145900735938 /* UMHMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHMainViewController.swift; sourceTree = "<group>"; };
 		65D0553B2B43145900735938 /* UMH.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = UMH.xcdatamodel; sourceTree = "<group>"; };
 		65D0553D2B43145B00735938 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		65D055422B43145B00735938 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -272,12 +323,14 @@
 		65D055512B43145B00735938 /* UMHUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UMHUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		65D055552B43145B00735938 /* UMHUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHUITests.swift; sourceTree = "<group>"; };
 		65D055572B43145B00735938 /* UMHUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UMHUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		65D2A3AB2B75D9A100F16A97 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		65D87E922B5ABC840088B5C6 /* ProfileDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDetailsViewController.swift; sourceTree = "<group>"; };
 		65D87E932B5ABC840088B5C6 /* ProfileDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileDetailsViewController.xib; sourceTree = "<group>"; };
 		65DE579C2B69397C00FBFFF7 /* NewNoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewNoteViewController.swift; sourceTree = "<group>"; };
 		65DE579D2B69397C00FBFFF7 /* NewNoteViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewNoteViewController.xib; sourceTree = "<group>"; };
 		65DE57A12B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaillyRefectionsDetailsViewController.swift; sourceTree = "<group>"; };
 		65DE57A22B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DaillyRefectionsDetailsViewController.xib; sourceTree = "<group>"; };
+		65E05CB32BB1BA4A002E97C1 /* SearchAccountViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountViewModel.swift; sourceTree = "<group>"; };
 		65F1751E2B58BB2F00B31373 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		65F175202B596A1200B31373 /* HomeMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMainViewController.swift; sourceTree = "<group>"; };
 		65F175212B596A1200B31373 /* HomeMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeMainViewController.xib; sourceTree = "<group>"; };
@@ -289,9 +342,9 @@
 		65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
-		6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
-		7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
+		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
+		C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -300,7 +353,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				65A4A9152B45A8260024050D /* LocalAuthentication.framework in Frameworks */,
-				A2C8E8A3AB1827A79688951B /* Pods_UMH.framework in Frameworks */,
+				4C354C5F776F6811DB20148A /* Pods_UMH.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,7 +361,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FB746BFAFE7F3F7ED3CB0C7F /* Pods_UMHTests.framework in Frameworks */,
+				04D975EE271E6D472C3D168E /* Pods_UMHTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -316,7 +369,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1EC413115131E419CB23370C /* Pods_UMH_UMHUITests.framework in Frameworks */,
+				8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,6 +386,9 @@
 				651526A82B5B77B1000176A0 /* NewCardInformationViewController.xib */,
 				6507ACF22B5EAE8D003E8BA2 /* NewCardViewController.swift */,
 				6507ACF32B5EAE8D003E8BA2 /* NewCardViewController.xib */,
+				658775212BACFC750030643F /* CardModel.swift */,
+				6587752D2BAD009E0030643F /* NoteModel.swift */,
+				6587752F2BAD00E80030643F /* TaskModel.swift */,
 			);
 			path = Cards;
 			sourceTree = "<group>";
@@ -377,6 +433,8 @@
 				6529C3782B6327B200B11CDF /* RecordMemberViewController.xib */,
 				653F6A7A2B64852A003CC632 /* NewContactViewController.swift */,
 				653F6A7B2B64852A003CC632 /* NewContactViewController.xib */,
+				658775232BACFDA80030643F /* RecordMemberModel.swift */,
+				658775252BACFE120030643F /* ContectRecordModel.swift */,
 			);
 			path = Records;
 			sourceTree = "<group>";
@@ -398,6 +456,34 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		653869512B7152CE00F4F88B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				65D2A3AB2B75D9A100F16A97 /* GoogleService-Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		654E99D72B7171E700B6083E /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				654E99D82B7171F700B6083E /* LoginMainViewController.swift */,
+				654E99D92B7171F700B6083E /* LoginMainViewController.xib */,
+				654E99DE2B717A8800B6083E /* LoginViewModel.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		654E99E22B71AF0B00B6083E /* SearchAccount */ = {
+			isa = PBXGroup;
+			children = (
+				654E99E32B71AF2E00B6083E /* SearchAccountViewController.swift */,
+				654E99E42B71AF2E00B6083E /* SearchAccountViewController.xib */,
+				65E05CB32BB1BA4A002E97C1 /* SearchAccountViewModel.swift */,
+			);
+			path = SearchAccount;
+			sourceTree = "<group>";
+		};
 		655A97AC2B44F436006C2718 /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -409,11 +495,21 @@
 		655A97B02B44F8FD006C2718 /* SignUp */ = {
 			isa = PBXGroup;
 			children = (
+				655C7EF32B7D0644005B38BD /* Model */,
 				658004942B4501B3009A7E3C /* FlowComponents */,
 				655A97B12B44F910006C2718 /* SignUpViewController.swift */,
 				655A97B22B44F910006C2718 /* SignUpViewController.xib */,
+				659F93CF2B7271D10048BE31 /* SignUpViewModel.swift */,
 			);
 			path = SignUp;
+			sourceTree = "<group>";
+		};
+		655C7EF32B7D0644005B38BD /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				655C7EF42B7D0653005B38BD /* SignUpModel.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 		6563A3542B6B569C00171880 /* Task */ = {
@@ -562,6 +658,7 @@
 			children = (
 				659C71252B43B873009C375E /* ScreenSize.swift */,
 				6590403D2B45DFAA00B88105 /* InternetConnection.swift */,
+				659F93D62B73CA9A0048BE31 /* Constants.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -570,6 +667,8 @@
 			isa = PBXGroup;
 			children = (
 				65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */,
+				654E99DC2B71751A00B6083E /* FirebaseManager.swift */,
+				656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -583,11 +682,23 @@
 			path = Recovery;
 			sourceTree = "<group>";
 		};
+		65C9A34E2B7D212500704246 /* CoreData */ = {
+			isa = PBXGroup;
+			children = (
+				65C9A34F2B7D213200704246 /* CoreDataManager.swift */,
+				65C9A3512B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld */,
+				65C9A3562B7D274400704246 /* OfflineUserDataModel.swift */,
+				65C9A3582B7D284100704246 /* OfflineUserDataManager.swift */,
+			);
+			path = CoreData;
+			sourceTree = "<group>";
+		};
 		65CBD1182B68319C00526E95 /* Gifts */ = {
 			isa = PBXGroup;
 			children = (
 				65CBD1192B6831B200526E95 /* NewGiftViewController.swift */,
 				65CBD11A2B6831B200526E95 /* NewGiftViewController.xib */,
+				6587752B2BACFF4E0030643F /* GiftModel.swift */,
 			);
 			path = Gifts;
 			sourceTree = "<group>";
@@ -618,6 +729,8 @@
 		65D055302B43145900735938 /* UMH */ = {
 			isa = PBXGroup;
 			children = (
+				659F93D52B728A720048BE31 /* UMH.entitlements */,
+				653869512B7152CE00F4F88B /* Config */,
 				65FBB85A2B43190B0051208B /* Delegates */,
 				65FBB8552B4315E20051208B /* Helpers */,
 				65FBB8532B4315D20051208B /* Modules */,
@@ -679,6 +792,7 @@
 				65F4BF0D2B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib */,
 				65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */,
 				65F4BF0B2B67087A002A47F8 /* MyFavouritesSelectionViewController.xib */,
+				658775272BACFE850030643F /* MyFavouritesModel.swift */,
 			);
 			path = FavoritesDistributions;
 			sourceTree = "<group>";
@@ -688,6 +802,7 @@
 			children = (
 				65FA65462B653478008AF80E /* NewDistributionViewController.swift */,
 				65FA65472B653478008AF80E /* NewDistributionViewController.xib */,
+				658775292BACFEE30030643F /* DistributionModel.swift */,
 			);
 			path = Distributions;
 			sourceTree = "<group>";
@@ -695,7 +810,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				6563A3542B6B569C00171880 /* Task */,
+				65C9A34E2B7D212500704246 /* CoreData */,
 				6515269C2B5B633A000176A0 /* Cards */,
 				65FA65452B653463008AF80E /* Distributions */,
 				65F4BF0A2B67087A002A47F8 /* FavoritesDistributions */,
@@ -704,6 +819,7 @@
 				656DC3942B4782B500817898 /* Home */,
 				6529C37B2B633E7C00B11CDF /* Information */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
+				654E99D72B7171E700B6083E /* Login */,
 				65FBB8562B43162C0051208B /* MainView */,
 				65DE579B2B69396900FBFFF7 /* Notes */,
 				6590403F2B45F3F200B88105 /* OfflineMode */,
@@ -712,7 +828,9 @@
 				6529C3762B63278500B11CDF /* Records */,
 				65B781E52B45FDA5007817B0 /* Recovery */,
 				65DE57A02B6B457000FBFFF7 /* Reflections */,
+				654E99E22B71AF0B00B6083E /* SearchAccount */,
 				655A97B02B44F8FD006C2718 /* SignUp */,
+				6563A3542B6B569C00171880 /* Task */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -737,8 +855,10 @@
 		65FBB8562B43162C0051208B /* MainView */ = {
 			isa = PBXGroup;
 			children = (
-				65D055352B43145900735938 /* MainViewController.swift */,
-				655A97A92B44F3F3006C2718 /* MainViewController.storyboard */,
+				65D055352B43145900735938 /* UMHMainViewController.swift */,
+				655A97A92B44F3F3006C2718 /* UMHMainViewController.storyboard */,
+				654E99E02B717B5A00B6083E /* MainViewModel.swift */,
+				6587751F2BACFB460030643F /* UMHMainUserModel.swift */,
 			);
 			path = MainView;
 			sourceTree = "<group>";
@@ -786,9 +906,9 @@
 			isa = PBXGroup;
 			children = (
 				65A4A9132B45A81E0024050D /* LocalAuthentication.framework */,
-				7CAD1ED1229FCC524BC64BEF /* Pods_UMH.framework */,
-				5E805A3F6F6ECC0FEC4F6BF5 /* Pods_UMH_UMHUITests.framework */,
-				D4ADE24785CCC72409183A53 /* Pods_UMHTests.framework */,
+				3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */,
+				C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */,
+				6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -796,12 +916,12 @@
 		C151433319ED42B7EB48CDE2 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */,
-				6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */,
-				5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */,
-				221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */,
-				3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */,
-				1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */,
+				92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */,
+				386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */,
+				625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */,
+				3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */,
+				C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */,
+				049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -813,11 +933,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555B2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMH" */;
 			buildPhases = (
-				804F728AD9E78F59B1AA144C /* [CP] Check Pods Manifest.lock */,
+				FD653D0814D31B764FCCA792 /* [CP] Check Pods Manifest.lock */,
 				65D0552A2B43145900735938 /* Sources */,
 				65D0552B2B43145900735938 /* Frameworks */,
 				65D0552C2B43145900735938 /* Resources */,
-				E58F4F52A53625D9BC516202 /* [CP] Embed Pods Frameworks */,
+				7804AD1C3BE77FF43874987D /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -832,7 +952,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555E2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHTests" */;
 			buildPhases = (
-				F883FE45A7E6361FC9F39945 /* [CP] Check Pods Manifest.lock */,
+				ECC7E686B3C1BF202894B263 /* [CP] Check Pods Manifest.lock */,
 				65D055432B43145B00735938 /* Sources */,
 				65D055442B43145B00735938 /* Frameworks */,
 				65D055452B43145B00735938 /* Resources */,
@@ -851,11 +971,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D055612B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHUITests" */;
 			buildPhases = (
-				7ACB4AA06F74B825120C2A40 /* [CP] Check Pods Manifest.lock */,
+				26B5922A7F7AC3358F6BC73F /* [CP] Check Pods Manifest.lock */,
 				65D0554D2B43145B00735938 /* Sources */,
 				65D0554E2B43145B00735938 /* Frameworks */,
 				65D0554F2B43145B00735938 /* Resources */,
-				6AF4DBA30315760587372105 /* [CP] Embed Pods Frameworks */,
+				F5F7C30567ABF79AA139A21D /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -924,7 +1044,9 @@
 				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				6523D0002B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib in Resources */,
+				654E99E62B71AF2E00B6083E /* SearchAccountViewController.xib in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
+				65D2A3AC2B75D9A100F16A97 /* GoogleService-Info.plist in Resources */,
 				658004A02B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.xib in Resources */,
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
 				65F1751F2B58BB2F00B31373 /* README.md in Resources */,
@@ -947,6 +1069,7 @@
 				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
 				656DC3932B477EDB00817898 /* ProfileCreationBirthdayViewController.xib in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
+				654E99DB2B7171F700B6083E /* LoginMainViewController.xib in Resources */,
 				65D0553E2B43145B00735938 /* Assets.xcassets in Resources */,
 				654658B72B51949800AE3E46 /* HomeTabBarViewController.storyboard in Resources */,
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
@@ -959,7 +1082,7 @@
 				65DE579F2B69397C00FBFFF7 /* NewNoteViewController.xib in Resources */,
 				658004A42B45A102009A7E3C /* SignUpPasswordVerificationViewController.xib in Resources */,
 				65F175272B596AB900B31373 /* ProfileMainViewController.xib in Resources */,
-				655A97A82B44F3F3006C2718 /* MainViewController.storyboard in Resources */,
+				655A97A82B44F3F3006C2718 /* UMHMainViewController.storyboard in Resources */,
 				6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */,
 				65D87E952B5ABC840088B5C6 /* ProfileDetailsViewController.xib in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
@@ -1006,24 +1129,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		6AF4DBA30315760587372105 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		7ACB4AA06F74B825120C2A40 /* [CP] Check Pods Manifest.lock */ = {
+		26B5922A7F7AC3358F6BC73F /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1045,29 +1151,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		804F728AD9E78F59B1AA144C /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-UMH-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E58F4F52A53625D9BC516202 /* [CP] Embed Pods Frameworks */ = {
+		7804AD1C3BE77FF43874987D /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1084,7 +1168,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F883FE45A7E6361FC9F39945 /* [CP] Check Pods Manifest.lock */ = {
+		ECC7E686B3C1BF202894B263 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1106,6 +1190,45 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		F5F7C30567ABF79AA139A21D /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FD653D0814D31B764FCCA792 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-UMH-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1114,58 +1237,81 @@
 			buildActionMask = 2147483647;
 			files = (
 				65CBD11B2B6831B200526E95 /* NewGiftViewController.swift in Sources */,
-				65D055362B43145900735938 /* MainViewController.swift in Sources */,
+				65D055362B43145900735938 /* UMHMainViewController.swift in Sources */,
+				65C9A3532B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld in Sources */,
 				6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */,
 				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,
+				65E05CB42BB1BA4A002E97C1 /* SearchAccountViewModel.swift in Sources */,
 				656DC3922B477EDB00817898 /* ProfileCreationBirthdayViewController.swift in Sources */,
+				65C9A3592B7D284100704246 /* OfflineUserDataManager.swift in Sources */,
 				659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */,
 				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
+				6587752A2BACFEE30030643F /* DistributionModel.swift in Sources */,
 				6529C37E2B633E9600B11CDF /* ContactInformationDetailsViewController.swift in Sources */,
+				659F93D02B7271D10048BE31 /* SignUpViewModel.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
 				656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */,
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
 				6523CFFF2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift in Sources */,
 				659C71212B43A54B009C375E /* OnboardingSlides.swift in Sources */,
+				654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */,
 				653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				651526A42B5B6693000176A0 /* InformationCardGenericCell.swift in Sources */,
 				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
+				658775222BACFC750030643F /* CardModel.swift in Sources */,
 				6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */,
 				657A2DA22B5F3A4B00E11B90 /* PDFViewerViewController.swift in Sources */,
 				651526A92B5B77B1000176A0 /* NewCardInformationViewController.swift in Sources */,
 				655A97772B449A11006C2718 /* UIApplication+Extensions.swift in Sources */,
 				6529C36F2B61F44F00B11CDF /* UIImageView+Extension.swift in Sources */,
+				656B413A2BAB2B22003F1E4C /* LocalSecurityManager.swift in Sources */,
 				658AD0212B4326B8000029D5 /* Bundle+Extensions.swift in Sources */,
 				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
 				6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */,
 				65F175262B596AB900B31373 /* ProfileMainViewController.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
+				658775302BAD00E80030643F /* TaskModel.swift in Sources */,
 				654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */,
+				6587752C2BACFF4E0030643F /* GiftModel.swift in Sources */,
 				659040332B45BEDC00B88105 /* GenericErrorWhiteModalViewController.swift in Sources */,
+				65C9A3502B7D213200704246 /* CoreDataManager.swift in Sources */,
+				65C9A3572B7D274400704246 /* OfflineUserDataModel.swift in Sources */,
 				65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */,
+				654E99E52B71AF2E00B6083E /* SearchAccountViewController.swift in Sources */,
 				65D055322B43145900735938 /* AppDelegate.swift in Sources */,
 				65F4BF102B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.swift in Sources */,
+				654E99E12B717B5B00B6083E /* MainViewModel.swift in Sources */,
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */,
 				6563A3522B6B506000171880 /* NewTaskViewController.swift in Sources */,
 				653667F92B436A960072F27C /* LanguageSwitchViewController.swift in Sources */,
 				651526AD2B5B7B2D000176A0 /* UMHDropDown.swift in Sources */,
+				658775202BACFB460030643F /* UMHMainUserModel.swift in Sources */,
 				65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */,
 				65A4A9192B45AA060024050D /* BiometricAuthenticationManager.swift in Sources */,
 				658004972B4501DF009A7E3C /* SignUpCellPhoneViewController.swift in Sources */,
 				6563A3582B6B56AE00171880 /* TaskDetailsViewController.swift in Sources */,
 				658AD0312B435DF9000029D5 /* Language.swift in Sources */,
+				654E99DF2B717A8800B6083E /* LoginViewModel.swift in Sources */,
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
+				658775242BACFDA80030643F /* RecordMemberModel.swift in Sources */,
+				655C7EF52B7D0653005B38BD /* SignUpModel.swift in Sources */,
 				658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */,
+				658775282BACFE850030643F /* MyFavouritesModel.swift in Sources */,
+				654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */,
+				659F93D72B73CA9A0048BE31 /* Constants.swift in Sources */,
 				65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */,
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
 				65DE57A32B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift in Sources */,
+				658775262BACFE120030643F /* ContectRecordModel.swift in Sources */,
 				659040422B45F41700B88105 /* OfflinePINModeViewController.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
+				6587752E2BAD009E0030643F /* NoteModel.swift in Sources */,
 				6529C36C2B61F02800B11CDF /* ImageViewerViewController.swift in Sources */,
 				65D87E942B5ABC840088B5C6 /* ProfileDetailsViewController.swift in Sources */,
 				6529C3792B6327B200B11CDF /* RecordMemberViewController.swift in Sources */,
@@ -1346,19 +1492,27 @@
 		};
 		65D0555C2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0A84CDA888F55EC2D027F4A0 /* Pods-UMH.debug.xcconfig */;
+			baseConfigurationReference = 92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = ZSQG2RXQTY;
+				DEVELOPMENT_TEAM = N7U747L4JR;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
+				INFOPLIST_KEY_UIMainStoryboardFile = UMHMainViewController;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
@@ -1368,7 +1522,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mx.ninjabit.UMH;
+				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1376,25 +1530,33 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
 		65D0555D2B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6A2AD386276A45527F29C2C1 /* Pods-UMH.release.xcconfig */;
+			baseConfigurationReference = 386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = ZSQG2RXQTY;
+				DEVELOPMENT_TEAM = N7U747L4JR;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = MainViewController;
+				INFOPLIST_KEY_UIMainStoryboardFile = UMHMainViewController;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
@@ -1404,7 +1566,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mx.ninjabit.UMH;
+				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1412,13 +1574,13 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
 		65D0555F2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B643FA1581E9D7C9E45475D /* Pods-UMHTests.debug.xcconfig */;
+			baseConfigurationReference = C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1439,7 +1601,7 @@
 		};
 		65D055602B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1A26D9DD57247DAA81494B6E /* Pods-UMHTests.release.xcconfig */;
+			baseConfigurationReference = 049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1460,7 +1622,7 @@
 		};
 		65D055622B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5FD46D409974CC0BA4D0A9E6 /* Pods-UMH-UMHUITests.debug.xcconfig */;
+			baseConfigurationReference = 625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1479,7 +1641,7 @@
 		};
 		65D055632B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 221F2BE985AC1BB4CECF5B23 /* Pods-UMH-UMHUITests.release.xcconfig */;
+			baseConfigurationReference = 3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1538,6 +1700,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCVersionGroup section */
+		65C9A3512B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				65C9A3522B7D218F00704246 /* UMHOfflineDataModel.xcdatamodel */,
+			);
+			currentVersion = 65C9A3522B7D218F00704246 /* UMHOfflineDataModel.xcdatamodel */;
+			path = UMHOfflineDataModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
 		65D0553A2B43145900735938 /* UMH.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (

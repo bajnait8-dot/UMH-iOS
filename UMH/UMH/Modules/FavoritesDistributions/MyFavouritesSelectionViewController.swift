@@ -38,5 +38,6 @@ class MyFavouritesSelectionViewController: UIViewController {
 extension MyFavouritesSelectionViewController {
     private func setupUI() {
         continueOutlet.layer.cornerRadius = 20.0
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
     }
 }

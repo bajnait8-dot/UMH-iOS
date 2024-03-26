@@ -23,8 +23,8 @@ class OnboardingViewController: UIViewController {
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var searchAccount: UIButton!
     
-    var model:OnboardingViewModel!
-    var slides: [OnboardingSlides] = []
+    var model: OnboardingViewModel!
+    private var slides: [OnboardingSlides] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,11 +32,11 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func aboutAction(_ sender: Any) {
-        
+        openPrivacyAndTerms()
     }
     
     @IBAction func contactAction(_ sender: Any) {
-        
+        openPrivacyAndTerms()
     }
     
     @IBAction func createAccountAction(_ sender: Any) {
@@ -44,11 +44,11 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func loginAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.loginMain, animated: true)
     }
     
     @IBAction func searchAccountAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
     }
 }
 
@@ -115,6 +115,12 @@ extension OnboardingViewController {
         let contentRect = CGRect(x: xOffset, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
         containerScroll.scrollRectToVisible(contentRect, animated: true)
     }
+    
+    private func openPrivacyAndTerms() {
+        if let url = URL(string: Constants.PrivacyAndContactURL.privacyURL) {
+            UIApplication.shared.open(url)
+        }
+    }
 }
 
 extension OnboardingViewController: UIScrollViewDelegate {
@@ -123,5 +129,18 @@ extension OnboardingViewController: UIScrollViewDelegate {
         pageControl.currentPage = Int(pageIndex)
         pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
         pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
+    }
+}
+
+extension OnboardingViewController: GenericWhiteModalDelegate {
+    func continueButton(_ viewController: GenericWhiteModalViewController) {
+        switch viewController.type {
+        case .noInternet:
+            break
+        case .searchFamiliarAccount:
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email), animated: true)
+        case .signUserToAccessAtYourInformation:
+            break
+        }
     }
 }

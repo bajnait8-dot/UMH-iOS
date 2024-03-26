@@ -38,6 +38,7 @@ class NewCardInformationViewController: UIViewController {
 
 extension NewCardInformationViewController {
     private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         let firstPickerView = UIPickerView()
         firstPickerView.delegate = self
         cardFirstPicker.isEnabled = true

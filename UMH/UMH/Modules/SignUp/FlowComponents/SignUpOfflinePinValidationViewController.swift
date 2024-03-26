@@ -19,6 +19,10 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var model: SignUpViewModel!
+    private let coreDataManager = CoreDataManager.shared
+    private let pinManager = LocalSecurityManager()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -26,7 +30,25 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(false), animated: true)
+        guard let pinString = textField.text,
+              let verificationPinString = verificationCodeTextField.text,
+              let pin = Int(pinString),
+              let verificationPin = Int(verificationPinString),
+              pin == verificationPin
+        else {
+            showAlert(message: NSLocalizedString("pinValidationCreationFailed", comment: ""))
+            return
+        }
+        
+        let savedPin = pinManager.savePIN(pinString)
+        if savedPin {
+            let attributes = ["offlinePin": pinString]
+            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .offlinePINAccess)
+            coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
+        } else {
+            showAlert(message: NSLocalizedString("pinCreationFailed", comment: ""))
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -36,10 +58,13 @@ class SignUpOfflinePinValidationViewController: UIViewController {
 
 extension SignUpOfflinePinValidationViewController {
     private func setupUI() {
+        textField.delegate = self
+        verificationCodeTextField.delegate = self
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
+        verificationCodeTextField.keyboardType = .numberPad
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         verificationCodeHeightConstraint.constant = 50
@@ -49,5 +74,20 @@ extension SignUpOfflinePinValidationViewController {
         verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
+    }
+    
+    private func showAlert(message: String) {
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+        alert.addAction(okAction)
+        present(alert, animated: true, completion: nil)
+    }
+}
+
+extension SignUpOfflinePinValidationViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currentText = textField.text ?? ""
+        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        return newText.count <= 4
     }
 }

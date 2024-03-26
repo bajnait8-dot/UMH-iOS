@@ -47,7 +47,7 @@ extension LanguageSwitchViewController {
         UserDefaults.standard.setValue(true, forKey: "appWasRestartedManually")
         let selectedLanguage = Language(languageCode: UserDefaults.standard.string(forKey: "SelectedLanguageCode") ?? "en")
         Bundle.set(language: selectedLanguage ?? Language.english(.us))
-        let viewController = MainViewController()
+        let viewController = UMHMainViewController()
         let navigationController = UINavigationController(rootViewController: viewController)
         guard let window = UIApplication.shared.keyWindowInConnectedScenes, let rootViewController = window.rootViewController else {
             return
