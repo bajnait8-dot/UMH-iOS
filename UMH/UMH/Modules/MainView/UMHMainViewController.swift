@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Lottie
 
 class UMHMainViewController: UIViewController {
     
@@ -13,7 +14,6 @@ class UMHMainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-//        mainConfiguration()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -23,6 +23,10 @@ class UMHMainViewController: UIViewController {
 }
 
 extension UMHMainViewController {
+    private func setupUI() {
+        
+    }
+    
     private func mainConfiguration() {
         if InternetConnection.isReachable() {
             if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
