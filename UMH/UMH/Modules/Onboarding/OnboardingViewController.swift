@@ -134,6 +134,13 @@ extension OnboardingViewController: UIScrollViewDelegate {
 
 extension OnboardingViewController: GenericWhiteModalDelegate {
     func continueButton(_ viewController: GenericWhiteModalViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email), animated: true)
+        switch viewController.type {
+        case .noInternet:
+            break
+        case .searchFamiliarAccount:
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email), animated: true)
+        case .signUserToAccessAtYourInformation:
+            break
+        }
     }
 }

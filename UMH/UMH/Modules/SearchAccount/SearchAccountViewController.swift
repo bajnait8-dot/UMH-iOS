@@ -44,7 +44,14 @@ class SearchAccountViewController: UIViewController {
     }
     
     @IBAction func backAction(_ sender: Any) {
-        self.navigationController?.popViewController(animated: true)
+        switch type {
+        case .email:
+            self.navigationController?.popToRootViewController(animated: true)
+        case .phone:
+            self.navigationController?.popToRootViewController(animated: true)
+        case .name:
+            self.navigationController?.popToRootViewController(animated: true)
+        }
     }
 }
 
