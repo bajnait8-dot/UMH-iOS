@@ -48,7 +48,9 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func searchAccountAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
+//        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
+        
+        self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
     }
 }
 

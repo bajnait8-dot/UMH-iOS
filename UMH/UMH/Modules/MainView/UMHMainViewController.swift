@@ -13,6 +13,11 @@ class UMHMainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+//        mainConfiguration()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         mainConfiguration()
     }
 }
@@ -24,43 +29,16 @@ extension UMHMainViewController {
                 UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
                 showLanguageSelection()
             } else {
-                showOnboarding()
-            }
-        } else {
-            noInternet()
-        }
-    }
-    
-    private func checkInternetConnection() {
-        if InternetConnection.isReachable() {
-            model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
-                if auth.currentUser?.uid != nil {
-                    self.showHome()
-                } else {
-                    self.showOnboarding()
+                model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
+                    if auth.currentUser?.uid != nil {
+                        self.showHome()
+                    } else {
+                        self.showOnboarding()
+                    }
                 }
             }
         } else {
             noInternet()
-        }
-    }
-    
-    // MARK: - This method pretend to check app's langauge
-    private func checkConfigurations() {
-        if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
-            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
-            if let appWasRestartedManually = UserDefaults.standard.value(forKey: Constants.UserDefaultsKeys.appRestartedManually) as? Bool {
-                if appWasRestartedManually {
-                    showOnboarding()
-                } else {
-                    showLanguageSelection()
-                }
-            } else {
-                showLanguageSelection()
-            }
-
-        } else {
-            showOnboarding()
         }
     }
     
