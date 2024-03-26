@@ -13,11 +13,24 @@ class UMHMainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        checkInternetConnection()
+        mainConfiguration()
     }
 }
 
 extension UMHMainViewController {
+    private func mainConfiguration() {
+        if InternetConnection.isReachable() {
+            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
+                showLanguageSelection()
+            } else {
+                showOnboarding()
+            }
+        } else {
+            noInternet()
+        }
+    }
+    
     private func checkInternetConnection() {
         if InternetConnection.isReachable() {
             model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
