@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="hdM-up-CFU">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="hdM-up-CFU">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -16,24 +18,32 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launchImage" translatesAutoresizingMaskIntoConstraints="NO" id="CS4-6W-9B9">
-                                <rect key="frame" x="132" y="248" width="111" height="170"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vqr-qG-aZc" customClass="LottieAnimationView" customModule="Lottie">
+                                <rect key="frame" x="67" y="232" width="240" height="202"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="170" id="DTm-6y-k0o"/>
-                                    <constraint firstAttribute="width" constant="111" id="J3z-XM-vAu"/>
+                                    <constraint firstAttribute="width" constant="240" id="3RZ-Ua-u8o"/>
+                                    <constraint firstAttribute="height" constant="202" id="XcM-0l-f8Y"/>
                                 </constraints>
-                            </imageView>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="animationName" value="UnlockLogo"/>
+                                </userDefinedRuntimeAttributes>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ebx-ZL-VAY"/>
-                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" name="UMHWhiteColor"/>
                         <constraints>
-                            <constraint firstItem="CS4-6W-9B9" firstAttribute="top" secondItem="ebx-ZL-VAY" secondAttribute="top" constant="184" id="5bu-aE-efr"/>
-                            <constraint firstItem="CS4-6W-9B9" firstAttribute="leading" secondItem="ebx-ZL-VAY" secondAttribute="leading" constant="132" id="Gn5-1r-P3V"/>
-                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="bottom" secondItem="CS4-6W-9B9" secondAttribute="bottom" constant="249" id="Peh-St-OKO"/>
-                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="trailing" secondItem="CS4-6W-9B9" secondAttribute="trailing" constant="132" id="uhG-IQ-p66"/>
+                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="bottom" secondItem="Vqr-qG-aZc" secondAttribute="bottom" constant="233" id="JTj-F8-8fZ"/>
+                            <constraint firstItem="Vqr-qG-aZc" firstAttribute="top" secondItem="ebx-ZL-VAY" secondAttribute="top" constant="168" id="Qnc-AB-0gH"/>
+                            <constraint firstItem="Vqr-qG-aZc" firstAttribute="leading" secondItem="ebx-ZL-VAY" secondAttribute="leading" constant="67" id="Xn8-VY-fVr"/>
+                            <constraint firstItem="ebx-ZL-VAY" firstAttribute="trailing" secondItem="Vqr-qG-aZc" secondAttribute="trailing" constant="68" id="kqw-B2-wi8"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="ive-Wm-zBx"/>
+                    <connections>
+                        <outlet property="animationView" destination="Vqr-qG-aZc" id="SkB-6n-Ibg"/>
+                        <outlet property="mainView" destination="1J1-wc-11b" id="i8F-kK-zKL"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xce-wp-bqE" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -59,6 +69,11 @@
         </scene>
     </scenes>
     <resources>
-        <image name="launchImage" width="111" height="170"/>
+        <namedColor name="UMHWhiteColor">
+            <color red="0.9882352941176471" green="0.9882352941176471" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>
