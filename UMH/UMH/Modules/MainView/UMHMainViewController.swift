@@ -28,11 +28,11 @@ class UMHMainViewController: UIViewController {
 
 extension UMHMainViewController {
     private func setupUI() {
-        animationView.backgroundColor = .clear
-        animationView.loopMode = .loop
-        animationView.animationSpeed = 0.5
-        animationView.contentMode = .scaleAspectFit
-        animationView.play()
+        animationView?.backgroundColor = .clear
+        animationView?.loopMode = .loop
+        animationView?.animationSpeed = 0.5
+        animationView?.contentMode = .scaleAspectFit
+        animationView?.play()
     }
     
     private func mainConfiguration() {

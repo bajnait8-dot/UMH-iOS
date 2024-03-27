@@ -53,7 +53,16 @@ extension LanguageSwitchViewController {
         Bundle.set(language: language)
         let languageCode = language.code
         UserDefaults.standard.set(languageCode, forKey: "SelectedLanguageCode")
-        restartApplication()
+        performAsyncTasksAndRestartApplication()
+    }
+    
+    private func performAsyncTasksAndRestartApplication() {
+        DispatchQueue.global().async {
+            Thread.sleep(forTimeInterval: 0.5)
+            DispatchQueue.main.async {
+                self.restartApplication()
+            }
+        }
     }
     
     private func restartApplication() {
