@@ -50,7 +50,12 @@ extension UMHMainViewController {
                 }
             }
         } else {
-            noInternet()
+            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
+                showLanguageSelection()
+            } else {
+                noInternet()
+            }
         }
     }
     
