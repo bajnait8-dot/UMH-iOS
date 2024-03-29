@@ -21,14 +21,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             delegate.window?.rootViewController = mainViewController
             delegate.window?.makeKeyAndVisible()
         }
-        let selectedLanguageCode = UserDefaults.standard.string(forKey: "SelectedLanguageCode")
-        if let selectedLanguageCode = selectedLanguageCode {
-            let selectedLanguage = Language(languageCode: selectedLanguageCode) ?? .english(.us)
-            Bundle.set(language: selectedLanguage)
-        } else {
-            Bundle.set(language: .english(.us))
-        }
-        
         return true
     }
     

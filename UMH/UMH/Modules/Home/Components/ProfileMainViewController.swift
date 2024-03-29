@@ -70,9 +70,7 @@ class ProfileMainViewController: UIViewController {
     
     @IBAction func logoutAction(_ sender: Any) {
         firebaseManager.signOut(completion: { success, error in
-            if success {
-                self.navigationController?.popToRootViewController(animated: true)
-            }
+            if success { }
         })
     }
 }

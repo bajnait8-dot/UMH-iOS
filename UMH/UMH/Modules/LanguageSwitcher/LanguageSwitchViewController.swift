@@ -17,16 +17,15 @@ class LanguageSwitchViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        updateLanguageLabels()
     }
     
     @IBAction func englishButtonAction(_ sender: Any) {
         changeLanguage(to: .english(.us))
-        restartApplication()
     }
     
     @IBAction func spanishButtonAction(_ sender: Any) {
         changeLanguage(to: .spanish(.mx))
-        restartApplication()
     }
 }
 
@@ -37,25 +36,46 @@ extension LanguageSwitchViewController {
         spanishButton.layer.cornerRadius = 20
     }
     
-    private func changeLanguage(to language: Language) {
-         Bundle.set(language: language)
-         let languageCode = language.code
-         UserDefaults.standard.set(languageCode, forKey: "SelectedLanguageCode")
-     }
+    private func updateLanguageLabels() {
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: "SelectedLanguageCode") ?? "en"
+        let selectedLanguage = Language(languageCode: selectedLanguageCode) ?? Language.english(.us)
+        switch selectedLanguage {
+        case .english:
+            selectYourLanguageEN.isHidden = false
+            selectYourLanguageES.isHidden = false
+        case .spanish:
+            selectYourLanguageEN.isHidden = false
+            selectYourLanguageES.isHidden = false
+        }
+    }
     
-    func restartApplication() {
+    private func changeLanguage(to language: Language) {
+        Bundle.set(language: language)
+        let languageCode = language.code
+        UserDefaults.standard.set(languageCode, forKey: "SelectedLanguageCode")
+        performAsyncTasksAndRestartApplication()
+    }
+    
+    private func performAsyncTasksAndRestartApplication() {
+        DispatchQueue.global().async {
+            Thread.sleep(forTimeInterval: 0.5)
+            DispatchQueue.main.async {
+                self.restartApplication()
+            }
+        }
+    }
+    
+    private func restartApplication() {
         UserDefaults.standard.setValue(true, forKey: "appWasRestartedManually")
-        let selectedLanguage = Language(languageCode: UserDefaults.standard.string(forKey: "SelectedLanguageCode") ?? "en")
-        Bundle.set(language: selectedLanguage ?? Language.english(.us))
         let viewController = UMHMainViewController()
         let navigationController = UINavigationController(rootViewController: viewController)
+        
         guard let window = UIApplication.shared.keyWindowInConnectedScenes, let rootViewController = window.rootViewController else {
             return
         }
+        
         navigationController.view.frame = rootViewController.view.frame
         navigationController.view.layoutIfNeeded()
-        UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: {
-            window.rootViewController = navigationController
-        })
+        window.rootViewController = navigationController
     }
 }

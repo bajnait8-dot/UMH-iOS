@@ -49,5 +49,12 @@ extension LoginMainViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         login.layer.cornerRadius = 20
+        enterYourMail.text = NSLocalizedString("loginEnterYourMail", comment: "")
+        mailTextField.placeholder = NSLocalizedString("loginEmailPlaceHolder", comment: "")
+        passwordLabel.text = NSLocalizedString("loginEnterYourPassword", comment: "")
+        passwordTextField.placeholder = NSLocalizedString("loginPasswordPlaceholder", comment: "")
+        resetPassword.setTitle(NSLocalizedString("loginForgotMyPassword", comment: ""), for: .normal)
+        login.setTitle(NSLocalizedString("loginLoginButton", comment: ""), for: .normal)
+        back.setTitle(NSLocalizedString("loginBackButton", comment: ""), for: .normal)
     }
 }

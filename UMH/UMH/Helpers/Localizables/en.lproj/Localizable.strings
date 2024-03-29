@@ -39,6 +39,15 @@
 "signUpErrorTitle" = "Something went wrong...";
 "signUpErrorSubTitle" = "Please try again or contact support for help.";
 
+// Login
+"loginEnterYourMail" = "Enter your email";
+"loginEnterYourPassword" = "Enter your password";
+"loginEmailPlaceHolder" = "email@mail.com";
+"loginPasswordPlaceholder" = "********";
+"loginForgotMyPassword" = "I forgot my password";
+"loginLoginButton" = "Login";
+"loginBackButton" = "Back";
+
 // SignUp profile creation
 "signUpProfileCreationNameTitle" = "What is your name?";
 "signUpProfileCreationNamePlaceholder" = "Enter your full name";

@@ -171,6 +171,7 @@
 		65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */; };
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
+		8C4D14A82BB39658002315A6 /* UnlockLogo.json in Resources */ = {isa = PBXBuildFile; fileRef = 8C4D14A72BB39658002315A6 /* UnlockLogo.json */; };
 		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
 
@@ -342,6 +343,7 @@
 		65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
+		8C4D14A72BB39658002315A6 /* UnlockLogo.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = UnlockLogo.json; sourceTree = "<group>"; };
 		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
 		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -838,6 +840,7 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				8C4D14A52BB39635002315A6 /* Resources */,
 				655A97AC2B44F436006C2718 /* Components */,
 				651526AB2B5B7B18000176A0 /* DropDown */,
 				65FBB8602B43217A0051208B /* Extensions */,
@@ -900,6 +903,22 @@
 				6529C36E2B61F44F00B11CDF /* UIImageView+Extension.swift */,
 			);
 			path = Extensions;
+			sourceTree = "<group>";
+		};
+		8C4D14A52BB39635002315A6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8C4D14A62BB3963A002315A6 /* Animations */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8C4D14A62BB3963A002315A6 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				8C4D14A72BB39658002315A6 /* UnlockLogo.json */,
+			);
+			path = Animations;
 			sourceTree = "<group>";
 		};
 		A931B88F0D614951837700D6 /* Frameworks */ = {
@@ -1064,6 +1083,7 @@
 				658AD00E2B43233D000029D5 /* Inter-Thin.ttf in Resources */,
 				658AD01A2B43233D000029D5 /* Inter-Bold.ttf in Resources */,
 				658AD0142B43233D000029D5 /* Inter-ExtraBold.ttf in Resources */,
+				8C4D14A82BB39658002315A6 /* UnlockLogo.json in Resources */,
 				653F6A7D2B64852A003CC632 /* NewContactViewController.xib in Resources */,
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
 				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
@@ -1530,7 +1550,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -1574,7 +1594,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

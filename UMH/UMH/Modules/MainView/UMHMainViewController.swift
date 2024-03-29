@@ -6,48 +6,56 @@
 //
 
 import UIKit
+import Lottie
 
 class UMHMainViewController: UIViewController {
+    
+    @IBOutlet var mainView: UIView!
+    @IBOutlet weak var animationView: LottieAnimationView!
     
     private var model = MainViewModel()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        checkInternetConnection()
+        setupUI()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        mainConfiguration()
     }
 }
 
 extension UMHMainViewController {
-    private func checkInternetConnection() {
-        if InternetConnection.isReachable() {
-            model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
-                if auth.currentUser?.uid != nil {
-                    self.showHome()
-                } else {
-                    self.showOnboarding()
-                }
-            }
-        } else {
-            noInternet()
-        }
+    private func setupUI() {
+        animationView?.backgroundColor = .clear
+        animationView?.loopMode = .loop
+        animationView?.animationSpeed = 0.5
+        animationView?.contentMode = .scaleAspectFit
+        animationView?.play()
     }
     
-    // MARK: - This method pretend to check app's langauge
-    private func checkConfigurations() {
-        if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
-            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
-            if let appWasRestartedManually = UserDefaults.standard.value(forKey: Constants.UserDefaultsKeys.appRestartedManually) as? Bool {
-                if appWasRestartedManually {
-                    showOnboarding()
-                } else {
-                    showLanguageSelection()
-                }
-            } else {
+    private func mainConfiguration() {
+        if InternetConnection.isReachable() {
+            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
                 showLanguageSelection()
+            } else {
+                model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
+                    if auth.currentUser?.uid != nil {
+                        self.showHome()
+                    } else {
+                        self.showOnboarding()
+                    }
+                }
             }
-
         } else {
-            showOnboarding()
+            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
+                showLanguageSelection()
+            } else {
+                noInternet()
+            }
         }
     }
     

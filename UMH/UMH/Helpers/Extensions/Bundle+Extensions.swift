@@ -7,18 +7,15 @@
 
 import UIKit
 
-private var bundleKey: UInt8 = 0
-
 final class BundleExtension: Bundle {
     override func localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
-        return (objc_getAssociatedObject(self, &bundleKey) as? Bundle)?.localizedString(forKey: key, value: value, table: tableName) ?? super.localizedString(forKey: key, value: value, table: tableName)
+        return (objc_getAssociatedObject(self, &Bundle.bundleKey) as? Bundle)?.localizedString(forKey: key, value: value, table: tableName) ?? super.localizedString(forKey: key, value: value, table: tableName)
     }
 }
 
 extension Bundle {
-    
     static let once: Void = { object_setClass(Bundle.main, type(of: BundleExtension())) }()
-    private static var bundleKey: UInt8 = 0
+    internal static var bundleKey: UInt8 = 0
     static var currentLanguage: String? {
         get {
             return objc_getAssociatedObject(self, &bundleKey) as? String
@@ -31,11 +28,12 @@ extension Bundle {
     static func set(language: Language) {
         Bundle.once
         let isLanguageRTL = Locale.Language(identifier: language.code).characterDirection == .rightToLeft
-        UIView.appearance().semanticContentAttribute = isLanguageRTL == true ? .forceRightToLeft : .forceLeftToRight
+        UIView.appearance().semanticContentAttribute = isLanguageRTL ? .forceRightToLeft : .forceLeftToRight
         UserDefaults.standard.set(isLanguageRTL, forKey: "AppleTextDirection")
         UserDefaults.standard.set(isLanguageRTL, forKey: "NSForceRightToLeftWritingDirection")
         UserDefaults.standard.set([language.code], forKey: "AppleLanguages")
         UserDefaults.standard.synchronize()
+        
         guard let path = Bundle.main.path(forResource: language.code, ofType: "lproj") else {
             return
         }
