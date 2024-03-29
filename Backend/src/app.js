@@ -88,7 +88,7 @@ app.post('/insertEmails', verifyToken, async (req, res, next) => {
             });
         }
         await batch.commit();
-        res.status(200).send('Successfull insert data');
+        res.status(200).json({ message: 'Successfully inserted data' });
     } catch (error) {
         next(error);
     }
