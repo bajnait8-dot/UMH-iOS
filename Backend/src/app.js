@@ -117,7 +117,8 @@ app.post('/insertEmails', verifyToken, async (req, res, next) => {
 
 app.post('/registerUser', verifyToken, async (req, res, next) => {
     try {
-        const { name, phone, email, password, pin } = req.body;
+        const { 
+            name, phone, email, password, pin, pushTokenAPN, platform } = req.body;
         const uid = generateUID(20);
         const mobileUserCollectionRef = db.collection('mobile_user');
         await mobileUserCollectionRef.doc(uid).set({
@@ -125,7 +126,9 @@ app.post('/registerUser', verifyToken, async (req, res, next) => {
             phone,
             email,
             password,
-            pin
+            pin,
+            pushTokenAPN,
+            platform
         });
         res.status(201).json({ uid });
     } catch (error) {

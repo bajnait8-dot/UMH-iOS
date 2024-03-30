@@ -21,6 +21,15 @@ const userSchema = new mongoose.Schema({
     pin: {
         type: Number,
         required: true
+    },
+    pushTokenAPN: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    platform: {
+        type: String,
+        required: true
     }
 });
 
