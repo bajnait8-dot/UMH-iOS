@@ -22,7 +22,7 @@ async function initializeFirebase() {
                 client_x509_cert_url: process.env.FIREBASE_CLIENT_X509_CERT_URL,
                 universe_domain: process.env.FIREBASE_UNIVERSE_DOMAIN
             }),
-            connectTimeout: 100000
+            connectTimeout: 7000
         });
         console.log('Firebase initialized successfully');
     } catch (error) {
