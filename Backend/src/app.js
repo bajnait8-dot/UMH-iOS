@@ -1,8 +1,9 @@
 const express = require('express');
-const { getFirestore, FieldValue } = require('firebase-admin/firestore');
+const rateLimit = require('express-rate-limit');
+const { getFirestore } = require('firebase-admin/firestore');
 const app = express();
 const jwt = require('jsonwebtoken');
-
+const UserModel = require('./models/userModel');
 const db = getFirestore();
 
 app.use(express.json());
@@ -34,20 +35,40 @@ function generateRandomEmail() {
     return `user${Math.floor(Math.random() * 10000)}@example.com`;
 }
 
+function generateUID(length) {
+    const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let uid = '';
+    for (let i = 0; i < length; i++) {
+        uid += characters.charAt(Math.floor(Math.random() * characters.length));
+    }
+    return uid;
+}
 
-// Middleware para manejar errores
+// Error management middleware
 app.use((err, req, res, next) => {
     console.error(err.stack);
-    res.status(500).json({ message: 'Something went wrong!', error: err.message });
+    res.status(500).json({ message: 'Something went wrong with error: ', error: err.message });
 });
 
+/**
+ * Rate limiting middleware
+ */
+const limiter = rateLimit({
+    // Block IP 6 hours after 200 requests
+    windowMs: 6 * 60 * 60 * 1000,
+    max: 200,
+    message: 'Too many requests from this IP, please try again later.'
+});
+app.use(limiter);
 
-// Routes
+/**
+ * Routes for the API
+ */
 app.get('/test', (req, res) => {
     res.status(200).send('API Success!');
 });
 
-app.get('/token', (req, res) => {
+app.get('/newToken', (req, res) => {
     const tokenResponse = { BearerToken: req.token };
     res.status(200).json(tokenResponse);
 });
@@ -94,5 +115,50 @@ app.post('/insertEmails', verifyToken, async (req, res, next) => {
     }
 });
 
+app.post('/registerUser', verifyToken, async (req, res, next) => {
+    try {
+        const { name, phone, email, password, pin } = req.body;
+        const uid = generateUID(20);
+        const mobileUserCollectionRef = db.collection('mobile_user');
+        await mobileUserCollectionRef.doc(uid).set({
+            name,
+            phone,
+            email,
+            password,
+            pin
+        });
+        res.status(201).json({ message: 'User registered successfully', uid });
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.post('/refresh-token', async (req, res, next) => {
+    try {
+        const refreshToken = req.body.refreshToken;
+        if (!refreshToken) {
+            return res.status(400).json({ message: 'Refresh token is required' });
+        }
+        jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
+            if (err) {
+                return res.status(401).json({ message: 'Invalid refresh token' });
+            }
+            UserModel.findOne({ email: decoded.email }, (err, user) => {
+                if (err) {
+                    return res.status(500).json({ message: 'Error finding user' });
+                }
+
+                if (!user) {
+                    return res.status(404).json({ message: 'User not found' });
+                }
+                const accessToken = jwt.sign({ email: user.email }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
+
+                res.status(200).json({ accessToken });
+            });
+        });
+    } catch (error) {
+        next(error);
+    }
+});
 
 module.exports = app;

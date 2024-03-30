@@ -21,12 +21,13 @@ async function initializeFirebase() {
                 auth_provider_x509_cert_url: process.env.FIREBASE_AUTH_PROVIDER_X509_CERT_URL,
                 client_x509_cert_url: process.env.FIREBASE_CLIENT_X509_CERT_URL,
                 universe_domain: process.env.FIREBASE_UNIVERSE_DOMAIN
-            })
+            }),
+            connectTimeout: 100000
         });
         console.log('Firebase initialized successfully');
     } catch (error) {
         console.error('Error initializing Firebase:', error);
-        throw error; // Re-throw the error to halt server startup
+        throw error;
     }
 }
 
@@ -49,8 +50,8 @@ async function startServer() {
 
     app.use((err, req, res, next) => {
         console.error(err.stack);
-        res.status(500).send('Something went wrong!');
-    });
+        res.status(500).send(`Something went wrong: ${err.message}`);
+    });    
 
     const port = process.env.PORT || 3000;
     app.listen(port, () => {

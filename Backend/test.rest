@@ -10,8 +10,6 @@ GET http://localhost:8383/emails
 GET http://localhost:3000/token
 
 
-
-
 ### GET FRIENDs
 GET http://localhost:8383/friends
 
