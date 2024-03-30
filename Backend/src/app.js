@@ -127,7 +127,7 @@ app.post('/registerUser', verifyToken, async (req, res, next) => {
             password,
             pin
         });
-        res.status(201).json({ message: 'User registered successfully', uid });
+        res.status(201).json({ uid });
     } catch (error) {
         next(error);
     }
