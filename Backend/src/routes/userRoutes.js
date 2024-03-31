@@ -18,7 +18,7 @@ router.post('/refresh-token', UserController.refreshToken);
 router.post('/sendRequests', UserController.sendRequests);
 
 /*
-* Routes for the User model PUT
+* Routes for the User model DELETE
 */
 router.delete('/deleteUid', verifyToken, UserController.deleteUid);
 
