@@ -6,6 +6,7 @@ const { generateRandomId, generateRandomEmail, generateUID } = require('../helpe
 const axios = require('axios');
 
 const UserController = {
+    // Get all data from the database
     async getData(req, res, next) {
         try {
             const collections = await db.listCollections();
@@ -27,6 +28,7 @@ const UserController = {
         }
     },
 
+    // Massive insert of emails
     async insertEmails(req, res, next) {
         try {
             const batch = db.batch();
@@ -47,6 +49,7 @@ const UserController = {
         }
     },
 
+    // Register a new user
     async registerUser(req, res, next) {
         try {
             const { 
@@ -68,6 +71,7 @@ const UserController = {
         }
     },
 
+    // Refresh token function for the user
     async refreshToken(req, res, next) {
         try {
             const refreshToken = req.body.refreshToken;
@@ -96,6 +100,7 @@ const UserController = {
         }
     },
 
+    // Generate a new token
     async generateToken(req, res, next) {
         try {
             const token = jwt.sign({}, process.env.SECRET_KEY, { expiresIn: '15m' });
@@ -116,14 +121,14 @@ const UserController = {
     
         try {
             const responses = await Promise.all(requests);
-            console.log('Todas las solicitudes se completaron exitosamente.');
+            console.log('All requests were successful');
         } catch (error) {
             if (error.response) {
-                console.error('Error de respuesta del servidor:', error.response.status, error.response.statusText);
+                console.error('Error on request: ', error.response.status, error.response.statusText);
             } else if (error.request) {
-                console.error('No se recibió respuesta del servidor:', error.request);
+                console.error('Error! Any response of the server: ', error.request);
             } else {
-                console.error('Error:', error.message);
+                console.error('Error on sending request: ', error.message);
             }
         }
     }
