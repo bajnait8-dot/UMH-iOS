@@ -17,4 +17,15 @@ router.post('/registerUser', verifyToken, UserController.registerUser);
 router.post('/refresh-token', UserController.refreshToken);
 router.post('/sendRequests', UserController.sendRequests);
 
+/*
+* Routes for the User model PUT
+*/
+router.delete('/deleteUid', verifyToken, UserController.deleteUid);
+
+
+/*
+* Routes for the User model PATCH
+*/
+router.patch('/updateUser', verifyToken, UserController.patchData);
+
 module.exports = router;

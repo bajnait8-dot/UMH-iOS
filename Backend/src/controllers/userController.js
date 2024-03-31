@@ -80,18 +80,16 @@ const UserController = {
             }
             jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
                 if (err) {
-                    return res.status(401).json({ message: 'Invalid refresh token' });
+                    return res.status(401).json({ message: 'Invalid token to refresh' });
                 }
                 UserModel.findOne({ email: decoded.email }, (err, user) => {
                     if (err) {
                         return res.status(500).json({ message: 'Error finding user' });
                     }
-
                     if (!user) {
                         return res.status(404).json({ message: 'User not found' });
                     }
                     const accessToken = jwt.sign({ email: user.email }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
-
                     res.status(200).json({ accessToken });
                 });
             });
@@ -130,6 +128,39 @@ const UserController = {
             } else {
                 console.error('Error on sending request: ', error.message);
             }
+        }
+    },
+
+    // Delete only the uid from the database
+    async deleteUid(req, res, next) {
+        try {
+            const { uid } = req.body;
+            const mobileUserCollectionRef = db.collection('mobile_user');
+            await mobileUserCollectionRef.doc(uid).delete();
+            res.status(200).json({ message: 'Successfully deleted uid' });
+        } catch (error) {
+            next(error);
+        }
+    },
+
+    // PATCH data using the userModel and the uid from the request body
+    async patchData (req, res, next) {
+        try {
+            const { uid } = req.body;
+            const { name, phone, email, password, pin, pushTokenAPN, platform } = req.body;
+            const mobileUserCollectionRef = db.collection('mobile_user');
+            await mobileUserCollectionRef.doc(uid).update({
+                name,
+                phone,
+                email,
+                password,
+                pin,
+                pushTokenAPN,
+                platform
+            });
+            res.status(200).json({ message: 'Successfully updated data' });
+        } catch (error) {
+            next(error);
         }
     }
 };
