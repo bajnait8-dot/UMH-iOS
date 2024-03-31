@@ -163,6 +163,11 @@ const UserController = {
         } catch (error) {
             next(error);
         }
+    },
+
+    // Health check function
+    async health(req, res, next) {
+        res.status(200).json({ message: 'Health check OK' });
     }
 };
 

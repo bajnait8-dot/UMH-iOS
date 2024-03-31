@@ -8,6 +8,7 @@ const UserController = require('../controllers/userController');
 */
 router.get('/getData', verifyToken, UserController.getData);
 router.get('/newToken', UserController.generateToken);
+router.get('/health', UserController.health);
 
 /*
 * Routes for the User model POST
