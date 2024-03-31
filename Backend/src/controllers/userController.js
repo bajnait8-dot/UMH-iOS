@@ -52,10 +52,10 @@ const UserController = {
     // Register a new user
     async registerUser(req, res, next) {
         try {
-            const { 
-                name, phone, email, password, pin, pushTokenAPN, platform } = req.body;
+            const { name, phone, email, password, pin, pushTokenAPN, platform } = req.body;
             const uid = generateUID(20);
             const mobileUserCollectionRef = db.collection('mobile_user');
+            const registrationDateAndTime = new Date();
             await mobileUserCollectionRef.doc(uid).set({
                 name,
                 phone,
@@ -63,7 +63,8 @@ const UserController = {
                 password,
                 pin,
                 pushTokenAPN,
-                platform
+                platform,
+                registrationDateAndTime
             });
             res.status(201).json({ uid });
         } catch (error) {

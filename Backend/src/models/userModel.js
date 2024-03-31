@@ -30,6 +30,11 @@ const userSchema = new mongoose.Schema({
     platform: {
         type: String,
         required: true
+    },
+    registrationDateAndTime: {
+        type: Date,
+        default: Date.now,
+        required: false
     }
 });
 
