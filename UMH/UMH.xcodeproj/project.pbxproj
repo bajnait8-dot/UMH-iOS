@@ -840,6 +840,7 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				8CF047092BB9CF39005816C3 /* NetworkLayer */,
 				8C4D14A52BB39635002315A6 /* Resources */,
 				655A97AC2B44F436006C2718 /* Components */,
 				651526AB2B5B7B18000176A0 /* DropDown */,
@@ -919,6 +920,13 @@
 				8C4D14A72BB39658002315A6 /* UnlockLogo.json */,
 			);
 			path = Animations;
+			sourceTree = "<group>";
+		};
+		8CF047092BB9CF39005816C3 /* NetworkLayer */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = NetworkLayer;
 			sourceTree = "<group>";
 		};
 		A931B88F0D614951837700D6 /* Frameworks */ = {

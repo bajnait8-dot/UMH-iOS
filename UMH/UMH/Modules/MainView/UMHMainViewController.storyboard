@@ -68,6 +68,9 @@
             <point key="canvasLocation" x="964" y="92.203898050974516"/>
         </scene>
     </scenes>
+    <designables>
+        <designable name="Vqr-qG-aZc"/>
+    </designables>
     <resources>
         <namedColor name="UMHWhiteColor">
             <color red="0.9882352941176471" green="0.9882352941176471" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

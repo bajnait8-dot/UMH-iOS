@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -54,6 +55,7 @@
                         <constraint firstAttribute="height" constant="35" id="mL4-NT-ZVa"/>
                         <constraint firstAttribute="width" constant="133" id="xOW-GW-FeH"/>
                     </constraints>
+                    <color key="tintColor" name="UMHMidnightBlue"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Contacto"/>
                     <connections>
@@ -66,6 +68,7 @@
                         <constraint firstAttribute="width" constant="153" id="IOh-fl-89L"/>
                         <constraint firstAttribute="height" constant="35" id="PMv-0p-iIX"/>
                     </constraints>
+                    <color key="tintColor" name="UMHMidnightBlue"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Acerca de"/>
                     <connections>
@@ -78,6 +81,7 @@
                         <constraint firstAttribute="height" constant="35" id="iGh-MB-mYs"/>
                         <constraint firstAttribute="width" constant="327" id="r7w-eD-aha"/>
                     </constraints>
+                    <color key="tintColor" name="UMHMidnightBlue"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Buscar una cuenta..."/>
                     <connections>
@@ -86,7 +90,7 @@
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oC1-Jx-iKf">
                     <rect key="frame" x="27" y="500" width="321" height="40"/>
-                    <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <color key="backgroundColor" name="UMHMidnightBlue"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="321" id="7mb-du-JiR"/>
                         <constraint firstAttribute="height" constant="40" id="xlh-lW-a8z"/>
@@ -100,7 +104,7 @@
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cRW-SN-OxV">
                     <rect key="frame" x="27" y="559" width="321" height="40"/>
-                    <color key="backgroundColor" red="0.50196078430000002" green="0.76862745099999996" blue="0.82745098039999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <color key="backgroundColor" name="UMHMidnightBlue"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="321" id="9uA-lq-xkO"/>
                         <constraint firstAttribute="height" constant="40" id="bSH-gd-zHx"/>
@@ -138,6 +142,9 @@
         </view>
     </objects>
     <resources>
+        <namedColor name="UMHMidnightBlue">
+            <color red="0.15294117647058825" green="0.23137254901960785" blue="0.50196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

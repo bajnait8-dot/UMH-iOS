@@ -61,8 +61,6 @@ extension OnboardingViewController {
         setupSlideScrollView(slides: slides)
         pageControl.numberOfPages = slides.count
         pageControl.currentPage = 0
-        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
-        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
         pageControl.addTarget(self, action: #selector(self.pageControlSelectionAction(_:)), for: .valueChanged)
         view.bringSubviewToFront(pageControl)
         containerScroll.delegate = self
@@ -70,16 +68,16 @@ extension OnboardingViewController {
         createAccount.layer.cornerRadius = 20
         login.layer.cornerRadius = 20
         
-        about.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
-        about.tintColor = UIColor(fromHex: "#136578")
+        about.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        about.tintColor = UIColor(fromHex: "#273B80")
         about.setTitle(NSLocalizedString("onBoardingAboutButton", comment: ""), for: .normal)
         
-        contact.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
-        contact.tintColor = UIColor(fromHex: "#136578")
+        contact.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        contact.tintColor = UIColor(fromHex: "#273B80")
         contact.setTitle(NSLocalizedString("onBoardingContactButton", comment: ""), for: .normal)
         
-        searchAccount.setTitleColor(UIColor(fromHex: "#136578"), for: .normal)
-        searchAccount.tintColor = UIColor(fromHex: "#136578")
+        searchAccount.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        searchAccount.tintColor = UIColor(fromHex: "#273B80")
         searchAccount.setTitle(NSLocalizedString("onboardingSearchAccountButton", comment: ""), for: .normal)
         
         createAccount.setTitle(NSLocalizedString("onboardingCreateAccount", comment: ""), for: .normal)
@@ -130,7 +128,7 @@ extension OnboardingViewController: UIScrollViewDelegate {
         let pageIndex = round(scrollView.contentOffset.x / ScreenSize.width)
         pageControl.currentPage = Int(pageIndex)
         pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
-        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "80C4D3")
+        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "#273B80")
     }
 }
 

@@ -16,7 +16,6 @@ class OnboardingSlides: UIView {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        setupUI()
     }
 }
 
