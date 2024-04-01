@@ -10,9 +10,19 @@ import Foundation
 struct Constants {
     
     struct APIEnvironment {
+        
         static let endpoint = "https://yielding-can-production.up.railway.app/"
-        static let secretKey = "NySO/xhND6Z+eNrQEdrByhnf3uG20z4QAJzYfdAtF5afI2+Uvgy18+3wRp67/E5h"
-        static let clientID = "HHMUMHxssUserDotNet"
+        
+        struct Secrets {
+            static let clientID = "HHMUMHxssUserDotNet"
+            static let secretKey = "NySO/xhND6Z+eNrQEdrByhnf3uG20z4QAJzYfdAtF5afI2+Uvgy18+3wRp67/E5h"
+            static let oocpmSubscriptionKey = "86A5A3BB5EC4A4A6B7CFC5FA414C8"
+        }
+        
+        struct APIValuesHeaders {
+            static let autorization = "Authorization"
+            static let headerOCPMSubscriptionKey = "Ocp-Apim-Subscription-Key"
+        }
     }
     
     struct PrivacyAndContactURL {
@@ -23,6 +33,7 @@ struct Constants {
         
         static let languageSwitcherShow = "LanguageSwitcherShown"
         static let appRestartedManually = "appWasRestartedManually"
+        static let bearerToken = "BearerToken"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"

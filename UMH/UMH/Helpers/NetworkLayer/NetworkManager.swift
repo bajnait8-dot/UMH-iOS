@@ -5,8 +5,8 @@
 //  Created by Daniel Vázquez on 31/03/24.
 //
 
-import Foundation
 import UIKit
+import Foundation
 
 extension Data {
     
@@ -22,8 +22,8 @@ struct API {
 }
 
 struct ImageAPI {
-    static let clientID = Constants.APIEnvironment.clientID
-    static let clientSecret = Constants.APIEnvironment.secretKey
+    static let clientID = Constants.APIEnvironment.Secrets.clientID
+    static let clientSecret = Constants.APIEnvironment.Secrets.secretKey
     static let baseURL = Constants.APIEnvironment.endpoint
 }
 
@@ -72,7 +72,7 @@ class NetworkManager {
         self.baseURL = baseURL
     }
     
-    func createRequest<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: [String: Any]? = nil, modelType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
+    func genericRequestToEndpoint<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: Data? = nil, modelType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
         let url = self.baseURL.appendingPathComponent(urlString)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method
@@ -84,12 +84,7 @@ class NetworkManager {
         }
         
         if let body = body {
-            do {
-                urlRequest.httpBody = try JSONSerialization.data(withJSONObject: body)
-            } catch {
-                failure(error)
-                return
-            }
+            urlRequest.httpBody = body
         }
         
         let task = defaultSession.dataTask(with: urlRequest) { (data, response, error) in
