@@ -9,9 +9,11 @@ import Foundation
 
 struct TokenResponse: Codable {
     
-    let bearerToken: String
-    
+    let authorization: String?
+    let generatedAt: String?
+
     enum CodingKeys: String, CodingKey {
-        case bearerToken = "BearerToken"
+        case authorization = "Authorization"
+        case generatedAt
     }
 }
