@@ -9,6 +9,12 @@ import Foundation
 
 struct Constants {
     
+    struct APIEnvironment {
+        static let endpoint = "https://yielding-can-production.up.railway.app/"
+        static let secretKey = "NySO/xhND6Z+eNrQEdrByhnf3uG20z4QAJzYfdAtF5afI2+Uvgy18+3wRp67/E5h"
+        static let clientID = "HHMUMHxssUserDotNet"
+    }
+    
     struct PrivacyAndContactURL {
         static let privacyURL = "https://www.google.com/"
     }
