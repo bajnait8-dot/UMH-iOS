@@ -11,7 +11,7 @@ struct Constants {
     
     struct APIEnvironment {
         
-        static let endpoint = "http://localhost:3000/"
+        static let endpoint = "https://yielding-can-production.up.railway.app/"
         
         struct Secrets {
             static let clientID = "HHMUMHxssUserDotNet"
