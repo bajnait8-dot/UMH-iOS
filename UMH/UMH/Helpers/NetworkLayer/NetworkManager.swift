@@ -72,27 +72,50 @@ class NetworkManager {
         self.baseURL = baseURL
     }
     
-    func createRequest(urlString: String, method: String, success: @escaping (SuccessHandler), failure: @escaping (ErrorHandler)) {
+    func createRequest<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: [String: Any]? = nil, modelType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
         let url = self.baseURL.appendingPathComponent(urlString)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method
-        let task = defaultSession.dataTask(with: urlRequest, completionHandler: { (data, response, error) -> () in
+        
+        if let headers = headers {
+            for (key, value) in headers {
+                urlRequest.setValue(value, forHTTPHeaderField: key)
+            }
+        }
+        
+        if let body = body {
+            do {
+                urlRequest.httpBody = try JSONSerialization.data(withJSONObject: body)
+            } catch {
+                failure(error)
+                return
+            }
+        }
+        
+        let task = defaultSession.dataTask(with: urlRequest) { (data, response, error) in
             guard error == nil else {
                 failure(error!)
                 return
             }
-            if let aData = data,
-                let urlResponse = response as? HTTPURLResponse,
-                (200..<300).contains(urlResponse.statusCode) {
-                do {
-                    let responseJSON = try JSONSerialization.jsonObject(with: aData, options: [])
-                    success(responseJSON)
+            
+            if let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) {
+                guard let responseData = data else {
+                    failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
+                    return
                 }
-                catch let error as NSError {
+                
+                do {
+                    let decoder = JSONDecoder()
+                    let model = try decoder.decode(Model.self, from: responseData)
+                    success(model)
+                } catch {
                     failure(error)
                 }
+            } else {
+                failure(NSError(domain: "HTTP Response Error", code: 0, userInfo: nil))
             }
-        })
+        }
+        
         task.resume()
     }
     
