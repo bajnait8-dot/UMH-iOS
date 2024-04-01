@@ -72,7 +72,7 @@ class NetworkManager {
         self.baseURL = baseURL
     }
     
-    func createRequest(urlString: String, view: UIView, method: String, success: @escaping (SuccessHandler), failure: @escaping (ErrorHandler)) {
+    func createRequest(urlString: String, method: String, success: @escaping (SuccessHandler), failure: @escaping (ErrorHandler)) {
         let url = self.baseURL.appendingPathComponent(urlString)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method
