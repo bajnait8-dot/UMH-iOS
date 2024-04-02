@@ -1563,10 +1563,11 @@
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = N7U747L4JR;
+				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Unlock My Heart";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
 				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
@@ -1607,10 +1608,11 @@
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = N7U747L4JR;
+				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Unlock My Heart";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
 				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
