@@ -34,6 +34,13 @@ extension LanguageSwitchViewController {
         navigationItem.setHidesBackButton(true, animated: false)
         englishButton.layer.cornerRadius = 20
         spanishButton.layer.cornerRadius = 20
+        view.backgroundColor = UIColor(fromHex: "#273B80")
+        selectYourLanguageES.textColor = UIColor(fromHex: "#FFFFFF")
+        selectYourLanguageEN.textColor = UIColor(fromHex: "#FFFFFF")
+        englishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
+        englishButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        spanishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
+        spanishButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
     }
     
     private func updateLanguageLabels() {

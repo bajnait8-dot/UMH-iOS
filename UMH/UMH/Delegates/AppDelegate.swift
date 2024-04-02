@@ -13,9 +13,11 @@ import FirebaseCore
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var window: UIWindow?
+    private let networkManager = NetworkManager.shared
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
+        getAPIToken()
         let mainViewController = UMHMainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
             delegate.window?.rootViewController = mainViewController
@@ -55,5 +57,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 fatalError("Unresolved error \(nserror), \(nserror.userInfo)")
             }
         }
+    }
+}
+
+extension AppDelegate {
+    private func getAPIToken() {
+        UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.bearerToken)
+        let headers = [Constants.APIEnvironment.APIValuesHeaders.headerOCPMSubscriptionKey: Constants.APIEnvironment.Secrets.oocpmSubscriptionKey]
+        networkManager.genericRequestToEndpoint(urlString: "api/newToken", method: "GET", headers: headers, body: nil, modelType: TokenResponse.self, success: { tokenResponse in
+            guard let authorization = tokenResponse.authorization, !authorization.isEmpty else { return }
+            UserDefaults.standard.set(authorization, forKey: Constants.UserDefaultsKeys.bearerToken)
+            UserDefaults.standard.synchronize()
+        }, failure: { error in
+            print(error.localizedDescription)
+        })
     }
 }
