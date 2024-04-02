@@ -27,6 +27,7 @@ struct Constants {
     
     struct PrivacyAndContactURL {
         static let privacyURL = "https://www.google.com/"
+        static let contactURL = "https://www.google.com/"
     }
     
     struct UserDefaultsKeys {

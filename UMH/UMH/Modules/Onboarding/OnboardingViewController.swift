@@ -36,7 +36,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func contactAction(_ sender: Any) {
-        openPrivacyAndTerms()
+        openContactURL()
     }
     
     @IBAction func createAccountAction(_ sender: Any) {
@@ -118,6 +118,12 @@ extension OnboardingViewController {
     
     private func openPrivacyAndTerms() {
         if let url = URL(string: Constants.PrivacyAndContactURL.privacyURL) {
+            UIApplication.shared.open(url)
+        }
+    }
+    
+    private func openContactURL() {
+        if let url = URL(string: Constants.PrivacyAndContactURL.contactURL) {
             UIApplication.shared.open(url)
         }
     }
