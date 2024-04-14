@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -81,7 +82,7 @@ contacta a soporte para obtener ayuda."</string>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="p3P-EP-50j">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="40"/>
-                            <color key="backgroundColor" red="0.074509803920000006" green="0.39607843139999999" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <color key="backgroundColor" name="UMHPeaceBlue"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="40" id="YAq-L3-HkE"/>
                             </constraints>
@@ -94,7 +95,7 @@ contacta a soporte para obtener ayuda."</string>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HTV-H3-OwT">
                             <rect key="frame" x="0.0" y="40" width="343" height="49"/>
-                            <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                            <color key="tintColor" name="UMHPeaceBlue"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Contactar a Soporte">
                                 <fontDescription key="titleFontDescription" name="Inter-Medium" family="Inter" pointSize="14"/>
@@ -111,7 +112,7 @@ contacta a soporte para obtener ayuda."</string>
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="rjP-9L-cGH"/>
-            <color key="backgroundColor" red="0.50196078430000002" green="0.76862745099999996" blue="0.82745098039999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color key="backgroundColor" name="UMHMidnightBlue"/>
             <constraints>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="xQ8-xx-ss0" secondAttribute="trailing" constant="16" id="29l-P8-BBp"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="xQ8-xx-ss0" secondAttribute="bottom" constant="16" id="7Dy-KX-KjA"/>
@@ -131,6 +132,12 @@ contacta a soporte para obtener ayuda."</string>
     </objects>
     <resources>
         <image name="SignUpError" width="360" height="341"/>
+        <namedColor name="UMHMidnightBlue">
+            <color red="0.15294117647058825" green="0.23137254901960785" blue="0.50196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="UMHPeaceBlue">
+            <color red="0.43529411764705883" green="0.58823529411764708" blue="0.81960784313725488" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
