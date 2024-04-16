@@ -48,6 +48,7 @@ struct Constants {
     struct FirestoreKeys {
         // Main collection
         static let mobileUser = "mobile_user"
+        static let emails = "emails"
         
         // SignUP Data
         static let name = "fullName"

@@ -22,7 +22,10 @@ class SearchAccountViewModel {
             "email": email,
             "phone": phone,
             "name": name,
-            "collections": ["mobile_user", "emails"]
+            "collections": [
+                Constants.FirestoreKeys.mobileUser,
+                Constants.FirestoreKeys.emails
+            ]
         ]
         
         do {
@@ -34,16 +37,9 @@ class SearchAccountViewModel {
                 "Authorization": "\(bearerToken)",
                 "Content-Type": "application/json"
             ]
-            networkManager.genericRequestToEndpoint(
-                urlString: "api/searchSpecificUser",
-                method: "POST",
-                headers: headers,
-                body: bodyData,
-                modelType: SearchAccountModelResponse.self,
-                success: { data in
+            networkManager.genericRequestToEndpoint(urlString: "api/searchSpecificUser", method: "POST", headers: headers, body: bodyData, modelType: SearchAccountModelResponse.self, success: { data in
                     completion(.success(data))
-                },
-                failure: { error in
+                }, failure: { error in
                     completion(.failure(error))
                 }
             )
