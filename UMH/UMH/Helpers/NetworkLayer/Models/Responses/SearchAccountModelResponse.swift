@@ -8,18 +8,18 @@
 import Foundation
 
 struct SearchAccountModelResponse: Codable {
-    let message: String
-    let results: [SearchAccountModelResponseResult]
+    let message: String?
+    let results: [SearchAccountModelResponseResult]?
 }
 
 struct SearchAccountModelResponseResult: Codable {
-    let password: String
-    let pin: Int
-    let registrationDateAndTime: RegistrationDateAndTime
-    let pushTokenAPN: String
-    let generatedByAPI: Bool
-    let platform, phone, name, email: String
-    let id, collection: String
+    let password: String?
+    let pin: Int?
+    let registrationDateAndTime: RegistrationDateAndTime?
+    let pushTokenAPN: String?
+    let generatedByAPI: Bool?
+    let platform, phone, name, email: String?
+    let id, collection: String?
 
     enum CodingKeys: String, CodingKey {
         case password, pin, registrationDateAndTime, pushTokenAPN
@@ -29,7 +29,8 @@ struct SearchAccountModelResponseResult: Codable {
 }
 
 struct RegistrationDateAndTime: Codable {
-    let seconds, nanoseconds: Int
+    
+    let seconds, nanoseconds: Int?
 
     enum CodingKeys: String, CodingKey {
         case seconds = "_seconds"
