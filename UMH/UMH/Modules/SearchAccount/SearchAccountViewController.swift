@@ -45,9 +45,17 @@ class SearchAccountViewController: UIViewController {
             viewModel?.searchSpecificUser { result in
                 switch result {
                 case .success(_):
-                     self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence), animated: true)
-                case .failure(let error):
-                    print(error.localizedDescription)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
+                        let modal = ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence)
+                        modal.delegate = self
+                        self.navigationController?.pushViewController(modal, animated: true)
+                    })
+                case .failure(_):
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
+                        let modal = ViewControllerFactory.genericErrorWhiteModal(type: .accountNotFound)
+                        modal.delegate = self
+                        self.navigationController?.pushViewController(modal, animated: true)
+                    })
                 }
             }
         }
@@ -92,5 +100,28 @@ extension SearchAccountViewController {
         if let text = viewModel?.searchData[type] {
             textField.text = text
         }
+    }
+    
+    private func openPrivacyAndTerms() {
+        if let url = URL(string: Constants.PrivacyAndContactURL.privacyURL) {
+            UIApplication.shared.open(url)
+        }
+    }
+}
+
+extension SearchAccountViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+    }
+}
+
+extension SearchAccountViewController: GenericErrorWhiteModalDelegate {
+    func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
+        self.navigationController?.popToRootViewController(animated: true)
+    }
+    
+    func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController) {
+        // MARK: Remove this
+        openPrivacyAndTerms()
     }
 }

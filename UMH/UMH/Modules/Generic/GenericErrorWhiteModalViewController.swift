@@ -11,6 +11,7 @@ typealias UMHErrorVoidAction = (() -> Void)
 
 protocol GenericErrorWhiteModalDelegate: AnyObject {
     func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController)
+    func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController)
 }
 
 enum ErrorwhiteModalType {
@@ -46,7 +47,13 @@ class GenericErrorWhiteModalViewController: UIViewController {
     }
     
     @IBAction func supportContactAction(_ sender: Any) {
-        
+        guard mainAction != nil else {
+            delegate?.supportContactAction(self)
+            return
+        }
+        dismiss(animated: true) { [weak self] in
+            self?.mainAction?()
+        }
     }
 }
 

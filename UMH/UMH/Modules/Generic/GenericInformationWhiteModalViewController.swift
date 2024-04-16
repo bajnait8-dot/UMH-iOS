@@ -95,7 +95,12 @@ extension GenericInformationWhiteModalViewController {
     }
 }
 
+// MARK: - Check if this are valid
 extension GenericInformationWhiteModalViewController: GenericErrorWhiteModalDelegate {
+    func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController) {
+        // Do something here
+    }
+    
     func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
         // Do something here
     }
