@@ -96,9 +96,10 @@ class ViewControllerFactory {
     }
     
     // MARK: - Search Account
-    class func searchAccountGeneric(type: SearchAccountType, delegate: SearchAccountDelegate? = nil) ->  SearchAccountViewController {
+    class func searchAccountGeneric(type: SearchAccountType, viewModel: SearchAccountViewModel, delegate: SearchAccountDelegate? = nil) ->  SearchAccountViewController {
         let returnable = controllerFromNib(type: SearchAccountViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.viewModel = viewModel
         returnable.delegate = delegate
         return returnable
     }

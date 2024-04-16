@@ -48,9 +48,9 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func searchAccountAction(_ sender: Any) {
-//        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
         
-        self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
+        // self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
     }
 }
 
@@ -144,7 +144,7 @@ extension OnboardingViewController: GenericWhiteModalDelegate {
         case .noInternet:
             break
         case .searchFamiliarAccount:
-            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email), animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .email, viewModel: SearchAccountViewModel()), animated: true)
         case .signUserToAccessAtYourInformation:
             break
         }

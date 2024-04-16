@@ -26,20 +26,30 @@ class SearchAccountViewController: UIViewController {
     
     var type: SearchAccountType = .email
     weak var delegate: SearchAccountDelegate?
+    var viewModel: SearchAccountViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        populateTextField()
     }
     
     @IBAction func continueAction(_ sender: Any) {
+        viewModel?.searchData[type] = textField.text ?? ""
         switch type {
         case .email:
-            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .phone), animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .phone, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
         case .phone:
-            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .name), animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .name, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
         case .name:
-            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence), animated: true)
+            viewModel?.searchSpecificUser { result in
+                switch result {
+                case .success(_):
+                     self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence), animated: true)
+                case .failure(let error):
+                    print(error.localizedDescription)
+                }
+            }
         }
     }
     
@@ -75,6 +85,12 @@ extension SearchAccountViewController {
             textField.placeholder = NSLocalizedString("searchAccountEnterYourNamePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        }
+    }
+    
+    private func populateTextField() {
+        if let text = viewModel?.searchData[type] {
+            textField.text = text
         }
     }
 }
