@@ -72,7 +72,7 @@ class NetworkManager {
         self.baseURL = baseURL
     }
     
-    func genericRequestToEndpoint<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: Data? = nil, modelType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
+    func genericRequestToEndpoint<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: Data? = nil, modelResponseType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
         let url = self.baseURL.appendingPathComponent(urlString)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method

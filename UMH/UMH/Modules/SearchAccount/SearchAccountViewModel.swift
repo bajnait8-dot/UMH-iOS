@@ -37,7 +37,7 @@ class SearchAccountViewModel {
                 Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
                 Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
             ]
-            networkManager.genericRequestToEndpoint(urlString: "api/searchSpecificUser", method: "POST", headers: headers, body: bodyData, modelType: SearchAccountModelResponse.self, success: { data in
+            networkManager.genericRequestToEndpoint(urlString: "api/searchSpecificUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SearchAccountModelResponse.self, success: { data in
                     completion(.success(data))
                 }, failure: { error in
                     completion(.failure(error))
