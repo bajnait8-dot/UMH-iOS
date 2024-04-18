@@ -47,6 +47,17 @@
 "loginForgotMyPassword" = "Olvidé mi contraseña";
 "loginLoginButton" = "Iniciar Sesión";
 "loginBackButton" = "Regresar";
+"loginResetPasswordAlertErrorOnResetTitle" = "¡Error!";
+"loginResetPasswordAlertErrorOnResetButtonTitle" = "Ok";
+"loginResetPasswordAlertSuccessOnresetPasswordTitle" = "¡Éxito!";
+"loginResetPasswordAlertSuccessOnresetPasswordMessage" = "Se envió un correo para restablecer la contraseña";
+"loginResetPasswordAlertSuccessOnresetPasswordButtonTitle" = "Listo";
+"loginResetPasswordAlertNoValidEmailTitle" = "¡Error!";
+"loginResetPasswordNovalidEmailMessage" = "Debes ingresar un correo electrónico válido";
+"loginResetPasswordNovalidEmailButtonTitle" = "Ok";
+"loginResetPasswordNoEmailAlertTItle" = "¡Error!";
+"loginResetPasswordNoEmailAlertMessage" = "Debes ingresar un correo electrónico";
+"loginResetPasswordNoEmailAlertButtonTitle" = "Ok";
 
 // SignUp profile creation
 "signUpProfileCreationNameTitle" = "¿Cúal es tú nombre?";

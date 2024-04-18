@@ -92,4 +92,14 @@ final class FirebaseManager: NSObject {
             completion(false, error)
         }
     }
+    
+    public final func resetPassword(with email: String, completion: @escaping (Bool, Error?) -> Void) {
+        auth.sendPasswordReset(withEmail: email) { error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
+    }
 }

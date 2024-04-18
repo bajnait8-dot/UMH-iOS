@@ -177,6 +177,8 @@
 		8C3BD54C2BCEBF4600C07876 /* SearchAccountRequestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */; };
 		8C3BD54E2BCEBF8600C07876 /* SearchAccountModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */; };
 		8C4D14A82BB39658002315A6 /* UnlockLogo.json in Resources */ = {isa = PBXBuildFile; fileRef = 8C4D14A72BB39658002315A6 /* UnlockLogo.json */; };
+		8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */; };
+		8C7F47342BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */; };
 		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
 
@@ -354,6 +356,8 @@
 		8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountRequestModel.swift; sourceTree = "<group>"; };
 		8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountModelResponse.swift; sourceTree = "<group>"; };
 		8C4D14A72BB39658002315A6 /* UnlockLogo.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = UnlockLogo.json; sourceTree = "<group>"; };
+		8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpUserModelRequest.swift; sourceTree = "<group>"; };
+		8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIGenericUIDResponse.swift; sourceTree = "<group>"; };
 		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
 		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -930,6 +934,7 @@
 			isa = PBXGroup;
 			children = (
 				8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */,
+				8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -939,6 +944,7 @@
 			children = (
 				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
 				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
+				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1318,6 +1324,7 @@
 				6587752A2BACFEE30030643F /* DistributionModel.swift in Sources */,
 				6529C37E2B633E9600B11CDF /* ContactInformationDetailsViewController.swift in Sources */,
 				659F93D02B7271D10048BE31 /* SignUpViewModel.swift in Sources */,
+				8C7F47342BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift in Sources */,
 				8C1B1E572BBB04400028BFDB /* TokenResponse.swift in Sources */,
 				658AD02C2B435DAB000029D5 /* String+Extensions.swift in Sources */,
 				656DC38E2B46FCC400817898 /* ProfileCreationNameViewController.swift in Sources */,
@@ -1330,6 +1337,7 @@
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				651526A42B5B6693000176A0 /* InformationCardGenericCell.swift in Sources */,
 				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
+				8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */,
 				658775222BACFC750030643F /* CardModel.swift in Sources */,
 				6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */,
 				657A2DA22B5F3A4B00E11B90 /* PDFViewerViewController.swift in Sources */,

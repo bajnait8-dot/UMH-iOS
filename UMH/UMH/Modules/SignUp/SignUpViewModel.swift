@@ -7,10 +7,6 @@
 
 import Foundation
 
-struct APIGenericUIDResponse: Codable {
-    let uid: String
-}
-
 class SignUpViewModel {
     
     private let networkManager = NetworkManager.shared
@@ -73,7 +69,7 @@ class SignUpViewModel {
             "email": UserDefaults.standard.string(forKey: "email") ?? "",
             "phone": UserDefaults.standard.string(forKey: "phone") ?? "",
             "name": UserDefaults.standard.string(forKey: "name") ?? "",
-            "platform": "iOS",
+            "platform": Constants.FirestoreKeys.mobilePlatform,
             "pushTokenAPN": UserDefaults.standard.string(forKey: Constants.FirestoreKeys.fcmToken) ?? "",
             "password": UserDefaults.standard.string(forKey: "password") ?? "",
             "pin": UserDefaults.standard.string(forKey: "offlinePINAccess") ?? ""

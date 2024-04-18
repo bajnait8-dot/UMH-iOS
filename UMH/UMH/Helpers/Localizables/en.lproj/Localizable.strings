@@ -47,6 +47,17 @@
 "loginForgotMyPassword" = "I forgot my password";
 "loginLoginButton" = "Login";
 "loginBackButton" = "Back";
+"loginResetPasswordAlertErrorOnResetTitle" = "Error!";
+"loginResetPasswordAlertErrorOnResetButtonTitle" = "Ok";
+"loginResetPasswordAlertSuccessOnresetPasswordTitle" = "Success!";
+"loginResetPasswordAlertSuccessOnresetPasswordMessage" = "A password reset email was sent";
+"loginResetPasswordAlertSuccessOnresetPasswordButtonTitle" = "Done";
+"loginResetPasswordAlertNoValidEmailTitle" = "Error!";
+"loginResetPasswordNovalidEmailMessage" = "You must enter a valid email";
+"loginResetPasswordNovalidEmailButtonTitle" = "Ok";
+"loginResetPasswordNoEmailAlertTItle" = "Error!";
+"loginResetPasswordNoEmailAlertMessage" = "You must enter an email";
+"loginResetPasswordNoEmailAlertButtonTitle" = "Ok";
 
 // SignUp profile creation
 "signUpProfileCreationNameTitle" = "What is your name?";

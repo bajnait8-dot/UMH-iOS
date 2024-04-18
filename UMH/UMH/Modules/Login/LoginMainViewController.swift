@@ -26,7 +26,21 @@ class LoginMainViewController: UIViewController {
     }
     
     @IBAction func resetPasswordAction(_ sender: Any) {
-        
+        if let email = mailTextField.text {
+            if email.isValidEmail() {
+                model.firebaseManager.resetPassword(with: email) { success, error in
+                    if let error = error {
+                        self.showAlert(title: NSLocalizedString("loginResetPasswordAlertErrorOnResetTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginResetPasswordAlertErrorOnResetButtonTitle", comment: ""))
+                    } else {
+                        self.showAlert(title: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordTitle", comment: ""), message: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordButtonTitle", comment: ""))
+                    }
+                }
+            } else {
+                self.showAlert(title: NSLocalizedString("loginResetPasswordAlertNoValidEmailTitle", comment: ""), message: NSLocalizedString("loginResetPasswordNovalidEmailMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordNovalidEmailButtonTitle", comment: ""))
+            }
+        } else {
+            self.showAlert(title: NSLocalizedString("loginResetPasswordNoEmailAlertTItle", comment: ""), message: NSLocalizedString("loginResetPasswordNoEmailAlertMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordNoEmailAlertButtonTitle", comment: ""))
+        }
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -56,5 +70,17 @@ extension LoginMainViewController {
         resetPassword.setTitle(NSLocalizedString("loginForgotMyPassword", comment: ""), for: .normal)
         login.setTitle(NSLocalizedString("loginLoginButton", comment: ""), for: .normal)
         back.setTitle(NSLocalizedString("loginBackButton", comment: ""), for: .normal)
+    }
+    
+    private func showAlert(title: String, message: String, actionTitle: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: actionTitle, style: .default, handler: {(action: UIAlertAction) in
+            self.dismiss(animated: true)
+        }))
+        
+        let separatorView = UIView(frame: CGRect(x: 0, y: 0, width: alert.view.frame.size.width, height: 0.5))
+        separatorView.backgroundColor = .gray
+        alert.view.addSubview(separatorView)
+        self.present(alert, animated: true, completion: nil)
     }
 }
