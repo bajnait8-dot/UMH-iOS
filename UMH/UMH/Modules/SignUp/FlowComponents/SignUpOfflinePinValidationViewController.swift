@@ -43,7 +43,9 @@ class SignUpOfflinePinValidationViewController: UIViewController {
         let savedPin = pinManager.savePIN(pinString)
         if savedPin {
             let attributes = ["offlinePin": pinString]
-            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .offlinePINAccess)
+            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .offlinePINAccess, completion: { _ in
+                
+            })
             coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
             self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
         } else {

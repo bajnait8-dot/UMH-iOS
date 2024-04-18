@@ -919,6 +919,15 @@ PODS:
     - GoogleUtilities/Environment (~> 7.8)
     - GoogleUtilities/UserDefaults (~> 7.8)
     - PromisesObjC (~> 2.1)
+  - FirebaseMessaging (10.24.0):
+    - FirebaseCore (~> 10.0)
+    - FirebaseInstallations (~> 10.0)
+    - GoogleDataTransport (~> 9.3)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.8)
+    - GoogleUtilities/Environment (~> 7.8)
+    - GoogleUtilities/Reachability (~> 7.8)
+    - GoogleUtilities/UserDefaults (~> 7.8)
+    - nanopb (< 2.30911.0, >= 2.30908.0)
   - FirebaseMessagingInterop (10.23.0)
   - FirebaseRemoteConfigInterop (10.23.0)
   - FirebaseSessions (10.23.0):
@@ -1097,6 +1106,7 @@ DEPENDENCIES:
   - FirebaseFirestore
   - FirebaseFunctions
   - FirebaseInAppMessaging (> 10.7-beta)
+  - FirebaseMessaging (~> 10.24)
   - FirebaseStorage
   - lottie-ios (~> 4.3)
   - Material
@@ -1124,6 +1134,7 @@ SPEC REPOS:
     - FirebaseFunctions
     - FirebaseInAppMessaging
     - FirebaseInstallations
+    - FirebaseMessaging
     - FirebaseMessagingInterop
     - FirebaseRemoteConfigInterop
     - FirebaseSessions
@@ -1165,6 +1176,7 @@ SPEC CHECKSUMS:
   FirebaseFunctions: cded4f8bab16758f92060133c73c9e9b0747c056
   FirebaseInAppMessaging: 763a17a4aa1f8f5f67d8cb34962235e8e5b65356
   FirebaseInstallations: 42d6ead4605d6eafb3b6683674e80e18eb6f2c35
+  FirebaseMessaging: 4d52717dd820707cc4eadec5eb981b4832ec8d5d
   FirebaseMessagingInterop: 4e285daa3ec0522b06c11a675d0c8b952c304689
   FirebaseRemoteConfigInterop: cbc87ffa4932719a7911a08e94510f18f026f5a7
   FirebaseSessions: f06853e30f99fe42aa511014d7ee6c8c319f08a3
@@ -1186,6 +1198,6 @@ SPEC CHECKSUMS:
   ReachabilitySwift: 5ae15e16814b5f9ef568963fb2c87aeb49158c66
   RecaptchaInterop: 7d1a4a01a6b2cb1610a47ef3f85f0c411434cb21
 
-PODFILE CHECKSUM: 7742e15f6ba5b39b22a1326cf6be92bc8868c9df
+PODFILE CHECKSUM: 468a982d15926d83680733bef30db61fee10050d
 
 COCOAPODS: 1.15.2

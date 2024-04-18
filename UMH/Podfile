@@ -22,6 +22,7 @@ target 'UMH' do
   pod 'FirebaseStorage'
   pod 'FirebaseCrashlytics'
   pod 'FirebaseInAppMessaging', "> 10.7-beta"
+  pod 'FirebaseMessaging', '~> 10.24'
   pod 'FirebaseAnalytics'
   pod 'FirebaseDatabase'
   pod 'FirebaseFunctions'

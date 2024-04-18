@@ -88,7 +88,11 @@ extension SignUpPasswordVerificationViewController {
         let offlinePIN = NSPredicate(format: "offlinePin == %@", "")
         let coreDataObject = coreDataManager.getObject(entityName: Constants.CoreDataKeys.offlineEntityName, predicate: offlinePIN)
         let offlinePinStrings = coreDataObject.compactMap { $0.value(forKey: "offlinePin") as? String }
-        self.model.saveDataToModelAndUserDefaults(value: password, forKey: .password)
+        self.model.saveDataToModelAndUserDefaults(value: password, forKey: .password, completion: { success in
+            if success {
+                self.model.uploadDataUsingAPI()
+            }
+        })
         model.firebaseManager.registerUser(email: temporaryMail, password: password) { [self] uid, error in
             if let uid = uid {
                 if let firstOfflinePin = offlinePinStrings.first {

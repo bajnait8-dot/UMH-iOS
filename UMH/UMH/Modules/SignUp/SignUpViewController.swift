@@ -25,8 +25,10 @@ class SignUpViewController: UIViewController {
     
     @IBAction func continueButtonAction(_ sender: Any) {
         if let email = textField.text, email.isValidEmail() {
-            model.saveDataToModelAndUserDefaults(value: email, forKey: .email)
             UserDefaults.standard.set(email, forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail)
+            model.saveDataToModelAndUserDefaults(value: email, forKey: .email) { _ in
+                
+            }
             let vc = ViewControllerFactory.signUpPhone
             self.navigationController?.pushViewController(vc, animated: true)
         }

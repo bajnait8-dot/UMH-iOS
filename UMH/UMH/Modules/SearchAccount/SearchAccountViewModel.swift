@@ -34,8 +34,8 @@ class SearchAccountViewModel {
                 return
             }
             let headers = [
-                "Authorization": "\(bearerToken)",
-                "Content-Type": "application/json"
+                Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+                Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
             ]
             networkManager.genericRequestToEndpoint(urlString: "api/searchSpecificUser", method: "POST", headers: headers, body: bodyData, modelType: SearchAccountModelResponse.self, success: { data in
                     completion(.success(data))
@@ -46,5 +46,15 @@ class SearchAccountViewModel {
         } catch {
             completion(.failure(error))
         }
+    }
+    
+    func loginWithAccount(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
+        firebaseManager.signIn(email: email, password: password, completion: { result, error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        })
     }
 }

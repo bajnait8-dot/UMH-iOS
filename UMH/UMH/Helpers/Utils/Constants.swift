@@ -22,6 +22,8 @@ struct Constants {
         struct APIValuesHeaders {
             static let autorization = "Authorization"
             static let headerOCPMSubscriptionKey = "Ocp-Apim-Subscription-Key"
+            static let contentType = "Content-Type"
+            static let applicationJSON = "application/json"
         }
     }
     
@@ -48,6 +50,11 @@ struct Constants {
     struct FirestoreKeys {
         // Main collection
         static let mobileUser = "mobile_user"
+        
+        // Collection to register user's data from API
+        static let mobileUserAPI = "mobile_user_api_data"
+        
+        // Secondary Collection
         static let emails = "emails"
         
         // SignUP Data
@@ -56,6 +63,9 @@ struct Constants {
         static let password = "password"
         static let phoneNumber = "phoneNumber"
         static let offlinePin = "offlinePIN"
+        
+        static let fcmToken = "fcmToken"
+        static let mobilePlatform = "iOS"
     }
     
     struct KeyChainKeys {

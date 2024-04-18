@@ -8,6 +8,8 @@
 import UIKit
 import CoreData
 import FirebaseCore
+import UserNotifications
+import FirebaseMessaging
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -18,12 +20,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
         getAPIToken()
+        setupPushNotifications(application: application)
         let mainViewController = UMHMainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
             delegate.window?.rootViewController = mainViewController
             delegate.window?.makeKeyAndVisible()
         }
         return true
+    }
+    
+    func setupPushNotifications(application: UIApplication) {
+        UNUserNotificationCenter.current().delegate = self
+        let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+        UNUserNotificationCenter.current().requestAuthorization(
+            options: authOptions,
+            completionHandler: {_, _ in })
+        Messaging.messaging().delegate = self
+        application.registerForRemoteNotifications()
     }
     
     // MARK: UISceneSession Lifecycle
@@ -71,5 +84,38 @@ extension AppDelegate {
         }, failure: { error in
             print(error.localizedDescription)
         })
+    }
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any]) {
+        // TODO: Handle data of notification
+    }
+    
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        // TODO: Handle data of notification
+        completionHandler(UIBackgroundFetchResult.newData)
+    }
+    
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        print("Unable to register for remote notifications: \(error.localizedDescription)")
+    }
+    
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Messaging.messaging().apnsToken = deviceToken
+    }
+}
+
+extension AppDelegate: MessagingDelegate {
+    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+        guard let fcm = fcmToken else { return }
+        print("Firebase registration token: \(fcm))")
+        UserDefaults.standard.set(fcmToken, forKey: Constants.FirestoreKeys.fcmToken)
+        UserDefaults.standard.synchronize()
+        
+        messaging.subscribe(toTopic: "PUSH_RC") { error in
+            print("Subscribed to PUSH_RC topic")
+        }
     }
 }
