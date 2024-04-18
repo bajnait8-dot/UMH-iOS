@@ -43,7 +43,7 @@ final class FirebaseManager: NSObject {
             }
         }
     }
-
+    
     public final func addMobileUser(uid: String, email: String, password: String, offlinePin: String, completion: @escaping (Bool, Error?) -> Void) {
         let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
         let userData: [String: Any] = [
@@ -63,8 +63,22 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func verifyPhoneNumber(phone: String, completion: @escaping (Bool, Error?) -> Void) {
+    public final func verifyPhoneNumber(phone: String, completion: @escaping (Bool, Error?, String?) -> Void) {
         phoneProvider.verifyPhoneNumber(phone, uiDelegate: nil) { verificationID, error in
+            if let error = error {
+                completion(false, error, nil)
+            } else {
+                completion(true, nil, verificationID)
+            }
+        }
+    }
+    
+    func verifyVerificationCode(_ verificationID: String, _ verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
+        let credential = PhoneAuthProvider.provider().credential(
+            withVerificationID: verificationID,
+            verificationCode: verificationCode
+        )
+        auth.signIn(with: credential) { authResult, error in
             if let error = error {
                 completion(false, error)
             } else {

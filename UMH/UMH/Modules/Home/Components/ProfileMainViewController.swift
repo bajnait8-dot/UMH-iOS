@@ -69,6 +69,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func logoutAction(_ sender: Any) {
+        clearUserDefaults()
         firebaseManager.signOut(completion: { success, error in
             if success { }
         })
@@ -87,5 +88,11 @@ extension ProfileMainViewController {
         termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
         privacyButton.setTitle(NSLocalizedString("profilePrivacy", comment: ""), for: .normal)
         logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
+    }
+    
+    private func clearUserDefaults() {
+        if let bundleID = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: bundleID)
+        }
     }
 }

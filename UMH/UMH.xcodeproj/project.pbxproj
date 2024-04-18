@@ -173,6 +173,7 @@
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
 		8C1B1E522BBA5E830028BFDB /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */; };
 		8C1B1E572BBB04400028BFDB /* TokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E562BBB04400028BFDB /* TokenResponse.swift */; };
+		8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */; };
 		8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */; };
 		8C3BD54C2BCEBF4600C07876 /* SearchAccountRequestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */; };
 		8C3BD54E2BCEBF8600C07876 /* SearchAccountModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */; };
@@ -352,6 +353,7 @@
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
 		8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		8C1B1E562BBB04400028BFDB /* TokenResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenResponse.swift; sourceTree = "<group>"; };
+		8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialManager.swift; sourceTree = "<group>"; };
 		8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountRequestModel.swift; sourceTree = "<group>"; };
 		8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountModelResponse.swift; sourceTree = "<group>"; };
@@ -685,6 +687,7 @@
 				65A4A9182B45AA060024050D /* BiometricAuthenticationManager.swift */,
 				654E99DC2B71751A00B6083E /* FirebaseManager.swift */,
 				656B41392BAB2B22003F1E4C /* LocalSecurityManager.swift */,
+				8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -1388,6 +1391,7 @@
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
 				65DE57A32B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift in Sources */,
+				8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */,
 				658775262BACFE120030643F /* ContectRecordModel.swift in Sources */,
 				659040422B45F41700B88105 /* OfflinePINModeViewController.swift in Sources */,
 				65D055342B43145900735938 /* SceneDelegate.swift in Sources */,
@@ -1578,7 +1582,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1623,7 +1627,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

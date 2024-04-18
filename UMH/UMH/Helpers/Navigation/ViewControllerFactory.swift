@@ -76,10 +76,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func signUpVerificationCode(phoneNumer: String) -> SignUpVerificationCodeViewController {
+    class func signUpVerificationCode(phoneNumber: String) -> SignUpVerificationCodeViewController {
         let returnable = controllerFromNib(type: SignUpVerificationCodeViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.model = SignUpViewModel()
-        returnable.phoneNumer = phoneNumer
+        returnable.phoneNumber = phoneNumber
         return returnable
     }
     

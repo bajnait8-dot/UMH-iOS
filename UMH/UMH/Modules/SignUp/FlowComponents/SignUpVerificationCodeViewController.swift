@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAuth
 
 class SignUpVerificationCodeViewController: UIViewController {
     
@@ -18,8 +19,9 @@ class SignUpVerificationCodeViewController: UIViewController {
     @IBOutlet weak var verificationCode: UILabel!
     
     var model: SignUpViewModel!
-    var phoneNumer: String = ""
+    var phoneNumber: String = ""
     
+    var verificationID: String?
     var countdownTimer: Timer?
     var remainingTime: Int = 0 {
         didSet {
@@ -35,15 +37,25 @@ class SignUpVerificationCodeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        model.firebaseManager.verifyPhoneNumber(phone: phoneNumer, completion: { result, error in
+        model.firebaseManager.verifyPhoneNumber(phone: phoneNumber) { [weak self] success, error, verificationID in
             if let error = error {
-                print("Ha habido un error \(error)")
+                print(error.localizedDescription)
+            } else if let verificationID = verificationID {
+                self?.verificationID = verificationID
             }
-        })
+        }
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+        guard let code = textField.text, let verificationID = verificationID else { return }
+        
+        model.firebaseManager.verifyVerificationCode(verificationID, code) { [weak self] success, error in
+            if error != nil {
+                self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
+            } else {
+                self?.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+            }
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -54,7 +66,6 @@ class SignUpVerificationCodeViewController: UIViewController {
 extension SignUpVerificationCodeViewController {
     private func setupUI() {
         textField.delegate = self
-//        continueButton.isEnabled = false
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
@@ -85,7 +96,14 @@ extension SignUpVerificationCodeViewController {
 
 extension SignUpVerificationCodeViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
-        return true
+        let allowedCharacters = CharacterSet.decimalDigits
+        let characterSet = CharacterSet(charactersIn: string)
+        guard characterSet.isSubset(of: allowedCharacters) else {
+            return false
+        }
+        
+        let currentText = textField.text ?? ""
+        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        return newText.count <= 6
     }
 }

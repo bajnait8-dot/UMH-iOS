@@ -25,11 +25,16 @@ class SignUpCellPhoneViewController: UIViewController {
     
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        if let phone = textField.text, phone.isValidPhoneNumber() {
+        guard let phone = textField.text else {
+            return
+        }
+        
+        if phone.isValidPhoneNumber() {
             self.model.saveDataToModelAndUserDefaults(value: phone, forKey: .phoneNumber, completion: { _ in
-                
+                self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumber: phone), animated: true)
             })
-            self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumer: phone), animated: true)
+        } else {
+            showSimpleErrorAlert(message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""))
         }
     }
     

@@ -14,10 +14,12 @@ class SignUpViewModel {
     var signUpModel = SignUpModel()
     
     enum UserKeyModel {
+        
         case email
         case phoneNumber
         case offlinePINAccess
         case password
+        case platform
         
         func key() -> String {
             switch self {
@@ -29,6 +31,8 @@ class SignUpViewModel {
                 return "offlinePINAccess"
             case .password:
                 return "password"
+            case .platform:
+                return "platform"
             }
         }
     }
@@ -49,6 +53,8 @@ class SignUpViewModel {
             signUpModel.offlinePINAccess = Int(value)
         case .password:
             signUpModel.password = value
+        case .platform:
+            signUpModel.platform = Constants.FirestoreKeys.mobilePlatform
         }
         
         let defaults = UserDefaults.standard

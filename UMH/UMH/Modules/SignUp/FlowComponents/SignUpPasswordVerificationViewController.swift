@@ -100,7 +100,7 @@ extension SignUpPasswordVerificationViewController {
                         if success {
                             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
                         } else {
-                            self.showAlert(message: "No user to insert")
+                            self.showAlert(message: "Error! No data to insert")
                         }
                     }
                 } else {

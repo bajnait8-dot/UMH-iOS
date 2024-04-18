@@ -12,4 +12,6 @@ struct SignUpModel {
     var phoneNumber: String?
     var offlinePINAccess: Int?
     var password: String?
+    var name: String?
+    var platform: String?
 }

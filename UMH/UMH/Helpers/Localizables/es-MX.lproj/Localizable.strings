@@ -25,7 +25,7 @@
 "signUpphoneEnterPhone" = "Ingresa tu número celular";
 "signUpphonePlaceHolder" = "10 digitos";
 "signUpVerificationCode" = "Ingresa el código de verificación";
-"signUpVerificationCodePlaceHolder" = "4 digitos";
+"signUpVerificationCodePlaceHolder" = "6 digitos";
 "signUpVerificationCodeResendCode" = "Reenviar código en ";
 "signUpCreatePin" = "Crea un PIN para acceso Offline (4 Dígitos)";
 "signUpCreatePinConfirm" = "Confirma tu PIN (4 Dígitos)";
@@ -109,6 +109,8 @@ tu perfil";
 "tryAgainButton" = "Intentar nuevamente";
 "afterButton" = "Después";
 "supportContact" = "Contactar a Soporte";
+"alertPhoneNumberAreNotCorrect" = "El número de teléfono no tiene un formato válido.";
+"alertPhoneCannotVerify" = "El teléfono no puede verificarse, intenta de nuevo más tarde";
 
 // TabBar
 "profileTabBar" = "Perfil";
