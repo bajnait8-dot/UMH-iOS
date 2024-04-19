@@ -46,6 +46,11 @@ class ProfileDetailsViewController: UIViewController {
         setupNavigationBar()
     }
     
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        updateFirestoreData()
+    }
+    
     @IBAction func editAction(_ sender: Any) {
         toggleTextFieldEditing(nameTextField)
         toggleTextFieldEditing(emailTextField)
@@ -87,6 +92,8 @@ extension ProfileDetailsViewController {
         emailTextField.text = viewModel?.credentialManager.userEmail
         cellPhoneTextField.text = viewModel?.credentialManager.userPhone
         nameTextField.text = viewModel?.credentialManager.userName
+        insurancePolicyTextfield.text = viewModel?.credentialManager.insurancePolicy
+        willTextField.text = viewModel?.credentialManager.userHasWill
     }
     
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {
@@ -115,5 +122,27 @@ extension ProfileDetailsViewController {
         navigationController?.navigationBar.backIndicatorTransitionMaskImage = backImage
         navigationItem.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
         UIBarButtonItem.appearance().tintColor = UIColor(fromHex: "#4A4A4A")
+    }
+    
+    private func updateFirestoreData() {
+        viewModel?.firebaseManager.updateMobileUser(uid: viewModel?.firebaseManager.auth.currentUser?.uid ?? "", newData: [
+            Constants.FirestoreKeys.password: viewModel?.credentialManager.userPassword ?? "",
+            Constants.FirestoreKeys.offlinePin: viewModel?.credentialManager.offlinePinAccess ?? "",
+            Constants.FirestoreKeys.mail: viewModel?.credentialManager.userEmail ?? "",
+            Constants.FirestoreKeys.fcmToken: CredentialManager.shared.pushTokenAPN ?? "",
+            Constants.FirestoreKeys.platform: Constants.FirestoreKeys.mobilePlatform,
+            Constants.FirestoreKeys.generatedByApi: false,
+            Constants.FirestoreKeys.name: nameTextField.text ?? "",
+            Constants.FirestoreKeys.phoneNumber: CredentialManager.shared.userPhone ?? "",
+            Constants.FirestoreKeys.insurancePolicy: insurancePolicyTextfield.text ?? "",
+            Constants.FirestoreKeys.will: willTextField.text ?? ""
+        ], completion: { result, error in
+            self.viewModel?.credentialManager.insurancePolicy = self.insurancePolicyTextfield.text
+            self.viewModel?.credentialManager.userHasWill = self.willTextField.text
+            self.viewModel?.credentialManager.userName = self.nameTextField.text
+            if result {
+                print("Exito al actualizar los datos")
+            }
+        })
     }
 }

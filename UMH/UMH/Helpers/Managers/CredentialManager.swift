@@ -74,5 +74,21 @@ open class CredentialManager {
         }
     }
     
+    open var insurancePolicy: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.FirestoreKeys.insurancePolicy) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.FirestoreKeys.insurancePolicy)
+        }
+    }
     
+    open var userHasWill: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.FirestoreKeys.will) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.FirestoreKeys.will)
+        }
+    }
 }

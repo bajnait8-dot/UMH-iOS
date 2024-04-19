@@ -21,10 +21,12 @@ class LanguageSwitchViewController: UIViewController {
     }
     
     @IBAction func englishButtonAction(_ sender: Any) {
+        UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
         changeLanguage(to: .english(.us))
     }
     
     @IBAction func spanishButtonAction(_ sender: Any) {
+        UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
         changeLanguage(to: .spanish(.mx))
     }
 }
@@ -73,7 +75,6 @@ extension LanguageSwitchViewController {
     }
     
     private func restartApplication() {
-        UserDefaults.standard.setValue(true, forKey: "appWasRestartedManually")
         let viewController = UMHMainViewController()
         let navigationController = UINavigationController(rootViewController: viewController)
         

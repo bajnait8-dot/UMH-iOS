@@ -79,6 +79,8 @@ struct Constants {
         static let phoneNumber = "phoneNumber"
         static let offlinePin = "pin"
         static let pushApn = "pushAPN"
+        static let insurancePolicy = "insurancePolicy"
+        static let will = "will"
         
         
         static let fcmToken = "fcmToken"

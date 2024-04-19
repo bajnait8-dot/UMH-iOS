@@ -68,6 +68,19 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    public final func updateMobileUser(uid: String, newData: [String: Any], completion: @escaping (Bool, Error?) -> Void) {
+        let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
+        userDocRef.setData(newData, merge: true) { error in
+            if let error = error {
+                print("Error updating mobile user in Firestore: \(error.localizedDescription)")
+                completion(false, error)
+            } else {
+                print("Mobile user updated in Firestore successfully")
+                completion(true, nil)
+            }
+        }
+    }
+    
     public final func verifyPhoneNumber(phone: String, completion: @escaping (Bool, Error?, String?) -> Void) {
         phoneProvider.verifyPhoneNumber(phone, uiDelegate: nil) { verificationID, error in
             if let error = error {
