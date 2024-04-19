@@ -39,6 +39,7 @@ class ProfileDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        viewModel?.getAndUpdateUserData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
