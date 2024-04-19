@@ -43,17 +43,6 @@ class LoginMainViewController: UIViewController {
         }
     }
     
-    @IBAction func continueAction(_ sender: Any) {
-        guard let email = mailTextField.text else { return }
-        guard let password = passwordTextField.text else { return }
-        model.firebaseManager.signIn(email: email, password: password, completion: { success, error in
-            // MARK: - Check if we don't have any errors on login, if any error succeds, I suggest to present an alert or something like thath
-            if let error = error {
-                print(error.localizedDescription)
-            }
-        })
-    }
-    
     @IBAction func backAction(_ sender: Any) {
         self.navigationController?.popViewController(animated: true)
     }
@@ -61,6 +50,9 @@ class LoginMainViewController: UIViewController {
 
 extension LoginMainViewController {
     private func setupUI() {
+        isButtonEnabled(login, isEnabled: false)
+        mailTextField.addTarget(self, action: #selector(emailTextFieldDidChange(_:)), for: .editingChanged)
+        passwordTextField.addTarget(self, action: #selector(passwordTextFieldDidChange(_:)), for: .editingChanged)
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         login.layer.cornerRadius = 20
         enterYourMail.text = NSLocalizedString("loginEnterYourMail", comment: "")
@@ -82,5 +74,47 @@ extension LoginMainViewController {
         separatorView.backgroundColor = .gray
         alert.view.addSubview(separatorView)
         self.present(alert, animated: true, completion: nil)
+    }
+    
+    private func loginUser() {
+        guard let email = mailTextField.text else { return }
+        guard let password = passwordTextField.text else { return }
+        model.firebaseManager.signIn(email: email, password: password) { success, error in
+            if let error = error {
+                self.showAlert(title: NSLocalizedString("loginErrorTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginErrorButtonTitle", comment: ""))
+            }
+        }
+    }
+    
+    private func isButtonEnabled(_ button: UIButton, isEnabled: Bool) {
+        if isEnabled {
+            button.isEnabled = true
+            button.backgroundColor = UIColor(named: "UMHMidnightBlue")
+            button.addTarget(nil, action: #selector(buttonAction), for: .touchUpInside)
+        } else {
+            button.isEnabled = false
+            button.backgroundColor = UIColor(named: "UMHSkyBlue")
+            button.removeTarget(nil, action: nil, for: .allEvents)
+        }
+    }
+    
+    @objc func emailTextFieldDidChange(_ textField: UITextField) {
+        if let email = textField.text, email.isValidEmail(), let password = passwordTextField.text, !password.isEmpty {
+            isButtonEnabled(login, isEnabled: true)
+        } else {
+            isButtonEnabled(login, isEnabled: false)
+        }
+    }
+    
+    @objc func passwordTextFieldDidChange(_ textField: UITextField) {
+        if let email = mailTextField.text, email.isValidEmail(), let password = textField.text, !password.isEmpty {
+            isButtonEnabled(login, isEnabled: true)
+        } else {
+            isButtonEnabled(login, isEnabled: false)
+        }
+    }
+    
+    @objc func buttonAction() {
+        loginUser()
     }
 }

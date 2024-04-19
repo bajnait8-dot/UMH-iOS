@@ -111,6 +111,7 @@ tu perfil";
 "supportContact" = "Contactar a Soporte";
 "alertPhoneNumberAreNotCorrect" = "El número de teléfono no tiene un formato válido.";
 "alertPhoneCannotVerify" = "El teléfono no puede verificarse, intenta de nuevo más tarde";
+"alertErrorOnSingUpUser" = "Error al registrar el usuario";
 
 // TabBar
 "profileTabBar" = "Perfil";

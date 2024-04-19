@@ -45,8 +45,12 @@ class SignUpPasswordVerificationViewController: UIViewController {
 
 extension SignUpPasswordVerificationViewController {
     private func setupUI() {
+        passwordTextField.delegate = self
+        passwordVerificationTextField.delegate = self
         continueButton.isEnabled = isCheckBoxChecked
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboardAndCheck))
+        view.addGestureRecognizer(tapGesture)
         passwordTextField.layer.cornerRadius = 25
         passwordTextField.layer.masksToBounds = true
         continueButton.layer.cornerRadius = 20
@@ -63,6 +67,10 @@ extension SignUpPasswordVerificationViewController {
         continueButton.setTitleColor(.white, for: .disabled)
         passwordTextField.isUserInteractionEnabled = true
         passwordVerificationTextField.isUserInteractionEnabled = true
+        
+        // Initial State
+        continueButton.isEnabled = false
+        continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
     }
     
     private func updateCheckBoxAppearance() {
@@ -74,7 +82,15 @@ extension SignUpPasswordVerificationViewController {
     }
     
     private func updateContinueButtonState() {
-        continueButton.isEnabled = isCheckBoxChecked
+        guard let password = passwordTextField.text, let confirmPassword = passwordVerificationTextField.text else {
+            continueButton.isEnabled = false
+            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+            return
+        }
+        let passwordsMatch = password == confirmPassword && !password.isEmpty
+        let checkBoxChecked = isCheckBoxChecked
+        continueButton.isEnabled = passwordsMatch && checkBoxChecked
+        continueButton.backgroundColor = continueButton.isEnabled ? UIColor(named: "UMHMidnightBlue") : UIColor(named: "UMHSkyBlue")
     }
     
     private func registerUser() {
@@ -96,14 +112,14 @@ extension SignUpPasswordVerificationViewController {
                         if success {
                             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
                         } else {
-                            self.showAlert(message: "Error! No data to insert")
+                            self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                         }
                     }
                 } else {
                     print("No offline pins found")
                 }
             } else {
-                self.showAlert(message: "Error al registrar el usuario")
+                self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
             }
         }
     }
@@ -113,5 +129,23 @@ extension SignUpPasswordVerificationViewController {
         let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
         alert.addAction(okAction)
         present(alert, animated: true, completion: nil)
+    }
+    
+    @objc func dismissKeyboardAndCheck() {
+        view.endEditing(true)
+        updateContinueButtonState()
+    }
+}
+
+extension SignUpPasswordVerificationViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        updateContinueButtonState()
+        return true
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        updateContinueButtonState()
+        return true
     }
 }

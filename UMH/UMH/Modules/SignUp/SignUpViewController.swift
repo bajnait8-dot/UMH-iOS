@@ -58,13 +58,21 @@ extension SignUpViewController {
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         continueButton.setTitleColor(.white, for: .disabled)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
+        
+        // Initial state
+        continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        continueButton.setTitleColor(UIColor.gray, for: .disabled)
+        continueButton.setTitleColor(UIColor.white, for: .normal)
+        continueButton.isEnabled = false
     }
     
     private func validateEmailAndContinue() {
         if let email = textField.text, email.isValidEmail() {
-            UserDefaults.standard.set(email, forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail)
+            continueButton.isEnabled = true
+            continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
         } else {
-            // Handle invalid email, show an error message or take appropriate action
+            continueButton.isEnabled = false
+            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
         }
     }
 }
@@ -72,7 +80,7 @@ extension SignUpViewController {
 extension SignUpViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
-        continueButton.isEnabled = !updatedText.isEmpty
+        validateEmailAndContinue()
         return true
     }
 }

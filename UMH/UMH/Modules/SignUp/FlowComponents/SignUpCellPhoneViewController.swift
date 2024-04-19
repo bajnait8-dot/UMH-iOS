@@ -58,13 +58,36 @@ extension SignUpCellPhoneViewController {
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
         continueButton.setTitleColor(.white, for: .disabled)
+        
+        // Initial state
+        continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        continueButton.setTitleColor(UIColor.gray, for: .disabled)
+        continueButton.setTitleColor(UIColor.white, for: .normal)
+        continueButton.isEnabled = false
+    }
+    
+    private func validatePhoneNumber() {
+        if let phoneNumber = textField.text {
+            let isUSANumber = phoneNumber.hasPrefix("+1") && phoneNumber.count == 11
+            let isMexicoNumber = phoneNumber.hasPrefix("+52") && phoneNumber.count == 12
+            
+            if isUSANumber || isMexicoNumber {
+                continueButton.isEnabled = true
+                continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
+            } else {
+                continueButton.isEnabled = false
+                continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+            }
+        } else {
+            continueButton.isEnabled = false
+            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        }
     }
 }
 
 extension SignUpCellPhoneViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let updatedText = (textField.text as NSString?)?.replacingCharacters(in: range, with: string) ?? ""
-        continueButton.isEnabled = updatedText.isValidPhoneNumber()
+        validatePhoneNumber()
         return true
     }
 }

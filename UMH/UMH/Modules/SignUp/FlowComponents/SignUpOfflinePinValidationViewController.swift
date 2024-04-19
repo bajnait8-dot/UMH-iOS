@@ -26,16 +26,12 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        updateContinueButtonState()
     }
     
-    
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let pinString = textField.text,
-              let verificationPinString = verificationCodeTextField.text,
-              let pin = Int(pinString),
-              let verificationPin = Int(verificationPinString),
-              pin == verificationPin
-        else {
+        guard let pinString = textField.text, !pinString.isEmpty,
+              let verificationPinString = verificationCodeTextField.text, !verificationPinString.isEmpty else {
             showAlert(message: NSLocalizedString("pinValidationCreationFailed", comment: ""))
             return
         }
@@ -60,9 +56,12 @@ class SignUpOfflinePinValidationViewController: UIViewController {
 
 extension SignUpOfflinePinValidationViewController {
     private func setupUI() {
+        continueButton.addTarget(self, action: #selector(continueButtonAction(_:)), for: .touchUpInside)
         textField.delegate = self
         verificationCodeTextField.delegate = self
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKey))
+        view.addGestureRecognizer(tapGesture)
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
@@ -76,6 +75,12 @@ extension SignUpOfflinePinValidationViewController {
         verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
+        
+        // Initial state
+        continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        continueButton.setTitleColor(UIColor.gray, for: .disabled)
+        continueButton.setTitleColor(UIColor.white, for: .normal)
+        continueButton.isEnabled = false
     }
     
     private func showAlert(message: String) {
@@ -84,12 +89,41 @@ extension SignUpOfflinePinValidationViewController {
         alert.addAction(okAction)
         present(alert, animated: true, completion: nil)
     }
+    
+    private func updateContinueButtonState() {
+        guard let pin = textField.text, let verificationPin = verificationCodeTextField.text else {
+            continueButton.isEnabled = false
+            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+            return
+        }
+        
+        let pinRegex = #"^\d{4}$"#
+        let pinTest = NSPredicate(format:"SELF MATCHES %@", pinRegex)
+        
+        if pinTest.evaluate(with: pin) && pinTest.evaluate(with: verificationPin) && pin == verificationPin {
+            continueButton.isEnabled = true
+            continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
+        } else {
+            continueButton.isEnabled = false
+            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        }
+    }
 }
 
 extension SignUpOfflinePinValidationViewController: UITextFieldDelegate {
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currentText = textField.text ?? ""
-        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
-        return newText.count <= 4
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        let keyboardToolbar = UIToolbar()
+        keyboardToolbar.sizeToFit()
+        let flexBarButton = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneBarButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dismissKey))
+        keyboardToolbar.items = [flexBarButton, doneBarButton]
+        textField.inputAccessoryView = keyboardToolbar
+    }
+}
+
+extension SignUpOfflinePinValidationViewController {
+    @objc func dismissKey() {
+        view.endEditing(true)
+        updateContinueButtonState()
     }
 }
