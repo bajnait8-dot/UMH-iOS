@@ -12,6 +12,7 @@ class HomeTabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabBar()
+        configuration()
     }
 }
 
@@ -28,5 +29,12 @@ extension HomeTabBarViewController {
         }
         self.tabBar.backgroundColor = .white
         self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
+    }
+    
+    private func configuration() {
+        guard let checkBiometrics =  CredentialManager.shared.isBiometricsEnabled else { return }
+        if !checkBiometrics {
+            self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+        }
     }
 }
