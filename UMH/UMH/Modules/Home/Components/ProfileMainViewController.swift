@@ -26,6 +26,8 @@ class ProfileMainViewController: UIViewController {
     
     private let firebaseManager = FirebaseManager()
     
+    var viewModel: ProfileMainViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()

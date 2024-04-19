@@ -110,7 +110,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 extension AppDelegate: MessagingDelegate {
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let fcm = fcmToken else { return }
-        print("Firebase registration token: \(fcm))")
+        print("Firebase registration token: \(fcm)")
         UserDefaults.standard.set(fcmToken, forKey: Constants.FirestoreKeys.fcmToken)
         UserDefaults.standard.synchronize()
         

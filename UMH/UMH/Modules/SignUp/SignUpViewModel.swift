@@ -7,37 +7,40 @@
 
 import Foundation
 
+enum UserKeyModel {
+    
+    case email
+    case phoneNumber
+    case offlinePINAccess
+    case password
+    case platform
+    case pushTokenAPN
+    
+    func key() -> String {
+        switch self {
+        case .email:
+            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.email
+        case .phoneNumber:
+            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.phoneNumber
+        case .offlinePINAccess:
+            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.offlinePINAccess
+        case .password:
+            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.password
+        case .platform:
+            return "platform"
+        case .pushTokenAPN:
+            return "pushTokenAPN"
+        }
+    }
+}
+
 class SignUpViewModel {
     
     private let networkManager = NetworkManager.shared
     let firebaseManager = FirebaseManager()
     var signUpModel = SignUpModel()
+    let credentialsManager = CredentialManager.shared
     
-    enum UserKeyModel {
-        
-        case email
-        case phoneNumber
-        case offlinePINAccess
-        case password
-        case platform
-        
-        func key() -> String {
-            switch self {
-            case .email:
-                return "email"
-            case .phoneNumber:
-                return "phoneNumber"
-            case .offlinePINAccess:
-                return "offlinePINAccess"
-            case .password:
-                return "password"
-            case .platform:
-                return "platform"
-            }
-        }
-    }
-    
-    // MARK: - This method allows to save data into model and UserDefaults
     func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel, completion: @escaping (Bool) -> Void) {
         guard let value = value else {
             completion(false)
@@ -55,15 +58,12 @@ class SignUpViewModel {
             signUpModel.password = value
         case .platform:
             signUpModel.platform = Constants.FirestoreKeys.mobilePlatform
+        case .pushTokenAPN:
+            signUpModel.pushTokenAPN = credentialsManager.pushTokenAPN
         }
         
-        let defaults = UserDefaults.standard
-        defaults.set(value, forKey: key.key())
-        if defaults.synchronize() {
-            completion(true)
-        } else {
-            completion(false)
-        }
+        UserDefaults.standard.set(value, forKey: key.key())
+        completion(true)
     }
     
     func uploadDataUsingAPI() {
@@ -72,14 +72,15 @@ class SignUpViewModel {
         }
         
         let bodyDict: [String: Any] = [
-            "email": UserDefaults.standard.string(forKey: "email") ?? "",
-            "phone": UserDefaults.standard.string(forKey: "phone") ?? "",
+            "email": CredentialManager.shared.userEmail ?? "",
+            "phone": CredentialManager.shared.userPhone ?? "",
             "name": UserDefaults.standard.string(forKey: "name") ?? "",
             "platform": Constants.FirestoreKeys.mobilePlatform,
             "pushTokenAPN": UserDefaults.standard.string(forKey: Constants.FirestoreKeys.fcmToken) ?? "",
-            "password": UserDefaults.standard.string(forKey: "password") ?? "",
-            "pin": UserDefaults.standard.string(forKey: "offlinePINAccess") ?? ""
+            "password": CredentialManager.shared.userPassword ?? "",
+            "pin": CredentialManager.shared.offlinePinAccess ?? ""
         ]
+        
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
@@ -94,5 +95,19 @@ class SignUpViewModel {
         } catch {
             
         }
+    }
+}
+
+extension SignUpModel {
+    func toDictionary() -> [String: Any] {
+        var dictionary: [String: Any] = [:]
+        dictionary[Constants.FirestoreKeys.emails] = self.email
+        dictionary[Constants.FirestoreKeys.phoneNumber] = self.phoneNumber
+        dictionary[Constants.FirestoreKeys.offlinePin] = self.offlinePINAccess
+        dictionary[Constants.FirestoreKeys.password] = self.password
+        dictionary[Constants.FirestoreKeys.name] = self.name
+        dictionary[Constants.FirestoreKeys.mobilePlatform] = self.platform
+        dictionary[Constants.FirestoreKeys.pushApn] = self.pushTokenAPN
+        return dictionary
     }
 }

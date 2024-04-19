@@ -34,6 +34,7 @@ class ProfileDetailsViewController: UIViewController {
     @IBOutlet weak var wilLabel: UILabel!
     @IBOutlet weak var willTextField: UITextField!
     
+    var viewModel: ProfileMainViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -81,6 +82,11 @@ extension ProfileDetailsViewController {
         
         configureStackView(willStack, borderColor: "#EEEEF2")
         configureTextField(willTextField, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
+        
+        // Configuration
+        emailTextField.text = viewModel?.credentialManager.userEmail
+        cellPhoneTextField.text = viewModel?.credentialManager.userPhone
+        nameTextField.text = viewModel?.credentialManager.userName
     }
     
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {

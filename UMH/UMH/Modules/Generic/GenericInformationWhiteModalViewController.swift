@@ -45,6 +45,7 @@ class GenericInformationWhiteModalViewController: UIViewController {
                 if success {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                         self.showActionableSuccessModal(type: .signUpSuccess, action: {
+                            CredentialManager.shared.isBiometricsEnabled = true
                             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
                         })
                     }
@@ -65,10 +66,10 @@ class GenericInformationWhiteModalViewController: UIViewController {
     @IBAction func notNowAction(_ sender: Any) {
         switch type {
         case .biometricsModal:
-            // MARK: - Define action
-            break
+            CredentialManager.shared.isBiometricsEnabled = true
+            self.navigationController?.popToRootViewController(animated: true)
         case .welcomeCreateYourProfile:
-            break
+            self.navigationController?.popToRootViewController(animated: true)
         }
     }
 }

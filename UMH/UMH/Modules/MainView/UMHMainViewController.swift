@@ -43,7 +43,12 @@ extension UMHMainViewController {
             } else {
                 model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
                     if auth.currentUser?.uid != nil {
-                        self.showHome()
+                        guard let checkBiometrics =  self.model.credentialsManager.isBiometricsEnabled else { return }
+                        if checkBiometrics {
+                            self.showHome()
+                        } else {
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+                        }
                     } else {
                         self.showOnboarding()
                     }
