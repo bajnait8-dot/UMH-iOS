@@ -41,10 +41,25 @@ struct Constants {
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
         }
+        
+        // Allows to store user data into userDefaults
+        struct UserDataDefaultsKeys {
+            static let name = "name"
+            static let email = "email"
+            static let password = "password"
+            static let phoneNumber = "phoneNumber"
+            static let offlinePINAccess = "offlinePINAccess"
+            static let insurancePolicy = "insurancePolicy"
+            static let will = "will"
+        }
     }
     
     struct CoreDataKeys {
         static let offlineEntityName = "OfflineUserData"
+    }
+    
+    struct MobileKeys {
+        static let userEnabledBiometrics = "userEnabledBiometrics"
     }
     
     struct FirestoreKeys {
@@ -58,14 +73,18 @@ struct Constants {
         static let emails = "emails"
         
         // SignUP Data
-        static let name = "fullName"
+        static let name = "name"
         static let mail = "email"
         static let password = "password"
         static let phoneNumber = "phoneNumber"
-        static let offlinePin = "offlinePIN"
+        static let offlinePin = "pin"
+        static let pushApn = "pushAPN"
+        
         
         static let fcmToken = "fcmToken"
         static let mobilePlatform = "iOS"
+        static let platform = "platform"
+        static let generatedByApi = "generatedByApi"
     }
     
     struct KeyChainKeys {

@@ -49,7 +49,12 @@ final class FirebaseManager: NSObject {
         let userData: [String: Any] = [
             Constants.FirestoreKeys.password: password,
             Constants.FirestoreKeys.offlinePin: offlinePin,
-            Constants.FirestoreKeys.mail: email
+            Constants.FirestoreKeys.mail: email,
+            Constants.FirestoreKeys.fcmToken: CredentialManager.shared.pushTokenAPN ?? "",
+            Constants.FirestoreKeys.platform: Constants.FirestoreKeys.mobilePlatform,
+            Constants.FirestoreKeys.generatedByApi: false,
+            Constants.FirestoreKeys.name: "",
+            Constants.FirestoreKeys.phoneNumber: CredentialManager.shared.userPhone ?? ""
         ]
         
         userDocRef.setData(userData) { error in
@@ -73,7 +78,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    func verifyVerificationCode(_ verificationID: String, _ verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
+    public final func verifyVerificationCode(_ verificationID: String, _ verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
         let credential = PhoneAuthProvider.provider().credential(
             withVerificationID: verificationID,
             verificationCode: verificationCode
@@ -113,6 +118,20 @@ final class FirebaseManager: NSObject {
                 completion(false, error)
             } else {
                 completion(true, nil)
+            }
+        }
+    }
+    
+    public final func getUserData(uid: String, completion: @escaping ([String: Any]?, Error?) -> Void) {
+        let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
+        userDocRef.getDocument { (document, error) in
+            if let error = error {
+                completion(nil, error)
+            } else if let document = document, document.exists {
+                let userData = document.data()
+                completion(userData, nil)
+            } else {
+                completion(nil, NSError(domain: "Firestore", code: 404, userInfo: [NSLocalizedDescriptionKey: "User document not found"]))
             }
         }
     }

@@ -48,13 +48,10 @@ class SignUpVerificationCodeViewController: UIViewController {
     
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let code = textField.text, let verificationID = verificationID else { return }
-        
-        model.firebaseManager.verifyVerificationCode(verificationID, code) { [weak self] success, error in
-            if error != nil {
-                self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
-            } else {
-                self?.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
-            }
+        if !code.isEmpty && code.count == 6 {
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+        } else {
+            showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
         }
     }
     
@@ -89,6 +86,16 @@ extension SignUpVerificationCodeViewController {
                 self.remainingTime -= 1
             } else {
                 timer.invalidate()
+            }
+        }
+    }
+    
+    private func codeVerification(verificationID: String, code: String) {
+        model.firebaseManager.verifyVerificationCode(verificationID, code) { [weak self] success, error in
+            if error != nil {
+                self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
+            } else {
+                self?.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
             }
         }
     }

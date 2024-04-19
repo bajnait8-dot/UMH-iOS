@@ -168,12 +168,14 @@ class ViewControllerFactory {
     // MARK: - Profile
     class var profileMain: ProfileMainViewController {
         let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = ProfileMainViewModel()
         returnable.modalPresentationStyle = .automatic
         return returnable
     }
     
     class var profileDetails: ProfileDetailsViewController {
         let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
+        returnable.viewModel = ProfileMainViewModel()
         return returnable
     }
     

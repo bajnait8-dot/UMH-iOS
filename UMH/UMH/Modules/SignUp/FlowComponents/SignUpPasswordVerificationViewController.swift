@@ -95,7 +95,7 @@ extension SignUpPasswordVerificationViewController {
         })
         model.firebaseManager.registerUser(email: temporaryMail, password: password) { [self] uid, error in
             if let uid = uid {
-                if let firstOfflinePin = offlinePinStrings.first {
+                if let firstOfflinePin = CredentialManager.shared.offlinePinAccess {
                     model.firebaseManager.addMobileUser(uid: uid, email: temporaryMail, password: password, offlinePin: firstOfflinePin) { success, error in
                         if success {
                             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)

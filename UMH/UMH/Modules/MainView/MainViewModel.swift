@@ -10,5 +10,6 @@ import Foundation
 class MainViewModel {
     
     let firebaseManager = FirebaseManager()
+    let credentialsManager = CredentialManager.shared
     
 }
