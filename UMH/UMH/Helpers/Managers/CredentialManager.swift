@@ -11,57 +11,58 @@ open class CredentialManager {
     
     public static let shared: CredentialManager = CredentialManager()
     
+    // MARK: - User information
     open var userName: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.name) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.name)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name)
         }
     }
     
     open var userEmail: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.email) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.email)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email)
         }
     }
     
     open var userPassword: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.password) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.password)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password)
         }
     }
     
     open var userPhone: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.phoneNumber) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.phoneNumber)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber)
         }
     }
     
     open var offlinePinAccess: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.offlinePINAccess) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDataDefaultsKeys.offlinePINAccess)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess)
         }
     }
     
-    open var pushTokenAPN: String? {
+    open var birthDay: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.FirestoreKeys.fcmToken) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.FirestoreKeys.fcmToken)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay)
         }
     }
     
@@ -76,19 +77,38 @@ open class CredentialManager {
     
     open var insurancePolicy: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.FirestoreKeys.insurancePolicy) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.FirestoreKeys.insurancePolicy)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy)
         }
     }
     
     open var userHasWill: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.FirestoreKeys.will) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.FirestoreKeys.will)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will)
+        }
+    }
+    
+    // MARK: - User Default's configuration values
+    open var pushTokenAPN: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn)
+        }
+    }
+    
+    open var userComesFromSignUp: Bool? {
+        get {
+            return UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp)
         }
     }
 }

@@ -46,7 +46,7 @@ class GenericInformationWhiteModalViewController: UIViewController {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                         self.showActionableSuccessModal(type: .signUpSuccess, action: {
                             CredentialManager.shared.isBiometricsEnabled = true
-                            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+                            self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
                         })
                     }
                 } else {

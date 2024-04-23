@@ -14,12 +14,19 @@ import FirebaseFirestore
 
 final class FirebaseManager: NSObject {
     
+    static let shared = FirebaseManager()
+    
     let auth: Auth
     let storage: Storage
     let firestore: Firestore
     let phoneProvider: PhoneAuthProvider
     
-    static let shared = FirebaseManager()
+    // Listener of user
+    private var user: User?
+    private var authStateListenerHandle: AuthStateDidChangeListenerHandle?
+    var isLoggedIn: Bool {
+        return user != nil
+    }
     
     override init() {
         self.auth = Auth.auth()
@@ -27,6 +34,20 @@ final class FirebaseManager: NSObject {
         self.firestore = Firestore.firestore()
         self.phoneProvider = PhoneAuthProvider.provider()
         super.init()
+    }
+    
+    public final func startListeningAuthState() {
+        authStateListenerHandle = auth.addStateDidChangeListener { [weak self] (_, user) in
+            self?.user = user
+            NotificationCenter.default.post(name: .sessionStateChanged, object: nil)
+        }
+    }
+    
+    public final func stopListeningAuthState() {
+        if let handle = authStateListenerHandle {
+            auth.removeStateDidChangeListener(handle)
+            authStateListenerHandle = nil
+        }
     }
     
     public final func registerUser(email: String, password: String, completion: @escaping (String?, Error?) -> Void) {
@@ -44,17 +65,39 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func addMobileUser(uid: String, email: String, password: String, offlinePin: String, completion: @escaping (Bool, Error?) -> Void) {
+    final func fetchUserData(uid: String, completion: @escaping (UserInformationModelResponse?, Error?) -> Void) {
+        firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid).getDocument { document, error in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            
+            if let document = document, document.exists {
+                do {
+                    let userData = try document.data(as: UserInformationModelResponse.self)
+                    completion(userData, nil)
+                } catch {
+                    completion(nil, error)
+                }
+            } else {
+                let error = NSError(domain: "FirebaseManager", code: -1, userInfo: [NSLocalizedDescriptionKey: "No se encontraron datos para el usuario con UID: \(uid)"])
+                completion(nil, error)
+            }
+        }
+    }
+    
+    public final func addMobileUser(uid: String, completion: @escaping (Bool, Error?) -> Void) {
         let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
         let userData: [String: Any] = [
-            Constants.FirestoreKeys.password: password,
-            Constants.FirestoreKeys.offlinePin: offlinePin,
-            Constants.FirestoreKeys.mail: email,
-            Constants.FirestoreKeys.fcmToken: CredentialManager.shared.pushTokenAPN ?? "",
-            Constants.FirestoreKeys.platform: Constants.FirestoreKeys.mobilePlatform,
-            Constants.FirestoreKeys.generatedByApi: false,
-            Constants.FirestoreKeys.name: "",
-            Constants.FirestoreKeys.phoneNumber: CredentialManager.shared.userPhone ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess: CredentialManager.shared.offlinePinAccess ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.generatedByApi: false,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber: CredentialManager.shared.userPhone ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? ""
         ]
         
         userDocRef.setData(userData) { error in
@@ -148,4 +191,8 @@ final class FirebaseManager: NSObject {
             }
         }
     }
+}
+
+extension NSNotification.Name {
+    static let sessionStateChanged = NSNotification.Name("sessionStateChanged")
 }

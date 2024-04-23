@@ -37,13 +37,14 @@ struct Constants {
         static let languageSwitcherShow = "LanguageSwitcherShown"
         static let appRestartedManually = "appWasRestartedManually"
         static let bearerToken = "BearerToken"
+        static let firstTime = "FirstTimeUser"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
         }
         
-        // Allows to store user data into userDefaults
-        struct UserDataDefaultsKeys {
+        struct UserDefaultsDataStorageKeys {
+            // User Information
             static let name = "name"
             static let email = "email"
             static let password = "password"
@@ -51,6 +52,14 @@ struct Constants {
             static let offlinePINAccess = "offlinePINAccess"
             static let insurancePolicy = "insurancePolicy"
             static let will = "will"
+            static let birthDay = "birthDay"
+            static let pushApn = "pushTokenAPN"
+            static let mobileiOSPlatformValue = "iOS"
+            static let platform = "platform"
+            static let generatedByApi = "generatedByApi"
+            
+            // User configuration
+            static let userComesFromSignUp = "userComesFromSignUp"
         }
     }
     
@@ -71,22 +80,6 @@ struct Constants {
         
         // Secondary Collection
         static let emails = "emails"
-        
-        // SignUP Data
-        static let name = "name"
-        static let mail = "email"
-        static let password = "password"
-        static let phoneNumber = "phoneNumber"
-        static let offlinePin = "pin"
-        static let pushApn = "pushAPN"
-        static let insurancePolicy = "insurancePolicy"
-        static let will = "will"
-        
-        
-        static let fcmToken = "fcmToken"
-        static let mobilePlatform = "iOS"
-        static let platform = "platform"
-        static let generatedByApi = "generatedByApi"
     }
     
     struct KeyChainKeys {

@@ -18,6 +18,7 @@ class UMHMainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        model.firebaseManager.startListeningAuthState()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -41,12 +42,10 @@ extension UMHMainViewController {
                 UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
                 showLanguageSelection()
             } else {
-                model.firebaseManager.auth.addStateDidChangeListener() { auth, user in
-                    if auth.currentUser?.uid != nil {
-                        self.showHome()
-                    } else {
-                        self.showOnboarding()
-                    }
+                if model.firebaseManager.isLoggedIn {
+                    showHome()
+                } else {
+                    showOnboarding()
                 }
             }
         } else {
@@ -73,7 +72,7 @@ extension UMHMainViewController {
     
     private func showHome() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
         })
     }
     

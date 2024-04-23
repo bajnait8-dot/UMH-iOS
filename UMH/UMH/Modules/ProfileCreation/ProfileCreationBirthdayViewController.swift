@@ -16,17 +16,19 @@ class ProfileCreationBirthdayViewController: UIViewController {
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     
+    var model: SignUpViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        
+        registerUser()
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
@@ -38,5 +40,23 @@ extension ProfileCreationBirthdayViewController {
         textField.keyboardType = .phonePad
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
+    }
+    
+    private func registerUser() {
+        guard let uid = model?.firebaseManager.auth.currentUser?.uid else { return }
+        guard let birthDay = textField.text else { return }
+        self.model?.saveDataToModelAndUserDefaults(value: birthDay, forKey: .birthDay, completion: { success in
+            if success {
+                self.model?.uploadDataUsingAPI()
+                self.model?.firebaseManager.addMobileUser(uid: uid, completion: { success, error in
+                    if success {
+                        self.model?.credentialsManager.userComesFromSignUp = true
+                        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                    } else {
+                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                    }
+                })
+            }
+        })
     }
 }

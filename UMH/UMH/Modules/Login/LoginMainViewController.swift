@@ -83,6 +83,9 @@ extension LoginMainViewController {
             if let error = error {
                 self.showAlert(title: NSLocalizedString("loginErrorTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginErrorButtonTitle", comment: ""))
             }
+            if success {
+                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+            }
         }
     }
     

@@ -107,11 +107,13 @@ class ViewControllerFactory {
     // MARK: - Profile creation
     class var nameProfileCreation: ProfileCreationNameViewController {
         let returnable = controllerFromNib(type: ProfileCreationNameViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     
     class var profileCreationBirthDay: ProfileCreationBirthdayViewController {
         let returnable = controllerFromNib(type: ProfileCreationBirthdayViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     
@@ -160,8 +162,9 @@ class ViewControllerFactory {
     }
     
     // MARK: - Home
-    class var homeTabBar: HomeTabBarViewController {
+    class func homeTabBar() -> HomeTabBarViewController {
         let returnable = viewController(name: .homeTabBarViewController, type: HomeTabBarViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = HomeMainViewModel()
         return returnable
     }
     

@@ -100,26 +100,25 @@ extension SignUpPasswordVerificationViewController {
             return
         }
         guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
-        self.model.saveDataToModelAndUserDefaults(value: password, forKey: .password, completion: { success in
+        model.saveDataToModelAndUserDefaults(value: password, forKey: .password) { success in
             if success {
-                self.model.uploadDataUsingAPI()
-            }
-        })
-        model.firebaseManager.registerUser(email: temporaryMail, password: password) { [self] uid, error in
-            if let uid = uid {
-                if let firstOfflinePin = CredentialManager.shared.offlinePinAccess {
-                    model.firebaseManager.addMobileUser(uid: uid, email: temporaryMail, password: password, offlinePin: firstOfflinePin) { success, error in
-                        if success {
-                            self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
-                        } else {
-                            self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
+                    guard let self = self else { return }
+                    if let uid = uid {
+                        model.firebaseManager.addMobileUser(uid: uid) { success, error in
+                            if success {
+                                self.model.firebaseManager.startListeningAuthState()
+                                DispatchQueue.main.async {
+                                    self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                                }
+                            } else {
+                                self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                            }
                         }
+                    } else {
+                        self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                     }
-                } else {
-                    print("No offline pins found")
                 }
-            } else {
-                self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
             }
         }
     }
