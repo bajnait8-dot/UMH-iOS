@@ -181,6 +181,7 @@
 		8C4D14A82BB39658002315A6 /* UnlockLogo.json in Resources */ = {isa = PBXBuildFile; fileRef = 8C4D14A72BB39658002315A6 /* UnlockLogo.json */; };
 		8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */; };
 		8C7F47342BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */; };
+		8CA1A4A82BD741590054D527 /* HomeMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA1A4A72BD741590054D527 /* HomeMainViewModel.swift */; };
 		8CAA4EB02BD21014004B6D28 /* UserInformationModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */; };
 		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
@@ -363,6 +364,7 @@
 		8C4D14A72BB39658002315A6 /* UnlockLogo.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = UnlockLogo.json; sourceTree = "<group>"; };
 		8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpUserModelRequest.swift; sourceTree = "<group>"; };
 		8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIGenericUIDResponse.swift; sourceTree = "<group>"; };
+		8CA1A4A72BD741590054D527 /* HomeMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMainViewModel.swift; sourceTree = "<group>"; };
 		8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInformationModelResponse.swift; sourceTree = "<group>"; };
 		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
 		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -560,6 +562,7 @@
 				656DC3952B4782BA00817898 /* Components */,
 				654658B62B51949800AE3E46 /* HomeTabBarViewController.storyboard */,
 				654658B82B5194BC00AE3E46 /* HomeTabBarViewController.swift */,
+				8CA1A4A72BD741590054D527 /* HomeMainViewModel.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -1398,6 +1401,7 @@
 				65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */,
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
 				658004A32B45A102009A7E3C /* SignUpPasswordVerificationViewController.swift in Sources */,
+				8CA1A4A82BD741590054D527 /* HomeMainViewModel.swift in Sources */,
 				65DE57A32B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.swift in Sources */,
 				8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */,
 				658775262BACFE120030643F /* ContectRecordModel.swift in Sources */,
@@ -1590,7 +1594,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1635,7 +1639,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

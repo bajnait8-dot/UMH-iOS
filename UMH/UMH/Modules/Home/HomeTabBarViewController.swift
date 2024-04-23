@@ -9,10 +9,18 @@ import UIKit
 
 class HomeTabBarViewController: UITabBarController {
     
+    var viewModel: HomeMainViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabBar()
-        configuration()
+        
+        intialConfiguration()
+        
+//        guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
+//        if checkUserFlow {
+//            intialConfiguration()
+//        }
     }
 }
 
@@ -20,6 +28,7 @@ extension HomeTabBarViewController {
     private func setupTabBar() {
         let homeMain = HomeMainViewController()
         let profileMain = ProfileMainViewController()
+        profileMain.viewModel = ProfileMainViewModel()
         self.setViewControllers([profileMain, homeMain], animated: false)
         guard let items = self.tabBar.items else { return }
         let images = ["profileImageHome", "homeImage"]
@@ -31,7 +40,7 @@ extension HomeTabBarViewController {
         self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
     }
     
-    private func configuration() {
+    private func intialConfiguration() {
         guard let checkBiometrics =  CredentialManager.shared.isBiometricsEnabled else { return }
         if !checkBiometrics {
             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)

@@ -111,7 +111,8 @@ extension SearchAccountViewController {
 
 extension SearchAccountViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar, animated: true)
+        self.viewModel?.credentialsManager.userComesFromSignUp = true
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
 }
 

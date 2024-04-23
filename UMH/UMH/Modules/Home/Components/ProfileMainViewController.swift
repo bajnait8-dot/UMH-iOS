@@ -31,6 +31,9 @@ class ProfileMainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        viewModel?.getAndUpdateUserData()
+        
+        print("The Firebase token are \(viewModel?.firebaseManager.auth.currentUser?.uid ?? "")")
     }
     
     // MARK: - Actions
@@ -72,9 +75,15 @@ class ProfileMainViewController: UIViewController {
     
     @IBAction func logoutAction(_ sender: Any) {
         clearUserDefaults()
-        firebaseManager.signOut(completion: { success, error in
-            if success { }
-        })
+        firebaseManager.signOut { success, error in
+            if success {
+                DispatchQueue.main.async {
+                    self.navigationController?.popToRootViewController(animated: true)
+                }
+            } else {
+                
+            }
+        }
     }
 }
 

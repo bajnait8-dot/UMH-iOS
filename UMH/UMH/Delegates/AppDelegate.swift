@@ -20,6 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
         getAPIToken()
+        checkFirstTimeUser()
         setupPushNotifications(application: application)
         let mainViewController = UMHMainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
@@ -82,8 +83,23 @@ extension AppDelegate {
             UserDefaults.standard.set(authorization, forKey: Constants.UserDefaultsKeys.bearerToken)
             UserDefaults.standard.synchronize()
         }, failure: { error in
-            print(error.localizedDescription)
+            // Failure
         })
+    }
+    
+    private func checkFirstTimeUser() {
+        let isFirstTimeUser = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.firstTime)
+        if !isFirstTimeUser {
+            clearUserDefaults()
+            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.firstTime)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
+    private func clearUserDefaults() {
+        if let appDomain = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: appDomain)
+        }
     }
 }
 
@@ -111,9 +127,8 @@ extension AppDelegate: MessagingDelegate {
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let fcm = fcmToken else { return }
         print("Firebase registration token: \(fcm)")
-        UserDefaults.standard.set(fcmToken, forKey: Constants.FirestoreKeys.fcmToken)
+        UserDefaults.standard.set(fcmToken, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn)
         UserDefaults.standard.synchronize()
-        
         messaging.subscribe(toTopic: "PUSH_RC") { error in
             print("Subscribed to PUSH_RC topic")
         }

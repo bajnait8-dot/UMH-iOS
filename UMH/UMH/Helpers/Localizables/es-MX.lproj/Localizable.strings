@@ -58,6 +58,8 @@
 "loginResetPasswordNoEmailAlertTItle" = "¡Error!";
 "loginResetPasswordNoEmailAlertMessage" = "Debes ingresar un correo electrónico";
 "loginResetPasswordNoEmailAlertButtonTitle" = "Ok";
+"loginErrorTitle" = "Error";
+"loginErrorButtonTitle" = "Ok";
 
 // SignUp profile creation
 "signUpProfileCreationNameTitle" = "¿Cúal es tú nombre?";

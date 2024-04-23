@@ -15,21 +15,27 @@ enum UserKeyModel {
     case password
     case platform
     case pushTokenAPN
+    case birthDay
+    case name
     
     func key() -> String {
         switch self {
         case .email:
-            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.email
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email
         case .phoneNumber:
-            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.phoneNumber
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber
         case .offlinePINAccess:
-            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.offlinePINAccess
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess
         case .password:
-            return Constants.UserDefaultsKeys.UserDataDefaultsKeys.password
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password
         case .platform:
-            return "platform"
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform
         case .pushTokenAPN:
-            return "pushTokenAPN"
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn
+        case .birthDay:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay
+        case .name:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name
         }
     }
 }
@@ -57,9 +63,13 @@ class SignUpViewModel {
         case .password:
             signUpModel.password = value
         case .platform:
-            signUpModel.platform = Constants.FirestoreKeys.mobilePlatform
+            signUpModel.platform = Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue
         case .pushTokenAPN:
             signUpModel.pushTokenAPN = credentialsManager.pushTokenAPN
+        case .birthDay:
+            signUpModel.birthDay = credentialsManager.birthDay
+        case .name:
+            signUpModel.name = credentialsManager.userName
         }
         
         UserDefaults.standard.set(value, forKey: key.key())
@@ -72,13 +82,14 @@ class SignUpViewModel {
         }
         
         let bodyDict: [String: Any] = [
-            "email": CredentialManager.shared.userEmail ?? "",
-            "phone": CredentialManager.shared.userPhone ?? "",
-            "name": UserDefaults.standard.string(forKey: "name") ?? "",
-            "platform": Constants.FirestoreKeys.mobilePlatform,
-            "pushTokenAPN": UserDefaults.standard.string(forKey: Constants.FirestoreKeys.fcmToken) ?? "",
-            "password": CredentialManager.shared.userPassword ?? "",
-            "pin": CredentialManager.shared.offlinePinAccess ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber: CredentialManager.shared.userPhone ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess: CredentialManager.shared.offlinePinAccess ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? ""
         ]
         
         let headers = [
@@ -102,12 +113,13 @@ extension SignUpModel {
     func toDictionary() -> [String: Any] {
         var dictionary: [String: Any] = [:]
         dictionary[Constants.FirestoreKeys.emails] = self.email
-        dictionary[Constants.FirestoreKeys.phoneNumber] = self.phoneNumber
-        dictionary[Constants.FirestoreKeys.offlinePin] = self.offlinePINAccess
-        dictionary[Constants.FirestoreKeys.password] = self.password
-        dictionary[Constants.FirestoreKeys.name] = self.name
-        dictionary[Constants.FirestoreKeys.mobilePlatform] = self.platform
-        dictionary[Constants.FirestoreKeys.pushApn] = self.pushTokenAPN
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber] = self.phoneNumber
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess] = self.offlinePINAccess
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password] = self.password
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name] = self.name
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform] = Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn] = self.pushTokenAPN
+        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay] = self.birthDay
         return dictionary
     }
 }

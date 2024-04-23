@@ -47,7 +47,7 @@ class SignUpVerificationCodeViewController: UIViewController {
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let code = textField.text, let verificationID = verificationID else { return }
+        guard let code = textField.text else { return }
         if !code.isEmpty {
             self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
         } else {
@@ -63,6 +63,7 @@ class SignUpVerificationCodeViewController: UIViewController {
 extension SignUpVerificationCodeViewController {
     private func setupUI() {
         textField.delegate = self
+        continueButton.addTarget(self, action: #selector(continueButtonAction(_:)), for: .touchUpInside)
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true

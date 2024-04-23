@@ -8,15 +8,6 @@
 import UIKit
 import Foundation
 
-extension Data {
-    
-    mutating func appendString(str: String) {
-        if let data = str.data(using: .utf8, allowLossyConversion: true) {
-            append(data)
-        }
-    }
-}
-
 struct API {
     static let baseURL = Constants.APIEnvironment.endpoint
 }
@@ -422,5 +413,13 @@ class NetworkManager {
             DispatchQueue.main.async(execute: { completionHandler?(false, nil) })
         }
         
+    }
+}
+
+extension Data {
+    mutating func appendString(str: String) {
+        if let data = str.data(using: .utf8, allowLossyConversion: true) {
+            append(data)
+        }
     }
 }

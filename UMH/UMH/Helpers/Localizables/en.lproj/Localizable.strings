@@ -9,13 +9,13 @@
 // Onboarding
 "onBoardingAboutButton" = "About";
 "onBoardingContactButton" = "Contact";
-"onboardingSearchAccountButton" = "Search account...";
-"onboardingSlideOneTitle" = "Save your memories in a special place";
+"onboardingSearchAccountButton" = "Look up an account...";
+"onboardingSlideOneTitle" = "Who & What shaped me.";
 "onboardingSlideOneMessage" = "Create your profile to store important information and special moments.";
-"onboardingSlideTwoTitle" = "Communicate with the heart";
+"onboardingSlideTwoTitle" = "Your legacy scripted by your heart.";
 "onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you leave";
-"onboardingSlideThreeTitle" = "Build your legacy";
-"onboardingSlideThreeMessage" = "Relive and share special memories with your loved ones.";
+"onboardingSlideThreeTitle" = "Lifetime of Letters.";
+"onboardingSlideThreeMessage" = "With you every step of the way.";
 "onboardingCreateAccount" = "Create Account";
 "onboardingLogin" = "Login";
 
@@ -58,6 +58,8 @@
 "loginResetPasswordNoEmailAlertTItle" = "Error!";
 "loginResetPasswordNoEmailAlertMessage" = "You must enter an email";
 "loginResetPasswordNoEmailAlertButtonTitle" = "Ok";
+"loginErrorTitle" = "Error";
+"loginErrorButtonTitle" = "Ok";
 
 // SignUp profile creation
 "signUpProfileCreationNameTitle" = "What is your name?";
@@ -107,10 +109,11 @@ your profile";
 "searchButton" = "Search";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
-"afterButton" = "Later";
-"supportContact" = "Contact support";
+"afterButton" = "After";
+"supportContact" = "Contact Support";
 "alertPhoneNumberAreNotCorrect" = "The phone number is not in a valid format.";
 "alertPhoneCannotVerify" = "Phone cannot be verified, please try again later";
+"alertErrorOnSingUpUser" = "Error registering user";
 
 // TabBar
 "profileTabBar" = "Profile";

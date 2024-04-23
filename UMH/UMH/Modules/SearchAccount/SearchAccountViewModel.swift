@@ -12,6 +12,7 @@ class SearchAccountViewModel {
     private let networkManager = NetworkManager.shared
     var firebaseManager = FirebaseManager()
     var searchData: [SearchAccountType: String] = [:]
+    let credentialsManager = CredentialManager.shared
     
     func searchSpecificUser(completion: @escaping (Result<SearchAccountModelResponse, Error>) -> Void) {
         guard let email = searchData[.email], let phone = searchData[.phone], let name = searchData[.name] else {

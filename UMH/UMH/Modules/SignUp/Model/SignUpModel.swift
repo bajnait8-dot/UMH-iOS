@@ -15,4 +15,5 @@ struct SignUpModel {
     var name: String?
     var platform: String?
     var pushTokenAPN: String?
+    var birthDay: String?
 }

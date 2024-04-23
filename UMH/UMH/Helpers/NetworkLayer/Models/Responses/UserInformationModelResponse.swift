@@ -9,10 +9,10 @@ import Foundation
 
 struct UserInformationModelResponse: Codable {
     
-    let password, phoneNumber: String
-    let generatedByAPI: Bool
-    let offlinePIN, email, platform, pin: String
-    let fcmToken, will, name, insurancePolicy: String
+    let password, phoneNumber: String?
+    let generatedByAPI: Bool?
+    let offlinePIN, email, platform, pin: String?
+    let fcmToken, will, name, insurancePolicy: String?
 
     enum CodingKeys: String, CodingKey {
         case password, phoneNumber
