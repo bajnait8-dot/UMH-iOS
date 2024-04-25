@@ -23,8 +23,10 @@ class UMHMainViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-//        mainConfiguration()
-        redirectToTests()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: {
+            self.mainConfiguration()
+        })
+//        redirectToTests()
     }
 }
 
@@ -38,9 +40,7 @@ extension UMHMainViewController {
     }
     
     private func redirectToTests() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)
-        }
+        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPhoto, animated: true)
     }
     
     private func mainConfiguration() {
@@ -66,27 +66,19 @@ extension UMHMainViewController {
     }
     
     private func showLanguageSelection() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
-        }
+        self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
     }
     
     private func showOnboarding() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
-        })
+        self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
     }
     
     private func showHome() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
-        })
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
     
     private func showLoginScreeen() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-            self.navigationController?.pushViewController(ViewControllerFactory.signUpPhone, animated: true)
-        })
+        self.navigationController?.pushViewController(ViewControllerFactory.signUpPhone, animated: true)
     }
     
     private func noInternet() {

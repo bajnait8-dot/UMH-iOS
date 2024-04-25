@@ -119,6 +119,7 @@ class ViewControllerFactory {
     
     class var profileCreationPhoto: ProfileCreationPhotoViewController {
         let returnable = controllerFromNib(type: ProfileCreationPhotoViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = SignUpViewModel()
         return returnable
     }
     

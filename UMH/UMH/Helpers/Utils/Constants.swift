@@ -80,6 +80,11 @@ struct Constants {
         
         // Secondary Collection
         static let emails = "emails"
+        
+        // Firestore Storage
+        struct FirestoreStorageKeys {
+            static let profilePictures = "ProfilePictures"
+        }
     }
     
     struct KeyChainKeys {

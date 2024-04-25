@@ -7,7 +7,6 @@
 
 import UIKit
 import PhotosUI
-import FirebaseStorage
 
 class ProfileCreationPhotoViewController: UIViewController {
     
@@ -18,6 +17,7 @@ class ProfileCreationPhotoViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var back: UIButton!
     
+    var model: SignUpViewModel?
     var selectedImage: UIImage?
     
     override func viewDidLoad() {
@@ -33,18 +33,20 @@ class ProfileCreationPhotoViewController: UIViewController {
         openCamera()
     }
     
-    @IBAction func continueAction(_ sender: Any) {
+    @IBAction func continueButtonAction(_ sender: Any) {
+        guard let selectedImage = selectedImage else { return }
+        model?.firebaseManager.uploadImageToFirestore(image: selectedImage)
         navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
     
     @IBAction func backAction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension ProfileCreationPhotoViewController {
     private func setupUI() {
-        
+        continueButton.layer.cornerRadius = 20
     }
 }
 
@@ -98,7 +100,6 @@ extension ProfileCreationPhotoViewController: UIImagePickerControllerDelegate, U
         if let pickedImage = info[.originalImage] as? UIImage {
             selectedImage = pickedImage
             imageView.image = pickedImage
-            savePhotoToGallery(image: pickedImage)
         }
         
         dismiss(animated: true, completion: nil)
@@ -106,31 +107,5 @@ extension ProfileCreationPhotoViewController: UIImagePickerControllerDelegate, U
     
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         dismiss(animated: true, completion: nil)
-    }
-}
-
-extension ProfileCreationPhotoViewController {
-    private func savePhotoToGallery(image: UIImage) {
-        PHPhotoLibrary.shared().performChanges({
-            PHAssetChangeRequest.creationRequestForAsset(from: image)
-        }) { success, error in
-            if let error = error {
-                // Error
-            } else {
-                // Success saving image on gallery
-            }
-        }
-    }
-    
-    private func uploadImageToFirestore() {
-        guard let imageData = selectedImage?.jpegData(compressionQuality: 0.8) else { return }
-        let storageRef = Storage.storage().reference().child("images").child("profile_image.jpg")
-        storageRef.putData(imageData, metadata: nil) { metadata, error in
-            guard let _ = metadata else {
-                print("Error while uploading image to firestore: \(error?.localizedDescription ?? "Unknown error")")
-                return
-            }
-            print("Photo uploaded")
-        }
     }
 }
