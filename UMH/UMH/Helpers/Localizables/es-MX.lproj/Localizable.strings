@@ -65,7 +65,7 @@
 "signUpProfileCreationNameTitle" = "¿Cúal es tú nombre?";
 "signUpProfileCreationNamePlaceholder" = "Ingresa tu nombre completo";
 "signUpProfileCreationBirthdayTitle" = "¿Tú fecha de Nacimiento?";
-"signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yyyy";
+"signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yy";
 "signUpProfileCreationPhotoTitle" = "Querémos conocerte, carga una foto para
 tu perfil";
 "signUpProfileCreationPhotoSelectPhoto" = "Seleccionar de mi Galería";

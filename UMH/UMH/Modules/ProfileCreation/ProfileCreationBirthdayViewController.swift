@@ -35,6 +35,7 @@ class ProfileCreationBirthdayViewController: UIViewController {
 extension ProfileCreationBirthdayViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        textField.delegate = self
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .phonePad
@@ -57,5 +58,16 @@ extension ProfileCreationBirthdayViewController {
                 })
             }
         })
+    }
+}
+
+extension ProfileCreationBirthdayViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if (textField.text?.count == 2) || (textField.text?.count == 5) {
+            if !(string == "") {
+                textField.text = (textField.text)! + "/"
+            }
+        }
+        return !(textField.text!.count > 7 && (string.count ) > range.length)
     }
 }

@@ -70,7 +70,7 @@ class ProfileMainViewModel {
             if success {
                 // Manage success
             } else if let error = error {
-                // Manage error
+                print(error.localizedDescription)
             }
         })
     }
