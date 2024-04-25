@@ -866,8 +866,6 @@
 		65FBB8552B4315E20051208B /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
-				8CF047092BB9CF39005816C3 /* NetworkLayer */,
-				8C4D14A52BB39635002315A6 /* Resources */,
 				655A97AC2B44F436006C2718 /* Components */,
 				651526AB2B5B7B18000176A0 /* DropDown */,
 				65FBB8602B43217A0051208B /* Extensions */,
@@ -877,6 +875,8 @@
 				658AD0262B435CD1000029D5 /* Localizables */,
 				65A4A9102B45A6A20024050D /* Managers */,
 				653667F02B4362F90072F27C /* Navigation */,
+				8CF047092BB9CF39005816C3 /* NetworkLayer */,
+				8C4D14A52BB39635002315A6 /* Resources */,
 				659C71242B43B869009C375E /* Utils */,
 			);
 			path = Helpers;
@@ -1594,7 +1594,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1618,7 +1618,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1639,7 +1639,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1663,7 +1663,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

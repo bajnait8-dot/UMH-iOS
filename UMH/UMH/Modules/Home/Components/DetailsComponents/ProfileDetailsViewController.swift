@@ -48,7 +48,7 @@ class ProfileDetailsViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        viewModel?.updateFirestoreData()
+        updateData()
     }
 
     @IBAction func editAction(_ sender: Any) {
@@ -102,6 +102,21 @@ extension ProfileDetailsViewController {
         cellPhoneTextField.text = viewModel?.credentialManager.userPhone
         insurancePolicyTextfield.text = viewModel?.credentialManager.insurancePolicy
         willTextField.text = viewModel?.credentialManager.userHasWill
+    }
+    
+    private func updateData() {
+        guard let name = nameTextField.text else { return }
+        viewModel?.credentialManager.userName = name
+        guard let email = emailTextField.text else { return }
+        viewModel?.credentialManager.userEmail = email
+        guard let phone = cellPhoneTextField.text else { return }
+        viewModel?.credentialManager.userPhone = phone
+        guard let insurancePolicy = insurancePolicyTextfield.text else { return }
+        viewModel?.credentialManager.insurancePolicy = insurancePolicy
+        guard let userHasWill = willTextField.text else { return }
+        viewModel?.credentialManager.userHasWill = userHasWill
+        
+        viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
 
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {

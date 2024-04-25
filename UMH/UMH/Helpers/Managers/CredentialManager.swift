@@ -96,7 +96,7 @@ open class CredentialManager {
     // MARK: - User Default's configuration values
     open var pushTokenAPN: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn) as? String
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn)
@@ -109,6 +109,15 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp)
+        }
+    }
+    
+    open var bearerToken: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken) as? String
+        }
+        set {
+            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken)
         }
     }
 }

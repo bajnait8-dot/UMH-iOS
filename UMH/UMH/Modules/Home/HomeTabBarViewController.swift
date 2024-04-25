@@ -15,12 +15,11 @@ class HomeTabBarViewController: UITabBarController {
         super.viewDidLoad()
         setupTabBar()
         
-        intialConfiguration()
-        
-//        guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
-//        if checkUserFlow {
-//            intialConfiguration()
-//        }
+//        intialConfiguration()
+        guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
+        if checkUserFlow {
+            intialConfiguration()
+        }
     }
 }
 

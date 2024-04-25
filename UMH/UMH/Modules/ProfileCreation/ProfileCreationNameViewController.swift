@@ -47,7 +47,6 @@ extension ProfileCreationNameViewController {
         guard let uid = model?.firebaseManager.auth.currentUser?.uid else { return }
         self.model?.saveDataToModelAndUserDefaults(value: name, forKey: .name, completion: { success in
             if success {
-                self.model?.uploadDataUsingAPI()
                 self.model?.firebaseManager.addMobileUser(uid: uid, completion: { success, error in
                     if success {
                         self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)

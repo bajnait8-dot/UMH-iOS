@@ -47,7 +47,6 @@ extension ProfileCreationBirthdayViewController {
         guard let birthDay = textField.text else { return }
         self.model?.saveDataToModelAndUserDefaults(value: birthDay, forKey: .birthDay, completion: { success in
             if success {
-                self.model?.uploadDataUsingAPI()
                 self.model?.firebaseManager.addMobileUser(uid: uid, completion: { success, error in
                     if success {
                         self.model?.credentialsManager.userComesFromSignUp = true

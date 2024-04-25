@@ -109,6 +109,7 @@ extension SignUpPasswordVerificationViewController {
                             if success {
                                 self.model.firebaseManager.startListeningAuthState()
                                 DispatchQueue.main.async {
+                                    self.model?.credentialsManager.userComesFromSignUp = true
                                     self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
                                 }
                             } else {

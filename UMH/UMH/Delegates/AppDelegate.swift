@@ -18,8 +18,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private let networkManager = NetworkManager.shared
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        FirebaseApp.configure()
         getAPIToken()
+        FirebaseApp.configure()
         checkFirstTimeUser()
         setupPushNotifications(application: application)
         let mainViewController = UMHMainViewController()
@@ -33,9 +33,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func setupPushNotifications(application: UIApplication) {
         UNUserNotificationCenter.current().delegate = self
         let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
-        UNUserNotificationCenter.current().requestAuthorization(
-            options: authOptions,
-            completionHandler: {_, _ in })
+        UNUserNotificationCenter.current().requestAuthorization(options: authOptions, completionHandler: {_, _ in })
         Messaging.messaging().delegate = self
         application.registerForRemoteNotifications()
     }
@@ -108,9 +106,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         // TODO: Handle data of notification
     }
     
-    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
-                     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        // TODO: Handle data of notification
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         completionHandler(UIBackgroundFetchResult.newData)
     }
     

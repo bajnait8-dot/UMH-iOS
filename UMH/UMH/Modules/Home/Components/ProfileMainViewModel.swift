@@ -14,49 +14,47 @@ class ProfileMainViewModel {
     let networkManager = NetworkManager.shared
     var userInformation: UserInformationModelResponse?
     
-    func getAndUpdateUserData() {
+    func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 401, userInfo: [NSLocalizedDescriptionKey: "Bearer token not found"]))
             return
         }
+        
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
-        guard let currentUID = firebaseManager.auth.currentUser?.uid else { return }
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
         let bodyDict: [String: Any] = [
             "uid": currentUID
         ]
+        
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(urlString: "api/searchByUID", method: "POST", headers: headers, body: bodyData, modelResponseType: UserInformationModelResponse.self, success: { succes in
-                self.credentialManager.userName = succes.name
-                self.credentialManager.insurancePolicy = succes.insurancePolicy
-                self.credentialManager.userEmail = succes.email
-                self.credentialManager.userHasWill = succes.will
+            networkManager.genericRequestToEndpoint(urlString: "api/searchByUID", method: "POST", headers: headers, body: bodyData, modelResponseType: UserInformationModelResponse.self, success: { success in
+                self.credentialManager.userName = success.name
+                self.credentialManager.userEmail = success.email
+                self.credentialManager.userPhone = success.phoneNumber
+                self.credentialManager.insurancePolicy = success.insurancePolicy
+                self.credentialManager.userHasWill = success.will
+                completion(nil)
             }, failure: { error in
-                
+                completion(error)
             })
         } catch {
-            // Error handler
+            completion(error)
         }
     }
     
     // MARK: - To-do check developt this method to update user data
-    func updateDataOnUserDefaultsAndFirestore(data: UserInformationModelResponse?) {
-        guard let uid = firebaseManager.auth.currentUser?.uid else { return }
-        guard let currentPassword = credentialManager.userPassword else { return }
-        
-    }
-    
-    func updateFirestoreData() {
-        guard let uid = firebaseManager.auth.currentUser?.uid else {
-            return
-        }
-        
-        guard let currentPassword = credentialManager.userPassword,
-              let currentOfflinePin = credentialManager.offlinePinAccess,
-              let currentEmail = credentialManager.userEmail,
-              let currentPushTokenAPN = CredentialManager.shared.pushTokenAPN,
+    func updateDataOnUserDefaultsAndFirestore() {
+        guard let firebaseUID = firebaseManager.auth.currentUser?.uid else { return }
+        guard let currentEmail = credentialManager.userEmail,
               let currentName = CredentialManager.shared.userName,
               let currentPhoneNumber = CredentialManager.shared.userPhone,
               let currentInsurancePolicy = CredentialManager.shared.insurancePolicy,
@@ -64,48 +62,18 @@ class ProfileMainViewModel {
             return
         }
         
-        var updatedData: [String: Any] = [:]
-        if currentPassword != self.credentialManager.userPassword {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password] = currentPassword
-        }
-        if currentOfflinePin != self.credentialManager.offlinePinAccess {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess] = currentOfflinePin
-        }
-        if currentEmail != self.credentialManager.userEmail {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email] = currentEmail
-        }
-        if currentPushTokenAPN != CredentialManager.shared.pushTokenAPN {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn] = currentPushTokenAPN
-        }
-        if currentName != CredentialManager.shared.userName {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email] = currentName
-        }
-        if currentPhoneNumber != CredentialManager.shared.userPhone {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber] = currentPhoneNumber
-        }
-        if currentInsurancePolicy != CredentialManager.shared.insurancePolicy {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy] = currentInsurancePolicy
-        }
-        if currentWill != CredentialManager.shared.userHasWill {
-            updatedData[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will] = currentWill
-        }
+        var dataToUpdate: [String: Any] = [:]
         
-        if !updatedData.isEmpty {
-            firebaseManager.updateMobileUser(uid: uid, newData: updatedData, completion: { result, error in
-                if result {
-                    self.credentialManager.insurancePolicy = currentInsurancePolicy
-                    self.credentialManager.userHasWill = currentWill
-                    self.credentialManager.userName = currentName
-                    self.credentialManager.userEmail = currentEmail
-                    self.credentialManager.userPhone = currentPhoneNumber
-                }
-                if let error = error {
-                    print("Error actualizando los datos: \(error)")
-                }
-            })
-        }
+        dataToUpdate = [Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: currentEmail, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: currentName, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber: currentPhoneNumber, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy: currentInsurancePolicy, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will: currentWill]
+        
+        firebaseManager.updateMobileUser(uid: firebaseUID, newData: dataToUpdate, completion: { success, error in
+            if success {
+                // Manage success
+            } else if let error = error {
+                // Manage error
+            }
+        })
     }
-    
     
     func updateAndFetchFirestoreData() {
         guard let uid = firebaseManager.auth.currentUser?.uid else {
