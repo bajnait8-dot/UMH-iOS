@@ -173,6 +173,8 @@
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
 		8C1B1E522BBA5E830028BFDB /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */; };
 		8C1B1E572BBB04400028BFDB /* TokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E562BBB04400028BFDB /* TokenResponse.swift */; };
+		8C31F4C82BDAD7560032D36D /* ProfileCreationPhotoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */; };
+		8C31F4C92BDAD7560032D36D /* ProfileCreationPhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */; };
 		8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */; };
 		8C3569552BD1B19D00FD3F39 /* ProfileMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */; };
 		8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */; };
@@ -356,6 +358,8 @@
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
 		8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		8C1B1E562BBB04400028BFDB /* TokenResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenResponse.swift; sourceTree = "<group>"; };
+		8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationPhotoViewController.swift; sourceTree = "<group>"; };
+		8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationPhotoViewController.xib; sourceTree = "<group>"; };
 		8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialManager.swift; sourceTree = "<group>"; };
 		8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainViewModel.swift; sourceTree = "<group>"; };
 		8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -552,6 +556,8 @@
 				656DC38D2B46FCC400817898 /* ProfileCreationNameViewController.xib */,
 				656DC3902B477EDB00817898 /* ProfileCreationBirthdayViewController.swift */,
 				656DC3912B477EDB00817898 /* ProfileCreationBirthdayViewController.xib */,
+				8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */,
+				8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */,
 			);
 			path = ProfileCreation;
 			sourceTree = "<group>";
@@ -1124,6 +1130,7 @@
 				6507ACF52B5EAE8D003E8BA2 /* NewCardViewController.xib in Resources */,
 				6529C36D2B61F02800B11CDF /* ImageViewerViewController.xib in Resources */,
 				65F4BF112B67087A002A47F8 /* MyFavouritesAndDistributionsDetailsViewController.xib in Resources */,
+				8C31F4C82BDAD7560032D36D /* ProfileCreationPhotoViewController.xib in Resources */,
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
 				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
@@ -1334,6 +1341,7 @@
 				659040372B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.swift in Sources */,
 				8CAA4EB02BD21014004B6D28 /* UserInformationModelResponse.swift in Sources */,
 				659C71282B43B8DE009C375E /* UIColor+Extensions.swift in Sources */,
+				8C31F4C92BDAD7560032D36D /* ProfileCreationPhotoViewController.swift in Sources */,
 				6587752A2BACFEE30030643F /* DistributionModel.swift in Sources */,
 				6529C37E2B633E9600B11CDF /* ContactInformationDetailsViewController.swift in Sources */,
 				659F93D02B7271D10048BE31 /* SignUpViewModel.swift in Sources */,

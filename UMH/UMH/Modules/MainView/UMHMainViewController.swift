@@ -23,7 +23,8 @@ class UMHMainViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        mainConfiguration()
+//        mainConfiguration()
+        redirectToTests()
     }
 }
 
@@ -34,6 +35,12 @@ extension UMHMainViewController {
         animationView?.animationSpeed = 0.5
         animationView?.contentMode = .scaleAspectFit
         animationView?.play()
+    }
+    
+    private func redirectToTests() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)
+        }
     }
     
     private func mainConfiguration() {
