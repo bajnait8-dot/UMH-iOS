@@ -117,6 +117,11 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var profileCreationPhoto: ProfileCreationPhotoViewController {
+        let returnable = controllerFromNib(type: ProfileCreationPhotoViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        return returnable
+    }
+    
     // MARK: - Biometrics
     class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> GenericInformationWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericInformationWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)

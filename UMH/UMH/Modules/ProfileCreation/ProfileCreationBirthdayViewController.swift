@@ -51,7 +51,7 @@ extension ProfileCreationBirthdayViewController {
                 self.model?.firebaseManager.addMobileUser(uid: uid, completion: { success, error in
                     if success {
                         self.model?.credentialsManager.userComesFromSignUp = true
-                        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPhoto, animated: true)
                     } else {
                         self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                     }
