@@ -35,8 +35,13 @@ class ProfileCreationPhotoViewController: UIViewController {
     
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let selectedImage = selectedImage else { return }
-        model?.firebaseManager.uploadImageToFirestore(image: selectedImage)
-        navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, completion: { result, error in
+            if let error = error {
+                print(error.localizedDescription)
+            } else {
+                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+            }
+        })
     }
     
     @IBAction func backAction(_ sender: Any) {

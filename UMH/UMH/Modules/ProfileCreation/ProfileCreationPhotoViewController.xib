@@ -37,7 +37,7 @@
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
                     <connections>
-                        <action selector="continueAction:" destination="-1" eventType="touchUpInside" id="f5X-Sg-eXD"/>
+                        <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="Mic-Tb-OEg"/>
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FT2-KG-yRe">

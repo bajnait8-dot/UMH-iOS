@@ -25,8 +25,8 @@ class UMHMainViewController: UIViewController {
         super.viewDidAppear(animated)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: {
             self.mainConfiguration()
+//            self.redirectToTests()
         })
-//        redirectToTests()
     }
 }
 

@@ -192,16 +192,13 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func uploadImageToFirestore(image: UIImage) {
+    public final func uploadImageToFirestore(image: UIImage, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid, let imageData = image.jpegData(compressionQuality: 0.8) else { return }
         let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures)")
         let imageName = "profilePhoto_\(Date().timeIntervalSince1970).jpeg"
         let imageRef = profilePhotosRef.child(imageName)
         imageRef.putData(imageData, metadata: nil) { metadata, error in
-            guard let _ = metadata else {
-                print("Error while uploading photo to Firestore \(error?.localizedDescription ?? "Unknown error")")
-                return
-            }
+            guard let _ = metadata else { return }
             print("Photo uploaded success \(profilePhotosRef.child(imageName))")
         }
     }
