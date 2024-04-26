@@ -10,10 +10,8 @@ import Foundation
 struct TokenResponse: Codable {
     
     let authorization: String?
-    let generatedAt: String?
 
     enum CodingKeys: String, CodingKey {
         case authorization = "Authorization"
-        case generatedAt
     }
 }
