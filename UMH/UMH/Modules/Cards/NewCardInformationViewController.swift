@@ -19,15 +19,20 @@ class NewCardInformationViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var laterButton: UIButton!
     
-    private let salutations = ["", "Option 1.", "Option 2.", "Option 3."]
-    private let newOptions = ["", "Card type 1", "Card type 2", "Option 3."]
+    private var destinationsNames = [String]()
+    private var cardsTypesOptions = [String]()
     
     var model: CardsAndNotesViewModel?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        model?.fetchDestinations()
+        model?.fetchCardsDestinationsNames(completion: { [weak self] in
+            self?.updateDestinationsNamesPicker()
+        })
+        model?.fetchCardsTypes(completion: { [weak self] in
+            self?.updateCardsTypesPicker()
+        })
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -81,22 +86,35 @@ extension NewCardInformationViewController {
         cardTypeTextField.rightViewMode = .always
         
         continueButton.layer.cornerRadius = 20
-        continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         setupTapGesture()
         newCardHeader.text = NSLocalizedString("yourCardsNewCard", comment: "")
         titleLabel.text = NSLocalizedString("yourCardsEnterTitle", comment: "")
         destinationLabel.text = NSLocalizedString("yourCardsSelectDestination", comment: "")
         cardType.text = NSLocalizedString("yourCardsCardType", comment: "")
-        continueButton.setTitle("continueButton", for: .normal)
         laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         titleTextField.placeholder = NSLocalizedString("yourCardsTitle", comment: "")
         cardFirstPicker.placeholder = NSLocalizedString("yourCardsDestination", comment: "")
         cardTypeTextField.placeholder = NSLocalizedString("yourCardsCreateCardUploadDocument", comment: "")
     }
     
-    private func uploadCardsToFirestore() {
-        
+    private func updateDestinationsNamesPicker() {
+        if let destinationsModel = model?.destinationsModel {
+            destinationsNames = [""] + (destinationsModel.destinationsNames ?? [])
+            DispatchQueue.main.async {
+                self.cardFirstPicker.reloadInputViews()
+            }
+        }
+    }
+    
+    private func updateCardsTypesPicker() {
+        if let cardsTypesModel = model?.cardsTypesModel {
+            cardsTypesOptions = [""] + (cardsTypesModel.cardsTypesLists ?? [])
+            DispatchQueue.main.async {
+                self.cardTypeTextField.reloadInputViews()
+            }
+        }
     }
     
     private func setupTapGesture() {
@@ -122,18 +140,18 @@ extension NewCardInformationViewController: UIPickerViewDataSource, UIPickerView
     }
 
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        return pickerView == cardFirstPicker.inputView ? salutations.count : newOptions.count
+        return pickerView == cardFirstPicker.inputView ? destinationsNames.count : cardsTypesOptions.count
     }
 
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return pickerView == cardFirstPicker.inputView ? salutations[row] : newOptions[row]
+        return pickerView == cardFirstPicker.inputView ? destinationsNames[row] : cardsTypesOptions[row]
     }
 
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         if pickerView == cardFirstPicker.inputView {
-            cardFirstPicker.text = salutations[row]
+            cardFirstPicker.text = destinationsNames[row]
         } else if pickerView == cardTypeTextField.inputView {
-            cardTypeTextField.text = newOptions[row]
+            cardTypeTextField.text = cardsTypesOptions[row]
         }
     }
 }

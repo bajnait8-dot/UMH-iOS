@@ -209,18 +209,42 @@ final class FirebaseManager: NSObject {
                 return
             }
             guard let snapshot = snapshot else {
-                completion(nil, NSError(domain: "Firestore Error", code: 500, userInfo: [NSLocalizedDescriptionKey: "Error al obtener datos de Firestore"]))
+                completion(nil, NSError(domain: "Firestore Error", code: 500, userInfo: [NSLocalizedDescriptionKey: "Error getting Destinations Lists"]))
                 return
             }
             var destinationsNames: [String] = []
             for document in snapshot.documents {
-                if let destinationsData = document.data()["DestinationsNames"] as? [String] {
+                if let destinationsData = document.data()[Constants.FirestoreKeys.DestinationsCollection.destinationsNames] as? [String] {
                     destinationsNames.append(contentsOf: destinationsData)
                 }
             }
             let destinationsModel = DestinationsModel(destinationsNames: destinationsNames)
             completion(destinationsModel, nil)
         }
+    }
+    
+    public final func fetchCardsTypesLists(completion: @escaping (CardsTypesModel?, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else { return }
+        let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
+        let destinationReference = userReference.collection(Constants.FirestoreKeys.CardsTypesCollection.cardsTypesMainCollection)
+        destinationReference.getDocuments(completion: { (snapshot, error) in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            guard let snapshot = snapshot else {
+                completion(nil, NSError(domain: "Firestore Error", code: 500, userInfo: [NSLocalizedDescriptionKey: "Error by getting DestinationCards lists"]))
+                return
+            }
+            var destinationCardType: [String] = []
+            for document in snapshot.documents {
+                if let destinationData = document.data()[Constants.FirestoreKeys.CardsTypesCollection.cardsTypesLists] as? [String] {
+                    destinationCardType.append(contentsOf: destinationData)
+                }
+            }
+            let cardsTypesDestination = CardsTypesModel(cardsTypesLists: destinationCardType)
+            completion(cardsTypesDestination, nil)
+        })
     }
 }
 

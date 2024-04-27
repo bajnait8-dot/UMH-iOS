@@ -188,6 +188,7 @@
 		8C96ECD32BDC864300FC5719 /* DestinationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */; };
 		8CA1A4A82BD741590054D527 /* HomeMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA1A4A72BD741590054D527 /* HomeMainViewModel.swift */; };
 		8CAA4EB02BD21014004B6D28 /* UserInformationModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */; };
+		8CBB52452BDD79700098F9EF /* CardsTypesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52442BDD79700098F9EF /* CardsTypesModel.swift */; };
 		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
 
@@ -376,6 +377,7 @@
 		8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationsModel.swift; sourceTree = "<group>"; };
 		8CA1A4A72BD741590054D527 /* HomeMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeMainViewModel.swift; sourceTree = "<group>"; };
 		8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInformationModelResponse.swift; sourceTree = "<group>"; };
+		8CBB52442BDD79700098F9EF /* CardsTypesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsTypesModel.swift; sourceTree = "<group>"; };
 		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
 		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -996,6 +998,7 @@
 			isa = PBXGroup;
 			children = (
 				8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */,
+				8CBB52442BDD79700098F9EF /* CardsTypesModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1388,6 +1391,7 @@
 				6590403E2B45DFAA00B88105 /* InternetConnection.swift in Sources */,
 				6580049F2B459E3A009A7E3C /* SignUpOfflinePinValidationViewController.swift in Sources */,
 				6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */,
+				8CBB52452BDD79700098F9EF /* CardsTypesModel.swift in Sources */,
 				65F175262B596AB900B31373 /* ProfileMainViewController.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
 				658775302BAD00E80030643F /* TaskModel.swift in Sources */,

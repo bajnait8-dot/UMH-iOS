@@ -81,6 +81,12 @@ struct Constants {
             static let cards = "Cards"
         }
         
+        // MARK: - Cards Types
+        struct CardsTypesCollection {
+            static let cardsTypesMainCollection = "CardsTypes"
+            static let cardsTypesLists = "CardsTypesList"
+        }
+        
         // MARK: - Destinations
         struct DestinationsCollection {
             static let destinations = "Destinations"
