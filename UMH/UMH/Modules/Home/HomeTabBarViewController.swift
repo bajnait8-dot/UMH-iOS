@@ -15,6 +15,10 @@ class HomeTabBarViewController: UITabBarController {
         super.viewDidLoad()
         setupTabBar()
         
+        guard let uid = viewModel?.firebaseManager.auth.currentUser?.uid else { return }
+        print("Actual UID are: \(uid)")
+        
+        
 //        intialConfiguration()
         guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
         if checkUserFlow {

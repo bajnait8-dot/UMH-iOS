@@ -105,7 +105,7 @@ extension SignUpPasswordVerificationViewController {
                 self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
                     guard let self = self else { return }
                     if let uid = uid {
-                        model.firebaseManager.addMobileUser(uid: uid) { success, error in
+                        model.firebaseManager.addMobileUserDataIntoFirestore(uid: uid) { success, error in
                             if success {
                                 self.model.firebaseManager.startListeningAuthState()
                                 DispatchQueue.main.async {

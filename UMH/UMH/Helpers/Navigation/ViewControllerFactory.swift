@@ -198,6 +198,7 @@ class ViewControllerFactory {
     
     class var newCard1sthStep: NewCardInformationViewController {
         let returnable = controllerFromNib(type: NewCardInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = CardsAndNotesViewModel()
         return returnable
     }
     

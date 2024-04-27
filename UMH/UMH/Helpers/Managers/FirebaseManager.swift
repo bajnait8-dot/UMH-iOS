@@ -50,6 +50,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - Register user in signUp flow
     public final func registerUser(email: String, password: String, completion: @escaping (String?, Error?) -> Void) {
         auth.createUser(withEmail: email, password: password) { authResult, error in
             if let error = error {
@@ -65,7 +66,8 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    final func fetchUserData(uid: String, completion: @escaping (UserInformationModelResponse?, Error?) -> Void) {
+    // MARK: - Fetch userData
+    public final func fetchUserData(uid: String, completion: @escaping (UserInformationModelResponse?, Error?) -> Void) {
         firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid).getDocument { document, error in
             if let error = error {
                 completion(nil, error)
@@ -86,7 +88,8 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func addMobileUser(uid: String, completion: @escaping (Bool, Error?) -> Void) {
+    // MARK: - This method add all the user information into mobile_user/UID/ collection
+    public final func addMobileUserDataIntoFirestore(uid: String, completion: @escaping (Bool, Error?) -> Void) {
         let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
         let userData: [String: Any] = [
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
@@ -111,6 +114,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - This updates all user information
     public final func updateMobileUser(uid: String, newData: [String: Any], completion: @escaping (Bool, Error?) -> Void) {
         let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
         userDocRef.setData(newData, merge: true) { error in
@@ -124,6 +128,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - Called when needs to verify user phone
     public final func verifyPhoneNumber(phone: String, completion: @escaping (Bool, Error?, String?) -> Void) {
         phoneProvider.verifyPhoneNumber(phone, uiDelegate: nil) { verificationID, error in
             if let error = error {
@@ -134,6 +139,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - This verifies the verification code sended by email to user
     public final func verifyVerificationCode(_ verificationID: String, _ verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
         let credential = PhoneAuthProvider.provider().credential(
             withVerificationID: verificationID,
@@ -148,7 +154,8 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func signIn(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
+    // MARK: - Login user
+    public final func loginUserIntoFirebase(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
         auth.signIn(withEmail: email, password: password) { authResult, error in
             if let error = error {
                 completion(false, error)
@@ -158,6 +165,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - Logout user
     public final func signOut(completion: @escaping (Bool, Error?) -> Void) {
         do {
             try auth.signOut()
@@ -168,6 +176,7 @@ final class FirebaseManager: NSObject {
         }
     }
     
+    // MARK: - Reset password
     public final func resetPassword(with email: String, completion: @escaping (Bool, Error?) -> Void) {
         auth.sendPasswordReset(withEmail: email) { error in
             if let error = error {
@@ -178,28 +187,39 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func getUserData(uid: String, completion: @escaping ([String: Any]?, Error?) -> Void) {
-        let userDocRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(uid)
-        userDocRef.getDocument { (document, error) in
-            if let error = error {
-                completion(nil, error)
-            } else if let document = document, document.exists {
-                let userData = document.data()
-                completion(userData, nil)
-            } else {
-                completion(nil, NSError(domain: "Firestore", code: 404, userInfo: [NSLocalizedDescriptionKey: "User document not found"]))
-            }
-        }
-    }
-    
-    public final func uploadImageToFirestore(image: UIImage, completion: @escaping (Bool, Error?) -> Void) {
+    // MARK: - Upload images to firestore
+    public final func uploadImageToFirestore(image: UIImage, storageBucket: String, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid, let imageData = image.jpegData(compressionQuality: 0.2) else { return }
-        let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures)")
+        let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(storageBucket)")
         let imageName = "profilePhoto_\(Date().timeIntervalSince1970).jpeg"
         let imageRef = profilePhotosRef.child(imageName)
         imageRef.putData(imageData, metadata: nil) { metadata, error in
             guard let _ = metadata else { return }
             print("Photo uploaded success \(profilePhotosRef.child(imageName))")
+        }
+    }
+    
+    public final func fetchDestinationsLists(completion: @escaping (DestinationsModel?, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else { return }
+        let userRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
+        let destinationsRef = userRef.collection(Constants.FirestoreKeys.DestinationsCollection.destinations)
+        destinationsRef.getDocuments { (snapshot, error) in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            guard let snapshot = snapshot else {
+                completion(nil, NSError(domain: "Firestore Error", code: 500, userInfo: [NSLocalizedDescriptionKey: "Error al obtener datos de Firestore"]))
+                return
+            }
+            var destinationsNames: [String] = []
+            for document in snapshot.documents {
+                if let destinationsData = document.data()["DestinationsNames"] as? [String] {
+                    destinationsNames.append(contentsOf: destinationsData)
+                }
+            }
+            let destinationsModel = DestinationsModel(destinationsNames: destinationsNames)
+            completion(destinationsModel, nil)
         }
     }
 }

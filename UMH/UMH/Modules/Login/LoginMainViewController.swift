@@ -79,7 +79,7 @@ extension LoginMainViewController {
     private func loginUser() {
         guard let email = mailTextField.text else { return }
         guard let password = passwordTextField.text else { return }
-        model.firebaseManager.signIn(email: email, password: password) { success, error in
+        model.firebaseManager.loginUserIntoFirebase(email: email, password: password) { success, error in
             if let error = error {
                 self.showAlert(title: NSLocalizedString("loginErrorTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginErrorButtonTitle", comment: ""))
             }

@@ -78,6 +78,7 @@ tu perfil</string>
                         <constraint firstAttribute="height" constant="35" id="1G6-xn-S6C"/>
                         <constraint firstAttribute="width" constant="343" id="YOE-uU-cno"/>
                     </constraints>
+                    <color key="tintColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Seleccionar de mi Galería"/>
                     <connections>
@@ -90,6 +91,7 @@ tu perfil</string>
                         <constraint firstAttribute="width" constant="343" id="6kn-2q-1kZ"/>
                         <constraint firstAttribute="height" constant="35" id="cNu-cW-Rg7"/>
                     </constraints>
+                    <color key="tintColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Tomar Selfie"/>
                     <connections>

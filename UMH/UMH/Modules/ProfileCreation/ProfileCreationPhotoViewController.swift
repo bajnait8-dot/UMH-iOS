@@ -45,16 +45,16 @@ class ProfileCreationPhotoViewController: UIViewController {
 extension ProfileCreationPhotoViewController {
     private func setupUI() {
         continueButton.layer.cornerRadius = 20
-        descriptionLabel.font = UIFont(name: "Inter", size: 16.0)
-        selectFromGallery.titleLabel?.font = UIFont(name: "Inter-Medium", size: 14.0)
+        descriptionLabel.font = UIFont.interFont(weight: .regular, ofSize: 16.0)
+        selectFromGallery.titleLabel?.font = UIFont.interFont(weight: .medium, ofSize: 14.0)
         selectFromGallery.titleLabel?.tintColor = UIColor(fromHex: "#1B1B3A")
-        selfie.titleLabel?.font = UIFont(name: "Inter-Medium", size: 14.0)
+        selfie.titleLabel?.font = UIFont.interFont(weight: .medium, ofSize: 14.0)
         selfie.titleLabel?.tintColor = UIColor(fromHex: "#1B1B3A")
     }
     
     private func uploadImage() {
         guard let selectedImage = selectedImage else { return }
-        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, completion: { result, error in
+        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { result, error in
             if let error = error {
                 self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
             } else {

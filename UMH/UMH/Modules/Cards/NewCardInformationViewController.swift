@@ -21,10 +21,13 @@ class NewCardInformationViewController: UIViewController {
     
     private let salutations = ["", "Option 1.", "Option 2.", "Option 3."]
     private let newOptions = ["", "Card type 1", "Card type 2", "Option 3."]
+    
+    var model: CardsAndNotesViewModel?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        model?.fetchDestinations()
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -90,6 +93,10 @@ extension NewCardInformationViewController {
         titleTextField.placeholder = NSLocalizedString("yourCardsTitle", comment: "")
         cardFirstPicker.placeholder = NSLocalizedString("yourCardsDestination", comment: "")
         cardTypeTextField.placeholder = NSLocalizedString("yourCardsCreateCardUploadDocument", comment: "")
+    }
+    
+    private func uploadCardsToFirestore() {
+        
     }
     
     private func setupTapGesture() {

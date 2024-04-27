@@ -72,16 +72,22 @@ struct Constants {
     }
     
     struct FirestoreKeys {
-        // Main collection
+        // Main collections
         static let mobileUser = "mobile_user"
-        
-        // Collection to register user's data from API
-        static let mobileUserAPI = "mobile_user_api_data"
-        
-        // Secondary Collection
         static let emails = "emails"
         
-        // Firestore Storage
+        // MARK: - Cards subcollections
+        struct CardsCollection {
+            static let cards = "Cards"
+        }
+        
+        // MARK: - Destinations
+        struct DestinationsCollection {
+            static let destinations = "Destinations"
+            static let destinationsNames = "DestinationsNames"
+        }
+        
+        // MARK: - Firestore Storage values
         struct FirestoreStorageKeys {
             static let profilePictures = "ProfilePictures"
         }

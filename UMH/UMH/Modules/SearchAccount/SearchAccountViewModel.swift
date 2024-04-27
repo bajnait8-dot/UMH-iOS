@@ -50,7 +50,7 @@ class SearchAccountViewModel {
     }
     
     func loginWithAccount(email: String, password: String, completion: @escaping (Bool, Error?) -> Void) {
-        firebaseManager.signIn(email: email, password: password, completion: { result, error in
+        firebaseManager.loginUserIntoFirebase(email: email, password: password, completion: { result, error in
             if let error = error {
                 completion(false, error)
             } else {
