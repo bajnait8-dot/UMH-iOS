@@ -39,7 +39,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func pinProviderAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.newCard1sthStep, animated: true)
     }
     
     @IBAction func offlineAction(_ sender: Any) {

@@ -186,7 +186,10 @@ final class FirebaseManager: NSObject {
             }
         }
     }
-    
+}
+
+// MARK: - Extension wich has common shared methods to user around the app
+extension FirebaseManager {
     // MARK: - Upload images to firestore
     public final func uploadImageToFirestore(image: UIImage, storageBucket: String, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid, let imageData = image.jpegData(compressionQuality: 0.2) else { return }
@@ -198,7 +201,11 @@ final class FirebaseManager: NSObject {
             print("Photo uploaded success \(profilePhotosRef.child(imageName))")
         }
     }
-    
+}
+
+// MARK: - Cards extension
+extension FirebaseManager {
+    // Fetch destinations names
     public final func fetchDestinationsLists(completion: @escaping (DestinationsModel?, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
         let userRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
@@ -223,31 +230,92 @@ final class FirebaseManager: NSObject {
         }
     }
     
-    public final func fetchCardsTypesLists(completion: @escaping (CardsTypesModel?, Error?) -> Void) {
+    // This fetch all cards stored in database
+    public final func fetchCardsLists(completion: @escaping ([CardsModel]?, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
         let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
-        let destinationReference = userReference.collection(Constants.FirestoreKeys.CardsTypesCollection.cardsTypesMainCollection)
+        let destinationReference = userReference.collection(Constants.FirestoreKeys.CardsCollection.cards)
         destinationReference.getDocuments(completion: { (snapshot, error) in
             if let error = error {
                 completion(nil, error)
                 return
             }
+            
             guard let snapshot = snapshot else {
-                completion(nil, NSError(domain: "Firestore Error", code: 500, userInfo: [NSLocalizedDescriptionKey: "Error by getting DestinationCards lists"]))
+                completion(nil, NSError(domain: "Firestore Error", code: 502, userInfo: [NSLocalizedDescriptionKey: "Error by getting cards"]))
                 return
             }
-            var destinationCardType: [String] = []
+            var cards: [CardsModel] = []
             for document in snapshot.documents {
-                if let destinationData = document.data()[Constants.FirestoreKeys.CardsTypesCollection.cardsTypesLists] as? [String] {
-                    destinationCardType.append(contentsOf: destinationData)
-                }
+                let data = document.data()
+                let title = data[Constants.FirestoreKeys.CardsCollection.title] as? String ?? ""
+                let message = data[Constants.FirestoreKeys.CardsCollection.message] as? String ?? ""
+                let fileURL = data[Constants.FirestoreKeys.CardsCollection.fileURL] as? String ?? ""
+                let dateAddedTimestamp = data[Constants.FirestoreKeys.CardsCollection.dateAdded] as? Timestamp
+                let dateAdded: Date? = dateAddedTimestamp?.dateValue()
+                let card = CardsModel(dateAdded: dateAdded, message: message, fileURL: fileURL, title: title)
+                cards.append(card)
             }
-            let cardsTypesDestination = CardsTypesModel(cardsTypesLists: destinationCardType)
-            completion(cardsTypesDestination, nil)
+            completion(cards, nil)
         })
+    }
+    
+    // Send cards
+    public final func addCardToList(card: CardsModel, completion: @escaping (Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else {
+            return
+        }
+        
+        let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
+        let destinationReference = userReference.collection(Constants.FirestoreKeys.CardsCollection.cards)
+
+        let cardData: [String: Any] = [
+            Constants.FirestoreKeys.CardsCollection.title: card.title ?? "",
+            Constants.FirestoreKeys.CardsCollection.message: card.message ?? "",
+            Constants.FirestoreKeys.CardsCollection.fileURL: card.fileURL ?? "",
+            Constants.FirestoreKeys.CardsCollection.dateAdded: Timestamp(date: card.dateAdded ?? Date())
+        ]
+
+        destinationReference.addDocument(data: cardData) { error in
+            if let error = error {
+                completion(error)
+            } else {
+                completion(nil)
+            }
+        }
     }
 }
 
-extension NSNotification.Name {
-    static let sessionStateChanged = NSNotification.Name("sessionStateChanged")
+// MARK: - Record loved person
+extension FirebaseManager {
+    public final func recordLovedPerson(dataModel: [RecordMemberModel]?, completion: @escaping (Bool, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else {
+            completion(false, NSError(domain: "YourAppDomain", code: 505, userInfo: [NSLocalizedDescriptionKey: "User not logged in"]))
+            return
+        }
+        
+        var recordData: [String: Any] = [:]
+        
+        if let dataModel = dataModel {
+            for (index, recordMember) in dataModel.enumerated() {
+                let recordDictionary: [String: Any] = [
+                    Constants.FirestoreKeys.LovedPersonCollection.lovedPersonEmail: recordMember.emailMember ?? "",
+                    Constants.FirestoreKeys.LovedPersonCollection.lovedPersonName: recordMember.fullNameMember ?? "",
+                    Constants.FirestoreKeys.LovedPersonCollection.lovedPersonPhone: recordMember.phoneMember ?? "",
+                    Constants.FirestoreKeys.LovedPersonCollection.lovedPersonRelationShip: recordMember.relationshipMember ?? ""
+                ]
+                recordData["record\(index)"] = recordDictionary
+            }
+        }
+        
+        let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID).collection(Constants.FirestoreKeys.LovedPersonCollection.lovedPersonCollection).document()
+        
+        userReference.setData(recordData, merge: true) { error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
+    }
 }

@@ -9,7 +9,7 @@ import UIKit
 import Foundation
 
 struct GiftModel {
-    var personToBeLovedFullName: [String]?
+    var lovedPersonFullName: [String]?
     var giftType: [String]?
     var detail: String?
     var reason: String?

@@ -20,7 +20,11 @@ class NewCardInformationViewController: UIViewController {
     @IBOutlet weak var laterButton: UIButton!
     
     private var destinationsNames = [String]()
-    private var cardsTypesOptions = [String]()
+    private var cardsTypesOptions = [
+        NSLocalizedString("cardType1", comment: ""),
+        NSLocalizedString("cardType2", comment: ""),
+        NSLocalizedString("cardType3", comment: "")
+    ]
     
     var model: CardsAndNotesViewModel?
 
@@ -29,9 +33,6 @@ class NewCardInformationViewController: UIViewController {
         setupUI()
         model?.fetchCardsDestinationsNames(completion: { [weak self] in
             self?.updateDestinationsNamesPicker()
-        })
-        model?.fetchCardsTypes(completion: { [weak self] in
-            self?.updateCardsTypesPicker()
         })
     }
     

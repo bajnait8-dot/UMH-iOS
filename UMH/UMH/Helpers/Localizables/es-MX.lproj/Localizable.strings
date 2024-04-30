@@ -246,3 +246,39 @@ tu perfil";
 "pinValidationCreationFailed" = "Los códigos no coinciden o no son números válidos.";
 "pinCreationFailed" = "No se pudo guardar el PIN.";
 "wrongPin" = "El PIN ingresado no es correcto";
+
+// Relationships
+"relationship1" = "Hijo";
+"relationship2" = "Hija";
+"relationship3" = "Padre";
+"relationship4" = "Madre";
+"relationship5" = "Abuelo";
+"relationship6" = "Abuela";
+"relationship7" = "Nieto";
+"relationship8" = "Nieta";
+"relationship9" = "Hermano";
+"relationship10" = "Hermana";
+"relationship11" = "Tío";
+"relationship12" = "Tía";
+"relationship13" = "Sobrino";
+"relationship14" = "Sobrina";
+"relationship15" = "Primo";
+"relationship16" = "Prima";
+"relationship17" = "Esposo";
+"relationship18" = "Esposa";
+"relationship19" = "Cuñado";
+"relationship20" = "Cuñada";
+"relationship21" = "Yerno";
+"relationship22" = "Nuera";
+"relationship23" = "Suegro";
+"relationship24" = "Suegra";
+"relationship25" = "Padrastro";
+"relationship26" = "Madrastra";
+"relationship27" = "Hijastro";
+"relationship28" = "Hijastra";
+"relationship29" = "Otro";
+
+// Cards types
+"cardType1" = "Carta";
+"cardType2" = "Testamento";
+"cardType3" = "Otro";

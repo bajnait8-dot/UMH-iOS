@@ -21,22 +21,38 @@ class RecordMemberViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     
+    var viewModel: RecordMemberViewmodel?
+    
     private let relationshipTags = [
-        "Hijo", "Hija",
-        "Padre", "Madre",
-        "Abuelo", "Abuela",
-        "Nieto", "Nieta",
-        "Hermano", "Hermana",
-        "Tío", "Tía",
-        "Sobrino", "Sobrina",
-        "Primo", "Prima",
-        "Esposo", "Esposa",
-        "Cuñado", "Cuñada",
-        "Yerno", "Nuera",
-        "Suegro", "Suegra",
-        "Padrastro", "Madrastra",
-        "Hijastro", "Hijastra",
-        "Otro"
+        NSLocalizedString("relationship1", comment: ""),
+        NSLocalizedString("relationship2", comment: ""),
+        NSLocalizedString("relationship3", comment: ""),
+        NSLocalizedString("relationship4", comment: ""),
+        NSLocalizedString("relationship5", comment: ""),
+        NSLocalizedString("relationship6", comment: ""),
+        NSLocalizedString("relationship7", comment: ""),
+        NSLocalizedString("relationship8", comment: ""),
+        NSLocalizedString("relationship9", comment: ""),
+        NSLocalizedString("relationship10", comment: ""),
+        NSLocalizedString("relationship11", comment: ""),
+        NSLocalizedString("relationship12", comment: ""),
+        NSLocalizedString("relationship13", comment: ""),
+        NSLocalizedString("relationship14", comment: ""),
+        NSLocalizedString("relationship15", comment: ""),
+        NSLocalizedString("relationship16", comment: ""),
+        NSLocalizedString("relationship17", comment: ""),
+        NSLocalizedString("relationship18", comment: ""),
+        NSLocalizedString("relationship19", comment: ""),
+        NSLocalizedString("relationship20", comment: ""),
+        NSLocalizedString("relationship21", comment: ""),
+        NSLocalizedString("relationship22", comment: ""),
+        NSLocalizedString("relationship23", comment: ""),
+        NSLocalizedString("relationship24", comment: ""),
+        NSLocalizedString("relationship25", comment: ""),
+        NSLocalizedString("relationship26", comment: ""),
+        NSLocalizedString("relationship27", comment: ""),
+        NSLocalizedString("relationship28", comment: ""),
+        NSLocalizedString("relationship29", comment: "")
     ]
     
     override func viewDidLoad() {

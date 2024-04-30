@@ -1,4 +1,4 @@
-# UMH iOs
+# UMH iOS
 This is the repository for the UMH iOs app.
 
 ## Getting started

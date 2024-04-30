@@ -28,17 +28,4 @@ final class CardsAndNotesViewModel {
             }
         }
     }
-    
-    // MARK: This method fetch cards types
-    func fetchCardsTypes(completion: @escaping () -> Void) {
-        firebaseManager.fetchCardsTypesLists(completion: { [weak self] (model, error) in
-            guard let self = self else { return }
-            if let error = error {
-                print("Error by fetching cards types \(error.localizedDescription)")
-            } else if let model = model {
-                self.cardsTypesModel = model
-                completion()
-            }
-        })
-    }
 }

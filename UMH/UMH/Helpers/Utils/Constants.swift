@@ -38,6 +38,7 @@ struct Constants {
         static let appRestartedManually = "appWasRestartedManually"
         static let bearerToken = "BearerToken"
         static let firstTime = "FirstTimeUser"
+        static let selectedLanguage = "SelectedLanguageCode"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
@@ -75,16 +76,38 @@ struct Constants {
         // Main collections
         static let mobileUser = "mobile_user"
         static let emails = "emails"
-        
+        static let configurationValues = "configuration_values"
+
         // MARK: - Cards subcollections
         struct CardsCollection {
+            // Main collection title
             static let cards = "Cards"
+            
+            // Database fields
+            static let title = "Title"
+            static let message = "Message"
+            static let fileURL = "FileURL"
+            static let dateAdded = "DateAdded"
+        }
+        
+        // MARK: - Loved person records
+        struct LovedPersonCollection {
+            static let lovedPersonCollection = "LovedPerson"
+            
+            // Data
+            static let lovedPersonEmail = "EmailLovedPerson"
+            static let lovedPersonName = "LovedPersonName"
+            static let lovedPersonPhone = "LovedPersonContactNumber"
+            static let lovedPersonRelationShip = "Relationship"
         }
         
         // MARK: - Cards Types
         struct CardsTypesCollection {
             static let cardsTypesMainCollection = "CardsTypes"
             static let cardsTypesLists = "CardsTypesList"
+            
+            static let englishType = "CardsTypesListEN"
+            static let spanishType = "CardsTypesListES"
         }
         
         // MARK: - Destinations

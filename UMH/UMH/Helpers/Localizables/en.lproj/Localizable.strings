@@ -246,3 +246,39 @@ your profile";
 "pinValidationCreationFailed" = "The codes do not match or are not valid numbers.";
 "pinCreationFailed" = "The PIN could not be saved.";
 "wrongPin" = "The PIN entered is not correct";
+
+// Relationships
+"relationship1" = "Child";
+"relationship2" = "Daughter";
+"relationship3" = "Father";
+"relationship4" = "Mother";
+"relationship5" = "Grandfather";
+"relationship6" = "Grandma";
+"relationship7" = "Grandson";
+"relationship8" = "Granddaughter";
+"relationship9" = "Brother";
+"relationship10" = "Sister";
+"relationship11" = "Uncle";
+"relationship12" = "Aunt";
+"relationship13" = "Nephew";
+"relationship14" = "Niece";
+"relationship15" = "Cousin";
+"relationship16" = "Cousin";
+"relationship17" = "Husband";
+"relationship18" = "Wife";
+"relationship19" = "Brother-in-law";
+"relationship20" = "Sister-in-law";
+"relationship21" = "Son-in-law";
+"relationship22" = "Daughter-in-law";
+"relationship23" = "Father-in-law";
+"relationship24" = "Mother-in-law";
+"relationship25" = "Stepfather";
+"relationship26" = "Stepmother";
+"relationship27" = "Stepson";
+"relationship28" = "Stepdaughter";
+"relationship29" = "Other";
+
+// Cards types
+"cardType1" = "Card";
+"cardType2" = "Will";
+"cardType3" = "Other";

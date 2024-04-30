@@ -61,7 +61,7 @@ extension LanguageSwitchViewController {
     private func changeLanguage(to language: Language) {
         Bundle.set(language: language)
         let languageCode = language.code
-        UserDefaults.standard.set(languageCode, forKey: "SelectedLanguageCode")
+        UserDefaults.standard.set(languageCode, forKey: Constants.UserDefaultsKeys.selectedLanguage)
         performAsyncTasksAndRestartApplication()
     }
     

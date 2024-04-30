@@ -88,6 +88,7 @@ extension AppDelegate {
     private func checkFirstTimeUser() {
         let isFirstTimeUser = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.firstTime)
         if !isFirstTimeUser {
+            FirebaseManager.shared.signOut(completion: { success, error in })
             clearUserDefaults()
             UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.firstTime)
             UserDefaults.standard.synchronize()
