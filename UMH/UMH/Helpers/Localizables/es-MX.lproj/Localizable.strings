@@ -282,3 +282,8 @@ tu perfil";
 "cardType1" = "Carta";
 "cardType2" = "Testamento";
 "cardType3" = "Otro";
+
+// New card options selector
+"newCardPickerSelectorSelectAndOption" = "Seleccione una opción";
+"newCardPickerSelectorOtherOption" = "Otra opción";
+"newCardPickerSelectorDestination" = "Destinatario";

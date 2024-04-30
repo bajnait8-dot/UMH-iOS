@@ -282,3 +282,8 @@ your profile";
 "cardType1" = "Card";
 "cardType2" = "Will";
 "cardType3" = "Other";
+
+// New card options selector
+"newCardPickerSelectorSelectAndOption" = "Select an option";
+"newCardPickerSelectorOtherOption" = "Other Option";
+"newCardPickerSelectorDestination" = "Addressee";

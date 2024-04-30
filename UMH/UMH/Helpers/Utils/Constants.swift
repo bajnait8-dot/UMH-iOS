@@ -76,7 +76,6 @@ struct Constants {
         // Main collections
         static let mobileUser = "mobile_user"
         static let emails = "emails"
-        static let configurationValues = "configuration_values"
 
         // MARK: - Cards subcollections
         struct CardsCollection {
@@ -99,15 +98,6 @@ struct Constants {
             static let lovedPersonName = "LovedPersonName"
             static let lovedPersonPhone = "LovedPersonContactNumber"
             static let lovedPersonRelationShip = "Relationship"
-        }
-        
-        // MARK: - Cards Types
-        struct CardsTypesCollection {
-            static let cardsTypesMainCollection = "CardsTypes"
-            static let cardsTypesLists = "CardsTypesList"
-            
-            static let englishType = "CardsTypesListEN"
-            static let spanishType = "CardsTypesListES"
         }
         
         // MARK: - Destinations

@@ -51,12 +51,12 @@ extension NewCardInformationViewController {
         let firstPickerView = UIPickerView()
         firstPickerView.delegate = self
         cardFirstPicker.isEnabled = true
-        cardFirstPicker.placeholder = "Destinatario"
+        cardFirstPicker.placeholder = NSLocalizedString("newCardPickerSelectorDestination", comment: "")
         cardFirstPicker.inputView = firstPickerView
         let firstPickerToolbar = UIToolbar()
         firstPickerToolbar.sizeToFit()
         let firstPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let firstPickerTitleButton = UIBarButtonItem(title: "Seleccione una opción", style: .plain, target: nil, action: nil)
+        let firstPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("newCardPickerSelectorSelectAndOption", comment: ""), style: .plain, target: nil, action: nil)
         let firstPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
         firstPickerToolbar.setItems([firstPickerFlexibleSpace, firstPickerTitleButton, firstPickerFlexibleSpace, firstPickerDoneButton], animated: true)
         cardFirstPicker.inputAccessoryView = firstPickerToolbar
@@ -64,12 +64,12 @@ extension NewCardInformationViewController {
         let secondPickerView = UIPickerView()
         secondPickerView.delegate = self
         cardTypeTextField.isEnabled = true
-        cardTypeTextField.placeholder = "Otra opción"
+        cardTypeTextField.placeholder = NSLocalizedString("newCardPickerSelectorOtherOption", comment: "")
         cardTypeTextField.inputView = secondPickerView
         let secondPickerToolbar = UIToolbar()
         secondPickerToolbar.sizeToFit()
         let secondPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let secondPickerTitleButton = UIBarButtonItem(title: "Seleccione otra opción", style: .plain, target: nil, action: nil)
+        let secondPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("newCardPickerSelectorSelectAndOption", comment: ""), style: .plain, target: nil, action: nil)
         let secondPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
         secondPickerToolbar.setItems([secondPickerFlexibleSpace, secondPickerTitleButton, secondPickerFlexibleSpace, secondPickerDoneButton], animated: true)
         cardTypeTextField.inputAccessoryView = secondPickerToolbar
