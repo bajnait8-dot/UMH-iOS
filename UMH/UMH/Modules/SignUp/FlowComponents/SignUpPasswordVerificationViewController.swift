@@ -93,6 +93,7 @@ extension SignUpPasswordVerificationViewController {
         continueButton.backgroundColor = continueButton.isEnabled ? UIColor(named: "UMHMidnightBlue") : UIColor(named: "UMHSkyBlue")
     }
     
+    // MARK: - Using Firebase SDK to save data
     private func registerUser() {
         guard let password = passwordTextField.text,
               let confirmPassword = passwordVerificationTextField.text,
@@ -101,24 +102,23 @@ extension SignUpPasswordVerificationViewController {
         }
         guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
         model.saveDataToModelAndUserDefaults(value: password, forKey: .password) { success in
-            if success {
-                self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
-                    guard let self = self else { return }
-                    if let uid = uid {
-                        model.firebaseManager.addMobileUserDataIntoFirestore(uid: uid) { success, error in
-                            if success {
-                                self.model.firebaseManager.startListeningAuthState()
-                                DispatchQueue.main.async {
-                                    self.model?.credentialsManager.userComesFromSignUp = true
-                                    self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
-                                }
-                            } else {
-                                self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+            if success { }
+            self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
+                guard let self = self else { return }
+                if let uid = uid {
+                    model.firebaseManager.addMobileUserDataIntoFirestore(uid: uid) { success, error in
+                        if success {
+                            self.model.firebaseManager.startListeningAuthState()
+                            DispatchQueue.main.async {
+                                self.model?.credentialsManager.userComesFromSignUp = true
+                                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
                             }
+                        } else {
+                            self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                         }
-                    } else {
-                        self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                     }
+                } else {
+                    self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                 }
             }
         }

@@ -47,7 +47,7 @@ class SignUpViewModel {
     var signUpModel = SignUpModel()
     let credentialsManager = CredentialManager.shared
     
-    func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel, completion: @escaping (Bool) -> Void) {
+    final func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel, completion: @escaping (Bool) -> Void) {
         guard let value = value else {
             completion(false)
             return
@@ -76,7 +76,7 @@ class SignUpViewModel {
         completion(true)
     }
     
-    func uploadDataUsingAPI() {
+    final func uploadDataUsingAPI() {
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
             return
         }
@@ -106,20 +106,5 @@ class SignUpViewModel {
         } catch {
             
         }
-    }
-}
-
-extension SignUpModel {
-    func toDictionary() -> [String: Any] {
-        var dictionary: [String: Any] = [:]
-        dictionary[Constants.FirestoreKeys.emails] = self.email
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber] = self.phoneNumber
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess] = self.offlinePINAccess
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password] = self.password
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name] = self.name
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform] = Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn] = self.pushTokenAPN
-        dictionary[Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay] = self.birthDay
-        return dictionary
     }
 }
