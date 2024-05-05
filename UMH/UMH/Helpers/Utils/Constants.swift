@@ -87,6 +87,8 @@ struct Constants {
             static let message = "Message"
             static let fileURL = "FileURL"
             static let dateAdded = "DateAdded"
+            static let destination = "Destination"
+            static let cardType = "CardType"
         }
         
         // MARK: - Loved person records

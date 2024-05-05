@@ -230,6 +230,29 @@ extension FirebaseManager {
         }
     }
     
+    // Post names on firestore
+    public final func postDestinationsListsNames(request: [DestinationsModel]?, completion: @escaping (Bool, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else { return }
+        var recordData: [String: Any] = [:]
+        if let request = request {
+            for (index, datamodel) in request.enumerated() {
+                let recordDictionary: [String: Any] = [
+                    Constants.FirestoreKeys.DestinationsCollection.destinationsNames: datamodel.destinationsNames ?? ""
+                ]
+                recordData["record\(index)"] = recordDictionary
+            }
+        }
+        
+        let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID).collection(Constants.FirestoreKeys.DestinationsCollection.destinations).document()
+        userReference.setData(recordData, merge: true) { error in
+            if let error = error {
+                completion(false, error)
+            } else {
+                completion(true, nil)
+            }
+        }
+    }
+    
     // This fetch all cards stored in database
     public final func fetchCardsLists(completion: @escaping ([CardsModel]?, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
@@ -260,7 +283,7 @@ extension FirebaseManager {
         })
     }
     
-    // Send cards
+    // POST a card to Firestore
     public final func addCardToList(card: CardsModel, completion: @escaping (Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else {
             return
@@ -268,14 +291,16 @@ extension FirebaseManager {
         
         let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
         let destinationReference = userReference.collection(Constants.FirestoreKeys.CardsCollection.cards)
-
+        
         let cardData: [String: Any] = [
             Constants.FirestoreKeys.CardsCollection.title: card.title ?? "",
             Constants.FirestoreKeys.CardsCollection.message: card.message ?? "",
             Constants.FirestoreKeys.CardsCollection.fileURL: card.fileURL ?? "",
-            Constants.FirestoreKeys.CardsCollection.dateAdded: Timestamp(date: card.dateAdded ?? Date())
+            Constants.FirestoreKeys.CardsCollection.dateAdded: Timestamp(date: card.dateAdded ?? Date()),
+            Constants.FirestoreKeys.CardsCollection.destination: card.destination ?? "",
+            Constants.FirestoreKeys.CardsCollection.cardType: card.cardType ?? ""
         ]
-
+        
         destinationReference.addDocument(data: cardData) { error in
             if let error = error {
                 completion(error)
@@ -288,9 +313,10 @@ extension FirebaseManager {
 
 // MARK: - Record loved person
 extension FirebaseManager {
+    // Record loved names
     public final func recordLovedPerson(dataModel: [RecordMemberModel]?, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else {
-            completion(false, NSError(domain: "YourAppDomain", code: 505, userInfo: [NSLocalizedDescriptionKey: "User not logged in"]))
+            completion(false, NSError(domain: "UMH", code: 505, userInfo: [NSLocalizedDescriptionKey: "User not logged in"]))
             return
         }
         
