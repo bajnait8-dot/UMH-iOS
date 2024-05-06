@@ -14,7 +14,6 @@ class OfflinePINModeViewController: UIViewController {
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
-    @IBOutlet weak var textFieldHeightConstraint: NSLayoutConstraint!
     
     private let localSecurityManager = LocalSecurityManager()
     
@@ -39,7 +38,6 @@ extension OfflinePINModeViewController {
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .phonePad
-        textFieldHeightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         superiorLabel.text = NSLocalizedString("offlineModeEnterPINTitle", comment: "")
         textField.placeholder = NSLocalizedString("offlineModeEnterPINPlaceHolder", comment: "")

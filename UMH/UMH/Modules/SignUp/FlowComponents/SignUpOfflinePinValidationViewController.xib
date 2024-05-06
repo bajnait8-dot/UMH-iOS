@@ -20,7 +20,6 @@
                 <outlet property="backButton" destination="iAh-XR-8nz" id="sTQ-ap-QTR"/>
                 <outlet property="continueButton" destination="xeo-ES-7sV" id="ipo-Tq-F3Q"/>
                 <outlet property="heightConstraint" destination="cnK-nc-mS6" id="ROT-RY-71r"/>
-                <outlet property="imageView" destination="t5Q-gI-0mY" id="pWi-Hg-Ee4"/>
                 <outlet property="superiorLabel" destination="tBt-36-RlC" id="avt-tM-Kag"/>
                 <outlet property="textField" destination="Kr1-ES-Rao" id="CSL-C2-gG3"/>
                 <outlet property="verificationCodeHeightConstraint" destination="hfp-IP-QIQ" id="Cwe-o5-xCZ"/>
@@ -34,11 +33,8 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OnboardingThree" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
-                    <rect key="frame" x="28.5" y="79" width="318" height="71"/>
-                </imageView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xeo-ES-7sV">
-                    <rect key="frame" x="27" y="509" width="321" height="40"/>
+                    <rect key="frame" x="27" y="509" width="329.5" height="40"/>
                     <color key="backgroundColor" name="UMHMidnightBlue"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="40" id="SQn-tz-Qh9"/>
@@ -51,7 +47,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
-                    <rect key="frame" x="27" y="578" width="321" height="35"/>
+                    <rect key="frame" x="27" y="578" width="329.5" height="35"/>
                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
@@ -60,7 +56,7 @@
                     </connections>
                 </button>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="****" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
-                    <rect key="frame" x="16" y="257" width="343" height="34"/>
+                    <rect key="frame" x="16" y="257" width="351.5" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="cnK-nc-mS6"/>
                     </constraints>
@@ -68,7 +64,7 @@
                     <textInputTraits key="textInputTraits"/>
                 </textField>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="****" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="SiV-2l-070">
-                    <rect key="frame" x="19" y="335" width="342" height="34"/>
+                    <rect key="frame" x="19" y="335" width="350.5" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="hfp-IP-QIQ"/>
                     </constraints>
@@ -76,28 +72,34 @@
                     <textInputTraits key="textInputTraits"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Crea un PIN para acceso Offline (4 Dígitos)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
-                    <rect key="frame" x="32" y="229" width="316" height="19"/>
+                    <rect key="frame" x="32" y="229" width="324.5" height="19"/>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Confirma tu PIN (4 Dígitos)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZx-Zk-Fm0">
-                    <rect key="frame" x="32" y="308" width="316" height="19"/>
+                    <rect key="frame" x="32" y="308" width="324.5" height="19"/>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SignUpPIN" translatesAutoresizingMaskIntoConstraints="NO" id="15W-yi-Owg">
+                    <rect key="frame" x="103.5" y="20" width="168" height="168"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="168" id="AVl-rt-CFH"/>
+                        <constraint firstAttribute="width" constant="168" id="kDV-3P-CxH"/>
+                    </constraints>
+                </imageView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="iAh-XR-8nz" firstAttribute="top" secondItem="xeo-ES-7sV" secondAttribute="bottom" constant="29" id="1Hf-EG-ady"/>
+                <constraint firstItem="15W-yi-Owg" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="2js-gt-xML"/>
                 <constraint firstItem="Kr1-ES-Rao" firstAttribute="centerX" secondItem="xeo-ES-7sV" secondAttribute="centerX" id="5jL-Br-h5T"/>
                 <constraint firstItem="SiV-2l-070" firstAttribute="top" secondItem="vZx-Zk-Fm0" secondAttribute="bottom" constant="8" id="9UJ-PY-pvf"/>
                 <constraint firstItem="vZx-Zk-Fm0" firstAttribute="trailing" secondItem="tBt-36-RlC" secondAttribute="trailing" id="DVc-Vd-Sf5"/>
                 <constraint firstItem="xeo-ES-7sV" firstAttribute="trailing" secondItem="iAh-XR-8nz" secondAttribute="trailing" id="E3Y-9T-Bat"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="59" id="H4i-TY-p9K"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="Kr1-ES-Rao" secondAttribute="centerX" id="IbO-gT-nif"/>
                 <constraint firstItem="Kr1-ES-Rao" firstAttribute="top" secondItem="tBt-36-RlC" secondAttribute="bottom" constant="9" id="Lln-lx-adO"/>
                 <constraint firstItem="SiV-2l-070" firstAttribute="centerX" secondItem="tBt-36-RlC" secondAttribute="centerX" id="TUR-we-lE6"/>
                 <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="Tb6-9Q-rXg"/>
@@ -107,16 +109,16 @@
                 <constraint firstItem="SiV-2l-070" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="19" id="gp5-oV-aC5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iAh-XR-8nz" secondAttribute="bottom" constant="54" id="h9z-Ig-Z2o"/>
                 <constraint firstItem="tBt-36-RlC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="ihe-bO-X3s"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="j00-bj-pXc"/>
                 <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leadingMargin" id="lcf-ZS-qDn"/>
                 <constraint firstItem="tBt-36-RlC" firstAttribute="trailing" secondItem="xeo-ES-7sV" secondAttribute="trailing" id="oWs-8W-h1r"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="79" id="zBG-Of-98G"/>
+                <constraint firstItem="15W-yi-Owg" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="qV9-P0-P1J"/>
+                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="15W-yi-Owg" secondAttribute="bottom" constant="41" id="uVB-dI-LqP"/>
             </constraints>
             <point key="canvasLocation" x="140" y="20.239880059970016"/>
         </view>
     </objects>
     <resources>
-        <image name="OnboardingThree" width="318" height="71"/>
+        <image name="SignUpPIN" width="200" height="200"/>
         <namedColor name="UMHMidnightBlue">
             <color red="0.15294117647058825" green="0.23137254901960785" blue="0.50196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

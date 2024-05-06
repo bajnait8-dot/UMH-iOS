@@ -24,8 +24,8 @@ class UMHMainViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: {
-            self.mainConfiguration()
-//            self.redirectToTests()
+//            self.mainConfiguration()
+            self.redirectToTests()
         })
     }
 }
@@ -40,7 +40,7 @@ extension UMHMainViewController {
     }
     
     private func redirectToTests() {
-        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPhoto, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .signUpSuccess), animated: true)
     }
     
     private func mainConfiguration() {

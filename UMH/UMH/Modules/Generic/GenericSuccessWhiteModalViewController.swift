@@ -8,29 +8,37 @@
 import UIKit
 
 typealias UHMSuccessVoidAction = (() -> Void)
+typealias UMHLaterVoidAction = (() -> Void)
 
 protocol GenericSuccessWhiteModalDelegate: AnyObject {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController)
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController)
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation, accountFoundAfterCheckAccountExistence
+    case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation
+    case accountFoundAfterCheckAccountExistence
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
     
+    @IBOutlet weak var backgroundView: UIView!
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var continueButtonOutlet: UIButton!
     
+    @IBOutlet weak var laterButton: UIButton!
+    
     var type: SuccessWhiteModalType = .signUpSuccess
     weak var delegate: GenericSuccessWhiteModalDelegate?
     var mainAction: UHMSuccessVoidAction?
+    var laterAction: UMHLaterVoidAction?
     var userName: String = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupUI()
         setupModal()
     }
     
@@ -43,10 +51,28 @@ class GenericSuccessWhiteModalViewController: UIViewController {
             self?.mainAction?()
         }
     }
+    
+    @IBAction func laterAction(_ sender: Any) {
+        guard laterAction != nil else {
+            delegate?.laterButton(self)
+            return
+        }
+        dismiss(animated: true) { [weak self] in
+            self?.laterAction?()
+        }
+    }
 }
 
 extension GenericSuccessWhiteModalViewController {
+    private func setupUI() {
+        imageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
+        backgroundView.backgroundColor = UIColor(fromHex: "#273B80")
+        
+        imageView.contentMode = .scaleAspectFill
+    }
+    
     private func setupModal() {
+        laterButton.isHidden = true
         continueButtonOutlet.layer.cornerRadius = 20
         switch type {
         case .signUpSuccess:
@@ -54,6 +80,7 @@ extension GenericSuccessWhiteModalViewController {
             subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "SignUpSuccess")
+            laterButton.isHidden = false
         case .accountFound:
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpSuccessSubTitle", comment: "").localized
