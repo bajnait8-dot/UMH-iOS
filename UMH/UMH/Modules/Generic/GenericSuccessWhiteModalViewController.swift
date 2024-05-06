@@ -18,6 +18,8 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 enum SuccessWhiteModalType {
     case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation
     case accountFoundAfterCheckAccountExistence
+    case activateBiometrics
+    case noInternet
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -65,9 +67,8 @@ class GenericSuccessWhiteModalViewController: UIViewController {
 
 extension GenericSuccessWhiteModalViewController {
     private func setupUI() {
-        imageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
+//        imageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
         backgroundView.backgroundColor = UIColor(fromHex: "#273B80")
-        
         imageView.contentMode = .scaleAspectFill
     }
     
@@ -99,6 +100,20 @@ extension GenericSuccessWhiteModalViewController {
             titleLabel.text = NSLocalizedString("searchAccountAccountFoundTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("searchAccountAccountFoundMessage", comment: "")
             imageView.image = UIImage(named: "SignUpSuccess")
+        case .activateBiometrics:
+            laterButton.isHidden = false
+            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SingUpSuccessBiometrics")
+            laterButton.setTitle(NSLocalizedString("afterButton", comment: ""), for: .normal)
+        case .noInternet:
+            laterButton.isHidden = true
+            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "NoInternet")
+            laterButton.setTitle(NSLocalizedString("afterButton", comment: ""), for: .normal)
         }
     }
 }

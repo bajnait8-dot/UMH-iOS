@@ -33,6 +33,7 @@ class GenericErrorWhiteModalViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupUI()
         setupModal()
     }
     
@@ -58,6 +59,12 @@ class GenericErrorWhiteModalViewController: UIViewController {
 }
 
 extension GenericErrorWhiteModalViewController {
+    private func setupUI() {
+//        errorImageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
+        errorImageView.backgroundColor = UIColor(fromHex: "#273B80")
+        errorImageView.contentMode = .scaleAspectFill
+    }
+    
     private func setupModal() {
         tryAgainButton.layer.cornerRadius = 20
         switch type {
@@ -65,7 +72,7 @@ extension GenericErrorWhiteModalViewController {
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpErrorSubTitle", comment: "").localized
             tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)
-            errorImageView.image = UIImage(named: "SignUpError")
+            errorImageView.image = UIImage(named: "GenericErrorModal")
             supportContact.isHidden = true
         case .accountNotFound:
             titleLabel.text = NSLocalizedString("searchAccountAccountNoResultsTitle", comment: "")
