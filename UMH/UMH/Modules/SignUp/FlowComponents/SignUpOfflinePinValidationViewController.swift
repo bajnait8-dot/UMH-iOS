@@ -11,11 +11,9 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var verificationCodeLabel: UILabel!
     @IBOutlet weak var verificationCodeTextField: UITextField!
-    @IBOutlet weak var verificationCodeHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
@@ -66,9 +64,7 @@ extension SignUpOfflinePinValidationViewController {
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
         verificationCodeTextField.keyboardType = .numberPad
-        heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
-        verificationCodeHeightConstraint.constant = 50
         textField.isSecureTextEntry = true
         verificationCodeTextField.isSecureTextEntry = true
         superiorLabel.text = NSLocalizedString("signUpCreatePin", comment: "").localized
