@@ -57,12 +57,10 @@ class OnboardingViewController: UIViewController {
 extension OnboardingViewController {
     private func setupUI() {
         navigationItem.setHidesBackButton(true, animated: false)
+        pageControl.isHidden = true
         slides = setupUISlides()
         setupSlideScrollView(slides: slides)
-        pageControl.numberOfPages = slides.count
         pageControl.currentPage = 0
-        pageControl.addTarget(self, action: #selector(self.pageControlSelectionAction(_:)), for: .valueChanged)
-        view.bringSubviewToFront(pageControl)
         containerScroll.delegate = self
         
         createAccount.layer.cornerRadius = 20
@@ -81,7 +79,11 @@ extension OnboardingViewController {
         searchAccount.setTitle(NSLocalizedString("onboardingSearchAccountButton", comment: ""), for: .normal)
         
         createAccount.setTitle(NSLocalizedString("onboardingCreateAccount", comment: ""), for: .normal)
+        createAccount.backgroundColor = UIColor(fromHex: "#E1E8FB")
+        createAccount.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
         login.setTitle(NSLocalizedString("onboardingLogin", comment: ""), for: .normal)
+        login.backgroundColor = UIColor(fromHex: "#E1E8FB")
+        login.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
     }
     
     private func setupUISlides() -> [OnboardingSlides] {
@@ -101,12 +103,14 @@ extension OnboardingViewController {
     
     private func setupSlideScrollView(slides: [OnboardingSlides]) {
         containerScroll.frame = CGRect(x: 0, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
-        containerScroll.contentSize = CGSize(width: (ScreenSize.width * CGFloat(slides.count)), height: 0)
-        containerScroll.isPagingEnabled = true
-        for i in 0 ..< slides.count {
-            slides[i].frame = CGRect(x: ScreenSize.width * CGFloat(i), y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
-            containerScroll.addSubview(slides[i])
+        if let firstSlide = slides.first {
+            firstSlide.frame = CGRect(x: 0, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
+            containerScroll.addSubview(firstSlide)
         }
+        
+        containerScroll.contentSize = CGSize(width: ScreenSize.width, height: 0)
+        containerScroll.isPagingEnabled = false
+        containerScroll.isScrollEnabled = false
     }
     
     @objc func pageControlSelectionAction(_ sender: UIPageControl) {

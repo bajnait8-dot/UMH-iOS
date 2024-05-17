@@ -18,6 +18,7 @@
 "onboardingSlideThreeMessage" = "Revive y comparte recuerdos especiales con tus seres queridos.";
 "onboardingCreateAccount" = "Crear Cuenta";
 "onboardingLogin" = "Iniciar Sesión";
+"onboardingGeneralTitle" = "Bienvenido a unlock my heart";
 
 // SignUp
 "signUpmailEnterMail" = "Ingresa tu correo";

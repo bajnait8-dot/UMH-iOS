@@ -18,6 +18,7 @@
 "onboardingSlideThreeMessage" = "With you every step of the way.";
 "onboardingCreateAccount" = "Create Account";
 "onboardingLogin" = "Login";
+"onboardingGeneralTitle" = "Welcome to unlock my heart";
 
 // SignUp
 "signUpmailEnterMail" = "Enter your email";

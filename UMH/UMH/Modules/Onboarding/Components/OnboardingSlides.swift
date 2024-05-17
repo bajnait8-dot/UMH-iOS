@@ -16,6 +16,7 @@ class OnboardingSlides: UIView {
     
     override func awakeFromNib() {
         super.awakeFromNib()
+        setupUI()
     }
 }
 
@@ -26,6 +27,6 @@ extension OnboardingSlides {
     }
     
     private func setupUI() {
-        
+        pageControl.isHidden = true
     }
 }
