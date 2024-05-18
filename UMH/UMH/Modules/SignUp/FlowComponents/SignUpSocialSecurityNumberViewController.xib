@@ -3,7 +3,7 @@
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -15,15 +15,15 @@
         </array>
     </customFonts>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpOfflinePinValidationViewController" customModule="UMH" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SignUpSocialSecurityNumberViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backButton" destination="iAh-XR-8nz" id="sTQ-ap-QTR"/>
                 <outlet property="continueButton" destination="xeo-ES-7sV" id="ipo-Tq-F3Q"/>
                 <outlet property="imageView" destination="15W-yi-Owg" id="3OQ-mz-PjI"/>
+                <outlet property="socialSecurityNumberTextField" destination="Kr1-ES-Rao" id="CSL-C2-gG3"/>
+                <outlet property="statePicker" destination="SiV-2l-070" id="9PL-bC-PjG"/>
+                <outlet property="statesLabel" destination="vZx-Zk-Fm0" id="nRX-qw-MxB"/>
                 <outlet property="superiorLabel" destination="tBt-36-RlC" id="avt-tM-Kag"/>
-                <outlet property="textField" destination="Kr1-ES-Rao" id="CSL-C2-gG3"/>
-                <outlet property="verificationCodeLabel" destination="vZx-Zk-Fm0" id="nRX-qw-MxB"/>
-                <outlet property="verificationCodeTextField" destination="SiV-2l-070" id="9PL-bC-PjG"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -59,7 +59,7 @@
                         <action selector="backButtonAction:" destination="-1" eventType="touchUpInside" id="EO5-Zs-Y9p"/>
                     </connections>
                 </button>
-                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="****" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
+                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="1234" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
                     <rect key="frame" x="16" y="258" width="351.5" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="tVd-os-Ulk"/>
@@ -77,7 +77,7 @@
                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
                 </textField>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Crea un PIN para acceso Offline (4 Dígitos)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your last 4 digits of SS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
                     <rect key="frame" x="32" y="229" width="324.5" height="19"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="19" id="eDH-fI-P6v"/>
@@ -87,7 +87,7 @@
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Confirma tu PIN (4 Dígitos)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZx-Zk-Fm0">
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="State" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZx-Zk-Fm0">
                     <rect key="frame" x="32" y="308" width="324.5" height="19"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="324.5" id="262-I0-zoh"/>

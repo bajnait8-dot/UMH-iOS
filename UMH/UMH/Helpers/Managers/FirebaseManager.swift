@@ -188,6 +188,32 @@ final class FirebaseManager: NSObject {
     }
 }
 
+// Extension for SignUP flow
+extension FirebaseManager {
+    // Fetch States
+    public final func fetchStatesForSignUp(completion: @escaping (StatesModel?, Error?) -> Void) {
+        let userReference = firestore.collection(Constants.FirestoreKeys.configurationValues).document(Constants.FirestoreKeys.States.statesDocument)
+        
+        userReference.getDocument(completion: { (document, error) in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            guard let document = document, document.exists else {
+                completion(nil, NSError(domain: "Firestore Error", code: 506, userInfo: [NSLocalizedDescriptionKey: "Error getting States Document"]))
+                return
+            }
+            
+            if let unitedStatesData = document.data()?[Constants.FirestoreKeys.States.unitedStatesData] as? [String] {
+                let statesModel = StatesModel(unitedStates: unitedStatesData)
+                completion(statesModel, nil)
+            } else {
+                completion(nil, NSError(domain: "Firestore Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "United States Data not found or is not an array of strings"]))
+            }
+        })
+    }
+}
+
 // MARK: - Extension wich has common shared methods to user around the app
 extension FirebaseManager {
     // MARK: - Upload images to firestore

@@ -48,7 +48,7 @@ class SignUpVerificationCodeViewController: UIViewController {
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let code = textField.text else { return }
         if !code.isEmpty {
-            self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
         } else {
             showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
         }
@@ -100,7 +100,7 @@ extension SignUpVerificationCodeViewController {
             if error != nil {
                 self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
             } else {
-                self?.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+                self?.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
             }
         }
     }

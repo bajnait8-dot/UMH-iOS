@@ -7,13 +7,13 @@
 
 import UIKit
 
-class SignUpOfflinePinValidationViewController: UIViewController {
+class SignUpSocialSecurityNumberViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var textField: UITextField!
-    @IBOutlet weak var verificationCodeLabel: UILabel!
-    @IBOutlet weak var verificationCodeTextField: UITextField!
+    @IBOutlet weak var socialSecurityNumberTextField: UITextField!
+    @IBOutlet weak var statesLabel: UILabel!
+    @IBOutlet weak var statePicker: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
@@ -21,15 +21,18 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     private let coreDataManager = CoreDataManager.shared
     private let pinManager = LocalSecurityManager()
     
+    private var states: [String] = []
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         updateContinueButtonState()
+        fetchStates()
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let pinString = textField.text, !pinString.isEmpty,
-              let verificationPinString = verificationCodeTextField.text, !verificationPinString.isEmpty else {
+        guard let pinString = socialSecurityNumberTextField.text, !pinString.isEmpty,
+              let verificationPinString = statePicker.text, !verificationPinString.isEmpty else {
             showAlert(message: NSLocalizedString("pinValidationCreationFailed", comment: ""))
             return
         }
@@ -52,31 +55,36 @@ class SignUpOfflinePinValidationViewController: UIViewController {
     }
 }
 
-extension SignUpOfflinePinValidationViewController {
+extension SignUpSocialSecurityNumberViewController {
     private func setupUI() {
+        imageView.image = UIImage(named: "SignUpSecuritySocialNumber")
         continueButton.addTarget(self, action: #selector(continueButtonAction(_:)), for: .touchUpInside)
-        textField.delegate = self
-        verificationCodeTextField.delegate = self
+        socialSecurityNumberTextField.delegate = self
+        statePicker.delegate = self
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKey))
         view.addGestureRecognizer(tapGesture)
-        textField.layer.cornerRadius = 25
-        textField.layer.masksToBounds = true
-        textField.keyboardType = .numberPad
-        verificationCodeTextField.keyboardType = .numberPad
+        socialSecurityNumberTextField.layer.cornerRadius = 25
+        socialSecurityNumberTextField.layer.masksToBounds = true
+        socialSecurityNumberTextField.keyboardType = .numberPad
+        statePicker.keyboardType = .numberPad
         continueButton.layer.cornerRadius = 20
-        textField.isSecureTextEntry = true
-        verificationCodeTextField.isSecureTextEntry = true
+        socialSecurityNumberTextField.isSecureTextEntry = false
+        statePicker.isSecureTextEntry = false
         superiorLabel.text = NSLocalizedString("signUpCreatePin", comment: "").localized
-        verificationCodeLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
+        statesLabel.text = NSLocalizedString("signUpCreatePinConfirm", comment: "").localized
         continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: "").localized, for: .normal)
-        
-        // Initial state
         continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
         continueButton.setTitleColor(UIColor.gray, for: .disabled)
         continueButton.setTitleColor(UIColor.white, for: .normal)
         continueButton.isEnabled = false
+        
+        let statesPickerView = UIPickerView()
+        statesPickerView.delegate = self
+        statesPickerView.dataSource = self
+        statePicker.inputView = statesPickerView
+        statePicker.placeholder = NSLocalizedString("signUpSelectState", comment: "")
     }
     
     private func showAlert(message: String) {
@@ -87,7 +95,7 @@ extension SignUpOfflinePinValidationViewController {
     }
     
     private func updateContinueButtonState() {
-        guard let pin = textField.text, let verificationPin = verificationCodeTextField.text else {
+        guard let pin = socialSecurityNumberTextField.text, let verificationPin = statePicker.text else {
             continueButton.isEnabled = false
             continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
             return
@@ -104,9 +112,31 @@ extension SignUpOfflinePinValidationViewController {
             continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
         }
     }
+    
+    private func fetchStates() {
+        model.fetchStates { [weak self] (states, error) in
+            if let error = error {
+                self?.showAlert(message: error.localizedDescription)
+                return
+            }
+            
+            guard let states = states else {
+                print("No states found")
+                return
+            }
+            
+            self?.states = states
+            DispatchQueue.main.async {
+                if let statesPickerView = self?.statePicker.inputView as? UIPickerView {
+                    print("States loaded: \(states.count)")
+                    statesPickerView.reloadAllComponents()
+                }
+            }
+        }
+    }
 }
 
-extension SignUpOfflinePinValidationViewController: UITextFieldDelegate {
+extension SignUpSocialSecurityNumberViewController: UITextFieldDelegate {
     func textFieldDidBeginEditing(_ textField: UITextField) {
         let keyboardToolbar = UIToolbar()
         keyboardToolbar.sizeToFit()
@@ -117,9 +147,31 @@ extension SignUpOfflinePinValidationViewController: UITextFieldDelegate {
     }
 }
 
-extension SignUpOfflinePinValidationViewController {
+extension SignUpSocialSecurityNumberViewController {
     @objc func dismissKey() {
         view.endEditing(true)
         updateContinueButtonState()
+    }
+}
+
+extension SignUpSocialSecurityNumberViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        return states.count
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return states[row]
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        guard row < states.count else {
+            print("Index out of range")
+            return
+        }
+        statePicker.text = states[row]
     }
 }
