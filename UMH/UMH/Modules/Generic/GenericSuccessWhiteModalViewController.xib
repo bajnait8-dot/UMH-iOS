@@ -6,7 +6,6 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
@@ -20,8 +19,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenericSuccessWhiteModalViewController" customModule="UMH" customModuleProvider="target">
             <connections>
-                <outlet property="continueButtonOutlet" destination="MbA-7h-wGA" id="ddA-La-pBH"/>
+                <outlet property="backgroundView" destination="YHi-ll-62S" id="ZIs-WF-XAe"/>
+                <outlet property="continueButtonOutlet" destination="z2x-zY-M75" id="DDn-3h-pve"/>
                 <outlet property="imageView" destination="x5c-Ii-xzg" id="RCj-ei-VDb"/>
+                <outlet property="laterButton" destination="Yyh-E1-qpv" id="l9d-ll-fZy"/>
                 <outlet property="subTitleLabel" destination="ZIA-tU-tyR" id="cVP-sp-b5x"/>
                 <outlet property="titleLabel" destination="ucI-H0-p7g" id="vpb-CJ-yyD"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -35,17 +36,23 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YHi-ll-62S">
                     <rect key="frame" x="0.0" y="0.0" width="375" height="329"/>
                     <subviews>
-                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="x5c-Ii-xzg">
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="x5c-Ii-xzg">
                             <rect key="frame" x="0.0" y="0.0" width="375" height="329"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="color" keyPath="dividerColor">
+                                    <color key="value" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
                         </imageView>
                     </subviews>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <color key="backgroundColor" name="UMHMidnightBlue"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="329" id="Aka-tp-22Q"/>
-                        <constraint firstAttribute="bottom" secondItem="x5c-Ii-xzg" secondAttribute="bottom" id="MH8-Tt-Q60"/>
-                        <constraint firstAttribute="trailing" secondItem="x5c-Ii-xzg" secondAttribute="trailing" id="jr7-Ds-RlI"/>
-                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="leading" secondItem="YHi-ll-62S" secondAttribute="leading" id="kyE-xB-Ydk"/>
-                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="top" id="pXb-kI-HCy"/>
+                        <constraint firstAttribute="trailing" secondItem="x5c-Ii-xzg" secondAttribute="trailing" id="GBh-pS-mSN"/>
+                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="leading" secondItem="YHi-ll-62S" secondAttribute="leading" id="GxT-m8-oTu"/>
+                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="top" id="eT0-yG-CcE"/>
+                        <constraint firstAttribute="bottom" secondItem="x5c-Ii-xzg" secondAttribute="bottom" id="spg-q7-Pva"/>
                     </constraints>
                 </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¡Haz creado tu cuenta!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ucI-H0-p7g">
@@ -68,35 +75,54 @@
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MbA-7h-wGA">
-                    <rect key="frame" x="27" y="607" width="321" height="40"/>
-                    <color key="backgroundColor" name="UMHPeaceBlue"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="40" id="Bid-AH-zft"/>
-                    </constraints>
-                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
-                    <connections>
-                        <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="3dI-zJ-JFn"/>
-                    </connections>
-                </button>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="RbP-RH-8hb">
+                    <rect key="frame" x="27" y="562" width="321" height="85"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z2x-zY-M75">
+                            <rect key="frame" x="0.0" y="0.0" width="321" height="40"/>
+                            <color key="backgroundColor" name="UMHPeaceBlue"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="321" id="MCs-ms-cHy"/>
+                                <constraint firstAttribute="height" constant="40" id="WDg-8d-dgf"/>
+                            </constraints>
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                            <connections>
+                                <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="43J-Zs-6SO"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Yyh-E1-qpv">
+                            <rect key="frame" x="0.0" y="50" width="321" height="35"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="321" id="NYD-or-8Xd"/>
+                                <constraint firstAttribute="height" constant="35" id="sfk-GO-I2S"/>
+                            </constraints>
+                            <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Después"/>
+                            <connections>
+                                <action selector="laterAction:" destination="-1" eventType="touchUpInside" id="3FK-1T-WpJ"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" name="UMHMidnightBlue"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="MbA-7h-wGA" secondAttribute="trailing" constant="27" id="2z6-Vi-OcD"/>
-                <constraint firstItem="MbA-7h-wGA" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="C2Y-9p-9DB"/>
+                <constraint firstItem="RbP-RH-8hb" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="AAd-4P-3iT"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="ucI-H0-p7g" secondAttribute="trailing" constant="16" id="C5f-zf-VDP"/>
                 <constraint firstItem="YHi-ll-62S" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="H3r-eK-2G3"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="ZIA-tU-tyR" secondAttribute="trailing" constant="38" id="HOi-fl-uw4"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RbP-RH-8hb" secondAttribute="trailing" constant="27" id="JXv-95-mU7"/>
                 <constraint firstItem="ucI-H0-p7g" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="LAH-VB-Rx9"/>
                 <constraint firstItem="ucI-H0-p7g" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="bottom" constant="30" id="SvW-ZM-rSL"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="RbP-RH-8hb" secondAttribute="bottom" constant="20" id="a9d-Xw-w1U"/>
                 <constraint firstItem="ZIA-tU-tyR" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="37" id="jg6-6g-rTB"/>
                 <constraint firstItem="YHi-ll-62S" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="lCx-R0-oHi"/>
                 <constraint firstItem="YHi-ll-62S" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="qNx-ec-iQk"/>
                 <constraint firstItem="ZIA-tU-tyR" firstAttribute="top" secondItem="ucI-H0-p7g" secondAttribute="bottom" constant="8" id="rRJ-dv-1iX"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="MbA-7h-wGA" secondAttribute="bottom" constant="20" id="sZY-un-ett"/>
             </constraints>
             <point key="canvasLocation" x="-26.399999999999999" y="20.239880059970016"/>
         </view>
@@ -108,8 +134,5 @@
         <namedColor name="UMHPeaceBlue">
             <color red="0.43529411764705883" green="0.58823529411764708" blue="0.81960784313725488" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>

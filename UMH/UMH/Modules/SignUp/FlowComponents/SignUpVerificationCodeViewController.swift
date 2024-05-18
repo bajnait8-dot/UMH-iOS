@@ -12,7 +12,6 @@ class SignUpVerificationCodeViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
@@ -49,7 +48,7 @@ class SignUpVerificationCodeViewController: UIViewController {
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let code = textField.text else { return }
         if !code.isEmpty {
-            self.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
         } else {
             showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
         }
@@ -68,7 +67,6 @@ extension SignUpVerificationCodeViewController {
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .numberPad
-        heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         setCountDown(time: 30)
         superiorLabel.text = NSLocalizedString("signUpVerificationCode", comment: "").localized
@@ -102,7 +100,7 @@ extension SignUpVerificationCodeViewController {
             if error != nil {
                 self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
             } else {
-                self?.navigationController?.pushViewController(ViewControllerFactory.signUpOfflinePinVerification, animated: true)
+                self?.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
             }
         }
     }

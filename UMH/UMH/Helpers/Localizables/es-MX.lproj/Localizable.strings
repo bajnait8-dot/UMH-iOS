@@ -18,6 +18,7 @@
 "onboardingSlideThreeMessage" = "Revive y comparte recuerdos especiales con tus seres queridos.";
 "onboardingCreateAccount" = "Crear Cuenta";
 "onboardingLogin" = "Iniciar Sesión";
+"onboardingGeneralTitle" = "Bienvenido a unlock my heart";
 
 // SignUp
 "signUpmailEnterMail" = "Ingresa tu correo";
@@ -27,8 +28,9 @@
 "signUpVerificationCode" = "Ingresa el código de verificación";
 "signUpVerificationCodePlaceHolder" = "6 digitos";
 "signUpVerificationCodeResendCode" = "Reenviar código en ";
-"signUpCreatePin" = "Crea un PIN para acceso Offline (4 Dígitos)";
-"signUpCreatePinConfirm" = "Confirma tu PIN (4 Dígitos)";
+"signUpCreatePin" = "Tus últimos 4 dígitos de SS";
+"signUpCreatePinConfirm" = "Estado";
+"signUpSelectState" = "Seleccionar tu estado";
 "signUpCreatePassword" = "Crea tu contraseña";
 "signUpCreatePasswordConfirm" = "Confirma tu contraseña";
 "signUpTerms" = "Al continuar acepto los Términos y Condiciones y Aviso de Privacidad.";

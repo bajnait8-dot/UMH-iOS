@@ -18,6 +18,7 @@
 "onboardingSlideThreeMessage" = "With you every step of the way.";
 "onboardingCreateAccount" = "Create Account";
 "onboardingLogin" = "Login";
+"onboardingGeneralTitle" = "Welcome to unlock my heart";
 
 // SignUp
 "signUpmailEnterMail" = "Enter your email";
@@ -27,8 +28,9 @@
 "signUpVerificationCode" = "Enter the verification code";
 "signUpVerificationCodePlaceHolder" = "6 digits";
 "signUpVerificationCodeResendCode" = "Resend code in ";
-"signUpCreatePin" = "Create a PIN for Offline access (4 Digits)";
-"signUpCreatePinConfirm" = "Confirm your PIN (4 Digits)";
+"signUpCreatePin" = "Your last 4 digits of SS";
+"signUpCreatePinConfirm" = "State";
+"signUpSelectState" = "Select your state";
 "signUpCreatePassword" = "Create your password";
 "signUpCreatePasswordConfirm" = "Confirm your password";
 "signUpTerms" = "By continuing I accept the Terms and Conditions and Privacy Notice.";

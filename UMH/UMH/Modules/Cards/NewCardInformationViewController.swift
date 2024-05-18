@@ -41,7 +41,7 @@ class NewCardInformationViewController: UIViewController {
     }
     
     @IBAction func afterAction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 

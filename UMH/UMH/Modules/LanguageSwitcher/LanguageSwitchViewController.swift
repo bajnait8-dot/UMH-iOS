@@ -9,6 +9,8 @@ import UIKit
 
 class LanguageSwitchViewController: UIViewController {
     
+    @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var welcomeLabel: UILabel!
     @IBOutlet weak var selectYourLanguageES: UILabel!
     @IBOutlet weak var selectYourLanguageEN: UILabel!
     @IBOutlet weak var englishButton: UIButton!
@@ -35,10 +37,12 @@ extension LanguageSwitchViewController {
     private func setupUI() {
         navigationItem.setHidesBackButton(true, animated: false)
         englishButton.layer.cornerRadius = 20
+        imageView.isHidden = true
         spanishButton.layer.cornerRadius = 20
-        view.backgroundColor = UIColor(fromHex: "#273B80")
-        selectYourLanguageES.textColor = UIColor(fromHex: "#FFFFFF")
-        selectYourLanguageEN.textColor = UIColor(fromHex: "#FFFFFF")
+        view.backgroundColor = UIColor(fromHex: "#E1E8FB")
+        welcomeLabel.textColor = UIColor(fromHex: "#273B80")
+        selectYourLanguageES.textColor = UIColor(fromHex: "#273B80")
+        selectYourLanguageEN.textColor = UIColor(fromHex: "#273B80")
         englishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
         englishButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
         spanishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")

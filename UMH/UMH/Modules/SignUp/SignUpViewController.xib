@@ -22,7 +22,6 @@
                 <outlet property="imageView" destination="t5Q-gI-0mY" id="lXV-lq-7ye"/>
                 <outlet property="labelMail" destination="tBt-36-RlC" id="s3F-sv-Irj"/>
                 <outlet property="textField" destination="Kr1-ES-Rao" id="Ls4-jI-igu"/>
-                <outlet property="textFieldHeight" destination="cnK-nc-mS6" id="hZz-WT-ja2"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -31,14 +30,12 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OnboardingThree" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
-                    <rect key="frame" x="28.5" y="79" width="318" height="71"/>
-                </imageView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xeo-ES-7sV">
-                    <rect key="frame" x="27" y="509" width="321" height="40"/>
+                    <rect key="frame" x="16" y="509" width="343" height="40"/>
                     <color key="backgroundColor" name="UMHMidnightBlue"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="40" id="SQn-tz-Qh9"/>
+                        <constraint firstAttribute="width" constant="343" id="2qw-L7-MPZ"/>
+                        <constraint firstAttribute="height" constant="40" id="zJq-dn-sZw"/>
                     </constraints>
                     <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <state key="normal" title="Button"/>
@@ -48,7 +45,11 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
-                    <rect key="frame" x="27" y="578" width="321" height="35"/>
+                    <rect key="frame" x="16" y="578" width="343" height="35"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="343" id="Lkj-66-MOd"/>
+                        <constraint firstAttribute="height" constant="35" id="bnq-o1-Psz"/>
+                    </constraints>
                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
@@ -57,43 +58,56 @@
                     </connections>
                 </button>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
-                    <rect key="frame" x="16" y="257" width="343" height="34"/>
+                    <rect key="frame" x="16" y="258" width="343" height="34"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="34" id="cnK-nc-mS6"/>
+                        <constraint firstAttribute="height" constant="34" id="pXl-1n-9Lh"/>
+                        <constraint firstAttribute="width" constant="343" id="qdY-38-nFZ"/>
                     </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
-                    <rect key="frame" x="32" y="229" width="316" height="19"/>
+                    <rect key="frame" x="32" y="229" width="327" height="19"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="327" id="UDe-J1-5MY"/>
+                        <constraint firstAttribute="height" constant="19" id="kXp-oa-FXi"/>
+                    </constraints>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SignUpMail" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
+                    <rect key="frame" x="103" y="20" width="168" height="168"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="168" id="XxX-hY-IIr"/>
+                        <constraint firstAttribute="height" constant="168" id="hG9-SC-gGd"/>
+                    </constraints>
+                </imageView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="iAh-XR-8nz" firstAttribute="top" secondItem="xeo-ES-7sV" secondAttribute="bottom" constant="29" id="1Hf-EG-ady"/>
-                <constraint firstItem="Kr1-ES-Rao" firstAttribute="centerX" secondItem="xeo-ES-7sV" secondAttribute="centerX" id="5jL-Br-h5T"/>
-                <constraint firstItem="xeo-ES-7sV" firstAttribute="trailing" secondItem="iAh-XR-8nz" secondAttribute="trailing" id="E3Y-9T-Bat"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="59" id="H4i-TY-p9K"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="Kr1-ES-Rao" secondAttribute="centerX" id="IbO-gT-nif"/>
-                <constraint firstItem="Kr1-ES-Rao" firstAttribute="top" secondItem="tBt-36-RlC" secondAttribute="bottom" constant="9" id="Lln-lx-adO"/>
-                <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="Tb6-9Q-rXg"/>
-                <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="iAh-XR-8nz" secondAttribute="leading" id="gl1-2L-4cG"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iAh-XR-8nz" secondAttribute="bottom" constant="54" id="h9z-Ig-Z2o"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="ihe-bO-X3s"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="j00-bj-pXc"/>
-                <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leadingMargin" id="lcf-ZS-qDn"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="trailing" secondItem="xeo-ES-7sV" secondAttribute="trailing" id="oWs-8W-h1r"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="79" id="zBG-Of-98G"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iAh-XR-8nz" secondAttribute="bottom" constant="54" id="0lk-vk-3n8"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="tBt-36-RlC" secondAttribute="trailing" constant="16" id="1KR-Dc-ucc"/>
+                <constraint firstItem="t5Q-gI-0mY" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="103" id="2ej-dS-Gl0"/>
+                <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="8gk-ax-S91"/>
+                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="41" id="ARv-V9-drP"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="t5Q-gI-0mY" secondAttribute="trailing" constant="104" id="C9g-8Q-R4H"/>
+                <constraint firstItem="iAh-XR-8nz" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="HgQ-2X-aWG"/>
+                <constraint firstItem="Kr1-ES-Rao" firstAttribute="top" secondItem="tBt-36-RlC" secondAttribute="bottom" constant="10" id="Llt-4n-YoT"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xeo-ES-7sV" secondAttribute="trailing" constant="16" id="M1c-Iz-rho"/>
+                <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="PJB-qZ-Z5m"/>
+                <constraint firstItem="iAh-XR-8nz" firstAttribute="top" secondItem="xeo-ES-7sV" secondAttribute="bottom" constant="29" id="SSo-7T-Oic"/>
+                <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="YnK-6T-x2S"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="iAh-XR-8nz" secondAttribute="trailing" constant="16" id="hsW-As-5Ky"/>
+                <constraint firstItem="tBt-36-RlC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="nY4-1l-bGm"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kr1-ES-Rao" secondAttribute="trailing" constant="16" id="wKG-V0-FKr"/>
             </constraints>
             <point key="canvasLocation" x="140" y="20.239880059970016"/>
         </view>
     </objects>
     <resources>
-        <image name="OnboardingThree" width="318" height="71"/>
+        <image name="SignUpMail" width="208" height="200"/>
         <namedColor name="UMHMidnightBlue">
             <color red="0.15294117647058825" green="0.23137254901960785" blue="0.50196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -109,6 +109,10 @@ extension GenericInformationWhiteModalViewController: GenericErrorWhiteModalDele
 
 extension GenericInformationWhiteModalViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        
+        // Do something
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do something
     }
 }
