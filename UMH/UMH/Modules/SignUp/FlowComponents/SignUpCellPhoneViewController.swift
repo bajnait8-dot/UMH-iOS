@@ -20,17 +20,18 @@ class SignUpCellPhoneViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        addDoneButtonToKeyboard()
     }
-    
     
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let phone = textField.text else {
             return
         }
         
-        if phone.isValidPhoneNumber() {
-            self.model.saveDataToModelAndUserDefaults(value: phone, forKey: .phoneNumber, completion: { _ in
-                self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumber: phone), animated: true)
+        if phone.count == 10 && phone.isValidPhoneNumber() {
+            let formattedPhone = "+1" + phone
+            self.model.saveDataToModelAndUserDefaults(value: formattedPhone, forKey: .phoneNumber, completion: { _ in
+                self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumber: formattedPhone), animated: true)
             })
         } else {
             showSimpleErrorAlert(message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""))
@@ -46,7 +47,7 @@ extension SignUpCellPhoneViewController {
     private func setupUI() {
         textField.delegate = self
         continueButton.isEnabled = false
-        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard)))
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .phonePad
@@ -64,12 +65,18 @@ extension SignUpCellPhoneViewController {
         continueButton.isEnabled = false
     }
     
+    @objc override func dismissKeyboard() {
+        view.endEditing(true)
+        validatePhoneNumber()
+    }
+    
     private func validatePhoneNumber() {
         if let phoneNumber = textField.text {
-            let isUSANumber = phoneNumber.hasPrefix("+1") && phoneNumber.count == 11
-            let isMexicoNumber = phoneNumber.hasPrefix("+52") && phoneNumber.count == 12
+            let cleanedNumber = phoneNumber.trimmingCharacters(in: .whitespacesAndNewlines)
             
-            if isUSANumber || isMexicoNumber {
+            let isValidUSANumber = cleanedNumber.count == 10 && cleanedNumber.range(of: "^[0-9]{10}$", options: .regularExpression) != nil
+            
+            if isValidUSANumber {
                 continueButton.isEnabled = true
                 continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
             } else {
@@ -81,11 +88,38 @@ extension SignUpCellPhoneViewController {
             continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
         }
     }
+    
+    private func addDoneButtonToKeyboard() {
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        
+        let flexSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonAction))
+        
+        toolbar.setItems([flexSpace, doneButton], animated: false)
+        textField.inputAccessoryView = toolbar
+    }
+    
+    @objc private func doneButtonAction() {
+        view.endEditing(true)
+        validatePhoneNumber()
+    }
 }
 
 extension SignUpCellPhoneViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        validatePhoneNumber()
+        // Get the current text, including the change about to be made
+        let currentText = (textField.text ?? "") as NSString
+        let updatedText = currentText.replacingCharacters(in: range, with: string)
+        
+        // Check if the updated text exceeds 10 characters
+        if updatedText.count > 10 {
+            return false
+        }
+        
+        // Optional: Uncomment this if you want to validate phone number on each character change
+//        validatePhoneNumber()
+        
         return true
     }
 }

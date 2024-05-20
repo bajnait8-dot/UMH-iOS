@@ -30,6 +30,7 @@ class SignUpSocialSecurityNumberViewController: UIViewController {
         fetchStates()
     }
     
+    // MARK: - TODO: Re-define continue button action to salve the state and the SSN
     @IBAction func continueButtonAction(_ sender: Any) {
         guard let pinString = socialSecurityNumberTextField.text, !pinString.isEmpty,
               let verificationPinString = statePicker.text, !verificationPinString.isEmpty else {

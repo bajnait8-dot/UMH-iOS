@@ -38,7 +38,8 @@ extension String {
     }
     
     public func isValidPhoneNumber() -> Bool {
-        let phoneRegex = #"^\+(?:[0-9]●?){6,14}[0-9]$"#
-        return NSPredicate(format: "SELF MATCHES %@", phoneRegex).evaluate(with: self)
+        let phoneRegex = "^[0-9]{10}$"
+        let phoneTest = NSPredicate(format: "SELF MATCHES %@", phoneRegex)
+        return phoneTest.evaluate(with: self)
     }
 }

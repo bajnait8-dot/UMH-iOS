@@ -108,6 +108,7 @@ class SignUpViewModel {
         }
     }
     
+    // MARK: - Fetching USA's states lists
     final func fetchStates(completion: @escaping ([String]?, Error?) -> Void) {
         firebaseManager.fetchStatesForSignUp { result, error in
             if let error = error {
