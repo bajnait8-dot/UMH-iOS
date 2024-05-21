@@ -120,12 +120,7 @@ extension SignUpSocialSecurityNumberViewController {
                 self?.showAlert(message: error.localizedDescription)
                 return
             }
-            
-            guard let states = states else {
-                print("No states found")
-                return
-            }
-            
+            guard let states = states else { return }
             self?.states = states
             DispatchQueue.main.async {
                 if let statesPickerView = self?.statePicker.inputView as? UIPickerView {
@@ -169,10 +164,7 @@ extension SignUpSocialSecurityNumberViewController: UIPickerViewDataSource, UIPi
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        guard row < states.count else {
-            print("Index out of range")
-            return
-        }
+        guard row < states.count else { return }
         statePicker.text = states[row]
     }
 }
