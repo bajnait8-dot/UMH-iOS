@@ -77,22 +77,26 @@ extension SearchAccountViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         continueButton.layer.cornerRadius = 20.0
+        imageView.contentMode = .scaleAspectFit
         switch type {
         case .email:
             label.text = NSLocalizedString("searchAccountEnterMail", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEmailPlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            imageView.image = UIImage(named: "SearchAccountEmail")
         case .phone:
             label.text = NSLocalizedString("searchAccountEnterPhone", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterPhonePlaceholder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            imageView.image = UIImage(named: "SearchAccountPhone")
         case .name:
             label.text = NSLocalizedString("searchAccountEnterYourName", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterYourNamePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            imageView.image = UIImage(named: "SearchAccountBye")
         }
     }
     
