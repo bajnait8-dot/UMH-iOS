@@ -41,19 +41,19 @@ open class CredentialManager {
     
     open var userPhone: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone)
         }
     }
     
-    open var offlinePinAccess: String? {
+    open var socialSecurityNumber: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber)
         }
     }
     

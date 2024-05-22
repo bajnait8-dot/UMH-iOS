@@ -40,8 +40,8 @@ class SignUpSocialSecurityNumberViewController: UIViewController {
         
         let savedPin = pinManager.savePIN(pinString)
         if savedPin {
-            let attributes = ["offlinePin": pinString]
-            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .offlinePINAccess, completion: { _ in
+            let attributes = ["socialSecurityNumber": pinString]
+            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .socialSecurityNumber, completion: { _ in
                 
             })
             coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)

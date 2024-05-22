@@ -106,7 +106,8 @@ extension SignUpPasswordVerificationViewController {
             self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
                 guard let self = self else { return }
                 if let uid = uid {
-                    model.firebaseManager.addMobileUserDataIntoFirestore(uid: uid) { success, error in
+                    UserDefaults.standard.setValue(uid, forKey: Constants.UserDefaultsKeys.firebaseUID)
+                    model.insertDataIntoFirestoreUsingAPI(completion: { success, error in
                         if success {
                             self.model.firebaseManager.startListeningAuthState()
                             DispatchQueue.main.async {
@@ -116,7 +117,7 @@ extension SignUpPasswordVerificationViewController {
                         } else {
                             self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                         }
-                    }
+                    })
                 } else {
                     self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                 }
