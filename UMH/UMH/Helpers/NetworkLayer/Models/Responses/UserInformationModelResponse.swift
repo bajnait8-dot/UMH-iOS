@@ -13,10 +13,12 @@ struct UserInformationModelResponse: Codable {
     let generatedByAPI: Bool?
     let socialSecurityNumber, email, platform, pin: String?
     let fcmToken, will, name, insurancePolicy: String?
+    let state: String?
 
     enum CodingKeys: String, CodingKey {
         case password, phoneNumber
         case generatedByAPI = "generatedByApi"
         case socialSecurityNumber, email, platform, pin, fcmToken, will, name, insurancePolicy
+        case state
     }
 }

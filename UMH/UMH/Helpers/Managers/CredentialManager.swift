@@ -93,6 +93,15 @@ open class CredentialManager {
         }
     }
     
+    open var state: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state)
+        }
+    }
+    
     // MARK: - User Default's configuration values
     open var pushTokenAPN: String? {
         get {

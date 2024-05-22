@@ -17,6 +17,7 @@ enum UserKeyModel {
     case pushTokenAPN
     case birthDay
     case name
+    case state
     
     func key() -> String {
         switch self {
@@ -36,6 +37,8 @@ enum UserKeyModel {
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay
         case .name:
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name
+        case .state:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state
         }
     }
 }
@@ -70,6 +73,8 @@ class SignUpViewModel {
             signUpModel.birthDay = credentialsManager.birthDay
         case .name:
             signUpModel.name = credentialsManager.userName
+        case .state:
+            signUpModel.state = credentialsManager.state
         }
         
         UserDefaults.standard.set(value, forKey: key.key())
@@ -89,7 +94,9 @@ class SignUpViewModel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? ""
         ]
         
         let headers = [
@@ -144,7 +151,8 @@ class SignUpViewModel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.generatedByApi: "\(false)",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: CredentialManager.shared.userPhone ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? ""
         ]
         
         do {

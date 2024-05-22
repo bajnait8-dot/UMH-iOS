@@ -52,6 +52,7 @@ struct Constants {
             static let password = "password"
             static let phone = "phone"
             static let socialSecurityNumber = "socialSecurityNumber"
+            static let state = "state"
             static let insurancePolicy = "insurancePolicy"
             static let will = "will"
             static let birthDay = "birthDay"
