@@ -50,6 +50,12 @@ extension ProfileCreationPhotoViewController {
         selectFromGallery.titleLabel?.tintColor = UIColor(fromHex: "#1B1B3A")
         selfie.titleLabel?.font = UIFont.interFont(weight: .medium, ofSize: 14.0)
         selfie.titleLabel?.tintColor = UIColor(fromHex: "#1B1B3A")
+        descriptionLabel.text = NSLocalizedString("signUpProfileCreationPhotoTitle", comment: "")
+        selectFromGallery.setTitle(NSLocalizedString("signUpProfileCreationPhotoSelectPhoto", comment: ""), for: .normal)
+        selfie.setTitle(NSLocalizedString("signUpProfileCreationPhotoTakeSelfie", comment: ""), for: .normal)
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        imageView.image = UIImage(named: "SignUpProfilePhoto")
     }
     
     private func uploadImage() {

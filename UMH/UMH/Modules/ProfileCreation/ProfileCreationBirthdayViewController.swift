@@ -41,6 +41,10 @@ extension ProfileCreationBirthdayViewController {
         textField.keyboardType = .phonePad
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
+        titleLabel.text = NSLocalizedString("signUpProfileCreationBirthdayTitle", comment: "")
+        textField.placeholder = NSLocalizedString("signUpProfileCreationBirthdayPlaceholder", comment: "")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
     private func registerUser() {
