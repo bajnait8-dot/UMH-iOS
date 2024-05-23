@@ -111,7 +111,7 @@ your profile";
 "searchButton" = "Search";
 "backButton" = "Back";
 "tryAgainButton" = "Try again";
-"afterButton" = "After";
+"afterButton" = "Later";
 "supportContact" = "Contact Support";
 "alertPhoneNumberAreNotCorrect" = "The phone number is not in a valid format.";
 "alertPhoneCannotVerify" = "Phone cannot be verified, please try again later";

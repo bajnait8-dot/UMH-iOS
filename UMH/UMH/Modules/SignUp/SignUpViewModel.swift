@@ -11,21 +11,24 @@ enum UserKeyModel {
     
     case email
     case phoneNumber
-    case offlinePINAccess
+    case socialSecurityNumber
     case password
     case platform
     case pushTokenAPN
     case birthDay
     case name
+    case state
+    case isBiometricsActive
+    case photoURL
     
     func key() -> String {
         switch self {
         case .email:
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email
         case .phoneNumber:
-            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber
-        case .offlinePINAccess:
-            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone
+        case .socialSecurityNumber:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber
         case .password:
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password
         case .platform:
@@ -36,6 +39,12 @@ enum UserKeyModel {
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay
         case .name:
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name
+        case .state:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state
+        case .isBiometricsActive:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.isBiometricActive
+        case .photoURL:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL
         }
     }
 }
@@ -58,7 +67,7 @@ class SignUpViewModel {
             signUpModel.email = value
         case .phoneNumber:
             signUpModel.phoneNumber = value
-        case .offlinePINAccess:
+        case .socialSecurityNumber:
             signUpModel.offlinePINAccess = Int(value)
         case .password:
             signUpModel.password = value
@@ -70,42 +79,16 @@ class SignUpViewModel {
             signUpModel.birthDay = credentialsManager.birthDay
         case .name:
             signUpModel.name = credentialsManager.userName
+        case .state:
+            signUpModel.state = credentialsManager.state
+        case .isBiometricsActive:
+            signUpModel.isBiometricActive = credentialsManager.isBiometricsEnabled
+        case .photoURL:
+            signUpModel.photoURL = credentialsManager.profilePhotoURL
         }
         
         UserDefaults.standard.set(value, forKey: key.key())
         completion(true)
-    }
-    
-    final func uploadDataUsingAPI() {
-        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
-            return
-        }
-        
-        let bodyDict: [String: Any] = [
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber: CredentialManager.shared.userPhone ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess: CredentialManager.shared.offlinePinAccess ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? ""
-        ]
-        
-        let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
-            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
-        ]
-        do {
-            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SearchAccountModelResponse.self, success: { data in
-                
-            }, failure: { error in
-                
-            })
-        } catch {
-            
-        }
     }
     
     // MARK: - Fetching USA's states lists
@@ -121,6 +104,44 @@ class SignUpViewModel {
             } else {
                 completion(nil, NSError(domain: "Data Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "No states found"]))
             }
+        }
+    }
+    
+    final func insertDataIntoFirestoreUsingAPI(completion: @escaping (Bool, Error?) -> Void) {
+
+        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
+            return
+        }
+        
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        let userData: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.generatedByApi: "\(false)",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: CredentialManager.shared.userPhone ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.isBiometricActive: CredentialManager.shared.isBiometricsEnabled ?? false,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL: CredentialManager.shared.profilePhotoURL ?? ""
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: userData)
+            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SignUpGenericModelResponse.self, success: { success in
+                completion(true, nil)
+            }, failure: { error in
+                completion(false, error)
+            })
+        } catch {
+            completion(false, error)
         }
     }
 }

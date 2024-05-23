@@ -33,6 +33,9 @@ class GenericInformationWhiteModalViewController: UIViewController {
     var mainAction: UMHGenericInformationModalsAction?
     weak var delegate: GenericInformationWhiteModalDelegate?
     
+    // Private models
+    private var signUpModel: SignUpViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -43,11 +46,15 @@ class GenericInformationWhiteModalViewController: UIViewController {
         case .biometricsModal:
             biometricManager.authenticateWithBiometrics { success, message in
                 if success {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                        self.showActionableSuccessModal(type: .signUpSuccess, action: {
-                            CredentialManager.shared.isBiometricsEnabled = true
-                            self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
+                    CredentialManager.shared.isBiometricsEnabled = true
+                    if success {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: {
+                            self.showActionableSuccessModal(type: .signUpSuccess, action: {
+                                self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
+                            })
                         })
+                    } else {
+                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                     }
                 } else {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {

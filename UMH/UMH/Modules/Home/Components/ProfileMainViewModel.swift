@@ -64,7 +64,7 @@ class ProfileMainViewModel {
         
         var dataToUpdate: [String: Any] = [:]
         
-        dataToUpdate = [Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: currentEmail, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: currentName, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber: currentPhoneNumber, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy: currentInsurancePolicy, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will: currentWill]
+        dataToUpdate = [Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: currentEmail, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: currentName, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: currentPhoneNumber, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy: currentInsurancePolicy, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will: currentWill]
         
         firebaseManager.updateMobileUser(uid: firebaseUID, newData: dataToUpdate, completion: { success, error in
             if success {

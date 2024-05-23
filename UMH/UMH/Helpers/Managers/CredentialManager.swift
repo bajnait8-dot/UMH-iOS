@@ -41,19 +41,19 @@ open class CredentialManager {
     
     open var userPhone: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phoneNumber)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone)
         }
     }
     
-    open var offlinePinAccess: String? {
+    open var socialSecurityNumber: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber) as? String
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.offlinePINAccess)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber)
         }
     }
     
@@ -90,6 +90,24 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will)
+        }
+    }
+    
+    open var state: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state)
+        }
+    }
+    
+    open var profilePhotoURL: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL) as? String
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL)
         }
     }
     

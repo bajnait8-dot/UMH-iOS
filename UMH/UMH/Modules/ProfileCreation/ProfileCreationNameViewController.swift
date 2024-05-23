@@ -40,6 +40,11 @@ extension ProfileCreationNameViewController {
         textField.keyboardType = .default
         heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
+        superiorLabel.text = NSLocalizedString("signUpProfileCreationNameTitle", comment: "")
+        textField.placeholder = NSLocalizedString("signUpProfileCreationNamePlaceholder", comment: "")
+        imageView.image = UIImage(named: "SignUpName")
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
     private func registerUser() {
@@ -47,13 +52,9 @@ extension ProfileCreationNameViewController {
         guard let uid = model?.firebaseManager.auth.currentUser?.uid else { return }
         self.model?.saveDataToModelAndUserDefaults(value: name, forKey: .name, completion: { success in
             if success {
-                self.model?.firebaseManager.addMobileUserDataIntoFirestore(uid: uid, completion: { success, error in
-                    if success {
-                        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)
-                    } else {
-                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
-                    }
-                })
+                self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)
+            } else {
+                self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
             }
         })
     }

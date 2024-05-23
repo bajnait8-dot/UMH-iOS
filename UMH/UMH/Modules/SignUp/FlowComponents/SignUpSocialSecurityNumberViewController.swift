@@ -26,29 +26,13 @@ class SignUpSocialSecurityNumberViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        updateContinueButtonState()
+        updateButtonState()
         fetchStates()
     }
     
     // MARK: - TODO: Re-define continue button action to salve the state and the SSN
     @IBAction func continueButtonAction(_ sender: Any) {
-        guard let pinString = socialSecurityNumberTextField.text, !pinString.isEmpty,
-              let verificationPinString = statePicker.text, !verificationPinString.isEmpty else {
-            showAlert(message: NSLocalizedString("pinValidationCreationFailed", comment: ""))
-            return
-        }
-        
-        let savedPin = pinManager.savePIN(pinString)
-        if savedPin {
-            let attributes = ["offlinePin": pinString]
-            self.model.saveDataToModelAndUserDefaults(value: pinString, forKey: .offlinePINAccess, completion: { _ in
-                
-            })
-            coreDataManager.createObject(entityName: Constants.CoreDataKeys.offlineEntityName, attributes: attributes)
-            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
-        } else {
-            showAlert(message: NSLocalizedString("pinCreationFailed", comment: ""))
-        }
+        continueButtonAction()
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -95,22 +79,27 @@ extension SignUpSocialSecurityNumberViewController {
         present(alert, animated: true, completion: nil)
     }
     
-    private func updateContinueButtonState() {
-        guard let pin = socialSecurityNumberTextField.text, let verificationPin = statePicker.text else {
-            continueButton.isEnabled = false
-            continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
-            return
-        }
-        
-        let pinRegex = #"^\d{4}$"#
-        let pinTest = NSPredicate(format:"SELF MATCHES %@", pinRegex)
-        
-        if pinTest.evaluate(with: pin) && pinTest.evaluate(with: verificationPin) && pin == verificationPin {
+    private func updateButtonState() {
+        guard let ssn = socialSecurityNumberTextField.text else { return }
+        guard let state = statePicker.text else { return }
+        if !ssn.isEmpty && ssn.count == 4 && !state.isEmpty {
             continueButton.isEnabled = true
             continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
         } else {
             continueButton.isEnabled = false
             continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+        }
+    }
+    
+    private func continueButtonAction() {
+        guard let ssn = socialSecurityNumberTextField.text else { return }
+        guard let state = statePicker.text else { return }
+        if !ssn.isEmpty && !state.isEmpty {
+            model.credentialsManager.socialSecurityNumber = ssn
+            model.credentialsManager.state = state
+            self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
+        } else {
+            self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
         }
     }
     
@@ -146,7 +135,7 @@ extension SignUpSocialSecurityNumberViewController: UITextFieldDelegate {
 extension SignUpSocialSecurityNumberViewController {
     @objc func dismissKey() {
         view.endEditing(true)
-        updateContinueButtonState()
+        updateButtonState()
     }
 }
 
@@ -166,5 +155,21 @@ extension SignUpSocialSecurityNumberViewController: UIPickerViewDataSource, UIPi
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         guard row < states.count else { return }
         statePicker.text = states[row]
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if textField == socialSecurityNumberTextField {
+            if let text = textField.text, let textRange = Range(range, in: text) {
+                let updatedText = text.replacingCharacters(in: textRange, with: string)
+                if updatedText.count > 4 {
+                    return false
+                }
+                let nonDigitCharacters = CharacterSet.decimalDigits.inverted
+                if updatedText.rangeOfCharacter(from: nonDigitCharacters) != nil {
+                    return false
+                }
+            }
+        }
+        return true
     }
 }

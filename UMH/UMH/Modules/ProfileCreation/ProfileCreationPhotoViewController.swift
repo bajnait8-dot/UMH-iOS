@@ -54,11 +54,26 @@ extension ProfileCreationPhotoViewController {
     
     private func uploadImage() {
         guard let selectedImage = selectedImage else { return }
-        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { result, error in
+        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
             if let error = error {
                 self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+            } else if success, let photoURLString = photoURLString {
+                self.model?.credentialsManager.profilePhotoURL = photoURLString
+                self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
+                    if success {
+                        self.model?.firebaseManager.startListeningAuthState()
+                        DispatchQueue.main.async {
+                            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                        }
+                    } else {
+                        if let error = error {
+                            self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                        }
+                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                    }
+                })
             } else {
-                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                self.showSimpleErrorAlert(message: "Failed to upload image.")
             }
         })
     }

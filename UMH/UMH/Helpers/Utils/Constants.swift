@@ -39,6 +39,7 @@ struct Constants {
         static let bearerToken = "BearerToken"
         static let firstTime = "FirstTimeUser"
         static let selectedLanguage = "SelectedLanguageCode"
+        static let firebaseUID = "firebaseUID"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
@@ -49,8 +50,9 @@ struct Constants {
             static let name = "name"
             static let email = "email"
             static let password = "password"
-            static let phoneNumber = "phoneNumber"
-            static let offlinePINAccess = "offlinePINAccess"
+            static let phone = "phone"
+            static let socialSecurityNumber = "socialSecurityNumber"
+            static let state = "state"
             static let insurancePolicy = "insurancePolicy"
             static let will = "will"
             static let birthDay = "birthDay"
@@ -58,6 +60,8 @@ struct Constants {
             static let mobileiOSPlatformValue = "iOS"
             static let platform = "platform"
             static let generatedByApi = "generatedByApi"
+            static let isBiometricActive = "isBiometricActive"
+            static let photoURL = "photoURL"
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"

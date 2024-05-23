@@ -16,4 +16,7 @@ struct SignUpModel {
     var platform: String?
     var pushTokenAPN: String?
     var birthDay: String?
+    var state: String?
+    var isBiometricActive: Bool?
+    var photoURL: String?
 }
