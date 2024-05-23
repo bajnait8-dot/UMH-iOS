@@ -102,6 +102,15 @@ open class CredentialManager {
         }
     }
     
+    open var profilePhotoURL: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL) as? String
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL)
+        }
+    }
+    
     // MARK: - User Default's configuration values
     open var pushTokenAPN: String? {
         get {

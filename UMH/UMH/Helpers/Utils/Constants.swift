@@ -60,6 +60,8 @@ struct Constants {
             static let mobileiOSPlatformValue = "iOS"
             static let platform = "platform"
             static let generatedByApi = "generatedByApi"
+            static let isBiometricActive = "isBiometricActive"
+            static let photoURL = "photoURL"
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"

@@ -40,7 +40,7 @@ extension UMHMainViewController {
     }
     
     private func redirectToTests() {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
     }
     
     private func mainConfiguration() {

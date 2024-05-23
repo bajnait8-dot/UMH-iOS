@@ -218,14 +218,34 @@ extension FirebaseManager {
 // MARK: - Extension wich has common shared methods to user around the app
 extension FirebaseManager {
     // MARK: - Upload images to firestore
-    public final func uploadImageToFirestore(image: UIImage, storageBucket: String, completion: @escaping (Bool, Error?) -> Void) {
-        guard let userUID = auth.currentUser?.uid, let imageData = image.jpegData(compressionQuality: 0.2) else { return }
+    public final func uploadImageToFirestore(image: UIImage, storageBucket: String, completion: @escaping (Bool, String?, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid, let imageData = image.jpegData(compressionQuality: 0.2) else {
+            completion(false, nil, NSError(domain: "UploadImageError", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to get user UID or image data"]))
+            return
+        }
         let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(storageBucket)")
         let imageName = "profilePhoto_\(Date().timeIntervalSince1970).jpeg"
         let imageRef = profilePhotosRef.child(imageName)
         imageRef.putData(imageData, metadata: nil) { metadata, error in
-            guard let _ = metadata else { return }
-            print("Photo uploaded success \(profilePhotosRef.child(imageName))")
+            if let error = error {
+                completion(false, nil, error)
+                return
+            }
+            guard let _ = metadata else {
+                completion(false, nil, NSError(domain: "UploadImageError", code: 2, userInfo: [NSLocalizedDescriptionKey: "No metadata returned"]))
+                return
+            }
+            imageRef.downloadURL { url, error in
+                if let error = error {
+                    completion(false, nil, error)
+                    return
+                }
+                guard let url = url else {
+                    completion(false, nil, NSError(domain: "UploadImageError", code: 3, userInfo: [NSLocalizedDescriptionKey: "Failed to get download URL"]))
+                    return
+                }
+                completion(true, url.absoluteString, nil)
+            }
         }
     }
 }

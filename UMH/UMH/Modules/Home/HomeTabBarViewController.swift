@@ -17,8 +17,6 @@ class HomeTabBarViewController: UITabBarController {
         
         guard let uid = viewModel?.firebaseManager.auth.currentUser?.uid else { return }
         print("Actual UID are: \(uid)")
-        
-        
 //        intialConfiguration()
         guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
         if checkUserFlow {
@@ -44,7 +42,7 @@ extension HomeTabBarViewController {
     }
     
     private func intialConfiguration() {
-        guard let checkBiometrics =  CredentialManager.shared.isBiometricsEnabled else { return }
+        guard let checkBiometrics = CredentialManager.shared.isBiometricsEnabled else { return }
         if !checkBiometrics {
             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
         }

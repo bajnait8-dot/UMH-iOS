@@ -18,6 +18,8 @@ enum UserKeyModel {
     case birthDay
     case name
     case state
+    case isBiometricsActive
+    case photoURL
     
     func key() -> String {
         switch self {
@@ -39,6 +41,10 @@ enum UserKeyModel {
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name
         case .state:
             return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state
+        case .isBiometricsActive:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.isBiometricActive
+        case .photoURL:
+            return Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL
         }
     }
 }
@@ -75,44 +81,14 @@ class SignUpViewModel {
             signUpModel.name = credentialsManager.userName
         case .state:
             signUpModel.state = credentialsManager.state
+        case .isBiometricsActive:
+            signUpModel.isBiometricActive = credentialsManager.isBiometricsEnabled
+        case .photoURL:
+            signUpModel.photoURL = credentialsManager.profilePhotoURL
         }
         
         UserDefaults.standard.set(value, forKey: key.key())
         completion(true)
-    }
-    
-    final func uploadDataUsingAPI() {
-        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
-            return
-        }
-        
-        let bodyDict: [String: Any] = [
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: CredentialManager.shared.userPhone ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? ""
-        ]
-        
-        let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
-            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
-        ]
-        do {
-            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SearchAccountModelResponse.self, success: { data in
-                
-            }, failure: { error in
-                
-            })
-        } catch {
-            
-        }
     }
     
     // MARK: - Fetching USA's states lists
@@ -152,7 +128,9 @@ class SignUpViewModel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: CredentialManager.shared.userPhone ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.isBiometricActive: CredentialManager.shared.isBiometricsEnabled ?? false,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL: CredentialManager.shared.profilePhotoURL ?? ""
         ]
         
         do {
