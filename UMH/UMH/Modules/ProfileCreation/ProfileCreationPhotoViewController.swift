@@ -59,27 +59,43 @@ extension ProfileCreationPhotoViewController {
     }
     
     private func uploadImage() {
-        guard let selectedImage = selectedImage else { return }
-        model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
-            if let error = error {
-                self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
-            } else if success, let photoURLString = photoURLString {
-                self.model?.credentialsManager.profilePhotoURL = photoURLString
-                self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
+        if let selectedImage = selectedImage {
+            model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
+                if let error = error {
+                    self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+                } else if success, let photoURLString = photoURLString {
+                    self.model?.credentialsManager.profilePhotoURL = photoURLString
+                    self.continueSignUpProcess()
+                } else {
+                    self.showSimpleErrorAlert(message: "Failed to upload image.")
+                }
+            })
+        } else {
+            self.continueSignUpProcess()
+        }
+    }
+
+    private func continueSignUpProcess() {
+        self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
+            if success {
+                print("El UID registrado con el API es: \(String(describing: self.model?.signUpModelResponde?.uid))")
+                self.model?.credentialsManager.uidGeneratedByAPI = self.model?.signUpModelResponde?.uid
+                self.model?.firebaseManager.startListeningAuthState()
+                self.model?.insertEmailForAnalytics(email: self.model?.credentialsManager.userEmail ?? "", uid: self.model?.signUpModelResponde?.uid ?? "", completion: { success, error in
                     if success {
-                        self.model?.firebaseManager.startListeningAuthState()
                         DispatchQueue.main.async {
                             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
                         }
-                    } else {
-                        if let error = error {
-                            self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
-                        }
+                    } else if error != nil {
                         self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
                     }
                 })
             } else {
-                self.showSimpleErrorAlert(message: "Failed to upload image.")
+                if let error = error {
+                    self.showSimpleErrorAlert(message: error.localizedDescription)
+                } else {
+                    self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                }
             }
         })
     }

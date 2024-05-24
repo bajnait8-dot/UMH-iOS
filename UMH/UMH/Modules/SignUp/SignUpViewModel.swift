@@ -55,6 +55,7 @@ class SignUpViewModel {
     let firebaseManager = FirebaseManager()
     var signUpModel = SignUpModel()
     let credentialsManager = CredentialManager.shared
+    var signUpModelResponde: SignUpGenericModelResponse?
     
     final func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel, completion: @escaping (Bool) -> Void) {
         guard let value = value else {
@@ -124,7 +125,7 @@ class SignUpViewModel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn: CredentialManager.shared.pushTokenAPN ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.platform: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.mobileiOSPlatformValue,
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.generatedByApi: "\(false)",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.generatedByApi: false,
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: CredentialManager.shared.userName ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: CredentialManager.shared.userPhone ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
@@ -135,7 +136,35 @@ class SignUpViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: userData)
-            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SignUpGenericModelResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SignUpGenericModelResponse.self, success: { [weak self] response in
+                self?.signUpModelResponde = response
+                completion(true, nil)
+            }, failure: { error in
+                completion(false, error)
+            })
+        } catch {
+            completion(false, error)
+        }
+    }
+    
+    final func insertEmailForAnalytics(email: String, uid: String, completion: @escaping (Bool, Error?) -> Void) {
+        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
+            return
+        }
+        
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        let userData: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: email,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: uid
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: userData)
+            networkManager.genericRequestToEndpoint(urlString: "api/recordEmail", method: "POST", headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { response in
                 completion(true, nil)
             }, failure: { error in
                 completion(false, error)

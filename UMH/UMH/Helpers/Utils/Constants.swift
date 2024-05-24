@@ -40,6 +40,7 @@ struct Constants {
         static let firstTime = "FirstTimeUser"
         static let selectedLanguage = "SelectedLanguageCode"
         static let firebaseUID = "firebaseUID"
+        static let uidGeneratedByAPI = "uidGeneratedByAPI"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"
@@ -62,6 +63,7 @@ struct Constants {
             static let generatedByApi = "generatedByApi"
             static let isBiometricActive = "isBiometricActive"
             static let photoURL = "photoURL"
+            static let uid = "uid"
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"

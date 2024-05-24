@@ -187,6 +187,7 @@
 		8C7494CC2BF7FE5B003E43A0 /* StatesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7494CB2BF7FE5B003E43A0 /* StatesModel.swift */; };
 		8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */; };
 		8C7F47342BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */; };
+		8C8AA17C2C010E8B00981BAA /* GenericModelMessageResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */; };
 		8C96ECCE2BDC583400FC5719 /* UIFont+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */; };
 		8C96ECD02BDC7C6700FC5719 /* CardsAndNotesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */; };
 		8C96ECD32BDC864300FC5719 /* DestinationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */; };
@@ -383,6 +384,7 @@
 		8C7494CB2BF7FE5B003E43A0 /* StatesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatesModel.swift; sourceTree = "<group>"; };
 		8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpUserModelRequest.swift; sourceTree = "<group>"; };
 		8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIGenericUIDResponse.swift; sourceTree = "<group>"; };
+		8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericModelMessageResponse.swift; sourceTree = "<group>"; };
 		8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extensions.swift"; sourceTree = "<group>"; };
 		8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsAndNotesViewModel.swift; sourceTree = "<group>"; };
 		8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationsModel.swift; sourceTree = "<group>"; };
@@ -993,6 +995,7 @@
 				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
 				8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */,
 				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
+				8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1396,6 +1399,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				65CBD11B2B6831B200526E95 /* NewGiftViewController.swift in Sources */,
+				8C8AA17C2C010E8B00981BAA /* GenericModelMessageResponse.swift in Sources */,
 				65D055362B43145900735938 /* UMHMainViewController.swift in Sources */,
 				65C9A3532B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld in Sources */,
 				6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */,

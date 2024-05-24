@@ -138,4 +138,13 @@ open class CredentialManager {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken)
         }
     }
+    
+    open var uidGeneratedByAPI: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.uidGeneratedByAPI) as? String
+        }
+        set {
+            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.uidGeneratedByAPI)
+        }
+    }
 }
