@@ -139,19 +139,39 @@ final class FirebaseManager: NSObject {
             }
         }
     }
-    
-    // MARK: - This verifies the verification code sended by email to user
-    public final func verifyVerificationCode(_ verificationID: String, _ verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
+
+    // MARK: - This verifies the verification code sent by phone to user
+    public final func verifyPhoneVerificationCode(verificationID: String, verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
         let credential = PhoneAuthProvider.provider().credential(
             withVerificationID: verificationID,
             verificationCode: verificationCode
         )
-        auth.signIn(with: credential) { authResult, error in
-            if let error = error {
-                completion(false, error)
-            } else {
-                completion(true, nil)
+        if let currentUser = auth.currentUser {
+            currentUser.link(with: credential) { authResult, error in
+                if let error = error {
+                    completion(false, error)
+                } else {
+                    completion(true, nil)
+                }
             }
+        } else {
+            completion(false, NSError(domain: "FirebaseAuth", code: 1, userInfo: [NSLocalizedDescriptionKey: "No current user"]))
+        }
+    }
+
+    // MARK: - This verifies the verification code sent by email to user
+    public final func verifyEmailVerificationCode(email: String, verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
+        let credential = EmailAuthProvider.credential(withEmail: email, password: verificationCode)
+        if let currentUser = auth.currentUser {
+            currentUser.link(with: credential) { authResult, error in
+                if let error = error {
+                    completion(false, error)
+                } else {
+                    completion(true, nil)
+                }
+            }
+        } else {
+            completion(false, NSError(domain: "FirebaseAuth", code: 1, userInfo: [NSLocalizedDescriptionKey: "No current user"]))
         }
     }
     

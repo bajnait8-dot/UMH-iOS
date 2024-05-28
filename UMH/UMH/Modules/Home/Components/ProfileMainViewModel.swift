@@ -36,7 +36,7 @@ class ProfileMainViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(urlString: "api/searchByUID", method: "POST", headers: headers, body: bodyData, modelResponseType: UserInformationModelResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .searchByUID, method: .POST, headers: headers, body: bodyData, modelResponseType: UserInformationModelResponse.self, success: { success in
                 self.credentialManager.userName = success.name
                 self.credentialManager.userEmail = success.email
                 self.credentialManager.userPhone = success.phoneNumber

@@ -139,12 +139,14 @@ open class CredentialManager {
         }
     }
     
-    open var uidGeneratedByAPI: String? {
+
+    
+    open var uidGeneratedByFirebase: String? {
         get {
-            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.uidGeneratedByAPI) as? String
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID) as? String
         }
         set {
-            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.uidGeneratedByAPI)
+            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID)
         }
     }
 }

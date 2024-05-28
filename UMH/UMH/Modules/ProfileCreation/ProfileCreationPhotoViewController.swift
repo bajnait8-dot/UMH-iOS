@@ -78,10 +78,8 @@ extension ProfileCreationPhotoViewController {
     private func continueSignUpProcess() {
         self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
             if success {
-                print("El UID registrado con el API es: \(String(describing: self.model?.signUpModelResponde?.uid))")
-                self.model?.credentialsManager.uidGeneratedByAPI = self.model?.signUpModelResponde?.uid
                 self.model?.firebaseManager.startListeningAuthState()
-                self.model?.insertEmailForAnalytics(email: self.model?.credentialsManager.userEmail ?? "", uid: self.model?.signUpModelResponde?.uid ?? "", completion: { success, error in
+                self.model?.insertEmailForAnalytics(email: self.model?.credentialsManager.userEmail ?? "", uid: self.model?.credentialsManager.uidGeneratedByFirebase ?? "", completion: { success, error in
                     if success {
                         DispatchQueue.main.async {
                             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)

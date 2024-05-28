@@ -18,6 +18,21 @@ struct ImageAPI {
     static let baseURL = Constants.APIEnvironment.endpoint
 }
 
+enum Endpoints: String {
+    case newToken = "api/newToken"
+    case registerUser = "api/msusers/register_user"
+    case recordEmail = "api/recordEmail"
+    case searchSpecificUser = "api/searchSpecificUser"
+    case searchByUID = "api/searchByUID"
+}
+
+enum HTTPMethods: String {
+    case GET = "GET"
+    case POST = "POST"
+    case PATCH = "PATCH"
+    case DELETE = "DELETE"
+}
+
 class NetworkManager {
     
     static let shared = NetworkManager(baseURL: URL(string: API.baseURL)!)
@@ -63,10 +78,10 @@ class NetworkManager {
         self.baseURL = baseURL
     }
     
-    func genericRequestToEndpoint<Model: Decodable>(urlString: String, method: String, headers: [String: String]? = nil, body: Data? = nil, modelResponseType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
-        let url = self.baseURL.appendingPathComponent(urlString)
+    func genericRequestToEndpoint<Model: Decodable>(endpoint: Endpoints, method: HTTPMethods, headers: [String: String]? = nil, body: Data? = nil, modelResponseType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
+        let url = self.baseURL.appendingPathComponent(endpoint.rawValue)
         var urlRequest = URLRequest(url: url)
-        urlRequest.httpMethod = method
+        urlRequest.httpMethod = method.rawValue
         
         if let headers = headers {
             for (key, value) in headers {

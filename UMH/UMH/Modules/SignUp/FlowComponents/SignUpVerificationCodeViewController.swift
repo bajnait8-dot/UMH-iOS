@@ -96,9 +96,10 @@ extension SignUpVerificationCodeViewController {
     }
     
     private func codeVerification(verificationID: String, code: String) {
-        model.firebaseManager.verifyVerificationCode(verificationID, code) { [weak self] success, error in
-            if error != nil {
+        model.firebaseManager.verifyPhoneVerificationCode(verificationID: verificationID, verificationCode: code) { [weak self] success, error in
+            if let error = error {
                 self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
+                print("Error verifying phone code: \(error.localizedDescription)")
             } else {
                 self?.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
             }

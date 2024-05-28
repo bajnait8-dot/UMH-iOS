@@ -55,7 +55,6 @@ class SignUpViewModel {
     let firebaseManager = FirebaseManager()
     var signUpModel = SignUpModel()
     let credentialsManager = CredentialManager.shared
-    var signUpModelResponde: SignUpGenericModelResponse?
     
     final func saveDataToModelAndUserDefaults(value: String?, forKey key: UserKeyModel, completion: @escaping (Bool) -> Void) {
         guard let value = value else {
@@ -109,10 +108,8 @@ class SignUpViewModel {
     }
     
     final func insertDataIntoFirestoreUsingAPI(completion: @escaping (Bool, Error?) -> Void) {
-
-        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
-            return
-        }
+        guard let firebaseUID = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.firebaseUID) else { return }
+        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else { return }
         
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
@@ -120,6 +117,7 @@ class SignUpViewModel {
         ]
         
         let userData: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: firebaseUID,
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password: CredentialManager.shared.userPassword ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber: CredentialManager.shared.socialSecurityNumber ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: CredentialManager.shared.userEmail ?? "",
@@ -136,8 +134,7 @@ class SignUpViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: userData)
-            networkManager.genericRequestToEndpoint(urlString: "api/registerUser", method: "POST", headers: headers, body: bodyData, modelResponseType: SignUpGenericModelResponse.self, success: { [weak self] response in
-                self?.signUpModelResponde = response
+            networkManager.genericRequestToEndpoint(endpoint: .registerUser, method: .POST, headers: headers, body: bodyData, modelResponseType: SignUpGenericModelResponse.self, success: { response in
                 completion(true, nil)
             }, failure: { error in
                 completion(false, error)
@@ -164,7 +161,7 @@ class SignUpViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: userData)
-            networkManager.genericRequestToEndpoint(urlString: "api/recordEmail", method: "POST", headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { response in
+            networkManager.genericRequestToEndpoint(endpoint: .recordEmail, method: .POST, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { response in
                 completion(true, nil)
             }, failure: { error in
                 completion(false, error)
