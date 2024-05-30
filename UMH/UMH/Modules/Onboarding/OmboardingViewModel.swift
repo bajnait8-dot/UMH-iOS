@@ -52,9 +52,22 @@ struct StylesSlides {
 class OnboardingViewModel {
     
     let slides = StylesSlides()
-    
+    let firebaseManager = FirebaseManager()
+    var onboardingModel = PrivacyLinksModel()
+
     func getSlides() -> [OnboardingSlidesStyle] {
         let style: [OnboardingSlidesStyle] = [slides.slideOne, slides.slideTwo, slides.slideThree]
         return style
+    }
+    
+    func fetchPrivacyLinks() {
+        firebaseManager.fetchTermsAndConditions { [weak self] onboardingModel, error in
+            if let error = error { return }
+            if let onboardingModel = onboardingModel {
+                self?.onboardingModel = onboardingModel
+            } else {
+                // Manage error here
+            }
+        }
     }
 }

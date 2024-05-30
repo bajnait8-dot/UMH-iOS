@@ -187,6 +187,7 @@
 		8C7494CC2BF7FE5B003E43A0 /* StatesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7494CB2BF7FE5B003E43A0 /* StatesModel.swift */; };
 		8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */; };
 		8C7F47342BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */; };
+		8C896FD92C08265100F252AD /* PrivacyLinksModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C896FD82C08265100F252AD /* PrivacyLinksModel.swift */; };
 		8C8AA17C2C010E8B00981BAA /* GenericModelMessageResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */; };
 		8C96ECCE2BDC583400FC5719 /* UIFont+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */; };
 		8C96ECD02BDC7C6700FC5719 /* CardsAndNotesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */; };
@@ -384,6 +385,7 @@
 		8C7494CB2BF7FE5B003E43A0 /* StatesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatesModel.swift; sourceTree = "<group>"; };
 		8C7F47312BD0C1300038F7B1 /* SignUpUserModelRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpUserModelRequest.swift; sourceTree = "<group>"; };
 		8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIGenericUIDResponse.swift; sourceTree = "<group>"; };
+		8C896FD82C08265100F252AD /* PrivacyLinksModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyLinksModel.swift; sourceTree = "<group>"; };
 		8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericModelMessageResponse.swift; sourceTree = "<group>"; };
 		8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extensions.swift"; sourceTree = "<group>"; };
 		8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsAndNotesViewModel.swift; sourceTree = "<group>"; };
@@ -990,12 +992,13 @@
 		8C1B1E552BBB04050028BFDB /* Responses */ = {
 			isa = PBXGroup;
 			children = (
-				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
-				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
 				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
-				8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */,
-				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
 				8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */,
+				8C896FD82C08265100F252AD /* PrivacyLinksModel.swift */,
+				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
+				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
+				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
+				8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1430,6 +1433,7 @@
 				653F6A7C2B64852A003CC632 /* NewContactViewController.swift in Sources */,
 				653667F42B436A120072F27C /* UIViewController+Extensions.swift in Sources */,
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
+				8C896FD92C08265100F252AD /* PrivacyLinksModel.swift in Sources */,
 				651526A42B5B6693000176A0 /* InformationCardGenericCell.swift in Sources */,
 				655A97B32B44F910006C2718 /* SignUpViewController.swift in Sources */,
 				8C7F47322BD0C1300038F7B1 /* SignUpUserModelRequest.swift in Sources */,

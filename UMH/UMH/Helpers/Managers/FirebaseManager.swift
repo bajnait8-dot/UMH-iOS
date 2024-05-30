@@ -412,3 +412,35 @@ extension FirebaseManager {
         }
     }
 }
+
+// Used in the Onboarding
+extension FirebaseManager {
+    public final func fetchTermsAndConditions(completion: @escaping (PrivacyLinksModel?, Error?) -> Void) {
+        let userReference = firestore.collection(Constants.FirestoreKeys.configurationValues).document(Constants.FirestoreKeys.Links.linksCollection)
+        userReference.getDocument { (document, error) in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            
+            guard let document = document, document.exists else {
+                completion(nil, NSError(domain: "Firestore Error", code: 506, userInfo: [NSLocalizedDescriptionKey: "Error getting document"]))
+                return
+            }
+            
+            guard let data = document.data() else {
+                completion(nil, NSError(domain: "Firestore Error", code: 508, userInfo: [NSLocalizedDescriptionKey: "No data found in document"]))
+                return
+            }
+            
+            
+            if let privacyURL = data[Constants.FirestoreKeys.Links.privacyURL] as? String,
+               let termsAndConditionsURL = data[Constants.FirestoreKeys.Links.termsAndConditionsURL] as? String {
+                let onboardingModel = PrivacyLinksModel(privacyURL: privacyURL, termsAndConditionsURL: termsAndConditionsURL)
+                completion(onboardingModel, nil)
+            } else {
+                completion(nil, NSError(domain: "Firestore Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "Privacy URL or Terms and Conditions URL not found or not valid"]))
+            }
+        }
+    }
+}

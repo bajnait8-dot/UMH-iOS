@@ -31,6 +31,11 @@ class OnboardingViewController: UIViewController {
         setupUI()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        model.fetchPrivacyLinks()
+    }
+    
     @IBAction func aboutAction(_ sender: Any) {
         openPrivacyAndTerms()
     }
@@ -121,13 +126,13 @@ extension OnboardingViewController {
     }
     
     private func openPrivacyAndTerms() {
-        if let url = URL(string: Constants.PrivacyAndContactURL.privacyURL) {
+        if let url = URL(string: model.onboardingModel.privacyURL ?? Constants.PrivacyAndContactURL.privacyURL) {
             UIApplication.shared.open(url)
         }
     }
     
     private func openContactURL() {
-        if let url = URL(string: Constants.PrivacyAndContactURL.contactURL) {
+        if let url = URL(string: model.onboardingModel.termsAndConditionsURL ?? Constants.PrivacyAndContactURL.contactURL) {
             UIApplication.shared.open(url)
         }
     }

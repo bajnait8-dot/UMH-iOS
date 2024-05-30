@@ -28,8 +28,8 @@ struct Constants {
     }
     
     struct PrivacyAndContactURL {
-        static let privacyURL = "https://www.google.com/"
-        static let contactURL = "https://www.google.com/"
+        static let privacyURL = "https://www.facebook.com/"
+        static let contactURL = "https://www.twitter.com/"
     }
     
     struct UserDefaultsKeys {
@@ -83,6 +83,12 @@ struct Constants {
         static let mobileUser = "mobile_user"
         static let emails = "emails"
         static let configurationValues = "configuration_values"
+        
+        struct Links {
+            static let linksCollection = "Links"
+            static let privacyURL = "PrivacyURL"
+            static let termsAndConditionsURL = "TermsAndConditionsURL"
+        }
         
         struct States {
             static let statesDocument = "States"
