@@ -383,7 +383,7 @@ extension FirebaseManager {
     // Record loved names
     public final func recordLovedPerson(dataModel: [RecordMemberModel]?, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else {
-            completion(false, NSError(domain: "UMH", code: 505, userInfo: [NSLocalizedDescriptionKey: "User not logged in"]))
+            completion(false, NSError(domain: "UMH", code: 503, userInfo: [NSLocalizedDescriptionKey: "User not logged in"]))
             return
         }
         
@@ -424,12 +424,12 @@ extension FirebaseManager {
             }
             
             guard let document = document, document.exists else {
-                completion(nil, NSError(domain: "Firestore Error", code: 506, userInfo: [NSLocalizedDescriptionKey: "Error getting document"]))
+                completion(nil, NSError(domain: "Firestore Error", code: 504, userInfo: [NSLocalizedDescriptionKey: "Error getting document"]))
                 return
             }
             
             guard let data = document.data() else {
-                completion(nil, NSError(domain: "Firestore Error", code: 508, userInfo: [NSLocalizedDescriptionKey: "No data found in document"]))
+                completion(nil, NSError(domain: "Firestore Error", code: 505, userInfo: [NSLocalizedDescriptionKey: "No data found in document"]))
                 return
             }
             
@@ -439,7 +439,7 @@ extension FirebaseManager {
                 let onboardingModel = PrivacyLinksModel(privacyURL: privacyURL, termsAndConditionsURL: termsAndConditionsURL)
                 completion(onboardingModel, nil)
             } else {
-                completion(nil, NSError(domain: "Firestore Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "Privacy URL or Terms and Conditions URL not found or not valid"]))
+                completion(nil, NSError(domain: "Firestore Error", code: 506, userInfo: [NSLocalizedDescriptionKey: "Privacy URL or Terms and Conditions URL not found or not valid"]))
             }
         }
     }

@@ -62,7 +62,7 @@ class OnboardingViewModel {
     
     func fetchPrivacyLinks() {
         firebaseManager.fetchTermsAndConditions { [weak self] onboardingModel, error in
-            if let error = error { return }
+            if error != nil { return }
             if let onboardingModel = onboardingModel {
                 self?.onboardingModel = onboardingModel
             } else {
