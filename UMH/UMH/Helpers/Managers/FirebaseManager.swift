@@ -413,7 +413,7 @@ extension FirebaseManager {
     }
 }
 
-// Used in the Onboarding
+// MARK: - Used in the Onboarding
 extension FirebaseManager {
     public final func fetchTermsAndConditions(completion: @escaping (PrivacyLinksModel?, Error?) -> Void) {
         let userReference = firestore.collection(Constants.FirestoreKeys.configurationValues).document(Constants.FirestoreKeys.Links.linksCollection)

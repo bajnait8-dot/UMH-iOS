@@ -31,7 +31,7 @@ class SignUpCellPhoneViewController: UIViewController {
         if phone.count == 10 && phone.isValidPhoneNumber() {
             let formattedPhone = "+1" + phone
             self.model.saveDataToModelAndUserDefaults(value: formattedPhone, forKey: .phoneNumber, completion: { _ in
-                self.navigationController?.pushViewController(ViewControllerFactory.signUpVerificationCode(phoneNumber: formattedPhone), animated: true)
+                self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
             })
         } else {
             showSimpleErrorAlert(message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""))
@@ -67,7 +67,7 @@ extension SignUpCellPhoneViewController {
     
     @objc override func dismissKeyboard() {
         view.endEditing(true)
-        validatePhoneNumber()
+//        validatePhoneNumber()
     }
     
     private func validatePhoneNumber() {
@@ -102,7 +102,7 @@ extension SignUpCellPhoneViewController {
     
     @objc private func doneButtonAction() {
         view.endEditing(true)
-        validatePhoneNumber()
+//        validatePhoneNumber()
     }
 }
 
@@ -119,6 +119,7 @@ extension SignUpCellPhoneViewController: UITextFieldDelegate {
         
         // Optional: Uncomment this if you want to validate phone number on each character change
 //        validatePhoneNumber()
+        dismissKeyboard()
         
         return true
     }

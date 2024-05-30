@@ -120,6 +120,8 @@ your profile";
 // TabBar
 "profileTabBar" = "Profile";
 "homeTabBar" = "Home";
+"lettersTabBar" = "Letters";
+"legacyTabBar" = "Legacy";
 
 // Profile
 "myProfileTitle" = "My Profile";

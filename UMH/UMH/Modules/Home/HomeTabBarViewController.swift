@@ -28,15 +28,27 @@ class HomeTabBarViewController: UITabBarController {
 extension HomeTabBarViewController {
     private func setupTabBar() {
         let homeMain = HomeMainViewController()
+        let letters = LettersViewController()
+        let legacy = LegacyViewController()
         let profileMain = ProfileMainViewController()
         profileMain.viewModel = ProfileMainViewModel()
-        self.setViewControllers([profileMain, homeMain], animated: false)
+        
+        self.setViewControllers([profileMain, letters, homeMain, legacy], animated: false)
+        
         guard let items = self.tabBar.items else { return }
-        let images = ["profileImageHome", "homeImage"]
-        for x in 0..<min(items.count, images.count) {
-            items[x].image = UIImage(named: images[x])
-            items[x].title = (x == 0) ? "\(NSLocalizedString("profileTabBar", comment: ""))" : "\(NSLocalizedString("homeTabBar", comment: ""))"
+        
+        let images = ["profileImageHome", "lettersImage", "homeImage", "legacyImage"]
+        let titles = ["profileTabBar", "lettersTabBar", "homeTabBar", "legacyTabBar"].map { NSLocalizedString($0, comment: "") }
+        
+        for (index, item) in items.enumerated() {
+            if index < images.count {
+                item.image = UIImage(named: images[index])
+            }
+            if index < titles.count {
+                item.title = titles[index]
+            }
         }
+        
         self.tabBar.backgroundColor = .white
         self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
     }
