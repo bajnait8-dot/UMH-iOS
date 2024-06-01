@@ -11,8 +11,8 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileMainViewController" customModule="UMH" customModuleProvider="target">
             <connections>
-                <outlet property="contactSupport" destination="YCD-Gi-6bm" id="lXC-Ck-Zjn"/>
-                <outlet property="faqButton" destination="YCD-Gi-6bm" id="b6w-Np-ZRg"/>
+                <outlet property="contactSupportButton" destination="YCD-Gi-6bm" id="b6w-Np-ZRg"/>
+                <outlet property="familyTree" destination="YE2-dF-Ht3" id="9Ob-2P-ETH"/>
                 <outlet property="faqQuestionsButton" destination="AYX-1s-WRX" id="f0U-aq-qHU"/>
                 <outlet property="goProfileIcon" destination="aOf-rL-787" id="5Cn-RT-BP0"/>
                 <outlet property="importantContactsButton" destination="9GB-Qp-oew" id="AFW-qu-bpf"/>
@@ -23,7 +23,6 @@
                 <outlet property="privacyButton" destination="drC-Ru-Xjp" id="Xet-qL-VdB"/>
                 <outlet property="profileButton" destination="XZe-j2-1aj" id="7v3-lQ-Qqs"/>
                 <outlet property="profileIcon" destination="Gb7-kG-qYP" id="rLo-Lo-MIb"/>
-                <outlet property="supportContactButton" destination="YE2-dF-Ht3" id="9Ob-2P-ETH"/>
                 <outlet property="termsAndConditionsButton" destination="3BJ-qf-7Ke" id="luj-MX-vx4"/>
                 <outlet property="tutorialButton" destination="7zd-1z-rJJ" id="JCp-Wy-qTM"/>
                 <outlet property="umhPlanButton" destination="PTI-Dx-d33" id="18p-Zp-3oB"/>
@@ -218,9 +217,6 @@
                                     <buttonConfiguration key="configuration" style="plain" title="Contact Suport">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
-                                    <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="S3P-OT-gDh"/>
-                                    </connections>
                                 </button>
                             </subviews>
                         </stackView>
@@ -235,7 +231,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="FgW-7P-r6s"/>
+                                        <action selector="umhPlanAction:" destination="-1" eventType="touchUpInside" id="D84-Ia-AbI"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -251,7 +247,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="Afx-dA-ANt"/>
+                                        <action selector="faqQuestionsAction:" destination="-1" eventType="touchUpInside" id="gtm-1O-yEH"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -267,7 +263,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="LrO-eD-76z"/>
+                                        <action selector="tutorialAction:" destination="-1" eventType="touchUpInside" id="ngZ-o2-dmx"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -283,7 +279,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="jtC-6y-l3d"/>
+                                        <action selector="termsAction:" destination="-1" eventType="touchUpInside" id="vM7-Xm-CX9"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -299,7 +295,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="faqAction:" destination="-1" eventType="touchUpInside" id="kGm-xV-Ect"/>
+                                        <action selector="privacyAction:" destination="-1" eventType="touchUpInside" id="NLz-NC-2ez"/>
                                     </connections>
                                 </button>
                             </subviews>
