@@ -23,6 +23,9 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var termsAndConditionsButton: UIButton!
     @IBOutlet weak var privacyButton: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
+    @IBOutlet weak var faqQuestionsButton: UIButton!
+    @IBOutlet weak var tutorialButton: UIButton!
+    @IBOutlet weak var contactSupport: UIButton!
     
     private let firebaseManager = FirebaseManager()
     

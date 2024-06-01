@@ -118,8 +118,8 @@ your profile";
 "alertErrorOnSingUpUser" = "Error registering user";
 
 // TabBar
-"profileTabBar" = "Profile";
-"homeTabBar" = "Home";
+"profileTabBar" = "Me";
+"homeTabBar" = "Shaped";
 "lettersTabBar" = "Letters";
 "legacyTabBar" = "Legacy";
 
