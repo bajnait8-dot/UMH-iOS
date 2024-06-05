@@ -14,7 +14,7 @@ extension ReadViewController: UITableViewDelegate, UITableViewDataSource {
         guard let cell = tableView.cellForRow(at: indexPath) as? BookTableViewCell, let book = cell.nameLabel.text, let bookEnglish = UMHFamiliarTreeData.convertToEnglish(bookNative: book, ofVersion: ReadViewController.version) else {
             return
         }
-        let bibleTextVC = BibleTextViewController.init()
+        let bibleTextVC = UMHTextViewController.init()
         bibleTextVC.book = bookEnglish
         if tableView == self.searchTableView {
             self.searchBar.resignFirstResponder()

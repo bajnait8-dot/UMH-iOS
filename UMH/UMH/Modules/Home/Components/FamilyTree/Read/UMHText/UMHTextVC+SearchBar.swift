@@ -8,7 +8,7 @@
 
 import UIKit
 
-extension BibleTextViewController: UISearchBarDelegate {
+extension UMHTextViewController: UISearchBarDelegate {
     
     var searchBarAnimationDuration: Double {
         return 0.2

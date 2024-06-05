@@ -46,7 +46,7 @@ extension ReadViewController {
     
     @objc func leftOffBarButtonPressed(_ sender: UIBarButtonItem) {
         if let leftOff = ReadViewController.leftOff {
-            let bibleTextVC = BibleTextViewController.init()
+            let bibleTextVC = UMHTextViewController.init()
             bibleTextVC.book = leftOff.book
             bibleTextVC.chapter = leftOff.chapter
             self.navigationController?.tabBarController?.tabBar.isHidden = true
@@ -147,7 +147,7 @@ extension ReadViewController {
 extension ReadViewController: HighlightVersesControllerDelegate {
     func highlightVersesController(_ viewController: HighlightVersesController, didSelectVerse verseTag: UMHVerseTag) {
         self.navigationController?.popViewController(animated: true)
-        let bibleTextVC = BibleTextViewController.init()
+        let bibleTextVC = UMHTextViewController.init()
         bibleTextVC.book = verseTag.book
         bibleTextVC.chapter = verseTag.chapter
         self.navigationController?.tabBarController?.tabBar.isHidden = true
@@ -159,7 +159,7 @@ extension ReadViewController: HighlightVersesControllerDelegate {
 extension ReadViewController: LikedVersesControllerDelegate {
     func likedVersesController(_ viewController: LikedVersesController, didSelectVerse verseTag: UMHVerseTag) {
         self.navigationController?.popViewController(animated: true)
-        let bibleTextVC = BibleTextViewController.init()
+        let bibleTextVC = UMHTextViewController.init()
         bibleTextVC.book = verseTag.book
         bibleTextVC.chapter = verseTag.chapter
         self.navigationController?.tabBarController?.tabBar.isHidden = true
@@ -200,7 +200,7 @@ extension ReadViewController: LocateOptionsViewControllerDelegate {
     
     func locateOptionsViewController(_ viewController: LocateOptionsViewController, didEndSliderActionWithValue value: Float) {
         guard let bookNative = UMHFamiliarTreeData.book(id: Int(value) - 1, version: ReadViewController.version), let bookEnglish = UMHFamiliarTreeData.convertToEnglish(bookNative: bookNative, ofVersion: ReadViewController.version) else { return }
-        let bibleTextVC = BibleTextViewController.init()
+        let bibleTextVC = UMHTextViewController.init()
         bibleTextVC.book = bookEnglish
         viewController.dismiss(animated: true) {
             self.navigationController?.tabBarController?.tabBar.isHidden = true

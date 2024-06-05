@@ -8,7 +8,7 @@
 
 import UIKit
 
-extension BibleTextViewController {
+extension UMHTextViewController {
     
     func layout() {
         self.searchBarItem = UIBarButtonItem.init(barButtonSystemItem: .search, target: self, action: #selector(self.searchBarButtonPressed(_:)))

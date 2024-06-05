@@ -8,7 +8,7 @@
 
 import UIKit
 
-extension BibleTextViewController {
+extension UMHTextViewController {
     
     @objc func informationBarButtonPressed(_ sender: UIBarButtonItem) {
 //        let bookInfoVC = BookInfoViewController.init()
@@ -174,7 +174,7 @@ extension BibleTextViewController {
     
 }
 
-extension BibleTextViewController: LocateOptionsViewControllerDelegate {
+extension UMHTextViewController: LocateOptionsViewControllerDelegate {
     
     func locateOptionsViewController(_ viewController: LocateOptionsViewController, didEndSliderActionWithValue value: Float) {
         self.tableView.scrollToRow(at: IndexPath.init(row: Int(value) - 1, section: 0), at: .none, animated: true)
@@ -194,7 +194,7 @@ extension BibleTextViewController: LocateOptionsViewControllerDelegate {
     
 }
 
-extension BibleTextViewController: TextOptionsViewControllerDelegate {
+extension UMHTextViewController: TextOptionsViewControllerDelegate {
     
     func textOptionsViewController(_ viewController: TextOptionsViewController, didChangeFontSizeWithDirection direction: Int) {
         if self.fontSize + CGFloat(direction) <= self.maxFontSize && self.fontSize + CGFloat(direction) >= self.minFontSize {
@@ -226,7 +226,7 @@ extension BibleTextViewController: TextOptionsViewControllerDelegate {
     
 }
 
-extension BibleTextViewController: SidebarSelectionViewDelegate {
+extension UMHTextViewController: SidebarSelectionViewDelegate {
     
     func sidebarSelectionView(_ sidebarSelectionView: SidebarSelectionView, didSelectChapter chapter: Int) {
         self.dismissSelectionView()

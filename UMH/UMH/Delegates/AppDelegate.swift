@@ -105,8 +105,6 @@ extension AppDelegate {
     
     private func loadDefaultDataBase() {
         UMHFamiliarTreeData.load()
-        UserData.load()
-        NetworkManager.load()
     }
 }
 

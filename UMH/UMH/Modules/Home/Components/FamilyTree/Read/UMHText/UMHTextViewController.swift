@@ -8,7 +8,7 @@
 
 import UIKit
 
-class BibleTextViewController: UIViewController {
+class UMHTextViewController: UIViewController {
     
     static let apiKey = "6811b1c0dd04bd52c50a783cf7d55625"
     
@@ -149,7 +149,7 @@ class BibleTextViewController: UIViewController {
         }
     }
     
-    func fetchText(book: String, chapter: Int, version: UMHDataVersion, size: CGFloat = BibleTextViewController.defaultFontSize) -> [NSMutableAttributedString] {
+    func fetchText(book: String, chapter: Int, version: UMHDataVersion, size: CGFloat = UMHTextViewController.defaultFontSize) -> [NSMutableAttributedString] {
         guard let lines = UMHFamiliarTreeData.bibleText(book: book, chapter: chapter, version: version) else {
             return []
         }
@@ -247,7 +247,7 @@ class BibleTextViewController: UIViewController {
 
 }
 
-extension BibleTextViewController: UIPopoverPresentationControllerDelegate {
+extension UMHTextViewController: UIPopoverPresentationControllerDelegate {
     
     func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
         return .none

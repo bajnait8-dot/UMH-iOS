@@ -8,7 +8,7 @@
 
 import UIKit
 
-extension BibleTextViewController {
+extension UMHTextViewController {
     
     func showPopup(verse: Verse) {
         self.popupDismissButton?.removeFromSuperview()
@@ -67,7 +67,7 @@ extension BibleTextViewController {
     
 }
 
-extension BibleTextViewController: VersePopupViewDelegate {
+extension UMHTextViewController: VersePopupViewDelegate {
     
     func dismissPopupView(_ popupView: VersePopupView) {
         self.dismissPopup()

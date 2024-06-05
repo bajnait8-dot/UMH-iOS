@@ -15,14 +15,14 @@ class UMHFamiliarTreeData {
     
     static func load() {
         self.database = SQLiteHandler.loadDatabase(name: "BibleData", type: "db")
-        self.textDatabases[UMHDataVersion.KJV] = SQLiteHandler.loadDatabase(name: "KJV", type: "db")
-        self.textDatabases[UMHDataVersion.CUV_sim] = SQLiteHandler.loadDatabase(name: "CUV_sim", type: "db")
-        self.textDatabases[UMHDataVersion.CUV_tra] = SQLiteHandler.loadDatabase(name: "CUV_tra", type: "db")
-        self.textDatabases[UMHDataVersion.ASV] = SQLiteHandler.loadDatabase(name: "ASV", type: "db")
-        self.textDatabases[UMHDataVersion.JCL] = SQLiteHandler.loadDatabase(name: "JCL", type: "db")
-        self.textDatabases[UMHDataVersion.JCO] = SQLiteHandler.loadDatabase(name: "JCO", type: "db")
-        self.textDatabases[UMHDataVersion.KRV] = SQLiteHandler.loadDatabase(name: "KRV", type: "db")
-        self.textDatabases[UMHDataVersion.LSG] = SQLiteHandler.loadDatabase(name: "LSG", type: "db")
+//        self.textDatabases[UMHDataVersion.KJV] = SQLiteHandler.loadDatabase(name: "KJV", type: "db")
+//        self.textDatabases[UMHDataVersion.CUV_sim] = SQLiteHandler.loadDatabase(name: "CUV_sim", type: "db")
+//        self.textDatabases[UMHDataVersion.CUV_tra] = SQLiteHandler.loadDatabase(name: "CUV_tra", type: "db")
+//        self.textDatabases[UMHDataVersion.ASV] = SQLiteHandler.loadDatabase(name: "ASV", type: "db")
+//        self.textDatabases[UMHDataVersion.JCL] = SQLiteHandler.loadDatabase(name: "JCL", type: "db")
+//        self.textDatabases[UMHDataVersion.JCO] = SQLiteHandler.loadDatabase(name: "JCO", type: "db")
+//        self.textDatabases[UMHDataVersion.KRV] = SQLiteHandler.loadDatabase(name: "KRV", type: "db")
+//        self.textDatabases[UMHDataVersion.LSG] = SQLiteHandler.loadDatabase(name: "LSG", type: "db")
     }
     
     static func testament(bookEnglish: String) -> UMHVerseTag.UMHDataTypes {
