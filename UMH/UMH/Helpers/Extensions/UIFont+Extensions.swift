@@ -23,4 +23,11 @@ extension UIFont {
     static func interFont(weight: InterFontWeight, ofSize fontSize: CGFloat) -> UIFont {
         return UIFont(name: weight.rawValue, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize, weight: .regular)
     }
+    
+    func with(_ traits: UIFontDescriptor.SymbolicTraits...) -> UIFont {
+        guard let descriptor = self.fontDescriptor.withSymbolicTraits(UIFontDescriptor.SymbolicTraits(traits).union(self.fontDescriptor.symbolicTraits)) else {
+            return self
+        }
+        return UIFont(descriptor: descriptor, size: 0)
+    }
 }

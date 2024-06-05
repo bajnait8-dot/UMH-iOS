@@ -19,6 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         getAPIToken()
+        loadDefaultDataBase()
         FirebaseApp.configure()
         checkFirstTimeUser()
         setupPushNotifications(application: application)
@@ -100,6 +101,12 @@ extension AppDelegate {
         if let appDomain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: appDomain)
         }
+    }
+    
+    private func loadDefaultDataBase() {
+        UMHFamiliarTreeData.load()
+        UserData.load()
+        NetworkManager.load()
     }
 }
 

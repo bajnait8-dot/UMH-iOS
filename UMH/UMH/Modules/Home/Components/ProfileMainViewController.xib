@@ -163,7 +163,7 @@
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="supportContactAction:" destination="-1" eventType="touchUpInside" id="QKS-g4-AgW"/>
+                                        <action selector="familyTreeAction:" destination="-1" eventType="touchUpInside" id="QKS-g4-AgW"/>
                                     </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="njG-0X-Lg4">
@@ -208,10 +208,10 @@
                     <rect key="frame" x="16" y="334" width="343" height="264"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kzw-6f-w0f" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
+                            <rect key="frame" x="0.0" y="0.0" width="134" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YCD-Gi-6bm">
-                                    <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="134" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Contact Suport">
@@ -221,10 +221,10 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mmr-oM-r7s" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="44" width="99" height="44"/>
+                            <rect key="frame" x="0.0" y="44" width="97" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PTI-Dx-d33">
-                                    <rect key="frame" x="0.0" y="0.0" width="99" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="97" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="UMH Plan">
@@ -237,10 +237,10 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="det-72-PxE" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="88" width="132.5" height="44"/>
+                            <rect key="frame" x="0.0" y="88" width="129" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AYX-1s-WRX">
-                                    <rect key="frame" x="0.0" y="0.0" width="132.5" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="129" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="FAQ questions">
@@ -253,10 +253,10 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lW5-xO-9yi" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="132" width="80.5" height="44"/>
+                            <rect key="frame" x="0.0" y="132" width="76" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7zd-1z-rJJ">
-                                    <rect key="frame" x="0.0" y="0.0" width="80.5" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="76" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Tutorial">
@@ -269,10 +269,10 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AGW-qz-aF8" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="176" width="189.5" height="44"/>
+                            <rect key="frame" x="0.0" y="176" width="180.5" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3BJ-qf-7Ke">
-                                    <rect key="frame" x="0.0" y="0.0" width="189.5" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="180.5" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Terms and Conditions">
@@ -285,10 +285,10 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mZF-Ut-2Oh" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="220" width="79.5" height="44"/>
+                            <rect key="frame" x="0.0" y="220" width="76.5" height="44"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="drC-Ru-Xjp">
-                                    <rect key="frame" x="0.0" y="0.0" width="79.5" height="44"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="76.5" height="44"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="Privacy">

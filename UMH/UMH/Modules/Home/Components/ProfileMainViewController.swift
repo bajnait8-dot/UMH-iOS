@@ -53,8 +53,9 @@ class ProfileMainViewController: UIViewController {
         
     }
     
-    @IBAction func supportContactAction(_ sender: Any) {
-        
+    @IBAction func familyTreeAction(_ sender: Any) {
+        let vc = FamilyTreeViewController.init()
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func umhPlanAction(_ sender: Any) {
@@ -88,7 +89,7 @@ extension ProfileMainViewController {
         pinProviderButton.setTitle(NSLocalizedString("profilePINProvider", comment: ""), for: .normal)
         offlineButton.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
         importantContactsButton.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
-        familyTree.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
+//        familyTree.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
         umhPlanButton.setTitle(NSLocalizedString("profileUMHPlan", comment: ""), for: .normal)
         contactSupportButton.setTitle(NSLocalizedString("profileFAQ", comment: ""), for: .normal)
         termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)

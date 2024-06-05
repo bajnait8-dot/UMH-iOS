@@ -8,6 +8,20 @@
 import UIKit
 
 extension String {
+    var attributedStringFromHTMLString: NSAttributedString {
+        guard let data = self.data(using: String.Encoding.utf16, allowLossyConversion: false) else {
+            return NSAttributedString.init(string: "unable to convert \(self)")
+        }
+        guard let attributedString = try? NSAttributedString(data: data, options: [.documentType: NSAttributedString.DocumentType.html, .characterEncoding: String.Encoding.utf8.rawValue], documentAttributes: nil) else {
+            return NSAttributedString.init(string: "unable to convert \(self)")
+        }
+        return attributedString
+    }
+    
+    var mutableAttributedStringFromHTMLString: NSMutableAttributedString {
+        return NSMutableAttributedString.init(attributedString: self.attributedStringFromHTMLString)
+    }
+    
     public var localized: String {
         let lang = currentLanguage()
         let path = Bundle.main.path(forResource: lang, ofType: "lproj")
