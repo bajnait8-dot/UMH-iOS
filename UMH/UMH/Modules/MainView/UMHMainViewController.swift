@@ -24,8 +24,8 @@ class UMHMainViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
-//            self.mainConfiguration()
-            self.redirectToTests()
+            self.mainConfiguration()
+//            self.redirectToTests()
         })
     }
 }
@@ -46,7 +46,6 @@ extension UMHMainViewController {
     private func mainConfiguration() {
         if InternetConnection.isReachable() {
             if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
-                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
                 showLanguageSelection()
             } else {
                 if model.firebaseManager.isLoggedIn {
