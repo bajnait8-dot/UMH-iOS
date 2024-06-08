@@ -1211,6 +1211,7 @@ PODS:
   - gRPC-Core/Interface (1.62.5)
   - gRPC-Core/Privacy (1.62.5)
   - GTMSessionFetcher/Core (3.4.1)
+  - IQKeyboardManagerSwift (7.0.3)
   - leveldb-library (1.22.5)
   - lottie-ios (4.4.3)
   - Material (3.1.8):
@@ -1243,6 +1244,7 @@ DEPENDENCIES:
   - FirebaseInAppMessaging (> 10.7-beta)
   - FirebaseMessaging (~> 10.24)
   - FirebaseStorage
+  - IQKeyboardManagerSwift
   - lottie-ios (~> 4.3)
   - Material
   - Motion
@@ -1274,6 +1276,7 @@ SPEC REPOS:
     - GoogleAppMeasurement
     - "gRPC-C++"
     - GTMSessionFetcher
+    - IQKeyboardManagerSwift
     - leveldb-library
     - lottie-ios
     - Material
@@ -1324,6 +1327,7 @@ SPEC CHECKSUMS:
   "gRPC-C++": e725ef63c4475d7cdb7e2cf16eb0fde84bd9ee51
   gRPC-Core: eee4be35df218649fe66d721a05a7f27a28f069b
   GTMSessionFetcher: 8000756fc1c19d2e5697b90311f7832d2e33f6cd
+  IQKeyboardManagerSwift: f9c5dc36cba16ddd2e51fa7d51c34a2e083029b5
   leveldb-library: e8eadf9008a61f9e1dde3978c086d2b6d9b9dc28
   lottie-ios: fcb5e73e17ba4c983140b7d21095c834b3087418
   Material: a2a3f400a3b549d53ef89e56c58c4535b29db387
@@ -1334,6 +1338,6 @@ SPEC CHECKSUMS:
   ReachabilitySwift: 2128f3a8c9107e1ad33574c6e58e8285d460b149
   RecaptchaInterop: 7d1a4a01a6b2cb1610a47ef3f85f0c411434cb21
 
-PODFILE CHECKSUM: 921040961df9a77a05729d01ca322cb0d87a721f
+PODFILE CHECKSUM: 9593e87e2daee9844d2b91d8a7563ddb9c83a442
 
 COCOAPODS: 1.15.2

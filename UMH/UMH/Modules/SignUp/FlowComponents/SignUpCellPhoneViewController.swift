@@ -67,7 +67,7 @@ extension SignUpCellPhoneViewController {
     
     @objc override func dismissKeyboard() {
         view.endEditing(true)
-//        validatePhoneNumber()
+        validatePhoneNumber()
     }
     
     private func validatePhoneNumber() {
@@ -102,25 +102,26 @@ extension SignUpCellPhoneViewController {
     
     @objc private func doneButtonAction() {
         view.endEditing(true)
-//        validatePhoneNumber()
+        validatePhoneNumber()
     }
 }
 
 extension SignUpCellPhoneViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        // Get the current text, including the change about to be made
+        
         let currentText = (textField.text ?? "") as NSString
         let updatedText = currentText.replacingCharacters(in: range, with: string)
+        let allowedCharacters = CharacterSet.decimalDigits
+        let characterSet = CharacterSet(charactersIn: string)
+        if !allowedCharacters.isSuperset(of: characterSet) {
+            return false
+        }
         
-        // Check if the updated text exceeds 10 characters
         if updatedText.count > 10 {
             return false
         }
         
-        // Optional: Uncomment this if you want to validate phone number on each character change
-//        validatePhoneNumber()
-        dismissKeyboard()
-        
+        validatePhoneNumber()
         return true
     }
 }

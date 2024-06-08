@@ -10,6 +10,7 @@ import CoreData
 import FirebaseCore
 import UserNotifications
 import FirebaseMessaging
+import IQKeyboardManagerSwift
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -18,11 +19,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private let networkManager = NetworkManager.shared
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // Request API Token to our custom backend
         getAPIToken()
+        
+        // Access to GraphQL database
         loadDefaultDataBase()
+        
+        // Firebase config
         FirebaseApp.configure()
+        
+        // First time user
         checkFirstTimeUser()
+        
+        // External keyboard configuration
+        IQKeyboardManager.shared.enable = true
+        
+        // Push notifications configuration
         setupPushNotifications(application: application)
+        
+        // Change main scene configuration
         let mainViewController = UMHMainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {
             delegate.window?.rootViewController = mainViewController

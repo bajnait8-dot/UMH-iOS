@@ -29,6 +29,7 @@ target 'UMH' do
   pod 'FirebaseAnalytics'
   pod 'FirebaseDatabase'
   pod 'FirebaseFunctions'
+  pod 'IQKeyboardManagerSwift'
   
   target 'UMHTests' do
     inherit! :search_paths
