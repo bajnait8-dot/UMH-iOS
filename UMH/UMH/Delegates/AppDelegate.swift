@@ -22,9 +22,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Request API Token to our custom backend
         getAPIToken()
         
-        // Access to GraphQL database
-        loadDefaultDataBase()
-        
         // Firebase config
         FirebaseApp.configure()
         
@@ -116,10 +113,6 @@ extension AppDelegate {
         if let appDomain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: appDomain)
         }
-    }
-    
-    private func loadDefaultDataBase() {
-        UMHFamiliarTreeData.load()
     }
 }
 

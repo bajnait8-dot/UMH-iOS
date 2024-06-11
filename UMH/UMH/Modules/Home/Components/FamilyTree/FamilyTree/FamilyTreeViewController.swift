@@ -10,7 +10,7 @@ import UIKit
 import SceneKit
 
 class FamilyTreeViewController: UIViewController {
-        
+    
     var family_tree: FamilyTree!
     var family_tree_view: FamilyTreeView!
     var legend_view: UIView!
@@ -39,6 +39,11 @@ class FamilyTreeViewController: UIViewController {
             UIBarButtonItem.init(image: UIImage.init(named: "minus"), style: .plain, target: self, action: #selector(self.minusBarButtonPressed(_:))),
             UIBarButtonItem.init(image: UIImage.init(named: "plus"), style: .plain, target: self, action: #selector(self.plusBarButtonPressed(_:)))
         ]
+        
+//        UMHFamiliarTreeData.load()
+        
+        UMHFamiliarTreeData.load()
+        self.family_tree = FamilyTree()
         
         self.family_tree = FamilyTree.init()
         self.focus_id = 2108
@@ -73,7 +78,7 @@ class FamilyTreeViewController: UIViewController {
         super.viewWillLayoutSubviews()
         if #available(iOS 12.0, *) {
             let user_interface_style = self.traitCollection.userInterfaceStyle
-            if user_interface_style == .dark {
+            if (user_interface_style == .dark) {
                 for label in self.legend_labels {
                     label.textColor = UIColor.white
                 }
@@ -191,26 +196,12 @@ class FamilyTreeViewController: UIViewController {
         legend_view.layer.addSublayer(male_indicator)
         return (legend_view, labels + [female_label, male_Label])
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }
 
 extension FamilyTreeViewController: FamilyTreeViewDelegate {
-    
     func familyTreeView(_ familyTreeView: FamilyTreeView, didSelectWithID id: Int) {
         self.focus_id = id
     }
-    
 }
 
 extension FamilyTreeViewController: CharactersViewControllerDelegate {
@@ -218,5 +209,4 @@ extension FamilyTreeViewController: CharactersViewControllerDelegate {
     func charactersViewController(_ view_controller: UIViewController, didSelectCharacterOfID id: Int) {
         self.family_tree_view.setRoot(id)
     }
-
 }

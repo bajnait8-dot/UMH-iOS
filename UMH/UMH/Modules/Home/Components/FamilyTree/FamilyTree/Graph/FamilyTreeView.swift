@@ -12,7 +12,7 @@ fileprivate let pi = CGFloat.pi
 
 typealias LayoutSize = (edge_length_1: CGFloat, edge_length_2: CGFloat, second_angular_offset: CGFloat, font_sizes: [CharacterLayer.Size : CGFloat])
 
-protocol FamilyTreeViewDelegate: class {
+protocol FamilyTreeViewDelegate: AnyObject {
     func familyTreeView(_ familyTreeView: FamilyTreeView, didSelectWithID id: Int)
 }
 

@@ -13,6 +13,7 @@ class FamilyTree {
     private(set) var isReady: Bool = false
     
     private let adjacencyList = AdjacencyList<Int>()
+    var characterNames: [Int: String] = [:]
     
     init() {
         self.isReady = self.loadData()
@@ -97,36 +98,71 @@ extension FamilyTree {
 // MARK: - Data
 
 extension FamilyTree {
-    
     func loadData() -> Bool {
-        let ids = UMHFamiliarTreeData.characterIDs
-        for id in ids {
-            let connections = UMHFamiliarTreeData.characterConnections(id: id)
-            let src = self.adjacencyList.createVertex(data: id)
-            let gender = UMHFamiliarTreeData.gender(id: id)
-            //parent of
-            if let parentOf = connections["parentOf"] {
-                for child in parentOf {
-                    let des = self.adjacencyList.createVertex(data: child)
-                    self.adjacencyList.add(.directed, from: src, to: des, relationship: gender == 0 ? Relationship.Father : Relationship.Mother)
-                }
-            }
-            //partner of
-            if let partnerOf = connections["partnerOf"] {
-                for partner in partnerOf {
-                    let des = self.adjacencyList.createVertex(data: partner)
-                    self.adjacencyList.add(.directed, from: src, to: des, relationship: .Partner)
-                }
-            }
-            //child of
-            if let childOf = connections["childOf"] {
-                for parent in childOf {
-                    let des = self.adjacencyList.createVertex(data: parent)
-                    self.adjacencyList.add(.directed, from: src, to: des, relationship: gender == 0 ? Relationship.Son : Relationship.Daughter)
-                }
-            }
+        guard let path = Bundle.main.path(forResource: "family_tree", ofType: "json") else {
+            print("JSON file not found")
+            return false
         }
-        print("family tree graph created")
-        return true
+        
+        do {
+            let data = try Data(contentsOf: URL(fileURLWithPath: path))
+            if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
+               let characters = json["characters"] as? [[String: Any]] {
+                
+                print("Successfully loaded JSON data")
+                
+                for character in characters {
+                    guard let id = character["id"] as? Int,
+                          let name = character["name"] as? String,
+                          let gender = character["gender"] as? Int,
+                          let connections = character["connections"] as? [String: Any] else {
+                        print("Error: Invalid character data \(character)")
+                        continue
+                    }
+                    
+                    print("Processing character: \(name) (ID: \(id), Gender: \(gender))")
+                    
+                    characterNames[id] = name
+                    
+                    let src = self.adjacencyList.createVertex(data: id)
+                    
+                    // parentOf
+                    if let parentOf = connections["parentOf"] as? [Int] {
+                        for child in parentOf {
+                            let des = self.adjacencyList.createVertex(data: child)
+                            self.adjacencyList.add(.directed, from: src, to: des, relationship: gender == 0 ? Relationship.Father : Relationship.Mother)
+                        }
+                    }
+                    
+                    // partnerOf
+                    if let partnerOf = connections["partnerOf"] as? [Int] {
+                        for partner in partnerOf {
+                            let des = self.adjacencyList.createVertex(data: partner)
+                            self.adjacencyList.add(.directed, from: src, to: des, relationship: .Partner)
+                        }
+                    }
+                    
+                    // childOf
+                    if let childOf = connections["childOf"] as? [Int] {
+                        for parent in childOf {
+                            let des = self.adjacencyList.createVertex(data: parent)
+                            self.adjacencyList.add(.directed, from: src, to: des, relationship: gender == 0 ? Relationship.Son : Relationship.Daughter)
+                        }
+                    }
+                }
+                print("Family tree graph created")
+                return true
+            } else {
+                print("Error: Could not parse JSON data")
+            }
+        } catch {
+            print("Error loading JSON data: \(error)")
+        }
+        
+        return false
+    }
+    
+    func characterName(id: Int) -> String? {
+        return characterNames[id]
     }
 }

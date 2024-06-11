@@ -225,7 +225,7 @@
 		8CCE67222C0FF7DE001FF4C2 /* PlaceCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CCE66812C0FF7DD001FF4C2 /* PlaceCollectionViewCell.xib */; };
 		8CCE67232C0FF7DE001FF4C2 /* AdjacencyList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66832C0FF7DD001FF4C2 /* AdjacencyList.swift */; };
 		8CCE67242C0FF7DE001FF4C2 /* Edge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66842C0FF7DD001FF4C2 /* Edge.swift */; };
-		8CCE67252C0FF7DE001FF4C2 /* family_tree.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8CCE66852C0FF7DD001FF4C2 /* family_tree.txt */; };
+		8CCE67252C0FF7DE001FF4C2 /* family_tree.json in Resources */ = {isa = PBXBuildFile; fileRef = 8CCE66852C0FF7DD001FF4C2 /* family_tree.json */; };
 		8CCE67262C0FF7DE001FF4C2 /* FamilyTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66862C0FF7DD001FF4C2 /* FamilyTree.swift */; };
 		8CCE67272C0FF7DE001FF4C2 /* Graphable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66872C0FF7DD001FF4C2 /* Graphable.swift */; };
 		8CCE67282C0FF7DE001FF4C2 /* Relationship.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66882C0FF7DD001FF4C2 /* Relationship.swift */; };
@@ -548,7 +548,7 @@
 		8CCE66812C0FF7DD001FF4C2 /* PlaceCollectionViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PlaceCollectionViewCell.xib; sourceTree = "<group>"; };
 		8CCE66832C0FF7DD001FF4C2 /* AdjacencyList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdjacencyList.swift; sourceTree = "<group>"; };
 		8CCE66842C0FF7DD001FF4C2 /* Edge.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Edge.swift; sourceTree = "<group>"; };
-		8CCE66852C0FF7DD001FF4C2 /* family_tree.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = family_tree.txt; sourceTree = "<group>"; };
+		8CCE66852C0FF7DD001FF4C2 /* family_tree.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = family_tree.json; sourceTree = "<group>"; };
 		8CCE66862C0FF7DD001FF4C2 /* FamilyTree.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FamilyTree.swift; sourceTree = "<group>"; };
 		8CCE66872C0FF7DD001FF4C2 /* Graphable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Graphable.swift; sourceTree = "<group>"; };
 		8CCE66882C0FF7DD001FF4C2 /* Relationship.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Relationship.swift; sourceTree = "<group>"; };
@@ -1384,7 +1384,7 @@
 			children = (
 				8CCE66832C0FF7DD001FF4C2 /* AdjacencyList.swift */,
 				8CCE66842C0FF7DD001FF4C2 /* Edge.swift */,
-				8CCE66852C0FF7DD001FF4C2 /* family_tree.txt */,
+				8CCE66852C0FF7DD001FF4C2 /* family_tree.json */,
 				8CCE66862C0FF7DD001FF4C2 /* FamilyTree.swift */,
 				8CCE66872C0FF7DD001FF4C2 /* Graphable.swift */,
 				8CCE66882C0FF7DD001FF4C2 /* Relationship.swift */,
@@ -1807,7 +1807,7 @@
 				8CCE672F2C0FF7DE001FF4C2 /* PlaceQuery.txt in Resources */,
 				65F1751F2B58BB2F00B31373 /* README.md in Resources */,
 				65DE57A42B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib in Resources */,
-				8CCE67252C0FF7DE001FF4C2 /* family_tree.txt in Resources */,
+				8CCE67252C0FF7DE001FF4C2 /* family_tree.json in Resources */,
 				658AD0082B43233D000029D5 /* Inter-Black.ttf in Resources */,
 				8CCE67312C0FF7DE001FF4C2 /* WriterQuery.txt in Resources */,
 				8C6828742BE91B6500F3E166 /* PasswordRecoveryViewController.xib in Resources */,

@@ -1,0 +1,44 @@
+{
+    "characters": [
+        {
+            "id": 1,
+            "name": "John",
+            "gender": 0,
+            "connections": {
+                "parentOf": [2, 3],
+                "partnerOf": [4],
+                "childOf": []
+            }
+        },
+        {
+            "id": 2,
+            "name": "Alice",
+            "gender": 1,
+            "connections": {
+                "parentOf": [],
+                "partnerOf": [],
+                "childOf": [1]
+            }
+        },
+        {
+            "id": 3,
+            "name": "Bob",
+            "gender": 0,
+            "connections": {
+                "parentOf": [],
+                "partnerOf": [],
+                "childOf": [1]
+            }
+        },
+        {
+            "id": 4,
+            "name": "Eve",
+            "gender": 1,
+            "connections": {
+                "parentOf": [2, 3],
+                "partnerOf": [1],
+                "childOf": []
+            }
+        }
+    ]
+}
