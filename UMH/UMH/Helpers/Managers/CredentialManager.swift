@@ -149,4 +149,13 @@ open class CredentialManager {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID)
         }
     }
+    
+    open var userCompletesTheirProfile: Bool? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile) as? Bool
+        }
+        set {
+            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+        }
+    }
 }

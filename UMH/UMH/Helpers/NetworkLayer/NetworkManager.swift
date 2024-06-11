@@ -23,7 +23,7 @@ enum Endpoints: String {
     case registerUser = "api/msusers/register_user"
     case recordEmail = "api/recordEmail"
     case searchSpecificUser = "api/searchSpecificUser"
-    case searchByUID = "api/searchByUID"
+    case me = "api/msusers/me"
 }
 
 enum HTTPMethods: String {

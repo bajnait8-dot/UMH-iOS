@@ -31,4 +31,9 @@ extension UIImageView {
         mask.path = path.cgPath
         layer.mask = mask
     }
+    
+    func makeCircular() {
+        self.layer.cornerRadius = min(self.frame.size.width, self.frame.size.height) / 2.0
+        self.clipsToBounds = true
+    }
 }

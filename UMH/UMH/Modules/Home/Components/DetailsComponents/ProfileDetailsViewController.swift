@@ -39,6 +39,7 @@ class ProfileDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initialConfiguration()
+        NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -48,7 +49,6 @@ class ProfileDetailsViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        updateData()
     }
 
     @IBAction func editAction(_ sender: Any) {
@@ -63,7 +63,6 @@ class ProfileDetailsViewController: UIViewController {
 extension ProfileDetailsViewController {
     private func initialConfiguration() {
         setupUI()
-        viewModel?.updateAndFetchFirestoreData()
         registerForKeyboardNotifications()
         setFieldsFromUserDefaults()
     }
@@ -97,11 +96,23 @@ extension ProfileDetailsViewController {
     }
     
     private func setFieldsFromUserDefaults() {
-        nameTextField.text = viewModel?.credentialManager.userName
-        emailTextField.text = viewModel?.credentialManager.userEmail
-        cellPhoneTextField.text = viewModel?.credentialManager.userPhone
-        insurancePolicyTextfield.text = viewModel?.credentialManager.insurancePolicy
-        willTextField.text = viewModel?.credentialManager.userHasWill
+        guard let name = viewModel?.credentialManager.userName else { return }
+        nameTextField.text = name
+        guard let email = viewModel?.credentialManager.userEmail else { return }
+        emailTextField.text = email
+        guard let phone = viewModel?.credentialManager.userPhone else { return }
+        cellPhoneTextField.text = phone
+        guard let insurance = viewModel?.credentialManager.insurancePolicy else { return }
+        insurancePolicyTextfield.text = insurance
+        guard let will = viewModel?.credentialManager.userHasWill else { return }
+        willTextField.text = will
+    }
+    
+    @objc func userDefaultsDidChange(_ notification: Notification) {
+        guard notification.object as? UserDefaults == UserDefaults.standard else {
+            return
+        }
+        setFieldsFromUserDefaults()
     }
     
     private func updateData() {
@@ -115,7 +126,6 @@ extension ProfileDetailsViewController {
         viewModel?.credentialManager.insurancePolicy = insurancePolicy
         guard let userHasWill = willTextField.text else { return }
         viewModel?.credentialManager.userHasWill = userHasWill
-        
         viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
 

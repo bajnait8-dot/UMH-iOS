@@ -56,6 +56,8 @@ extension ProfileCreationPhotoViewController {
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         imageView.image = UIImage(named: "SignUpProfilePhoto")
+        imageView.contentMode = .scaleAspectFill
+        imageView.makeCircular()
     }
     
     private func uploadImage() {
@@ -76,6 +78,7 @@ extension ProfileCreationPhotoViewController {
     }
 
     private func continueSignUpProcess() {
+        CredentialManager.shared.userCompletesTheirProfile = true
         self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
             if success {
                 self.model?.firebaseManager.startListeningAuthState()

@@ -36,6 +36,11 @@ class ProfileMainViewController: UIViewController {
         setupUI()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        fetchUserData()
+    }
+    
     // MARK: - Actions
     @IBAction func profileAction(_ sender: Any) {
         self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
@@ -95,6 +100,17 @@ extension ProfileMainViewController {
         termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
         privacyButton.setTitle(NSLocalizedString("profilePrivacy", comment: ""), for: .normal)
         logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
+    }
+    
+    private func fetchUserData() {
+        viewModel?.getAndUpdateUserData(completion: { error in
+            if let error = error {
+                // Manage error
+                print("Error occurred: \(error.localizedDescription)")
+            } else {
+                // Manage success
+            }
+        })
     }
     
     private func signOutAndDeleteUserData() {

@@ -17,10 +17,12 @@ class HomeTabBarViewController: UITabBarController {
         
         guard let uid = viewModel?.firebaseManager.auth.currentUser?.uid else { return }
         print("Actual UID are: \(uid)")
-//        intialConfiguration()
-        guard let checkUserFlow = viewModel?.credentialsManager.userComesFromSignUp else { return }
-        if checkUserFlow {
-            intialConfiguration()
+        guard let userComesFromSignUp = viewModel?.credentialsManager.userComesFromSignUp else { return }
+        guard let isUserCompleted = viewModel?.credentialsManager.userCompletesTheirProfile else { return }
+        if userComesFromSignUp {
+            biometricConfiguration()
+        } else if !isUserCompleted {
+            completeProfile()
         }
     }
 }
@@ -53,10 +55,14 @@ extension HomeTabBarViewController {
         self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
     }
     
-    private func intialConfiguration() {
+    private func biometricConfiguration() {
         guard let checkBiometrics = CredentialManager.shared.isBiometricsEnabled else { return }
         if !checkBiometrics {
             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
         }
+    }
+    
+    private func completeProfile() {
+        self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
     }
 }

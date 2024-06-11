@@ -41,6 +41,7 @@ struct Constants {
         static let selectedLanguage = "SelectedLanguageCode"
         static let firebaseUID = "firebaseUID"
         static let uidGeneratedByAPI = "uidGeneratedByAPI"
+        static let userCompletesTheirProfile = "userCompletesTheirProfile"
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"

@@ -12,7 +12,6 @@ class ProfileMainViewModel {
     let credentialManager = CredentialManager.shared
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
-    var userInformation: UserInformationModelResponse?
     
     func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
@@ -36,12 +35,12 @@ class ProfileMainViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .searchByUID, method: .POST, headers: headers, body: bodyData, modelResponseType: UserInformationModelResponse.self, success: { success in
-                self.credentialManager.userName = success.name
-                self.credentialManager.userEmail = success.email
-                self.credentialManager.userPhone = success.phoneNumber
-                self.credentialManager.insurancePolicy = success.insurancePolicy
-                self.credentialManager.userHasWill = success.will
+            networkManager.genericRequestToEndpoint(endpoint: .me, method: .POST, headers: headers, body: bodyData, modelResponseType: MeInfoResponse.self, success: { success in
+                self.credentialManager.userName = success.data.first?.name
+                self.credentialManager.userEmail = success.data.first?.email
+                self.credentialManager.userPhone = success.data.first?.phone
+                self.credentialManager.insurancePolicy = success.data.first?.insurancePolicy
+                self.credentialManager.userHasWill = success.data.first?.will
                 completion(nil)
             }, failure: { error in
                 completion(error)
@@ -73,22 +72,5 @@ class ProfileMainViewModel {
                 print(error.localizedDescription)
             }
         })
-    }
-    
-    func updateAndFetchFirestoreData() {
-        guard let uid = firebaseManager.auth.currentUser?.uid else {
-            return
-        }
-        firebaseManager.fetchUserData(uid: uid) { userData, error in
-            if let userData = userData {
-                self.credentialManager.insurancePolicy = userData.insurancePolicy
-                self.credentialManager.userHasWill = userData.will
-                self.credentialManager.userName = userData.name
-                self.credentialManager.userEmail = userData.email
-                self.credentialManager.userPhone = userData.phoneNumber
-            } else if let error = error {
-                print("Error al obtener los datos del usuario de Firebase: \(error)")
-            }
-        }
     }
 }
