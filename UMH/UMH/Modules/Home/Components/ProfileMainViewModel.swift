@@ -73,4 +73,19 @@ class ProfileMainViewModel {
             }
         })
     }
+    
+    final func fetchStates(completion: @escaping ([String]?, Error?) -> Void) {
+        firebaseManager.fetchStatesForSignUp { result, error in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            
+            if let statesModel = result {
+                completion(statesModel.unitedStates, nil)
+            } else {
+                completion(nil, NSError(domain: "Data Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "No states found"]))
+            }
+        }
+    }
 }

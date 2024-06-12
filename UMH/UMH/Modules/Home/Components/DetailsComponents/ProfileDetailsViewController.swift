@@ -8,8 +8,10 @@
 import UIKit
 
 class ProfileDetailsViewController: UIViewController {
-
+    
     @IBOutlet var mainView: UIView!
+    @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var scrollViewContainer: UIView!
     @IBOutlet weak var myProfileLabel: UILabel!
     @IBOutlet weak var myDataLabel: UILabel!
     @IBOutlet weak var editButton: UIButton!
@@ -22,20 +24,16 @@ class ProfileDetailsViewController: UIViewController {
     @IBOutlet weak var cellPhoneStack: UIStackView!
     @IBOutlet weak var cellPhoneLabel: UILabel!
     @IBOutlet weak var cellPhoneTextField: UITextField!
-    
-    // Now this contains NSS
-    @IBOutlet weak var insurancePolicyStack: UIStackView!
-    @IBOutlet weak var insurancePolicyLabel: UILabel!
-    @IBOutlet weak var insurancePolicyTextfield: UITextField!
-    
-    // This contains the State
-    @IBOutlet weak var willStack: UIStackView!
-    @IBOutlet weak var wilLabel: UILabel!
-    @IBOutlet weak var willTextField: UITextField!
+    @IBOutlet weak var socialSecurityNumberStack: UIStackView!
+    @IBOutlet weak var socialSecurityNumberLabel: UILabel!
+    @IBOutlet weak var socialSecurityNumberTextField: UITextField!
+    @IBOutlet weak var stateStack: UIStackView!
+    @IBOutlet weak var stateLabel: UILabel!
+    @IBOutlet weak var statePicker: UITextField!
     @IBOutlet weak var profileImage: UIImageView!
     
-
     var viewModel: ProfileMainViewModel?
+    private var states: [String] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -56,8 +54,8 @@ class ProfileDetailsViewController: UIViewController {
         toggleTextFieldEditing(nameTextField)
         toggleTextFieldEditing(emailTextField)
         toggleTextFieldEditing(cellPhoneTextField)
-        toggleTextFieldEditing(insurancePolicyTextfield)
-        toggleTextFieldEditing(willTextField)
+        toggleTextFieldEditing(socialSecurityNumberTextField)
+        toggleTextFieldEditing(statePicker)
     }
 }
 
@@ -66,6 +64,7 @@ extension ProfileDetailsViewController {
         setupUI()
         registerForKeyboardNotifications()
         setFieldsFromUserDefaults()
+        fetchStates()
     }
     
     private func setupUI() {
@@ -76,9 +75,15 @@ extension ProfileDetailsViewController {
         nameLabel.text = NSLocalizedString("profileDetailName", comment: "")
         emailLabel.text = NSLocalizedString("profileDetailEmail", comment: "")
         cellPhoneLabel.text = NSLocalizedString("profileDetailPhone", comment: "")
-        insurancePolicyLabel.text = NSLocalizedString("profileDetailSocialSecurityNumber", comment: "")
-        wilLabel.text = NSLocalizedString("profileDetailState", comment: "")
-
+        socialSecurityNumberLabel.text = NSLocalizedString("profileDetailSocialSecurityNumber", comment: "")
+        stateLabel.text = NSLocalizedString("profileDetailState", comment: "")
+        statePicker.delegate = self
+        statePicker.keyboardType = .numberPad
+        statePicker.isSecureTextEntry = false
+        let statesPickerView = UIPickerView()
+        statesPickerView.delegate = self
+        statesPickerView.dataSource = self
+        statePicker.inputView = statesPickerView
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
         configureStackView(nameStack, borderColor: "#EEEEF2")
         configureTextField(nameTextField, placeholder: NSLocalizedString("nameAndLastNameProfile", comment: ""))
@@ -89,11 +94,11 @@ extension ProfileDetailsViewController {
         configureStackView(cellPhoneStack, borderColor: "#EEEEF2")
         configureTextField(cellPhoneTextField, placeholder: NSLocalizedString("phoneProfile", comment: ""))
 
-        configureStackView(insurancePolicyStack, borderColor: "#EEEEF2")
-        configureTextField(insurancePolicyTextfield, placeholder: "00000000")
+        configureStackView(socialSecurityNumberStack, borderColor: "#EEEEF2")
+        configureTextField(socialSecurityNumberTextField, placeholder: "00000000")
 
-        configureStackView(willStack, borderColor: "#EEEEF2")
-        configureTextField(willTextField, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
+        configureStackView(stateStack, borderColor: "#EEEEF2")
+        configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
     
     private func setFieldsFromUserDefaults() {
@@ -108,8 +113,8 @@ extension ProfileDetailsViewController {
             self.nameTextField.text = name
             self.emailTextField.text = email
             self.cellPhoneTextField.text = phone
-            self.insurancePolicyTextfield.text = nss
-            self.willTextField.text = state
+            self.socialSecurityNumberTextField.text = nss
+            self.statePicker.text = state
             self.profileImage.image = profileImage
             self.profileImage.makeCircular()
         }
@@ -129,9 +134,9 @@ extension ProfileDetailsViewController {
         viewModel?.credentialManager.userEmail = email
         guard let phone = cellPhoneTextField.text else { return }
         viewModel?.credentialManager.userPhone = phone
-        guard let insurancePolicy = insurancePolicyTextfield.text else { return }
+        guard let insurancePolicy = socialSecurityNumberTextField.text else { return }
         viewModel?.credentialManager.insurancePolicy = insurancePolicy
-        guard let userHasWill = willTextField.text else { return }
+        guard let userHasWill = statePicker.text else { return }
         viewModel?.credentialManager.userHasWill = userHasWill
         viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
@@ -168,12 +173,29 @@ extension ProfileDetailsViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
     }
+    
+    private func fetchStates() {
+        viewModel?.fetchStates { [weak self] (states, error) in
+            if let error = error {
+                self?.showSimpleErrorAlert(message: error.localizedDescription)
+                return
+            }
+            guard let states = states else { return }
+            self?.states = states
+            DispatchQueue.main.async {
+                if let statesPickerView = self?.statePicker.inputView as? UIPickerView {
+                    print("States loaded: \(states.count)")
+                    statesPickerView.reloadAllComponents()
+                }
+            }
+        }
+    }
 
     @objc private func keyboardWillShow(_ notification: Notification) {
         guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
         let keyboardHeight = keyboardFrame.height
 
-        let textFieldsMaxY = [nameStack, emailStack, cellPhoneStack, insurancePolicyStack, willStack].compactMap { $0?.frame.maxY ?? 0 + mainView.frame.origin.y }.max() ?? 0
+        let textFieldsMaxY = [nameStack, emailStack, cellPhoneStack, socialSecurityNumberStack, stateStack].compactMap { $0?.frame.maxY ?? 0 + mainView.frame.origin.y }.max() ?? 0
 
         let amountToMove = textFieldsMaxY - (view.frame.height - keyboardHeight)
 
@@ -188,5 +210,57 @@ extension ProfileDetailsViewController {
         UIView.animate(withDuration: 0.3) {
             self.view.frame.origin.y = 0
         }
+    }
+}
+
+extension ProfileDetailsViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        return states.count
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return states[row]
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        guard row < states.count else { return }
+        statePicker.text = states[row]
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if textField == socialSecurityNumberTextField {
+            if let text = textField.text, let textRange = Range(range, in: text) {
+                let updatedText = text.replacingCharacters(in: textRange, with: string)
+                if updatedText.count > 4 {
+                    return false
+                }
+                let nonDigitCharacters = CharacterSet.decimalDigits.inverted
+                if updatedText.rangeOfCharacter(from: nonDigitCharacters) != nil {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+}
+
+extension ProfileDetailsViewController: UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        let keyboardToolbar = UIToolbar()
+        keyboardToolbar.sizeToFit()
+        let flexBarButton = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneBarButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dismissKey))
+        keyboardToolbar.items = [flexBarButton, doneBarButton]
+        textField.inputAccessoryView = keyboardToolbar
+    }
+}
+
+extension ProfileDetailsViewController {
+    @objc func dismissKey() {
+        view.endEditing(true)
     }
 }
