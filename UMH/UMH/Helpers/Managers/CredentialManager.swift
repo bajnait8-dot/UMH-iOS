@@ -5,6 +5,7 @@
 //  Created by Daniel Vázquez on 18/04/24.
 //
 
+import UIKit
 import Foundation
 
 open class CredentialManager {
@@ -139,8 +140,6 @@ open class CredentialManager {
         }
     }
     
-
-    
     open var uidGeneratedByFirebase: String? {
         get {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID) as? String
@@ -156,6 +155,22 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+        }
+    }
+    
+    open var userProfileImage: UIImage? {
+        get {
+            if let imageData = UserDefaults.standard.data(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage) {
+                return UIImage(data: imageData)
+            }
+            return nil
+        }
+        set {
+            if let newValue = newValue, let imageData = newValue.pngData() {
+                UserDefaults.standard.set(imageData, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage)
+            }
         }
     }
 }

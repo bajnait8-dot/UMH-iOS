@@ -10,29 +10,30 @@ import UIKit
 class ProfileDetailsViewController: UIViewController {
 
     @IBOutlet var mainView: UIView!
-    @IBOutlet weak var miProfileLabel: UILabel!
+    @IBOutlet weak var myProfileLabel: UILabel!
     @IBOutlet weak var myDataLabel: UILabel!
     @IBOutlet weak var editButton: UIButton!
-
     @IBOutlet weak var nameStack: UIStackView!
     @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var nameTextField: UITextField!
-
     @IBOutlet weak var emailStack: UIStackView!
     @IBOutlet weak var emailLabel: UILabel!
     @IBOutlet weak var emailTextField: UITextField!
-
     @IBOutlet weak var cellPhoneStack: UIStackView!
     @IBOutlet weak var cellPhoneLabel: UILabel!
     @IBOutlet weak var cellPhoneTextField: UITextField!
-
+    
+    // Now this contains NSS
     @IBOutlet weak var insurancePolicyStack: UIStackView!
     @IBOutlet weak var insurancePolicyLabel: UILabel!
     @IBOutlet weak var insurancePolicyTextfield: UITextField!
-
+    
+    // This contains the State
     @IBOutlet weak var willStack: UIStackView!
     @IBOutlet weak var wilLabel: UILabel!
     @IBOutlet weak var willTextField: UITextField!
+    @IBOutlet weak var profileImage: UIImageView!
+    
 
     var viewModel: ProfileMainViewModel?
 
@@ -69,14 +70,14 @@ extension ProfileDetailsViewController {
     
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
-        miProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
+        myProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
         myDataLabel.text = NSLocalizedString("profileDetailMyData", comment: "")
         editButton.setTitle(NSLocalizedString("profileDetailEdit", comment: ""), for: .normal)
         nameLabel.text = NSLocalizedString("profileDetailName", comment: "")
         emailLabel.text = NSLocalizedString("profileDetailEmail", comment: "")
         cellPhoneLabel.text = NSLocalizedString("profileDetailPhone", comment: "")
-        insurancePolicyLabel.text = NSLocalizedString("profileDetailInsurance", comment: "")
-        wilLabel.text = NSLocalizedString("profileDetailWill", comment: "")
+        insurancePolicyLabel.text = NSLocalizedString("profileDetailSocialSecurityNumber", comment: "")
+        wilLabel.text = NSLocalizedString("profileDetailState", comment: "")
 
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
         configureStackView(nameStack, borderColor: "#EEEEF2")
@@ -99,15 +100,18 @@ extension ProfileDetailsViewController {
         guard let name = viewModel?.credentialManager.userName,
               let email = viewModel?.credentialManager.userEmail,
               let phone = viewModel?.credentialManager.userPhone,
-              let insurance = viewModel?.credentialManager.insurancePolicy,
-              let will = viewModel?.credentialManager.userHasWill else { return }
+              let nss = viewModel?.credentialManager.socialSecurityNumber,
+              let state = viewModel?.credentialManager.state,
+              let profileImage = viewModel?.credentialManager.userProfileImage else { return }
         
         DispatchQueue.main.async {
             self.nameTextField.text = name
             self.emailTextField.text = email
             self.cellPhoneTextField.text = phone
-            self.insurancePolicyTextfield.text = insurance
-            self.willTextField.text = will
+            self.insurancePolicyTextfield.text = nss
+            self.willTextField.text = state
+            self.profileImage.image = profileImage
+            self.profileImage.makeCircular()
         }
     }
     

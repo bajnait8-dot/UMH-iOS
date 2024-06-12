@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -30,11 +30,12 @@
                 <outlet property="insurancePolicyStack" destination="dFg-sV-pTf" id="cdx-bL-XAM"/>
                 <outlet property="insurancePolicyTextfield" destination="602-Xc-yqe" id="NZC-jH-3kr"/>
                 <outlet property="mainView" destination="i5M-Pr-FkT" id="Xhu-qi-Ikb"/>
-                <outlet property="miProfileLabel" destination="SFn-92-AoC" id="tqY-Nm-iz3"/>
                 <outlet property="myDataLabel" destination="y1u-Vu-QCR" id="pzp-WH-qWE"/>
+                <outlet property="myProfileLabel" destination="SFn-92-AoC" id="tqY-Nm-iz3"/>
                 <outlet property="nameLabel" destination="GfY-94-Gka" id="fwI-Lh-Fvo"/>
                 <outlet property="nameStack" destination="n8D-o8-sV9" id="zgr-c5-w5W"/>
                 <outlet property="nameTextField" destination="k2k-0e-yB6" id="LrY-UC-2rF"/>
+                <outlet property="profileImage" destination="dHE-rX-WVG" id="A95-OM-eYx"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="wilLabel" destination="D1N-hL-60L" id="Gyg-Kq-lPE"/>
                 <outlet property="willStack" destination="fPY-Wz-RPb" id="YXy-8J-MtQ"/>
@@ -47,7 +48,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mi perfil" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SFn-92-AoC">
-                    <rect key="frame" x="24" y="53" width="199" height="29.5"/>
+                    <rect key="frame" x="24" y="53" width="195" height="29.5"/>
                     <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="24"/>
                     <color key="textColor" red="0.27058823529411763" green="0.27843137254901962" blue="0.30196078431372547" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <nil key="highlightedColor"/>
@@ -159,7 +160,7 @@
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="fPY-Wz-RPb" userLabel="InsurancePolicy">
                     <rect key="frame" x="23" y="535" width="328" height="56"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Testamento" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D1N-hL-60L">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Estado" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D1N-hL-60L">
                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
                             <fontDescription key="fontDescription" name="Inter-Medium" family="Inter" pointSize="12"/>
                             <nil key="textColor"/>
@@ -176,11 +177,18 @@
                         <constraint firstAttribute="width" constant="328" id="qDg-1t-Ks9"/>
                     </constraints>
                 </stackView>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AddProfileImage" translatesAutoresizingMaskIntoConstraints="NO" id="dHE-rX-WVG">
+                    <rect key="frame" x="298" y="40" width="54" height="54"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="54" id="03N-Y5-UFT"/>
+                        <constraint firstAttribute="height" constant="54" id="cLd-It-Z8o"/>
+                    </constraints>
+                </imageView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="SFn-92-AoC" secondAttribute="trailing" constant="152" id="6Hc-Tw-8Fn"/>
+                <constraint firstItem="UoS-hT-o2T" firstAttribute="top" secondItem="dHE-rX-WVG" secondAttribute="bottom" constant="22" id="6qS-If-nYi"/>
                 <constraint firstItem="SFn-92-AoC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="24" id="EtV-Ba-YQe"/>
                 <constraint firstItem="y1u-Vu-QCR" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="24" id="FVq-DI-yRu"/>
                 <constraint firstItem="dFg-sV-pTf" firstAttribute="top" secondItem="xNK-pt-glG" secondAttribute="bottom" constant="39" id="HJh-wa-gPM"/>
@@ -195,12 +203,14 @@
                 <constraint firstItem="xNK-pt-glG" firstAttribute="top" secondItem="YvN-Nn-1MG" secondAttribute="bottom" constant="39" id="aeu-2T-UMl"/>
                 <constraint firstItem="SFn-92-AoC" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="33" id="bcO-gX-Tyg"/>
                 <constraint firstItem="y1u-Vu-QCR" firstAttribute="top" secondItem="SFn-92-AoC" secondAttribute="bottom" constant="36" id="cuA-Yl-sKh"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="dHE-rX-WVG" secondAttribute="trailing" constant="23" id="e8K-4k-vGu"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="UoS-hT-o2T" secondAttribute="trailing" constant="19" id="fQU-0k-hBy"/>
                 <constraint firstItem="n8D-o8-sV9" firstAttribute="top" secondItem="UoS-hT-o2T" secondAttribute="bottom" constant="14" id="hEf-nJ-8H8"/>
-                <constraint firstItem="UoS-hT-o2T" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="96" id="iKA-W7-KAN"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="n8D-o8-sV9" secondAttribute="trailing" constant="24" id="khy-Z0-Dz0"/>
                 <constraint firstItem="UoS-hT-o2T" firstAttribute="leading" secondItem="y1u-Vu-QCR" secondAttribute="trailing" constant="93" id="m5l-J1-5At"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xNK-pt-glG" secondAttribute="trailing" constant="23" id="oqY-lb-YaJ"/>
+                <constraint firstItem="dHE-rX-WVG" firstAttribute="leading" secondItem="SFn-92-AoC" secondAttribute="trailing" constant="79" id="qpN-KU-uUH"/>
+                <constraint firstItem="dHE-rX-WVG" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="20" id="sWt-IV-Tdf"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="YvN-Nn-1MG" secondAttribute="trailing" constant="23" id="wsf-35-quL"/>
                 <constraint firstItem="n8D-o8-sV9" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="23" id="x5Z-Zs-Tns"/>
             </constraints>
@@ -208,6 +218,7 @@
         </view>
     </objects>
     <resources>
+        <image name="AddProfileImage" width="54" height="55.5"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

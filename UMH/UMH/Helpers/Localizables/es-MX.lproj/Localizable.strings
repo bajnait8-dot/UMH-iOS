@@ -145,8 +145,8 @@ tu perfil";
 "profileDetailName" = "Nombre completo";
 "profileDetailEmail" = "Correo electrónico";
 "profileDetailPhone" = "Celular a 10 dígitos";
-"profileDetailInsurance" = "Poliza de Seguro";
-"profileDetailWill" = "Testamento";
+"profileDetailSocialSecurityNumber" = "Últimos 4 números del SS";
+"profileDetailState" = "Estado";
 
 // Cards
 "yourCardsMainTitle" = "Tus Cartas";

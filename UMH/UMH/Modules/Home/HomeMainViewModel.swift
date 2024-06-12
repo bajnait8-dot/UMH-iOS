@@ -5,6 +5,7 @@
 //  Created by Daniel Vázquez on 22/04/24.
 //
 
+import Alamofire
 import Foundation
 
 class HomeMainViewModel {
@@ -42,12 +43,38 @@ class HomeMainViewModel {
                 self.credentialManager.userPhone = success.data.first?.phone
                 self.credentialManager.insurancePolicy = success.data.first?.insurancePolicy
                 self.credentialManager.userHasWill = success.data.first?.will
-                completion(nil)
+                self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
+                self.credentialManager.state = success.data.first?.state
+                if let photoURLString = success.data.first?.photoURL, let photoURL = URL(string: photoURLString) {
+                    self.downloadImage(with: photoURL) { image, error in
+                        if let image = image {
+                            self.credentialManager.userProfileImage = image
+                        }
+                        completion(error)
+                    }
+                } else {
+                    completion(nil)
+                }
             }, failure: { error in
                 completion(error)
             })
         } catch {
             completion(error)
+        }
+    }
+    
+    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
+        AF.request(url).responseData { response in
+            switch response.result {
+            case .success(let data):
+                if let image = UIImage(data: data) {
+                    completion(image, nil)
+                } else {
+                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
+                }
+            case .failure(let error):
+                completion(nil, error)
+            }
         }
     }
 }

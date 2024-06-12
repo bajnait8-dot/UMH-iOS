@@ -65,6 +65,7 @@ struct Constants {
             static let isBiometricActive = "isBiometricActive"
             static let photoURL = "photoURL"
             static let uid = "uid"
+            static let userProfileImage = "userProfileImage"
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"
