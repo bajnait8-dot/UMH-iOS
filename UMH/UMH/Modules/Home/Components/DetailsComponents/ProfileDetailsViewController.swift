@@ -96,16 +96,19 @@ extension ProfileDetailsViewController {
     }
     
     private func setFieldsFromUserDefaults() {
-        guard let name = viewModel?.credentialManager.userName else { return }
-        nameTextField.text = name
-        guard let email = viewModel?.credentialManager.userEmail else { return }
-        emailTextField.text = email
-        guard let phone = viewModel?.credentialManager.userPhone else { return }
-        cellPhoneTextField.text = phone
-        guard let insurance = viewModel?.credentialManager.insurancePolicy else { return }
-        insurancePolicyTextfield.text = insurance
-        guard let will = viewModel?.credentialManager.userHasWill else { return }
-        willTextField.text = will
+        guard let name = viewModel?.credentialManager.userName,
+              let email = viewModel?.credentialManager.userEmail,
+              let phone = viewModel?.credentialManager.userPhone,
+              let insurance = viewModel?.credentialManager.insurancePolicy,
+              let will = viewModel?.credentialManager.userHasWill else { return }
+        
+        DispatchQueue.main.async {
+            self.nameTextField.text = name
+            self.emailTextField.text = email
+            self.cellPhoneTextField.text = phone
+            self.insurancePolicyTextfield.text = insurance
+            self.willTextField.text = will
+        }
     }
     
     @objc func userDefaultsDidChange(_ notification: Notification) {

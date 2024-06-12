@@ -14,11 +14,10 @@ class HomeTabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabBar()
-        
+        fetchUserData()
         guard let uid = viewModel?.firebaseManager.auth.currentUser?.uid else { return }
-        print("Actual UID are: \(uid)")
-        guard let userComesFromSignUp = viewModel?.credentialsManager.userComesFromSignUp else { return }
-        guard let isUserCompleted = viewModel?.credentialsManager.userCompletesTheirProfile else { return }
+        guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
+        guard let isUserCompleted = viewModel?.credentialManager.userCompletesTheirProfile else { return }
         if userComesFromSignUp {
             biometricConfiguration()
         } else if !isUserCompleted {
@@ -64,5 +63,16 @@ extension HomeTabBarViewController {
     
     private func completeProfile() {
         self.navigationController?.pushViewController(ViewControllerFactory.nameProfileCreation, animated: true)
+    }
+    
+    private func fetchUserData() {
+        viewModel?.getAndUpdateUserData(completion: { error in
+            if let error = error {
+                // Manage error
+                print("Error occurred: \(error.localizedDescription)")
+            } else {
+                // Manage success
+            }
+        })
     }
 }
