@@ -238,7 +238,7 @@
                 <constraint firstItem="u5k-sb-w8A" firstAttribute="bottom" secondItem="fnl-2z-Ty3" secondAttribute="bottom" id="ziE-hw-kIX"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="-26.399999999999999" y="118.29085457271366"/>
+            <point key="canvasLocation" x="50" y="110"/>
         </view>
     </objects>
     <resources>
