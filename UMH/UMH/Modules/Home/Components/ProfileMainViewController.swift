@@ -38,6 +38,10 @@ class ProfileMainViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         fetchUserData()
     }
     
@@ -121,7 +125,7 @@ extension ProfileMainViewController {
                 // Manage error
                 print("Error occurred: \(error.localizedDescription)")
             } else {
-                // Manage success
+                UserDefaults.standard.synchronize()
             }
         })
     }

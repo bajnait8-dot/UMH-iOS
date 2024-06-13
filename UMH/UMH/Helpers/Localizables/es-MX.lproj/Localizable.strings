@@ -138,6 +138,8 @@ tu perfil";
 "emailProfile" = "Correo electrónico";
 "phoneProfile" = "Número de teléfono";
 "yesnoProfileOptions" = "SI/NO";
+"profileSave" = "Guardar";
+"profileEdit" = "Editar";
 
 // Profile Detail
 "profileDetailMyData" = "Mis datos";

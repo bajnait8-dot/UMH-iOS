@@ -14,7 +14,6 @@ class HomeTabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabBar()
-        fetchUserData()
         guard let uid = viewModel?.firebaseManager.auth.currentUser?.uid else { return }
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
         guard let isUserCompleted = viewModel?.credentialManager.userCompletesTheirProfile else { return }

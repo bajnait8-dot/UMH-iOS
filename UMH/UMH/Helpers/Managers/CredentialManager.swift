@@ -19,6 +19,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -28,6 +29,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -37,6 +39,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -46,6 +49,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -55,6 +59,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -64,6 +69,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -73,6 +79,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.MobileKeys.userEnabledBiometrics)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -82,6 +89,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -91,6 +99,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -100,6 +109,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -109,6 +119,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.setValue(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -119,6 +130,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -128,6 +140,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -137,6 +150,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -146,6 +160,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -155,6 +170,7 @@ open class CredentialManager {
         }
         set {
             UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+            UserDefaults.standard.synchronize()
         }
     }
     
@@ -168,8 +184,10 @@ open class CredentialManager {
         set {
             if let newValue = newValue, let imageData = newValue.pngData() {
                 UserDefaults.standard.set(imageData, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage)
+                UserDefaults.standard.synchronize()
             } else {
                 UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage)
+                UserDefaults.standard.synchronize()
             }
         }
     }

@@ -34,41 +34,67 @@ class ProfileDetailsViewController: UIViewController {
     
     var viewModel: ProfileMainViewModel?
     private var states: [String] = []
-
+    private var isEditingMode = false
+    
+    // Variables para almacenar los valores originales
+    private var originalName: String?
+    private var originalEmail: String?
+    private var originalCellPhone: String?
+    private var originalSocialSecurityNumber: String?
+    private var originalState: String?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initialConfiguration()
         NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
-        
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(backButtonTapped))
-        tapGesture.cancelsTouchesInView = false
-        view.addGestureRecognizer(tapGesture)
     }
-
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupNavigationBar()
+        setFieldsFromUserDefaults()
+        fetchStates()
     }
-
+    
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        NotificationCenter.default.removeObserver(self)
     }
-
+    
     @IBAction func editAction(_ sender: Any) {
-        toggleTextFieldEditing(nameTextField)
-        toggleTextFieldEditing(emailTextField)
-        toggleTextFieldEditing(cellPhoneTextField)
-        toggleTextFieldEditing(socialSecurityNumberTextField)
-        toggleTextFieldEditing(statePicker)
+        toogleEditButton()
     }
-}
-
-extension ProfileDetailsViewController {
+    
+    @objc private func backButtonPressed() {
+        if isEditingMode && hasUnsavedChanges() {
+            showUnsavedChangesAlert()
+        } else {
+            navigationController?.popViewController(animated: true)
+        }
+    }
+    
+    private func hasUnsavedChanges() -> Bool {
+        return nameTextField.text != originalName ||
+               emailTextField.text != originalEmail ||
+               cellPhoneTextField.text != originalCellPhone ||
+               socialSecurityNumberTextField.text != originalSocialSecurityNumber ||
+               statePicker.text != originalState
+    }
+    
+    private func showUnsavedChangesAlert() {
+        let alert = UIAlertController(title: "Unsaved Changes", message: "You have unsaved changes. Do you really want to leave without saving?", preferredStyle: .alert)
+        let leaveAction = UIAlertAction(title: "Leave", style: .destructive) { [weak self] _ in
+            self?.navigationController?.popViewController(animated: true)
+        }
+        let stayAction = UIAlertAction(title: "Stay", style: .cancel, handler: nil)
+        alert.addAction(leaveAction)
+        alert.addAction(stayAction)
+        present(alert, animated: true, completion: nil)
+    }
+    
     private func initialConfiguration() {
         setupUI()
         registerForKeyboardNotifications()
-        setFieldsFromUserDefaults()
-        fetchStates()
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(didTapProfileImage(_:)))
         profileImage.isUserInteractionEnabled = true
         profileImage.addGestureRecognizer(tapGesture)
@@ -98,16 +124,16 @@ extension ProfileDetailsViewController {
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
         configureStackView(nameStack, borderColor: "#EEEEF2")
         configureTextField(nameTextField, placeholder: NSLocalizedString("nameAndLastNameProfile", comment: ""))
-
+        
         configureStackView(emailStack, borderColor: "#EEEEF2")
         configureTextField(emailTextField, placeholder: NSLocalizedString("emailProfile", comment: ""))
-
+        
         configureStackView(cellPhoneStack, borderColor: "#EEEEF2")
         configureTextField(cellPhoneTextField, placeholder: NSLocalizedString("phoneProfile", comment: ""))
-
+        
         configureStackView(socialSecurityNumberStack, borderColor: "#EEEEF2")
         configureTextField(socialSecurityNumberTextField, placeholder: "00000000")
-
+        
         configureStackView(stateStack, borderColor: "#EEEEF2")
         configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
@@ -119,12 +145,12 @@ extension ProfileDetailsViewController {
               let nss = viewModel?.credentialManager.socialSecurityNumber,
               let state = viewModel?.credentialManager.state else { return }
         guard let profileImage = viewModel?.credentialManager.userProfileImage else {
-            profileImage.image = UIImage(named: "AddProfileImage")
-            profileImage.makeCircular()
+            self.profileImage.image = UIImage(named: "AddProfileImage")
             return
         }
         
         DispatchQueue.main.async {
+            self.profileImage.makeCircular()
             self.nameTextField.text = name
             self.emailTextField.text = email
             self.cellPhoneTextField.text = phone
@@ -132,6 +158,44 @@ extension ProfileDetailsViewController {
             self.statePicker.text = state
             self.profileImage.image = profileImage
             self.profileImage.makeCircular()
+        }
+    }
+    
+    private func toogleEditButton() {
+        if !isEditingMode {
+            // Almacena los valores originales
+            originalName = nameTextField.text
+            originalEmail = emailTextField.text
+            originalCellPhone = cellPhoneTextField.text
+            originalSocialSecurityNumber = socialSecurityNumberTextField.text
+            originalState = statePicker.text
+            
+            // Habilita la edición de los campos de texto
+            toggleTextFieldEditing(nameTextField)
+            toggleTextFieldEditing(emailTextField)
+            toggleTextFieldEditing(cellPhoneTextField)
+            toggleTextFieldEditing(socialSecurityNumberTextField)
+            toggleTextFieldEditing(statePicker)
+            
+            // Cambia el título del botón y la imagen
+            editButton.setTitle("Save", for: .normal)
+            editButton.setImage(UIImage(named: "SaveProfile"), for: .normal)
+            isEditingMode = true
+        } else {
+            if hasUnsavedChanges() {
+                saveData()
+            }
+            // Desactiva la edición de los campos de texto
+            toggleTextFieldEditing(nameTextField)
+            toggleTextFieldEditing(emailTextField)
+            toggleTextFieldEditing(cellPhoneTextField)
+            toggleTextFieldEditing(socialSecurityNumberTextField)
+            toggleTextFieldEditing(statePicker)
+            
+            // Cambia el título del botón y la imagen de nuevo a "Edit"
+            editButton.setTitle("Edit", for: .normal)
+            editButton.setImage(UIImage(named: "EditProfile"), for: .normal)
+            isEditingMode = false
         }
     }
     
@@ -175,15 +239,48 @@ extension ProfileDetailsViewController {
         navigationController?.navigationBar.backIndicatorTransitionMaskImage = backImage
         navigationItem.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
         UIBarButtonItem.appearance().tintColor = UIColor(fromHex: "#4A4A4A")
+        let backButton = UIBarButtonItem(image: backImage, style: .plain, target: self, action: #selector(backButtonPressed))
+        navigationItem.leftBarButtonItem = backButton
     }
     
-    @objc private func backButtonTapped() {
+    private func fetchUserData() {
+        viewModel?.getAndUpdateUserData(completion: { error in
+            if let error = error {
+                // Manage error
+                print("Error occurred in details: \(error.localizedDescription)")
+            } else {
+                UserDefaults.standard.synchronize()
+            }
+        })
+    }
+    
+    private func saveData() {
         updateData()
         viewModel?.updateUserData(completion: { error in
             if let error = error {
                 print(error.localizedDescription)
             } else {
                // Manage success
+            }
+        })
+    }
+    
+    private func saveImage(selectedImage: UIImage) {
+        viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
+            if let error = error {
+                self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+            } else if success, let photoURLString = photoURLString {
+                self.viewModel?.credentialManager.profilePhotoURL = photoURLString
+                self.viewModel?.updateUserData(completion: { error in
+                    self.saveData()
+                    if let error = error {
+                        print("Error uploading profile picture: \(error.localizedDescription)")
+                    } else {
+                        // Manage success
+                    }
+                })
+            } else {
+                self.showSimpleErrorAlert(message: "Failed to upload image.")
             }
         })
     }
@@ -257,7 +354,6 @@ extension ProfileDetailsViewController {
         guard notification.object as? UserDefaults == UserDefaults.standard else {
             return
         }
-        setFieldsFromUserDefaults()
     }
 }
 
@@ -320,22 +416,7 @@ extension ProfileDetailsViewController: UIImagePickerControllerDelegate, UINavig
             profileImage.image = selectedImage
             profileImage.makeCircular()
             viewModel?.credentialManager.userProfileImage = selectedImage
-            viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
-                if let error = error {
-                    self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
-                } else if success, let photoURLString = photoURLString {
-                    self.viewModel?.credentialManager.profilePhotoURL = photoURLString
-                    self.viewModel?.updateUserData(completion: { error in
-                        if let error = error {
-                            self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
-                        } else {
-                            // Manage success
-                        }
-                    })
-                } else {
-                    self.showSimpleErrorAlert(message: "Failed to upload image.")
-                }
-            })
+            saveImage(selectedImage: selectedImage)
         }
         dismiss(animated: true, completion: nil)
     }
