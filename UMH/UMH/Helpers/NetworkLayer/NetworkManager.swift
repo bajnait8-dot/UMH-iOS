@@ -23,7 +23,12 @@ enum Endpoints: String {
     case registerUser = "api/msusers/register_user"
     case recordEmail = "api/recordEmail"
     case searchSpecificUser = "api/searchSpecificUser"
+    
+    // Fetch all the user information
     case me = "api/msusers/me"
+    
+    // This endpoint update the user's data profile
+    case updateProfileData = "api/msusers/update_profile_user"
 }
 
 enum HTTPMethods: String {
