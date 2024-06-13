@@ -39,6 +39,10 @@ class ProfileDetailsViewController: UIViewController {
         super.viewDidLoad()
         initialConfiguration()
         NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(backButtonTapped))
+        tapGesture.cancelsTouchesInView = false
+        view.addGestureRecognizer(tapGesture)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -65,10 +69,17 @@ extension ProfileDetailsViewController {
         registerForKeyboardNotifications()
         setFieldsFromUserDefaults()
         fetchStates()
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(didTapProfileImage(_:)))
+        profileImage.isUserInteractionEnabled = true
+        profileImage.addGestureRecognizer(tapGesture)
     }
     
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        scrollView.backgroundColor = .white
+        scrollViewContainer.backgroundColor = .white
+        mainView.backgroundColor = .white
+        view.backgroundColor = .white
         myProfileLabel.text = NSLocalizedString("myProfileTitle", comment: "")
         myDataLabel.text = NSLocalizedString("profileDetailMyData", comment: "")
         editButton.setTitle(NSLocalizedString("profileDetailEdit", comment: ""), for: .normal)
@@ -106,8 +117,12 @@ extension ProfileDetailsViewController {
               let email = viewModel?.credentialManager.userEmail,
               let phone = viewModel?.credentialManager.userPhone,
               let nss = viewModel?.credentialManager.socialSecurityNumber,
-              let state = viewModel?.credentialManager.state,
-              let profileImage = viewModel?.credentialManager.userProfileImage else { return }
+              let state = viewModel?.credentialManager.state else { return }
+        guard let profileImage = viewModel?.credentialManager.userProfileImage else {
+            profileImage.image = UIImage(named: "AddProfileImage")
+            profileImage.makeCircular()
+            return
+        }
         
         DispatchQueue.main.async {
             self.nameTextField.text = name
@@ -118,13 +133,6 @@ extension ProfileDetailsViewController {
             self.profileImage.image = profileImage
             self.profileImage.makeCircular()
         }
-    }
-    
-    @objc func userDefaultsDidChange(_ notification: Notification) {
-        guard notification.object as? UserDefaults == UserDefaults.standard else {
-            return
-        }
-        setFieldsFromUserDefaults()
     }
     
     private func updateData() {
@@ -169,6 +177,17 @@ extension ProfileDetailsViewController {
         UIBarButtonItem.appearance().tintColor = UIColor(fromHex: "#4A4A4A")
     }
     
+    @objc private func backButtonTapped() {
+        updateData()
+        viewModel?.updateUserData(completion: { error in
+            if let error = error {
+                print(error.localizedDescription)
+            } else {
+               // Manage success
+            }
+        })
+    }
+    
     private func registerForKeyboardNotifications() {
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
@@ -210,6 +229,35 @@ extension ProfileDetailsViewController {
         UIView.animate(withDuration: 0.3) {
             self.view.frame.origin.y = 0
         }
+    }
+    
+    @objc private func didTapProfileImage(_ sender: UITapGestureRecognizer) {
+        let imagePickerController = UIImagePickerController()
+        imagePickerController.delegate = self
+        imagePickerController.sourceType = .photoLibrary
+        
+        let alertController = UIAlertController(title: "Choose Image", message: nil, preferredStyle: .actionSheet)
+        alertController.addAction(UIAlertAction(title: "Camera", style: .default, handler: { _ in
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                imagePickerController.sourceType = .camera
+                self.present(imagePickerController, animated: true, completion: nil)
+            } else {
+                print("Camera not available")
+            }
+        }))
+        alertController.addAction(UIAlertAction(title: "Photo Library", style: .default, handler: { _ in
+            self.present(imagePickerController, animated: true, completion: nil)
+        }))
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        present(alertController, animated: true, completion: nil)
+    }
+    
+    @objc func userDefaultsDidChange(_ notification: Notification) {
+        guard notification.object as? UserDefaults == UserDefaults.standard else {
+            return
+        }
+        setFieldsFromUserDefaults()
     }
 }
 
@@ -262,5 +310,37 @@ extension ProfileDetailsViewController: UITextFieldDelegate {
 extension ProfileDetailsViewController {
     @objc func dismissKey() {
         view.endEditing(true)
+        updateData()
+    }
+}
+
+extension ProfileDetailsViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        if let selectedImage = info[.originalImage] as? UIImage {
+            profileImage.image = selectedImage
+            profileImage.makeCircular()
+            viewModel?.credentialManager.userProfileImage = selectedImage
+            viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
+                if let error = error {
+                    self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+                } else if success, let photoURLString = photoURLString {
+                    self.viewModel?.credentialManager.profilePhotoURL = photoURLString
+                    self.viewModel?.updateUserData(completion: { error in
+                        if let error = error {
+                            self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+                        } else {
+                            // Manage success
+                        }
+                    })
+                } else {
+                    self.showSimpleErrorAlert(message: "Failed to upload image.")
+                }
+            })
+        }
+        dismiss(animated: true, completion: nil)
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        dismiss(animated: true, completion: nil)
     }
 }

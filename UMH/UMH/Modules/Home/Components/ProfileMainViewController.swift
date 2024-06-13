@@ -38,7 +38,7 @@ class ProfileMainViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        
+        fetchUserData()
     }
     
     // MARK: - Actions
@@ -113,6 +113,17 @@ extension ProfileMainViewController {
                 
             }
         }
+    }
+    
+    private func fetchUserData() {
+        viewModel?.getAndUpdateUserData(completion: { error in
+            if let error = error {
+                // Manage error
+                print("Error occurred: \(error.localizedDescription)")
+            } else {
+                // Manage success
+            }
+        })
     }
     
     private func clearUserDefaults() {

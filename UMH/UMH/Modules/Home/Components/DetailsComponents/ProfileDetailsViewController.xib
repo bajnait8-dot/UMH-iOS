@@ -50,10 +50,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="u5k-sb-w8A">
-                    <rect key="frame" x="0.0" y="0.0" width="375" height="885"/>
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="924"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fKY-z6-xeJ">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="885"/>
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="924"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mi perfil" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SFn-92-AoC">
                                     <rect key="frame" x="22" y="82" width="195" height="28"/>
@@ -214,7 +214,7 @@
                                 <constraint firstItem="dHE-rX-WVG" firstAttribute="trailing" secondItem="YvN-Nn-1MG" secondAttribute="trailing" id="lPp-pj-WSK"/>
                                 <constraint firstItem="y1u-Vu-QCR" firstAttribute="top" secondItem="SFn-92-AoC" secondAttribute="bottom" constant="36" id="nu1-uK-E7x"/>
                                 <constraint firstItem="y1u-Vu-QCR" firstAttribute="leading" secondItem="YvN-Nn-1MG" secondAttribute="leading" id="olW-Vc-OYt"/>
-                                <constraint firstAttribute="bottom" secondItem="fPY-Wz-RPb" secondAttribute="bottom" constant="265" id="qx8-dt-vhu"/>
+                                <constraint firstAttribute="bottom" secondItem="fPY-Wz-RPb" secondAttribute="bottom" constant="304" id="qx8-dt-vhu"/>
                                 <constraint firstItem="SFn-92-AoC" firstAttribute="top" secondItem="fKY-z6-xeJ" secondAttribute="top" constant="82" id="rH7-f3-lFj"/>
                                 <constraint firstItem="SFn-92-AoC" firstAttribute="leading" secondItem="fKY-z6-xeJ" secondAttribute="leading" constant="22" id="y3E-4E-2UV"/>
                             </constraints>
@@ -235,10 +235,10 @@
                 <constraint firstItem="u5k-sb-w8A" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="5we-4q-Bny"/>
                 <constraint firstItem="u5k-sb-w8A" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="P8E-RP-boD"/>
                 <constraint firstItem="u5k-sb-w8A" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="mWM-io-vHW"/>
-                <constraint firstItem="u5k-sb-w8A" firstAttribute="bottom" secondItem="fnl-2z-Ty3" secondAttribute="bottom" id="ziE-hw-kIX"/>
+                <constraint firstItem="u5k-sb-w8A" firstAttribute="bottom" secondItem="fnl-2z-Ty3" secondAttribute="bottom" constant="39" id="ziE-hw-kIX"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="50" y="110"/>
+            <point key="canvasLocation" x="-58.399999999999999" y="66.11694152923539"/>
         </view>
     </objects>
     <resources>

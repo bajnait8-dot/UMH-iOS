@@ -45,7 +45,7 @@ class HomeMainViewModel {
                 self.credentialManager.userHasWill = success.data.first?.will
                 self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
                 self.credentialManager.state = success.data.first?.state
-                if let photoURLString = success.data.first?.photoURL, let photoURL = URL(string: photoURLString) {
+                if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
                     self.downloadImage(with: photoURL) { image, error in
                         if let image = image {
                             self.credentialManager.userProfileImage = image
@@ -53,6 +53,7 @@ class HomeMainViewModel {
                         completion(error)
                     }
                 } else {
+                    self.credentialManager.userProfileImage = nil
                     completion(nil)
                 }
             }, failure: { error in

@@ -272,7 +272,7 @@ extension FirebaseManager {
 
 // MARK: - Cards extension
 extension FirebaseManager {
-    // Fetch destinations names
+    // MARK: - Fetch destinations names
     public final func fetchDestinationsLists(completion: @escaping (DestinationsModel?, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
         let userRef = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
@@ -297,7 +297,7 @@ extension FirebaseManager {
         }
     }
     
-    // Post names on firestore
+    // MARK: - Post names on firestore
     public final func postDestinationsListsNames(request: [DestinationsModel]?, completion: @escaping (Bool, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
         var recordData: [String: Any] = [:]
@@ -320,7 +320,7 @@ extension FirebaseManager {
         }
     }
     
-    // This fetch all cards stored in database
+    // MARK: - This fetch all cards stored in database
     public final func fetchCardsLists(completion: @escaping ([CardsModel]?, Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else { return }
         let userReference = firestore.collection(Constants.FirestoreKeys.mobileUser).document(userUID)
@@ -350,7 +350,7 @@ extension FirebaseManager {
         })
     }
     
-    // POST a card to Firestore
+    // MARK: - POST a card to Firestore
     public final func addCardToList(card: CardsModel, completion: @escaping (Error?) -> Void) {
         guard let userUID = auth.currentUser?.uid else {
             return
