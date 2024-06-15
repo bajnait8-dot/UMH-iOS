@@ -78,25 +78,6 @@ extension ProfileDetailsViewController {
         }
     }
     
-    private func setupLoaderView() {
-        loaderView = UIView(frame: UIScreen.main.bounds)
-        loaderView.backgroundColor = UIColor.white.withAlphaComponent(1.0)
-        let activityIndicator = UIActivityIndicatorView(style: .large)
-        activityIndicator.center = loaderView.center
-        activityIndicator.startAnimating()
-        loaderView.addSubview(activityIndicator)
-        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView)
-        loaderView.isHidden = true
-    }
-    
-    private func showLoader() {
-        loaderView.isHidden = false
-    }
-    
-    private func hideLoader() {
-        loaderView.isHidden = true
-    }
-    
     private func hasUnsavedChanges() -> Bool {
         return nameTextField.text != originalName ||
         emailTextField.text != originalEmail ||

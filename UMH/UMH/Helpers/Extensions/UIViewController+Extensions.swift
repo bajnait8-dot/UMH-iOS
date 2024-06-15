@@ -13,6 +13,39 @@ protocol Navigatable {
 }
 
 extension UIViewController: Navigatable {
+    
+    private struct LoaderViewHolder {
+        static var loaderView: UIView?
+    }
+    
+    private var loaderView: UIView? {
+        get {
+            return LoaderViewHolder.loaderView
+        }
+        set {
+            LoaderViewHolder.loaderView = newValue
+        }
+    }
+    
+    func setupLoaderView() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView!.center
+        activityIndicator.startAnimating()
+        loaderView?.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView!)
+        loaderView?.isHidden = true
+    }
+    
+    func showLoader() {
+        loaderView?.isHidden = false
+    }
+    
+    func hideLoader() {
+        loaderView?.isHidden = true
+    }
+    
     func hideKeyboardWhenTappedAround() {
         let tap = UITapGestureRecognizer(target: self, action: #selector(UIViewController.dismissKeyboard))
         tap.cancelsTouchesInView = false
@@ -77,9 +110,7 @@ extension UIViewController: Navigatable {
         }
         self.navigationController?.viewControllers[priorVCPosition].navigationItem.backBarButtonItem = UIBarButtonItem(title: title, style: .plain, target: self, action: nil)
     }
-}
-
-extension UIViewController {
+    
     func showSimpleErrorAlert(message: String, okActionHandler: ((UIAlertAction) -> Void)? = nil) {
         let alertController = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
         let okAction = UIAlertAction(title: "OK", style: .default, handler: okActionHandler)

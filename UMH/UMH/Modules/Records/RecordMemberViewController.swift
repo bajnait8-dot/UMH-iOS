@@ -22,7 +22,6 @@ class RecordMemberViewController: UIViewController {
     @IBOutlet weak var notNowButton: UIButton!
     
     var viewModel: RecordMemberViewmodel?
-    private var loaderView: UIView!
     
     private let relationshipTags = [
         NSLocalizedString("relationship1", comment: ""),
@@ -74,9 +73,7 @@ class RecordMemberViewController: UIViewController {
     @IBAction func notNowAction(_ sender: Any) {
         self.navigationController?.popViewController(animated: true)
     }
-}
-
-extension RecordMemberViewController {
+    
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         setupTapGesture()
@@ -128,7 +125,6 @@ extension RecordMemberViewController {
     
     @objc func doneButtonPressed() {
         relationshipTextField.resignFirstResponder()
-        relationshipTextField.resignFirstResponder()
     }
     
     private func addFamilyMember() {
@@ -151,27 +147,6 @@ extension RecordMemberViewController {
                 }
             }
         })
-    }
-}
-
-extension RecordMemberViewController {
-    private func setupLoaderView() {
-        loaderView = UIView(frame: UIScreen.main.bounds)
-        loaderView.backgroundColor = UIColor.white.withAlphaComponent(1.0)
-        let activityIndicator = UIActivityIndicatorView(style: .large)
-        activityIndicator.center = loaderView.center
-        activityIndicator.startAnimating()
-        loaderView.addSubview(activityIndicator)
-        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView)
-        loaderView.isHidden = true
-    }
-    
-    private func showLoader() {
-        loaderView.isHidden = false
-    }
-    
-    private func hideLoader() {
-        loaderView.isHidden = true
     }
 }
 
