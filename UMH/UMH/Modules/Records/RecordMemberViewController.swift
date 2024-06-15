@@ -66,7 +66,7 @@ class RecordMemberViewController: UIViewController {
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        
+        addFamilyMember()
     }
     
     @IBAction func notNowAction(_ sender: Any) {
@@ -109,6 +109,9 @@ extension RecordMemberViewController {
         relationshipTextField.placeholder = NSLocalizedString("recordMemberRelationshipPlaceholder", comment: "")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        continueButton.backgroundColor = UIColor(hex: "#E1E8FB")
+        continueButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+        notNowButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
     }
     
     private func setupTapGesture() {
@@ -124,6 +127,24 @@ extension RecordMemberViewController {
     @objc func doneButtonPressed() {
         relationshipTextField.resignFirstResponder()
         relationshipTextField.resignFirstResponder()
+    }
+    
+    private func addFamilyMember() {
+        guard let email = mailtextField.text else { return }
+        guard let name = nameTextField.text else { return }
+        guard let phone = cellPhoneTextField.text else { return }
+        guard let relationShip = relationshipTextField.text else { return }
+        viewModel?.addFamilyMember(email: email, name: name, phone: phone, relationship: relationShip, completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    self.showSimpleErrorAlert(message: error.localizedDescription)
+                } else {
+                    self.showSimpleErrorAlert(message: NSLocalizedString("familiarAddedSucces", comment: "")) { action in
+                        self.navigationController?.popViewController(animated: true)
+                    }
+                }
+            }
+        })
     }
 }
 

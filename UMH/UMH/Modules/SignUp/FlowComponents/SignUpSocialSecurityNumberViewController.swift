@@ -113,7 +113,6 @@ extension SignUpSocialSecurityNumberViewController {
             self?.states = states
             DispatchQueue.main.async {
                 if let statesPickerView = self?.statePicker.inputView as? UIPickerView {
-                    print("States loaded: \(states.count)")
                     statesPickerView.reloadAllComponents()
                 }
             }

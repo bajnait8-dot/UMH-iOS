@@ -35,8 +35,9 @@ class ProfileDetailsViewController: UIViewController {
     var viewModel: ProfileMainViewModel?
     private var states: [String] = []
     private var isEditingMode = false
+    private var loaderView: UIView!
     
-    // Variables para almacenar los valores originales
+    // Original states variables
     private var originalName: String?
     private var originalEmail: String?
     private var originalCellPhone: String?
@@ -45,6 +46,7 @@ class ProfileDetailsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupLoaderView()
         initialConfiguration()
         NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
     }
@@ -52,8 +54,9 @@ class ProfileDetailsViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupNavigationBar()
-        setFieldsFromUserDefaults()
         fetchStates()
+        fetchUserData()
+        updateFields()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -64,7 +67,9 @@ class ProfileDetailsViewController: UIViewController {
     @IBAction func editAction(_ sender: Any) {
         toogleEditButton()
     }
-    
+}
+
+extension ProfileDetailsViewController {
     @objc private func backButtonPressed() {
         if isEditingMode && hasUnsavedChanges() {
             showUnsavedChangesAlert()
@@ -73,12 +78,31 @@ class ProfileDetailsViewController: UIViewController {
         }
     }
     
+    private func setupLoaderView() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView.center
+        activityIndicator.startAnimating()
+        loaderView.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView)
+        loaderView.isHidden = true
+    }
+    
+    private func showLoader() {
+        loaderView.isHidden = false
+    }
+    
+    private func hideLoader() {
+        loaderView.isHidden = true
+    }
+    
     private func hasUnsavedChanges() -> Bool {
         return nameTextField.text != originalName ||
-               emailTextField.text != originalEmail ||
-               cellPhoneTextField.text != originalCellPhone ||
-               socialSecurityNumberTextField.text != originalSocialSecurityNumber ||
-               statePicker.text != originalState
+        emailTextField.text != originalEmail ||
+        cellPhoneTextField.text != originalCellPhone ||
+        socialSecurityNumberTextField.text != originalSocialSecurityNumber ||
+        statePicker.text != originalState
     }
     
     private func showUnsavedChangesAlert() {
@@ -138,26 +162,32 @@ class ProfileDetailsViewController: UIViewController {
         configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
     
-    private func setFieldsFromUserDefaults() {
-        guard let name = viewModel?.credentialManager.userName,
-              let email = viewModel?.credentialManager.userEmail,
-              let phone = viewModel?.credentialManager.userPhone,
-              let nss = viewModel?.credentialManager.socialSecurityNumber,
-              let state = viewModel?.credentialManager.state else { return }
-        guard let profileImage = viewModel?.credentialManager.userProfileImage else {
-            self.profileImage.image = UIImage(named: "AddProfileImage")
-            return
+    private func updateFields() {
+        guard let viewModel = viewModel else { return }
+        guard let name = viewModel.credentialManager.userName,
+              let email = viewModel.credentialManager.userEmail,
+              let phone = viewModel.credentialManager.userPhone,
+              let nss = viewModel.credentialManager.socialSecurityNumber,
+              let state = viewModel.credentialManager.state else { return }
+        
+        if let profileDownloadedImage = viewModel.credentialManager.userProfileImage {
+            DispatchQueue.main.async {
+                self.profileImage.image = profileDownloadedImage
+                self.profileImage.makeCircular()
+            }
+        } else {
+            DispatchQueue.main.async {
+                self.profileImage.image = UIImage(named: "AddProfileImage")
+            }
         }
         
         DispatchQueue.main.async {
-            self.profileImage.makeCircular()
             self.nameTextField.text = name
             self.emailTextField.text = email
             self.cellPhoneTextField.text = phone
             self.socialSecurityNumberTextField.text = nss
             self.statePicker.text = state
-            self.profileImage.image = profileImage
-            self.profileImage.makeCircular()
+            self.view.setNeedsDisplay()
         }
     }
     
@@ -206,19 +236,19 @@ class ProfileDetailsViewController: UIViewController {
         viewModel?.credentialManager.userEmail = email
         guard let phone = cellPhoneTextField.text else { return }
         viewModel?.credentialManager.userPhone = phone
-        guard let insurancePolicy = socialSecurityNumberTextField.text else { return }
-        viewModel?.credentialManager.insurancePolicy = insurancePolicy
-        guard let userHasWill = statePicker.text else { return }
-        viewModel?.credentialManager.userHasWill = userHasWill
+        guard let socialSecurityNumber = socialSecurityNumberTextField.text else { return }
+        viewModel?.credentialManager.socialSecurityNumber = socialSecurityNumber
+        guard let state = statePicker.text else { return }
+        viewModel?.credentialManager.state = state
         viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
-
+    
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {
         stackView.layer.cornerRadius = 8.0
         stackView.layer.borderWidth = 1.0
         stackView.layer.borderColor = UIColor(fromHex: borderColor).cgColor
     }
-
+    
     private func configureTextField(_ textField: UITextField, placeholder: String) {
         textField.borderStyle = .none
         textField.backgroundColor = UIColor.clear
@@ -228,11 +258,11 @@ class ProfileDetailsViewController: UIViewController {
         textField.placeholder = placeholder
         textField.isEnabled = false
     }
-
+    
     private func toggleTextFieldEditing(_ textField: UITextField) {
         textField.isEnabled = !textField.isEnabled
     }
-
+    
     private func setupNavigationBar() {
         let backImage = UIImage(systemName: "arrow.backward")?.withTintColor(.black)
         navigationController?.navigationBar.backIndicatorImage = backImage
@@ -244,12 +274,17 @@ class ProfileDetailsViewController: UIViewController {
     }
     
     private func fetchUserData() {
+        showLoader()
         viewModel?.getAndUpdateUserData(completion: { error in
-            if let error = error {
-                // Manage error
-                print("Error occurred in details: \(error.localizedDescription)")
+            if error != nil {
+                DispatchQueue.main.async {
+                    self.navigationController?.popViewController(animated: true)
+                }
             } else {
                 UserDefaults.standard.synchronize()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    self.hideLoader()
+                }
             }
         })
     }
@@ -260,7 +295,7 @@ class ProfileDetailsViewController: UIViewController {
             if let error = error {
                 print(error.localizedDescription)
             } else {
-               // Manage success
+                // Manage success
             }
         })
     }
@@ -300,28 +335,27 @@ class ProfileDetailsViewController: UIViewController {
             self?.states = states
             DispatchQueue.main.async {
                 if let statesPickerView = self?.statePicker.inputView as? UIPickerView {
-                    print("States loaded: \(states.count)")
                     statesPickerView.reloadAllComponents()
                 }
             }
         }
     }
-
+    
     @objc private func keyboardWillShow(_ notification: Notification) {
         guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
         let keyboardHeight = keyboardFrame.height
-
+        
         let textFieldsMaxY = [nameStack, emailStack, cellPhoneStack, socialSecurityNumberStack, stateStack].compactMap { $0?.frame.maxY ?? 0 + mainView.frame.origin.y }.max() ?? 0
-
+        
         let amountToMove = textFieldsMaxY - (view.frame.height - keyboardHeight)
-
+        
         if amountToMove > 0 {
             UIView.animate(withDuration: 0.3) {
                 self.view.frame.origin.y = -amountToMove
             }
         }
     }
-
+    
     @objc private func keyboardWillHide(_ notification: Notification) {
         UIView.animate(withDuration: 0.3) {
             self.view.frame.origin.y = 0
@@ -351,6 +385,7 @@ class ProfileDetailsViewController: UIViewController {
     }
     
     @objc func userDefaultsDidChange(_ notification: Notification) {
+        updateFields()
         guard notification.object as? UserDefaults == UserDefaults.standard else {
             return
         }

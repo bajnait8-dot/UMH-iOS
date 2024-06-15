@@ -14,10 +14,10 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var profileButton: UIButton!
     @IBOutlet weak var profileIcon: UIImageView!
     @IBOutlet weak var goProfileIcon: UIImageView!
-    @IBOutlet weak var pinProviderButton: UIButton!
-    @IBOutlet weak var offlineButton: UIButton!
-    @IBOutlet weak var importantContactsButton: UIButton!
-    @IBOutlet weak var familyTree: UIButton!
+    @IBOutlet weak var familyInformationOutlet: UIButton!
+    @IBOutlet weak var pinProviderOutlet: UIButton!
+    @IBOutlet weak var pinOfflineOutlet: UIButton!
+    @IBOutlet weak var importantContactsOutlet: UIButton!
     
     @IBOutlet weak var contactSupportButton: UIButton!
     @IBOutlet weak var umhPlanButton: UIButton!
@@ -42,7 +42,6 @@ class ProfileMainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        fetchUserData()
     }
     
     // MARK: - Actions
@@ -50,24 +49,36 @@ class ProfileMainViewController: UIViewController {
         self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
     }
     
+    @IBAction func familyInformationAction(_ sender: Any) {
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .familiarInformation, delegate: self), animated: true)
+    }
+    
     @IBAction func pinProviderAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.newCard1sthStep, animated: true)
-    }
-    
-    @IBAction func offlineAction(_ sender: Any) {
         
     }
     
-    @IBAction func importantContactsAction(_ sender: Any) {
+    @IBAction func offlinePINAction(_ sender: Any) {
         
     }
     
-    @IBAction func familyTreeAction(_ sender: Any) {
-        let vc = FamilyTreeViewController.init()
-        self.navigationController?.pushViewController(vc, animated: true)
+    @IBAction func importantContectsAction(_ sender: Any) {
+//        let vc = FamilyTreeViewController.init()
+//        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func contactSupportAction(_ sender: Any) {
+        
     }
     
     @IBAction func umhPlanAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func faqQuestionsAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func tutorialAction(_ sender: Any) {
         
     }
     
@@ -82,23 +93,15 @@ class ProfileMainViewController: UIViewController {
     @IBAction func logoutAction(_ sender: Any) {
         signOutAndDeleteUserData()
     }
-    
-    @IBAction func faqQuestionsAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func tutorialAction(_ sender: Any) {
-        
-    }
 }
 
 extension ProfileMainViewController {
     private func setupUI() {
         profileButton.setTitle(NSLocalizedString("myProfileTitle", comment: ""), for: .normal)
-        pinProviderButton.setTitle(NSLocalizedString("profilePINProvider", comment: ""), for: .normal)
-        offlineButton.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
-        importantContactsButton.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
-//        familyTree.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
+        familyInformationOutlet.setTitle(NSLocalizedString("profilePINProvider", comment: ""), for: .normal)
+        pinProviderOutlet.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
+        pinOfflineOutlet.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
+        importantContactsOutlet.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
         umhPlanButton.setTitle(NSLocalizedString("profileUMHPlan", comment: ""), for: .normal)
         contactSupportButton.setTitle(NSLocalizedString("profileFAQ", comment: ""), for: .normal)
         termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
@@ -126,6 +129,9 @@ extension ProfileMainViewController {
                 print("Error occurred: \(error.localizedDescription)")
             } else {
                 UserDefaults.standard.synchronize()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
+                    self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
+                })
             }
         })
     }
@@ -141,5 +147,15 @@ extension ProfileMainViewController {
         
         UserDefaults.standard.set(languageSwitcherShowValue, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
         UserDefaults.standard.synchronize()
+    }
+}
+
+extension ProfileMainViewController: InformationListGenericViewControllerDelegate {
+    func newCard(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.popViewController(animated: true)
     }
 }

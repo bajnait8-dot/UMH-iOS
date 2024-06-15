@@ -124,13 +124,13 @@ your profile";
 "legacyTabBar" = "Legacy";
 
 // Profile
-"myProfileTitle" = "My Profile";
-"profilePINProvider" = "PIN Provider";
-"profilePINOffline" = "PIN Offline";
-"profileImportantContacts" = "Important Contacts";
-"profileContactSupport" = "Family tree";
+"myProfileTitle" = "Profile";
+"profilePINProvider" = "Familiar Information";
+"profilePINOffline" = "PIN provider";
+"profileImportantContacts" = "PIN Offline";
+"profileContactSupport" = "Important Contacts";
 "profileUMHPlan" = "UMH Plan";
-"profileFAQ" = "Frequently Asked Questions";
+"profileFAQ" = "Contact Suport";
 "profileTyC" = "Terms and conditions";
 "profilePrivacy" = "Privacy Notice";
 "profileLogout" = "Logout";
@@ -232,6 +232,11 @@ your profile";
 "newGiftCompliancePlaceholder" = "Graduation/Anniversary Gift/Wedding";
 "newGiftDescriptionSecondElement" = "Description";
 "newGiftSelectFile" = "Select File";
+
+// Familiar information
+"familiarInformationTitle" = "Familiar Information";
+"familiarInformationAddFamily" = "Add familiy";
+"familiarAddedSucces" = "Family member successfully added";
 
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notes, thoughts and beliefs";

@@ -16,6 +16,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewGift()
     func didTapNotesAndMoreStuffButton()
     func didTapUnfinishedTasks()
+    func didTapFamiliarInformation()
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -62,16 +63,41 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             delegate?.didTapNotesAndMoreStuffButton()
         case .unfinishedTasks:
             delegate?.didTapUnfinishedTasks()
+        case .familiarInformation:
+            delegate?.didTapFamiliarInformation()
         }
     }
 }
 
 extension InformationCardGenericCell {
     func configure(with object: Any?) {
-        // Pass data configurations here
+        switch type {
+        case .yourCardsList:
+            break
+        case .yourLovedOnes:
+            break
+        case .yourRegisteredContacts:
+            break
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            if let familyMember = object as? FamilyMembersResponseData {
+                titleLabel.text = familyMember.relationship ?? "No relationship"
+                subTitleLabel.text = familyMember.name ?? "No name"
+                initialsLabel.text = familyMember.name?.initial() ?? "N"
+            }
+        }
     }
     
-    private func setupUI() {
+    final func setupUI() {
         switch type {
         case .yourCardsList:
             initialsView.isHidden = true
@@ -142,6 +168,15 @@ extension InformationCardGenericCell {
             initialsLabel.isHidden = true
             imageView.isHidden = true
             initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+        case .familiarInformation:
+            initialsView.isHidden = false
+            initialsLabel.isHidden = false
+            initialsLabel.textColor = UIColor(fromHex: "#FFFFFF")
+            imageView.isHidden = true
+            initialsView.backgroundColor = UIColor(fromHex: "#ADC4E8")
             initialsView.layoutIfNeeded()
             initialsView.layer.cornerRadius = initialsView.bounds.width / 2
             initialsView.clipsToBounds = true
