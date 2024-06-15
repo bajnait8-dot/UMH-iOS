@@ -22,6 +22,7 @@ class RecordMemberViewController: UIViewController {
     @IBOutlet weak var notNowButton: UIButton!
     
     var viewModel: RecordMemberViewmodel?
+    private var loaderView: UIView!
     
     private let relationshipTags = [
         NSLocalizedString("relationship1", comment: ""),
@@ -58,6 +59,7 @@ class RecordMemberViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        setupLoaderView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -134,17 +136,42 @@ extension RecordMemberViewController {
         guard let name = nameTextField.text else { return }
         guard let phone = cellPhoneTextField.text else { return }
         guard let relationShip = relationshipTextField.text else { return }
+        showLoader()
         viewModel?.addFamilyMember(email: email, name: name, phone: phone, relationship: relationShip, completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    self.showSimpleErrorAlert(message: error.localizedDescription)
+                    self.showSimpleErrorAlert(message: error.localizedDescription) { action in
+                        self.dismiss(animated: true)
+                    }
                 } else {
+                    self.hideLoader()
                     self.showSimpleErrorAlert(message: NSLocalizedString("familiarAddedSucces", comment: "")) { action in
                         self.navigationController?.popViewController(animated: true)
                     }
                 }
             }
         })
+    }
+}
+
+extension RecordMemberViewController {
+    private func setupLoaderView() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView.center
+        activityIndicator.startAnimating()
+        loaderView.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView)
+        loaderView.isHidden = true
+    }
+    
+    private func showLoader() {
+        loaderView.isHidden = false
+    }
+    
+    private func hideLoader() {
+        loaderView.isHidden = true
     }
 }
 

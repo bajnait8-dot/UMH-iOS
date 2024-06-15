@@ -35,6 +35,7 @@ class InformationListGenericViewController: UIViewController {
     var type: InformationListGenericType = .yourCardsList
     weak var delegate: InformationListGenericViewControllerDelegate?
     var viewModel: InformationListGenericViewModel?
+    private var loaderView: UIView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -143,6 +144,7 @@ extension InformationListGenericViewController {
 // MARK: - Configurations methods
 extension InformationListGenericViewController {
     private func configuration() {
+        setupLoaderView()
         switch type {
         case .yourCardsList:
             break
@@ -161,17 +163,42 @@ extension InformationListGenericViewController {
         case .unfinishedTasks:
             break
         case .familiarInformation:
+            showLoader()
             viewModel?.getFamiliarInformation(completion: { error in
                 DispatchQueue.main.async {
                     if let error = error {
-                        print("Error by getting family members: \(error.localizedDescription)")
-                        self.showSimpleErrorAlert(message: error.localizedDescription)
+                        self.hideLoader()
+                        self.showSimpleErrorAlert(message: error.localizedDescription) { action in
+                            self.navigationController?.popViewController(animated: true)
+                        }
                     } else {
                         self.elementsCollectionView.reloadData()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
+                            self.hideLoader()
+                        })
                     }
                 }
             })
         }
+    }
+    
+    private func setupLoaderView() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView.center
+        activityIndicator.startAnimating()
+        loaderView.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView)
+        loaderView.isHidden = true
+    }
+    
+    private func showLoader() {
+        loaderView.isHidden = false
+    }
+    
+    private func hideLoader() {
+        loaderView.isHidden = true
     }
 }
 
