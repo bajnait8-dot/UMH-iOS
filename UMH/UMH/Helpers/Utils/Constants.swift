@@ -25,6 +25,14 @@ struct Constants {
             static let contentType = "Content-Type"
             static let applicationJSON = "application/json"
         }
+        
+        struct AddFamilyMembersInformation {
+            static let membersCollection = "Member"
+            static let email = "email"
+            static let name = "name"
+            static let relationShip = "relationship"
+            static let phone = "phone"
+        }
     }
     
     struct PrivacyAndContactURL {

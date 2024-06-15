@@ -80,9 +80,9 @@ extension UIViewController: Navigatable {
 }
 
 extension UIViewController {
-    func showSimpleErrorAlert(message: String) {
+    func showSimpleErrorAlert(message: String, okActionHandler: ((UIAlertAction) -> Void)? = nil) {
         let alertController = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
-        let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: okActionHandler)
         alertController.addAction(okAction)
         present(alertController, animated: true, completion: nil)
     }

@@ -15,11 +15,7 @@ class ProfileMainViewModel {
     let networkManager = NetworkManager.shared
     
     func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
-        guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
-            completion(NSError(domain: "life.unlockmyheart.ios", code: 401, userInfo: [NSLocalizedDescriptionKey: "Bearer token not found"]))
-            return
-        }
-        
+        guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
@@ -40,8 +36,6 @@ class ProfileMainViewModel {
                 self.credentialManager.userName = success.data.first?.name
                 self.credentialManager.userEmail = success.data.first?.email
                 self.credentialManager.userPhone = success.data.first?.phone
-                self.credentialManager.insurancePolicy = success.data.first?.insurancePolicy
-                self.credentialManager.userHasWill = success.data.first?.will
                 self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
                 self.credentialManager.state = success.data.first?.state
                 if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
@@ -97,8 +91,6 @@ class ProfileMainViewModel {
                 self.credentialManager.userName = success.data.first?.name
                 self.credentialManager.userEmail = success.data.first?.email
                 self.credentialManager.userPhone = success.data.first?.phone
-                self.credentialManager.insurancePolicy = success.data.first?.insurancePolicy
-                self.credentialManager.userHasWill = success.data.first?.will
                 self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
                 self.credentialManager.state = success.data.first?.state
                 if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {

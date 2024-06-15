@@ -8,23 +8,24 @@
 import Foundation
 
 struct MeInfoResponse: Codable {
+    
     let data: [MeInfoResponseData]
+    
 }
 
 struct MeInfoResponseData: Codable {
-    let platform: String?
-    let uid: String?
+    
     let birthDay: String?
+    let generatedByAPI: Bool?
+    let platform: String?
     let photoURL: String?
-    let isBiometricActive: Bool?
-    let pushTokenAPN: String?
-    let password: String?
-    let phone: String?
-    let socialSecurityNumber: String?
-    let generatedByApi: String?
-    let name: String?
-    let state: String?
+    let phone, socialSecurityNumber, will, name, state: String?
     let email: String?
-    let insurancePolicy: String?
-    let will: String?
+    let pushTokenAPN: String?
+    
+    enum CodingKeys: String, CodingKey {
+        case birthDay
+        case generatedByAPI = "generatedByApi"
+        case platform, photoURL, phone, will, socialSecurityNumber, name, state, email, pushTokenAPN
+    }
 }

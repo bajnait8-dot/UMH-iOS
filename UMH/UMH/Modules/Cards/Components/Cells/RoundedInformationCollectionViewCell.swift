@@ -7,12 +7,18 @@
 
 import UIKit
 
+enum RoudedInformationCellType {
+    case generic
+}
+
 class RoundedInformationCollectionViewCell: NibDesignableCollectionViewCell, CellConfigurable {
     
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var backgroundMainView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
+    
+    var type: InformationListGenericType = .yourCardsList
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -39,5 +45,10 @@ extension RoundedInformationCollectionViewCell {
         mainView.backgroundColor = .clear
         backgroundMainView.backgroundColor = UIColor(fromHex: "#D9D9D9")
         backgroundMainView.layer.cornerRadius = 20
+    }
+    
+    func updateType(_ newType: InformationListGenericType) {
+        type = newType
+        setupUI()
     }
 }

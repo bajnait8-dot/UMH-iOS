@@ -23,12 +23,14 @@ enum Endpoints: String {
     case registerUser = "api/msusers/register_user"
     case recordEmail = "api/recordEmail"
     case searchSpecificUser = "api/searchSpecificUser"
-    
-    // Fetch all the user information
     case me = "api/msusers/me"
-    
-    // This endpoint update the user's data profile
     case updateProfileData = "api/msusers/update_profile_user"
+    
+    // Family information records
+    case retrieveFamilyMembersInformation = "api/msusers/retrieve_familiar_information"
+    case addFamilyMember = "api/msusers/add_familiar"
+    case deleteFamilyMember = "api/msusers/delete_familiar"
+    case updateFamilyMemberInformation = "api/msusers/update_familiar"
 }
 
 enum HTTPMethods: String {
@@ -104,21 +106,25 @@ class NetworkManager {
                 return
             }
             
-            if let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) {
-                guard let responseData = data else {
-                    failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
-                    return
-                }
-                
-                do {
-                    let decoder = JSONDecoder()
-                    let model = try decoder.decode(Model.self, from: responseData)
-                    success(model)
-                } catch {
-                    failure(error)
+            if let httpResponse = response as? HTTPURLResponse {
+                if (200..<205).contains(httpResponse.statusCode) {
+                    guard let responseData = data else {
+                        failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
+                        return
+                    }
+                    
+                    do {
+                        let decoder = JSONDecoder()
+                        let model = try decoder.decode(Model.self, from: responseData)
+                        success(model)
+                    } catch {
+                        failure(error)
+                    }
+                } else {
+                    failure(NSError(domain: "HTTP Response Error", code: httpResponse.statusCode, userInfo: nil))
                 }
             } else {
-                failure(NSError(domain: "HTTP Response Error", code: 0, userInfo: nil))
+                failure(NSError(domain: "Invalid HTTP Response", code: 0, userInfo: nil))
             }
         }
         

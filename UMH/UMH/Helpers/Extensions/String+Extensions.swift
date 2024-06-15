@@ -56,4 +56,8 @@ extension String {
         let phoneTest = NSPredicate(format: "SELF MATCHES %@", phoneRegex)
         return phoneTest.evaluate(with: self)
     }
+    
+    func initial() -> String {
+        return self.components(separatedBy: " ").first?.prefix(1).uppercased() ?? "N"
+    }
 }

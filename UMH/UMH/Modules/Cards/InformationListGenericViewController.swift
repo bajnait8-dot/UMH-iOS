@@ -15,7 +15,7 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions, newFavourite, newGift, notesAndMoreStuff, unfinishedTasks
+    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions, newFavourite, newGift, notesAndMoreStuff, unfinishedTasks, familiarInformation
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -34,6 +34,7 @@ class InformationListGenericViewController: UIViewController {
     
     var type: InformationListGenericType = .yourCardsList
     weak var delegate: InformationListGenericViewControllerDelegate?
+    var viewModel: InformationListGenericViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,6 +47,7 @@ class InformationListGenericViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
+        configuration()
     }
     
     @IBAction func newCardAction(_ sender: Any) {
@@ -57,6 +59,7 @@ class InformationListGenericViewController: UIViewController {
     }
 }
 
+// MARK: - UI and configuration of cells on this extension
 extension InformationListGenericViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
@@ -120,9 +123,16 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("unfinishedTaskNewTask", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
+        case .familiarInformation:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("familiarInformationTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("familiarInformationAddFamily", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+            plusImageView.image = UIImage(named: "addCard")
         }
     }
-    
     
     private func registercell() {
         elementsCollectionView.register(InformationCardGenericCell.self, forCellWithReuseIdentifier: "InformationCardGenericCell")
@@ -130,28 +140,149 @@ extension InformationListGenericViewController {
     }
 }
 
+// MARK: - Configurations methods
+extension InformationListGenericViewController {
+    private func configuration() {
+        switch type {
+        case .yourCardsList:
+            break
+        case .yourLovedOnes:
+            break
+        case .yourRegisteredContacts:
+            break
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            viewModel?.getFamiliarInformation(completion: { error in
+                DispatchQueue.main.async {
+                    if let error = error {
+                        print("Error by getting family members: \(error.localizedDescription)")
+                        self.showSimpleErrorAlert(message: error.localizedDescription)
+                    } else {
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
+        }
+    }
+}
+
 extension InformationListGenericViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 50
-    }
+        switch type {
+        case .yourCardsList:
+            return 0
+        case .yourLovedOnes:
+            return 0
+        case .yourRegisteredContacts:
+            return 0
+        case .distributions:
+            return 0
+        case .newFavourite:
+            return 0
+        case .newGift:
+            return 0
+        case .notesAndMoreStuff:
+            return 0
+        case .unfinishedTasks:
+            return 0
+        case .familiarInformation:
+            return viewModel?.familyMembers.count ?? 0
+        }
+     }
     
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RoundedInformationCollectionViewCell", for: indexPath)
-//        (cell as? RoundedInformationCollectionViewCell)?.delegate = self
-//        (cell as? InformationCardGenericCell)?.updateType(type)
+        let identifier: String
+        switch type {
+        case .yourCardsList, .yourRegisteredContacts, .distributions, .newFavourite, .newGift, .notesAndMoreStuff, .unfinishedTasks:
+            identifier = "InformationCardGenericCell"
+            
+        case .familiarInformation:
+            identifier = "InformationCardGenericCell"
+            
+        case .yourLovedOnes:
+            identifier = "RoundedInformationCollectionViewCell"
+        }
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
+        switch type {
+        case .yourCardsList, .yourRegisteredContacts, .distributions, .newFavourite, .newGift, .notesAndMoreStuff, .unfinishedTasks:
+            if let informationCell = cell as? RoundedInformationCollectionViewCell {
+                informationCell.updateType(type)
+            }
+        case .familiarInformation:
+            if let familyMemberCell = cell as? InformationCardGenericCell, let member = viewModel?.familyMembers[indexPath.item] {
+                familyMemberCell.type = type
+                familyMemberCell.delegate = self
+                familyMemberCell.setupUI()
+                familyMemberCell.configure(with: member)
+            }
+        case .yourLovedOnes:
+            if let roundedCell = cell as? RoundedInformationCollectionViewCell {
+                roundedCell.updateType(type)
+            }
+        }
         return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let cellWidth = collectionView.bounds.width
-        let cellHeight: CGFloat = 100.0
+        let cellHeight: CGFloat
+        switch type {
+        case .yourCardsList:
+            cellHeight = 65
+        case .yourLovedOnes:
+            cellHeight = 120.0
+        case .yourRegisteredContacts:
+            cellHeight = 65
+        case .distributions:
+            cellHeight = 65
+        case .newFavourite:
+            cellHeight = 65
+        case .newGift:
+            cellHeight = 65
+        case .notesAndMoreStuff:
+            cellHeight = 65
+        case .unfinishedTasks:
+            cellHeight = 65
+        case .familiarInformation:
+            cellHeight = 65
+        }
+        
         return CGSize(width: cellWidth, height: cellHeight)
     }
     
-    // Cell separation
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return 5.0
+        let minimumSpacing: CGFloat
+        switch type {
+        case .yourCardsList:
+            minimumSpacing = 5.0
+        case .yourLovedOnes:
+            minimumSpacing = 10.0
+        case .yourRegisteredContacts:
+            minimumSpacing = 5.0
+        case .distributions:
+            minimumSpacing = 5
+        case .newFavourite:
+            minimumSpacing = 5.0
+        case .newGift:
+            minimumSpacing = 5.0
+        case .notesAndMoreStuff:
+            minimumSpacing = 5.0
+        case .unfinishedTasks:
+            minimumSpacing = 5.0
+        case .familiarInformation:
+            minimumSpacing = 5.0
+        }
+        return minimumSpacing
     }
 }
 
@@ -186,5 +317,9 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     
     func didTapNewGift() {
         // Check tapped here
+    }
+    
+    func didTapFamiliarInformation() {
+        print("User tap on familiar info delegate")
     }
 }

@@ -189,9 +189,11 @@ class ViewControllerFactory {
     }
     
     // MARK: - Cards or loved ones type of modal
-    class func informationListTypeSelector(type: InformationListGenericType) -> InformationListGenericViewController {
+    class func informationListTypeSelector(type: InformationListGenericType, delegate: InformationListGenericViewControllerDelegate?) -> InformationListGenericViewController {
         let returnable = controllerFromNib(type: InformationListGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.delegate = delegate
+        returnable.viewModel = InformationListGenericViewModel()
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
@@ -223,6 +225,7 @@ class ViewControllerFactory {
     
     class var recordMemberLoved: RecordMemberViewController {
         let returnable = controllerFromNib(type: RecordMemberViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = RecordMemberViewmodel()
         return returnable
     }
     
