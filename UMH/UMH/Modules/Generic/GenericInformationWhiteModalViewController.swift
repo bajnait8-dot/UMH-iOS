@@ -54,7 +54,7 @@ class GenericInformationWhiteModalViewController: UIViewController {
                             })
                         })
                     } else {
-                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                        self.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
                     }
                 } else {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {

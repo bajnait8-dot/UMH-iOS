@@ -57,7 +57,7 @@ extension ProfileCreationBirthdayViewController {
                         self.model?.credentialsManager.userComesFromSignUp = true
                         self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPhoto, animated: true)
                     } else {
-                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                        self.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
                     }
                 })
             }

@@ -64,12 +64,12 @@ extension ProfileCreationPhotoViewController {
         if let selectedImage = selectedImage {
             model?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
                 if let error = error {
-                    self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else if success, let photoURLString = photoURLString {
                     self.model?.credentialsManager.profilePhotoURL = photoURLString
                     self.continueSignUpProcess()
                 } else {
-                    self.showSimpleErrorAlert(message: "Failed to upload image.")
+                    self.showSimpleErrorAlert(title: "Error", message: "Failed to upload photo", buttonTitle: "Ok")
                 }
             })
         } else {
@@ -88,14 +88,14 @@ extension ProfileCreationPhotoViewController {
                             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
                         }
                     } else if error != nil {
-                        self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                        self.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
                     }
                 })
             } else {
                 if let error = error {
-                    self.showSimpleErrorAlert(message: error.localizedDescription)
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else {
-                    self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                    self.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
                 }
             }
         })

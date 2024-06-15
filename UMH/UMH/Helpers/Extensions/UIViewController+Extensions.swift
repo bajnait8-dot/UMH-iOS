@@ -111,9 +111,9 @@ extension UIViewController: Navigatable {
         self.navigationController?.viewControllers[priorVCPosition].navigationItem.backBarButtonItem = UIBarButtonItem(title: title, style: .plain, target: self, action: nil)
     }
     
-    func showSimpleErrorAlert(message: String, okActionHandler: ((UIAlertAction) -> Void)? = nil) {
-        let alertController = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
-        let okAction = UIAlertAction(title: "OK", style: .default, handler: okActionHandler)
+    func showSimpleErrorAlert(title: String, message: String, buttonTitle: String,  okActionHandler: ((UIAlertAction) -> Void)? = nil) {
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: buttonTitle, style: .default, handler: okActionHandler)
         alertController.addAction(okAction)
         present(alertController, animated: true, completion: nil)
     }

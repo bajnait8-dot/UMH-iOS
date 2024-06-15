@@ -168,7 +168,7 @@ extension InformationListGenericViewController {
                 DispatchQueue.main.async {
                     if let error = error {
                         self.hideLoader()
-                        self.showSimpleErrorAlert(message: error.localizedDescription) { action in
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
                             self.navigationController?.popViewController(animated: true)
                         }
                     } else {

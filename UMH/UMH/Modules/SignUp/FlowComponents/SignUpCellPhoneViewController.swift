@@ -34,7 +34,7 @@ class SignUpCellPhoneViewController: UIViewController {
                 self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
             })
         } else {
-            showSimpleErrorAlert(message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""))
+            showSimpleErrorAlert(title: "Success", message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""), buttonTitle: "Ok")
         }
     }
     

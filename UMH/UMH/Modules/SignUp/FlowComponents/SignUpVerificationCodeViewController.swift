@@ -50,7 +50,7 @@ class SignUpVerificationCodeViewController: UIViewController {
         if !code.isEmpty {
             self.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
         } else {
-            showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
+            showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertPhoneCannotVerify", comment: ""), buttonTitle: "Ok")
         }
     }
     
@@ -98,7 +98,7 @@ extension SignUpVerificationCodeViewController {
     private func codeVerification(verificationID: String, code: String) {
         model.firebaseManager.verifyPhoneVerificationCode(verificationID: verificationID, verificationCode: code) { [weak self] success, error in
             if let error = error {
-                self?.showSimpleErrorAlert(message: NSLocalizedString("alertPhoneCannotVerify", comment: ""))
+                self?.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertPhoneCannotVerify", comment: ""), buttonTitle: "Ok")
                 print("Error verifying phone code: \(error.localizedDescription)")
             } else {
                 self?.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)

@@ -284,7 +284,7 @@ extension ProfileDetailsViewController {
     private func saveImage(selectedImage: UIImage) {
         viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
             if let error = error {
-                self.showSimpleErrorAlert(message: "\(error.localizedDescription)")
+                self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
             } else if success, let photoURLString = photoURLString {
                 self.viewModel?.credentialManager.profilePhotoURL = photoURLString
                 self.viewModel?.updateUserData(completion: { error in
@@ -296,7 +296,7 @@ extension ProfileDetailsViewController {
                     }
                 })
             } else {
-                self.showSimpleErrorAlert(message: "Failed to upload image.")
+                self.showSimpleErrorAlert(title: "Error", message: "Failed to upload photo", buttonTitle: "Ok")
             }
         })
     }
@@ -309,7 +309,7 @@ extension ProfileDetailsViewController {
     private func fetchStates() {
         viewModel?.fetchStates { [weak self] (states, error) in
             if let error = error {
-                self?.showSimpleErrorAlert(message: error.localizedDescription)
+                self?.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 return
             }
             guard let states = states else { return }

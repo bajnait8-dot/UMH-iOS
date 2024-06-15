@@ -136,12 +136,12 @@ class RecordMemberViewController: UIViewController {
         viewModel?.addFamilyMember(email: email, name: name, phone: phone, relationship: relationShip, completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    self.showSimpleErrorAlert(message: error.localizedDescription) { action in
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
                         self.dismiss(animated: true)
                     }
                 } else {
                     self.hideLoader()
-                    self.showSimpleErrorAlert(message: NSLocalizedString("familiarAddedSucces", comment: "")) { action in
+                    self.showSimpleErrorAlert(title: "Success", message: NSLocalizedString("familiarAddedSucces", comment: ""), buttonTitle: "Ok") { action in
                         self.navigationController?.popViewController(animated: true)
                     }
                 }

@@ -54,7 +54,7 @@ extension ProfileCreationNameViewController {
             if success {
                 self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)
             } else {
-                self.showSimpleErrorAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                self.showSimpleErrorAlert(title: "Success", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
             }
         })
     }
