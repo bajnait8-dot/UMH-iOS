@@ -137,7 +137,7 @@ class RecordMemberViewController: UIViewController {
             DispatchQueue.main.async {
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
-                        self.dismiss(animated: true)
+                        self.hideLoader()
                     }
                 } else {
                     self.hideLoader()

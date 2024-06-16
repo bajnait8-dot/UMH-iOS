@@ -166,11 +166,8 @@ extension InformationListGenericViewController {
             showLoader()
             viewModel?.getFamiliarInformation(completion: { error in
                 DispatchQueue.main.async {
-                    if let error = error {
+                    if error != nil {
                         self.hideLoader()
-                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
-                            self.navigationController?.popViewController(animated: true)
-                        }
                     } else {
                         self.elementsCollectionView.reloadData()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
