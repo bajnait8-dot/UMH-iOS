@@ -32,6 +32,10 @@ struct Constants {
             static let name = "name"
             static let relationShip = "relationship"
             static let phone = "phone"
+            
+            // Is necesary to update data
+            static let memberID = "memberID"
+            static let newInformation = "NewInformation"
         }
     }
     

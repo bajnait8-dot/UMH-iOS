@@ -16,7 +16,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewGift()
     func didTapNotesAndMoreStuffButton()
     func didTapUnfinishedTasks()
-    func didTapFamiliarInformation()
+    func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -30,6 +30,8 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     
     var type: InformationListGenericType = .yourCardsList
     weak var delegate: InformationCardGenericCellDelegate?
+    
+    var currentObject: Any?
     
     override class func awakeFromNib() {
         super.awakeFromNib()
@@ -64,13 +66,16 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
         case .unfinishedTasks:
             delegate?.didTapUnfinishedTasks()
         case .familiarInformation:
-            delegate?.didTapFamiliarInformation()
+            if let familyMember = currentObject as? FamilyMembersResponseData {
+                delegate?.didTapFamiliarInformation(familyMember: familyMember)
+            }
         }
     }
 }
 
 extension InformationCardGenericCell {
     func configure(with object: Any?) {
+        currentObject = object
         switch type {
         case .yourCardsList:
             break

@@ -223,6 +223,17 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func memberDetails(memberID: String, name: String, relationShip: String, phone: String, mail: String) -> MemberDetailsViewController {
+        let returnable = controllerFromNib(type: MemberDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.memberFullName = name
+        returnable.memberPhone = phone
+        returnable.memberMail = mail
+        returnable.currentMemberID = memberID
+        returnable.memberRelationship = relationShip
+        return returnable
+    }
+    
     class var recordMemberLoved: RecordMemberViewController {
         let returnable = controllerFromNib(type: RecordMemberViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.viewModel = RecordMemberViewmodel()

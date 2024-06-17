@@ -298,3 +298,15 @@ tu perfil";
 "newCardPickerSelectorSelectAndOption" = "Seleccione una opción";
 "newCardPickerSelectorOtherOption" = "Otra opción";
 "newCardPickerSelectorDestination" = "Destinatario";
+
+// MemberDetails
+"memberDetailsContactInformation" = "Información del contacto:";
+"memberDetailsName" = "Nombre:";
+"memberDetailsPhone" = "Telefono:";
+"memberDetailsEmail" = "Correo:";
+"memberDetailsDelete" = "Eliminar";
+"memberDetailsBack" = "Regresar";
+"memberDetailsAreYouSureToDeleteWarning" = "Advertencia";
+"memberDetailsAreYouSureToDelete" = "¿Estás seguro de querer eliminarlo?";
+"memberDetailsmemberDetailsAreYouSureToDeleteYes" = "Si";
+"memberDetailsmemberDetailsAreYouSureToDeleteYesNo" = "No";

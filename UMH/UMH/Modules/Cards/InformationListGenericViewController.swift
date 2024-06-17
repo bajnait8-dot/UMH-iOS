@@ -324,7 +324,8 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
         // Check tapped here
     }
     
-    func didTapFamiliarInformation() {
-        print("User tap on familiar info delegate")
+    func didTapFamiliarInformation(familyMember: FamilyMembersResponseData) {
+        let vc = ViewControllerFactory.memberDetails(memberID: familyMember.memberID ?? "", name: familyMember.name ?? "", relationShip: familyMember.relationship ?? "", phone: familyMember.phone ?? "", mail: familyMember.email ?? "")
+        self.navigationController?.pushViewController(vc, animated: true)
     }
 }

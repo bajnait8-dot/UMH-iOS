@@ -298,3 +298,15 @@ your profile";
 "newCardPickerSelectorSelectAndOption" = "Select an option";
 "newCardPickerSelectorOtherOption" = "Other Option";
 "newCardPickerSelectorDestination" = "Addressee";
+
+// MemberDetails
+"memberDetailsContactInformation" = "Contact information:";
+"memberDetailsName" = "Name:";
+"memberDetailsPhone" = "Phone:";
+"memberDetailsEmail" = "Email:";
+"memberDetailsDelete" = "Delete";
+"memberDetailsBack" = "Return";
+"memberDetailsAreYouSureToDeleteWarning" = "Warning";
+"memberDetailsAreYouSureToDelete" = "Are you sure you want to delete it?";
+"memberDetailsmemberDetailsAreYouSureToDeleteYes" = "Yes";
+"memberDetailsmemberDetailsAreYouSureToDeleteYesNo" = "No";
