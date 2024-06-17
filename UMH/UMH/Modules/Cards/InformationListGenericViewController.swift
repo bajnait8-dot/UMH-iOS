@@ -144,7 +144,7 @@ extension InformationListGenericViewController {
 // MARK: - Configurations methods
 extension InformationListGenericViewController {
     private func configuration() {
-        setupLoaderView()
+        setupBasicLoader()
         switch type {
         case .yourCardsList:
             break
@@ -163,20 +163,37 @@ extension InformationListGenericViewController {
         case .unfinishedTasks:
             break
         case .familiarInformation:
-            showLoader()
+            showBasicLoader()
             viewModel?.getFamiliarInformation(completion: { error in
                 DispatchQueue.main.async {
-                    if error != nil {
-                        self.hideLoader()
+                    self.hideBasicLoader()
+                    if let error = error {
+                        print("Error \(error.localizedDescription)")
                     } else {
                         self.elementsCollectionView.reloadData()
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
-                            self.hideLoader()
-                        })
                     }
                 }
             })
         }
+    }
+    
+    func setupBasicLoader() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView!.center
+        activityIndicator.startAnimating()
+        loaderView?.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView!)
+        loaderView?.isHidden = true
+    }
+    
+    func showBasicLoader() {
+        loaderView?.isHidden = false
+    }
+    
+    func hideBasicLoader() {
+        loaderView?.isHidden = true
     }
 }
 

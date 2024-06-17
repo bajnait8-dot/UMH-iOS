@@ -98,14 +98,11 @@ extension MemberDetailsViewController {
         let updatedPhone = phoneTextField.text ?? ""
         let updatedMail = mailtextField.text ?? ""
         let updatedRelationship = relationship.text ?? ""
-        self.showLoader()
         viewModel?.updateFamiliar(memberID: currentMemberID ?? "", fullName: updatedFullName, phone: updatedPhone, mail: updatedMail, relationship: updatedRelationship) { error in
             DispatchQueue.main.async {
-                self.hideLoader()
-                if error != nil {
-                    self.hideLoader()
+                if let error = error {
+                    print("Error by updating familiar: \(error)")
                 } else {
-                    self.hideLoader()
                     self.navigationController?.popViewController(animated: true)
                 }
             }
