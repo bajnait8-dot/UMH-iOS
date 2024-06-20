@@ -11,323 +11,345 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileMainViewController" customModule="UMH" customModuleProvider="target">
             <connections>
-                <outlet property="contactSupportButton" destination="YCD-Gi-6bm" id="b6w-Np-ZRg"/>
-                <outlet property="familyInformationOutlet" destination="ZQc-TQ-OXw" id="1pc-PD-Q7q"/>
-                <outlet property="faqQuestionsButton" destination="AYX-1s-WRX" id="f0U-aq-qHU"/>
-                <outlet property="goProfileIcon" destination="aOf-rL-787" id="5Cn-RT-BP0"/>
-                <outlet property="importantContactsOutlet" destination="YE2-dF-Ht3" id="9Ob-2P-ETH"/>
-                <outlet property="logoutButton" destination="RP4-fV-sA9" id="j50-sO-bsq"/>
-                <outlet property="mainStackView" destination="TTT-Qi-YQX" id="DU3-uW-JEJ"/>
-                <outlet property="pinOfflineOutlet" destination="9GB-Qp-oew" id="AFW-qu-bpf"/>
-                <outlet property="pinProviderOutlet" destination="BJF-ws-XpD" id="54b-bx-Hcy"/>
-                <outlet property="privacyButton" destination="drC-Ru-Xjp" id="Xet-qL-VdB"/>
-                <outlet property="profileButton" destination="XZe-j2-1aj" id="7v3-lQ-Qqs"/>
-                <outlet property="profileIcon" destination="Gb7-kG-qYP" id="rLo-Lo-MIb"/>
-                <outlet property="termsAndConditionsButton" destination="3BJ-qf-7Ke" id="luj-MX-vx4"/>
-                <outlet property="tutorialButton" destination="7zd-1z-rJJ" id="JCp-Wy-qTM"/>
-                <outlet property="umhPlanButton" destination="PTI-Dx-d33" id="18p-Zp-3oB"/>
-                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="contactSupportButton" destination="MfR-hw-NhV" id="yqd-fH-icg"/>
+                <outlet property="familyInformationOutlet" destination="2FT-9k-g0Q" id="PQP-qk-EjE"/>
+                <outlet property="faqQuestionsButton" destination="Jxd-rU-lUF" id="13B-LO-aRe"/>
+                <outlet property="goProfileIcon" destination="eu3-qt-53N" id="Smm-rf-TKD"/>
+                <outlet property="importantContactsOutlet" destination="cU7-uv-sfy" id="1Ud-sL-k4m"/>
+                <outlet property="logoutButton" destination="Vm1-G5-Rxe" id="7sM-dX-dUT"/>
+                <outlet property="mainStackView" destination="N7T-Zg-mEX" id="Lok-gT-dHn"/>
+                <outlet property="pinOfflineOutlet" destination="7D7-9f-egK" id="cIY-Xo-O5H"/>
+                <outlet property="pinProviderOutlet" destination="xoJ-RL-ceJ" id="pNF-Wq-cEl"/>
+                <outlet property="privacyButton" destination="Rp3-gS-FJY" id="E8i-95-eGi"/>
+                <outlet property="profileButton" destination="nJO-qd-sTg" id="GVC-ys-IQg"/>
+                <outlet property="profileIcon" destination="xa0-8G-no7" id="yfw-6O-IFZ"/>
+                <outlet property="termsAndConditionsButton" destination="Ljd-Xk-dMr" id="Hvh-CO-AVf"/>
+                <outlet property="tutorialButton" destination="sgD-3j-SQh" id="0pn-2I-6fs"/>
+                <outlet property="umhPlanButton" destination="kpr-hT-61R" id="Xcg-JA-uF9"/>
+                <outlet property="view" destination="ghc-w4-I8p" id="pJg-0a-amI"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
-            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+        <view contentMode="scaleToFill" id="ghc-w4-I8p">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="1023"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <subviews>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="TTT-Qi-YQX" userLabel="1sthStack">
-                    <rect key="frame" x="16" y="20" width="343" height="275"/>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tvk-4T-Fph">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="1023"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7kK-k5-NE6">
-                            <rect key="frame" x="0.0" y="0.0" width="343" height="52"/>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ls1-7o-IUM">
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="1023"/>
                             <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Gb7-kG-qYP">
-                                    <rect key="frame" x="0.0" y="1" width="19" height="49.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XZe-j2-1aj">
-                                    <rect key="frame" x="19" y="0.0" width="311.5" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="N7T-Zg-mEX" userLabel="1sthStack">
+                                    <rect key="frame" x="16" y="28" width="343" height="275"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T8V-Zw-TTL">
+                                            <rect key="frame" x="0.0" y="0.0" width="343" height="52"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="xa0-8G-no7">
+                                                    <rect key="frame" x="0.0" y="1" width="19" height="49.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nJO-qd-sTg">
+                                                    <rect key="frame" x="19" y="0.0" width="311.5" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Profile">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="profileAction:" destination="-1" eventType="touchUpInside" id="Y30-DP-0Wo"/>
+                                                    </connections>
+                                                </button>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="eu3-qt-53N">
+                                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="343" id="Ui2-ih-eqJ"/>
+                                                <constraint firstAttribute="height" constant="52" id="Ypb-M1-jMT"/>
+                                            </constraints>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Smm-R0-DRi">
+                                            <rect key="frame" x="0.0" y="52" width="343" height="52"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="N6g-LV-Ye7">
+                                                    <rect key="frame" x="0.0" y="1" width="19" height="49.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2FT-9k-g0Q">
+                                                    <rect key="frame" x="19" y="0.0" width="311.5" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Family Information">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="familyInformationAction:" destination="-1" eventType="touchUpInside" id="BQc-6x-1dU"/>
+                                                    </connections>
+                                                </button>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="sHs-Wd-7MO">
+                                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="343" id="2hY-U0-16o"/>
+                                                <constraint firstAttribute="height" constant="52" id="Sfe-rG-HeP"/>
+                                            </constraints>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BsB-nE-DXm">
+                                            <rect key="frame" x="0.0" y="104" width="343" height="67"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="ftC-pF-FUo">
+                                                    <rect key="frame" x="0.0" y="0.0" width="24" height="67"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xoJ-RL-ceJ">
+                                                    <rect key="frame" x="24" y="0.0" width="306.5" height="67"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="PIN Provider">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="pinProviderAction:" destination="-1" eventType="touchUpInside" id="ZFG-VV-c4U"/>
+                                                    </connections>
+                                                </button>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="xLc-M0-cib">
+                                                    <rect key="frame" x="330.5" y="2" width="12.5" height="63.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="343" id="c28-YJ-KtF"/>
+                                            </constraints>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wXA-1C-6za">
+                                            <rect key="frame" x="0.0" y="171" width="343" height="52"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="pTa-QK-ofs">
+                                                    <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7D7-9f-egK">
+                                                    <rect key="frame" x="24" y="0.0" width="306.5" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="PIN Offline">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="offlinePINAction:" destination="-1" eventType="touchUpInside" id="ZXJ-Rt-AwB"/>
+                                                    </connections>
+                                                </button>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Jdj-BV-sSL">
+                                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="52" id="jo5-VT-ZDG"/>
+                                                <constraint firstAttribute="width" constant="343" id="q4O-Yk-M96"/>
+                                            </constraints>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tph-Fy-UC4">
+                                            <rect key="frame" x="0.0" y="223" width="343" height="52"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="USZ-EW-Do3">
+                                                    <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cU7-uv-sfy">
+                                                    <rect key="frame" x="24" y="0.0" width="306.5" height="52"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Important Contacts">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="importantContectsAction:" destination="-1" eventType="touchUpInside" id="8dw-nz-KUg"/>
+                                                    </connections>
+                                                </button>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="DXO-7N-Xh8">
+                                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="52" id="OzS-zG-J9A"/>
+                                                <constraint firstAttribute="width" constant="343" id="sQU-lv-ssN"/>
+                                            </constraints>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="275" id="ZAt-OZ-jmP"/>
+                                        <constraint firstAttribute="width" constant="343" id="gE0-0y-iUr"/>
+                                    </constraints>
+                                </stackView>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="8pq-6F-bD0">
+                                    <rect key="frame" x="16" y="342" width="343" height="264"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="I0c-qM-FBn" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MfR-hw-NhV">
+                                                    <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Contact Suport">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="contactSupportAction:" destination="-1" eventType="touchUpInside" id="b7D-rC-oG5"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Sq0-ep-e3z" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="44" width="99" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kpr-hT-61R">
+                                                    <rect key="frame" x="0.0" y="0.0" width="99" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="UMH Plan">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="umhPlanAction:" destination="-1" eventType="touchUpInside" id="oBI-9B-Cbq"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aVP-YH-hKy" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="88" width="132.5" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jxd-rU-lUF">
+                                                    <rect key="frame" x="0.0" y="0.0" width="132.5" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="FAQ questions">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="faqQuestionsAction:" destination="-1" eventType="touchUpInside" id="IDm-Rg-pZC"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v7V-zS-xXx" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="132" width="80.5" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sgD-3j-SQh">
+                                                    <rect key="frame" x="0.0" y="0.0" width="80.5" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Tutorial">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="tutorialAction:" destination="-1" eventType="touchUpInside" id="Qdv-hq-hO9"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dae-ps-jP3" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="176" width="189.5" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ljd-Xk-dMr">
+                                                    <rect key="frame" x="0.0" y="0.0" width="189.5" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Terms and Conditions">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="termsAction:" destination="-1" eventType="touchUpInside" id="uFe-oQ-lA8"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qLb-a1-sdv" userLabel="FAQStack">
+                                            <rect key="frame" x="0.0" y="220" width="79.5" height="44"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rp3-gS-FJY">
+                                                    <rect key="frame" x="0.0" y="0.0" width="79.5" height="44"/>
+                                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Privacy">
+                                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                                    </buttonConfiguration>
+                                                    <connections>
+                                                        <action selector="privacyAction:" destination="-1" eventType="touchUpInside" id="uFe-4A-7r3"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="343" id="sb5-3Y-2XQ"/>
+                                        <constraint firstAttribute="height" constant="264" id="wFh-zs-a3p"/>
+                                    </constraints>
+                                </stackView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vm1-G5-Rxe">
+                                    <rect key="frame" x="16" y="620" width="197" height="35"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="197" id="IKH-h3-4BX"/>
+                                        <constraint firstAttribute="height" constant="35" id="Tfw-pH-0O8"/>
+                                    </constraints>
+                                    <color key="tintColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Profile">
+                                    <buttonConfiguration key="configuration" style="plain" title="Cerrar sesión">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="profileAction:" destination="-1" eventType="touchUpInside" id="abn-jc-1w8"/>
+                                        <action selector="logoutAction:" destination="-1" eventType="touchUpInside" id="Pzq-ne-ori"/>
                                     </connections>
                                 </button>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="aOf-rL-787">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hex-E8-jgb">
+                                    <rect key="frame" x="16" y="319" width="238" height="1"/>
+                                    <color key="backgroundColor" red="0.83921568629999999" green="0.83921568629999999" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="1" id="FGo-ZE-mf2"/>
+                                        <constraint firstAttribute="width" constant="238" id="JAS-0u-w3f"/>
+                                    </constraints>
+                                </view>
                             </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="52" id="5qO-qs-siM"/>
-                                <constraint firstAttribute="width" constant="343" id="ayD-qK-f9m"/>
+                                <constraint firstItem="Hex-E8-jgb" firstAttribute="leading" secondItem="8pq-6F-bD0" secondAttribute="leading" id="5wJ-aI-ayr"/>
+                                <constraint firstAttribute="height" constant="1023" id="9eT-HP-0Gq"/>
+                                <constraint firstItem="N7T-Zg-mEX" firstAttribute="centerX" secondItem="ls1-7o-IUM" secondAttribute="centerX" id="DcV-dO-ovA"/>
+                                <constraint firstAttribute="width" constant="375" id="MYI-em-q0N"/>
+                                <constraint firstItem="N7T-Zg-mEX" firstAttribute="leading" secondItem="Hex-E8-jgb" secondAttribute="leading" id="PLb-hd-mrQ"/>
+                                <constraint firstItem="Vm1-G5-Rxe" firstAttribute="top" secondItem="8pq-6F-bD0" secondAttribute="bottom" constant="14" id="WV9-Ij-DoK"/>
+                                <constraint firstItem="8pq-6F-bD0" firstAttribute="leading" secondItem="Vm1-G5-Rxe" secondAttribute="leading" id="fZf-cc-0UA"/>
+                                <constraint firstItem="Hex-E8-jgb" firstAttribute="top" secondItem="N7T-Zg-mEX" secondAttribute="bottom" constant="16" id="iJW-Z6-c0D"/>
+                                <constraint firstItem="8pq-6F-bD0" firstAttribute="top" secondItem="Hex-E8-jgb" secondAttribute="bottom" constant="22" id="mo3-PM-Gnq"/>
+                                <constraint firstItem="N7T-Zg-mEX" firstAttribute="top" secondItem="ls1-7o-IUM" secondAttribute="topMargin" id="wB0-rn-YFb"/>
                             </constraints>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1oG-kO-EDT">
-                            <rect key="frame" x="0.0" y="52" width="343" height="52"/>
-                            <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="5zY-Ss-Maw">
-                                    <rect key="frame" x="0.0" y="1" width="19" height="49.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZQc-TQ-OXw">
-                                    <rect key="frame" x="19" y="0.0" width="311.5" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Family Information">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="familyInformationAction:" destination="-1" eventType="touchUpInside" id="NxZ-rc-ajm"/>
-                                    </connections>
-                                </button>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="t7K-Ie-Jxm">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                            </subviews>
-                            <constraints>
-                                <constraint firstAttribute="width" constant="343" id="AdU-aF-JI0"/>
-                                <constraint firstAttribute="height" constant="52" id="Pwm-mw-qXG"/>
-                            </constraints>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dgo-Er-WQP">
-                            <rect key="frame" x="0.0" y="104" width="343" height="67"/>
-                            <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="ffQ-Nl-p2j">
-                                    <rect key="frame" x="0.0" y="0.0" width="24" height="67"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BJF-ws-XpD">
-                                    <rect key="frame" x="24" y="0.0" width="306.5" height="67"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="PIN Provider">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="pinProviderAction:" destination="-1" eventType="touchUpInside" id="rZG-Mq-igj"/>
-                                    </connections>
-                                </button>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="gyp-Jf-82U">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="63.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                            </subviews>
-                            <constraints>
-                                <constraint firstAttribute="width" constant="343" id="WAK-1D-iAv"/>
-                            </constraints>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BTd-u9-P1c">
-                            <rect key="frame" x="0.0" y="171" width="343" height="52"/>
-                            <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="PS5-O1-K7R">
-                                    <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9GB-Qp-oew">
-                                    <rect key="frame" x="24" y="0.0" width="306.5" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="PIN Offline">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="offlinePINAction:" destination="-1" eventType="touchUpInside" id="KE5-be-NoP"/>
-                                    </connections>
-                                </button>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="WlV-L0-Opj">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                            </subviews>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="52" id="Wui-ON-Rfo"/>
-                                <constraint firstAttribute="width" constant="343" id="vPK-XG-v0G"/>
-                            </constraints>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PyE-nw-6hh">
-                            <rect key="frame" x="0.0" y="223" width="343" height="52"/>
-                            <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="efW-Hk-5lv">
-                                    <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YE2-dF-Ht3">
-                                    <rect key="frame" x="24" y="0.0" width="306.5" height="52"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Important Contacts">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="importantContectsAction:" destination="-1" eventType="touchUpInside" id="QKS-g4-AgW"/>
-                                    </connections>
-                                </button>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="njG-0X-Lg4">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                </imageView>
-                            </subviews>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="52" id="Hv4-i2-Miz"/>
-                                <constraint firstAttribute="width" constant="343" id="ddH-yS-OMg"/>
-                            </constraints>
-                        </stackView>
+                        </view>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="275" id="IXC-hA-MY8"/>
-                        <constraint firstAttribute="width" constant="343" id="JKQ-h1-YAt"/>
+                        <constraint firstAttribute="bottom" secondItem="ls1-7o-IUM" secondAttribute="bottom" id="V2z-4i-S11"/>
+                        <constraint firstItem="ls1-7o-IUM" firstAttribute="top" secondItem="tvk-4T-Fph" secondAttribute="top" id="Vix-EY-Id3"/>
+                        <constraint firstItem="ls1-7o-IUM" firstAttribute="leading" secondItem="tvk-4T-Fph" secondAttribute="leading" id="r1n-Gf-vVF"/>
+                        <constraint firstAttribute="trailing" secondItem="ls1-7o-IUM" secondAttribute="trailing" id="zcQ-kU-Xij"/>
                     </constraints>
-                </stackView>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RP4-fV-sA9">
-                    <rect key="frame" x="16" y="612" width="197" height="35"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="35" id="eqS-5F-9Sr"/>
-                        <constraint firstAttribute="width" constant="197" id="hN8-A6-RDx"/>
-                    </constraints>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Cerrar sesión">
-                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                    </buttonConfiguration>
-                    <connections>
-                        <action selector="logoutAction:" destination="-1" eventType="touchUpInside" id="qcy-uU-KH1"/>
-                    </connections>
-                </button>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SdI-eH-qzW">
-                    <rect key="frame" x="16" y="311" width="238" height="1"/>
-                    <color key="backgroundColor" red="0.83921568627450982" green="0.83921568627450982" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="1" id="ZzV-8w-9dc"/>
-                        <constraint firstAttribute="width" constant="238" id="hBI-Rr-DFa"/>
-                    </constraints>
-                </view>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="tGG-17-gdi">
-                    <rect key="frame" x="16" y="334" width="343" height="264"/>
-                    <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kzw-6f-w0f" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YCD-Gi-6bm">
-                                    <rect key="frame" x="0.0" y="0.0" width="140" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Contact Suport">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="contactSupportAction:" destination="-1" eventType="touchUpInside" id="WW6-em-vQn"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mmr-oM-r7s" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="44" width="99" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PTI-Dx-d33">
-                                    <rect key="frame" x="0.0" y="0.0" width="99" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="UMH Plan">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="umhPlanAction:" destination="-1" eventType="touchUpInside" id="D84-Ia-AbI"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="det-72-PxE" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="88" width="132.5" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AYX-1s-WRX">
-                                    <rect key="frame" x="0.0" y="0.0" width="132.5" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="FAQ questions">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="faqQuestionsAction:" destination="-1" eventType="touchUpInside" id="gtm-1O-yEH"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lW5-xO-9yi" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="132" width="80.5" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7zd-1z-rJJ">
-                                    <rect key="frame" x="0.0" y="0.0" width="80.5" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Tutorial">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="tutorialAction:" destination="-1" eventType="touchUpInside" id="ngZ-o2-dmx"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AGW-qz-aF8" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="176" width="189.5" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3BJ-qf-7Ke">
-                                    <rect key="frame" x="0.0" y="0.0" width="189.5" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Terms and Conditions">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="termsAction:" destination="-1" eventType="touchUpInside" id="vM7-Xm-CX9"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mZF-Ut-2Oh" userLabel="FAQStack">
-                            <rect key="frame" x="0.0" y="220" width="79.5" height="44"/>
-                            <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="drC-Ru-Xjp">
-                                    <rect key="frame" x="0.0" y="0.0" width="79.5" height="44"/>
-                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Privacy">
-                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="privacyAction:" destination="-1" eventType="touchUpInside" id="NLz-NC-2ez"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                        </stackView>
-                    </subviews>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="343" id="JZj-m7-a65"/>
-                        <constraint firstAttribute="height" constant="264" id="epo-PL-ns1"/>
-                    </constraints>
-                </stackView>
+                </scrollView>
             </subviews>
-            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <viewLayoutGuide key="safeArea" id="adH-sN-fw8"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-            <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
             <constraints>
-                <constraint firstItem="SdI-eH-qzW" firstAttribute="top" secondItem="TTT-Qi-YQX" secondAttribute="bottom" constant="16" id="1C9-ua-KEb"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="TTT-Qi-YQX" secondAttribute="trailing" constant="16" id="4p5-id-N6t"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RP4-fV-sA9" secondAttribute="trailing" constant="162" id="4r6-px-q8a"/>
-                <constraint firstItem="RP4-fV-sA9" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="6gF-Ng-3fx"/>
-                <constraint firstItem="tGG-17-gdi" firstAttribute="top" secondItem="SdI-eH-qzW" secondAttribute="bottom" constant="22" id="gPf-2H-RIf"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="tGG-17-gdi" secondAttribute="trailing" constant="16" id="hSV-ni-AQM"/>
-                <constraint firstAttribute="trailing" secondItem="SdI-eH-qzW" secondAttribute="trailing" constant="121" id="mxM-qe-AdI"/>
-                <constraint firstItem="tGG-17-gdi" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="pyp-xf-T6w"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="RP4-fV-sA9" secondAttribute="bottom" constant="20" id="qK0-90-OCL"/>
-                <constraint firstItem="TTT-Qi-YQX" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="qzS-ua-1Ok"/>
-                <constraint firstItem="SdI-eH-qzW" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="16" id="whn-ic-D7m"/>
-                <constraint firstItem="TTT-Qi-YQX" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="xXv-0o-YKv"/>
+                <constraint firstItem="tvk-4T-Fph" firstAttribute="trailing" secondItem="adH-sN-fw8" secondAttribute="trailing" id="6zw-37-J4G"/>
+                <constraint firstItem="tvk-4T-Fph" firstAttribute="leading" secondItem="adH-sN-fw8" secondAttribute="leading" id="Flk-2f-Hvu"/>
+                <constraint firstItem="tvk-4T-Fph" firstAttribute="top" secondItem="ghc-w4-I8p" secondAttribute="top" id="QnT-ce-WIy"/>
+                <constraint firstItem="tvk-4T-Fph" firstAttribute="bottom" secondItem="adH-sN-fw8" secondAttribute="bottom" id="g0a-KE-ELB"/>
             </constraints>
-            <point key="canvasLocation" x="140" y="20.239880059970016"/>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="607" y="123"/>
         </view>
     </objects>
     <resources>
