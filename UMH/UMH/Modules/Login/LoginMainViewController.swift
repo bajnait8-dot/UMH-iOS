@@ -26,21 +26,7 @@ class LoginMainViewController: UIViewController {
     }
     
     @IBAction func resetPasswordAction(_ sender: Any) {
-        if let email = mailTextField.text {
-            if email.isValidEmail() {
-                model.firebaseManager.resetPassword(with: email) { success, error in
-                    if let error = error {
-                        self.showAlert(title: NSLocalizedString("loginResetPasswordAlertErrorOnResetTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginResetPasswordAlertErrorOnResetButtonTitle", comment: ""))
-                    } else {
-                        self.showAlert(title: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordTitle", comment: ""), message: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordAlertSuccessOnresetPasswordButtonTitle", comment: ""))
-                    }
-                }
-            } else {
-                self.showAlert(title: NSLocalizedString("loginResetPasswordAlertNoValidEmailTitle", comment: ""), message: NSLocalizedString("loginResetPasswordNovalidEmailMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordNovalidEmailButtonTitle", comment: ""))
-            }
-        } else {
-            self.showAlert(title: NSLocalizedString("loginResetPasswordNoEmailAlertTItle", comment: ""), message: NSLocalizedString("loginResetPasswordNoEmailAlertMessage", comment: ""), actionTitle: NSLocalizedString("loginResetPasswordNoEmailAlertButtonTitle", comment: ""))
-        }
+        self.navigationController?.pushViewController(ViewControllerFactory.resetPassword, animated: true)
     }
     
     @IBAction func backAction(_ sender: Any) {

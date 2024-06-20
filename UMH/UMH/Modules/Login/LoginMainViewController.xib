@@ -3,7 +3,7 @@
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -33,8 +33,8 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OnboardingThree" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
-                    <rect key="frame" x="28.5" y="79" width="318" height="71"/>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ResetPasswordLoginImage" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
+                    <rect key="frame" x="87.5" y="79" width="200" height="151"/>
                 </imageView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
                     <rect key="frame" x="27" y="612" width="321" height="35"/>
@@ -50,7 +50,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kba-y9-dgk">
-                    <rect key="frame" x="16" y="369" width="343" height="35"/>
+                    <rect key="frame" x="16" y="449" width="343" height="35"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="343" id="EZH-iT-6UY"/>
                         <constraint firstAttribute="height" constant="35" id="jCv-7c-IeM"/>
@@ -63,7 +63,7 @@
                     </connections>
                 </button>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
-                    <rect key="frame" x="16" y="257" width="343" height="34"/>
+                    <rect key="frame" x="16" y="337" width="343" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="cnK-nc-mS6"/>
                     </constraints>
@@ -71,13 +71,13 @@
                     <textInputTraits key="textInputTraits"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
-                    <rect key="frame" x="32" y="229" width="165" height="19"/>
+                    <rect key="frame" x="32" y="309" width="165" height="19"/>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="********" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Qko-qK-46F">
-                    <rect key="frame" x="16" y="327" width="343" height="34"/>
+                    <rect key="frame" x="16" y="407" width="343" height="34"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="34" id="YFG-uR-Hv9"/>
                     </constraints>
@@ -85,7 +85,7 @@
                     <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                 </textField>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu contraseña" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qOj-EG-w3o">
-                    <rect key="frame" x="32" y="299" width="165" height="19"/>
+                    <rect key="frame" x="32" y="379" width="165" height="19"/>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" red="0.2901960784" green="0.2901960784" blue="0.2901960784" alpha="1" colorSpace="calibratedRGB"/>
                     <nil key="highlightedColor"/>
@@ -132,7 +132,7 @@
         </view>
     </objects>
     <resources>
-        <image name="OnboardingThree" width="318" height="71"/>
+        <image name="ResetPasswordLoginImage" width="200" height="151"/>
         <namedColor name="UMHMidnightBlue">
             <color red="0.15294117647058825" green="0.23137254901960785" blue="0.50196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

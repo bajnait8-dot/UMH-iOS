@@ -85,6 +85,8 @@ tu perfil";
 "signToUserAtYourAccount" = "Registra un usuario que\npueda solicitar acceso a tu\ninformación";
 "genericAccountCanAccessToYourInformationTitle" = "¡Listo!";
 "genericAccountCanAccessToYourInformationMessage" = "Este contacto podrá solicitar acceso a tu\ninformación";
+"genericResetPasswordSuccessTile" = "¡Listo!";
+"genericResetPasswordSuccessMessage" = "Se ha enviado un correo para restablecer la contraseña";
 
 // Search account
 "searchAccountEnterMail" = "Ingresa un correo";

@@ -82,12 +82,14 @@ extension LanguageSwitchViewController {
         let viewController = UMHMainViewController()
         let navigationController = UINavigationController(rootViewController: viewController)
         
-        guard let window = UIApplication.shared.keyWindowInConnectedScenes, let rootViewController = window.rootViewController else {
+        guard let window = UIApplication.shared.keyWindowInConnectedScenes else {
             return
         }
         
-        navigationController.view.frame = rootViewController.view.frame
-        navigationController.view.layoutIfNeeded()
-        window.rootViewController = navigationController
+        UIView.transition(with: window, duration: 0.3, options: [.transitionFlipFromRight, .curveEaseInOut], animations: {
+            window.rootViewController = navigationController
+        }, completion: { completed in
+            
+        })
     }
 }

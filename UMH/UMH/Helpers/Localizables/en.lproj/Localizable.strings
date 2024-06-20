@@ -85,6 +85,8 @@ your profile";
 "signToUserAtYourAccount" = "Register a user who\ncan request access to your\ninformation";
 "genericAccountCanAccessToYourInformationTitle" = "Done!";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
+"genericResetPasswordSuccessTile" = "Done!";
+"genericResetPasswordSuccessMessage" = "A password reset email has been sent";
 
 // Search account
 "searchAccountEnterMail" = "Enter an email";

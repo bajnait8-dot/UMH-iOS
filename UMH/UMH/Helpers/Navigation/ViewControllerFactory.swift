@@ -63,6 +63,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var resetPassword: ResetPasswordViewController {
+        let returnable = controllerFromNib(type: ResetPasswordViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = LoginViewModel()
+        return returnable
+    }
+    
     // MARK: - SignUP
     class var signUp: SignUpViewController {
         let returnable = controllerFromNib(type: SignUpViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
@@ -145,10 +151,11 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func genericSuccessWhiteModal(type: SuccessWhiteModalType, userName: String? = nil) -> GenericSuccessWhiteModalViewController {
+    class func genericSuccessWhiteModal(type: SuccessWhiteModalType, userName: String? = nil, delegate: GenericSuccessWhiteModalDelegate? = nil) -> GenericSuccessWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericSuccessWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
         returnable.userName = userName ?? ""
+        returnable.delegate = delegate
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }

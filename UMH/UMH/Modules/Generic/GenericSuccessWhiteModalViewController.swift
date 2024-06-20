@@ -20,6 +20,7 @@ enum SuccessWhiteModalType {
     case accountFoundAfterCheckAccountExistence
     case activateBiometrics
     case noInternet
+    case resetPasswordEmailSended
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -29,7 +30,6 @@ class GenericSuccessWhiteModalViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var continueButtonOutlet: UIButton!
-    
     @IBOutlet weak var laterButton: UIButton!
     
     var type: SuccessWhiteModalType = .signUpSuccess
@@ -114,6 +114,13 @@ extension GenericSuccessWhiteModalViewController {
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "NoInternet")
             laterButton.setTitle(NSLocalizedString("afterButton", comment: ""), for: .normal)
+        case .resetPasswordEmailSended:
+            laterButton.isHidden = true
+            titleLabel.text = NSLocalizedString("genericResetPasswordSuccessTile", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("genericResetPasswordSuccessMessage", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+            laterButton.isHidden = true
         }
     }
 }
