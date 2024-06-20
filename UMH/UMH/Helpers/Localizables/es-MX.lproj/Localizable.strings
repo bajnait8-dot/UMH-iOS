@@ -312,3 +312,6 @@ tu perfil";
 "memberDetailsAreYouSureToDelete" = "¿Estás seguro de querer eliminarlo?";
 "memberDetailsmemberDetailsAreYouSureToDeleteYes" = "Si";
 "memberDetailsmemberDetailsAreYouSureToDeleteYesNo" = "No";
+
+// Reset password
+"resetPasswordLabel" = "Encontrarás un nuevo mensaje en tu correo con un link para reestablecer tu contraseña. Si no está en tu bandeja de entrada, busca en Spam.";

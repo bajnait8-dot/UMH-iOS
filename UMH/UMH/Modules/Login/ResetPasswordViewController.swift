@@ -37,6 +37,11 @@ class ResetPasswordViewController: UIViewController {
 extension ResetPasswordViewController {
     private func setupUI() {
         isButtonEnabled(continueOutlet, isEnabled: false)
+        descriptionLabel.text = NSLocalizedString("resetPasswordLabel", comment: "")
+        mailLabel.text = NSLocalizedString("signUpmailEnterMail", comment: "")
+        mailTextField.placeholder = NSLocalizedString("signUpmailPlaceHolder", comment: "")
+        continueOutlet.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backOutlet.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         continueOutlet.layer.cornerRadius = 20
         descriptionLabel.textColor = UIColor(hex: "#464F66")
         mailTextField.autocapitalizationType = .none
