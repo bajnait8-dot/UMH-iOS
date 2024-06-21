@@ -55,6 +55,12 @@ enum Endpoints: String {
     case getAllDistributions = "api/msdistributions/get_distributions"
     case deleteDistribution = "api/msdistributions/delete_distribution"
     case updateDistribution = "api/msdistributions/update_distribution"
+    
+    // MSGifts
+    case registerNewGift = "api/msgifts/register_gift"
+    case getAllGifts = "api/msgifts/get_gifts"
+    case deleteGift = "api/msgifts/delete_gift"
+    case updateGift = "api/msgifts/update_gift"
 }
 
 enum HTTPMethods: String {
