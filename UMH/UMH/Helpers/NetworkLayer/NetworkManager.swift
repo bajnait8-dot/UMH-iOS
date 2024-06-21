@@ -26,11 +26,35 @@ enum Endpoints: String {
     case me = "api/msusers/me"
     case updateProfileData = "api/msusers/update_profile_user"
     
-    // Family information records
+    // MSUsers
     case retrieveFamilyMembersInformation = "api/msusers/retrieve_familiar_information"
     case addFamilyMember = "api/msusers/add_familiar"
     case deleteFamilyMember = "api/msusers/delete_familiar"
     case updateFamilyMemberInformation = "api/msusers/update_familiar"
+    
+    // MSCards
+    case registerCard = "api/mscards/register_card"
+    case getRecordedCards = "api/mscards/get_cards"
+    case deleteCard = "api/mscards/delete_card"
+    case updateCard = "api/mscards/update_card"
+    
+    // MSContacts
+    case registerNewContact = "api/mscontacts/new_contact"
+    case getRegisteredContacts = "api/mscontacts/get_contacts"
+    case deleteContact = "api/mscontacts/delete_contact"
+    case updateContact = "api/mscontacts/update_contact"
+    
+    // MSFavorites
+    case registerFavorite = "api/msfavorites/register_favorite"
+    case getAllFavorites = "api/msfavorites/get_favorites"
+    case deleteFavorite = "api/msfavorites/delete_favorite"
+    case updateFavorite = "api/msfavorites/update_favorite"
+    
+    // Distributions
+    case registerNewdistribution = "api/msdistributions/register_distribution"
+    case getAllDistributions = "api/msdistributions/get_distributions"
+    case deleteDistribution = "api/msdistributions/delete_distribution"
+    case updateDistribution = "api/msdistributions/update_distribution"
 }
 
 enum HTTPMethods: String {

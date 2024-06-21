@@ -87,16 +87,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     private func getAPIToken() {
-        UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.bearerToken)
-        let headers = [Constants.APIEnvironment.APIValuesHeaders.headerOCPMSubscriptionKey: Constants.APIEnvironment.Secrets.oocpmSubscriptionKey]
-        networkManager.genericRequestToEndpoint(endpoint: .newToken, method: .GET, headers: headers, body: nil, modelResponseType: TokenResponse.self, success: { tokenResponse in
-            guard let authorization = tokenResponse.authorization, !authorization.isEmpty else { return }
-            UserDefaults.standard.set(authorization, forKey: Constants.UserDefaultsKeys.bearerToken)
-            UserDefaults.standard.synchronize()
-            CredentialManager.shared.bearerToken = authorization
-        }, failure: { error in
-            self.getAPIToken()
-        })
+        if InternetConnection.isReachable() {
+            UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.bearerToken)
+            let headers = [Constants.APIEnvironment.APIValuesHeaders.headerOCPMSubscriptionKey: Constants.APIEnvironment.Secrets.oocpmSubscriptionKey]
+            networkManager.genericRequestToEndpoint(endpoint: .newToken, method: .GET, headers: headers, body: nil, modelResponseType: TokenResponse.self, success: { tokenResponse in
+                guard let authorization = tokenResponse.authorization, !authorization.isEmpty else { return }
+                UserDefaults.standard.set(authorization, forKey: Constants.UserDefaultsKeys.bearerToken)
+                UserDefaults.standard.synchronize()
+                CredentialManager.shared.bearerToken = authorization
+            }, failure: { error in
+                self.getAPIToken()
+            })
+        } else {
+            // Do nothing
+        }
     }
     
     private func checkFirstTimeUser() {
