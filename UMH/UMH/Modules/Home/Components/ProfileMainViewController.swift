@@ -25,6 +25,8 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var termsAndConditionsButton: UIButton!
     @IBOutlet weak var privacyButton: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
+    @IBOutlet weak var navigationBar: UINavigationBar!
+    @IBOutlet weak var navigationBarRightButton: UIButton!
     
     private let firebaseManager = FirebaseManager()
     
@@ -91,6 +93,20 @@ class ProfileMainViewController: UIViewController {
     @IBAction func logoutAction(_ sender: Any) {
         signOutAndDeleteUserData()
     }
+    
+    @IBAction func navigationBarRightAction(_ sender: Any) {
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions
+        addChild(profileMainHelpOptionsVC)
+        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        self.view.addSubview(profileMainHelpOptionsVC.view)
+        profileMainHelpOptionsVC.didMove(toParent: self)
+        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
+        swipeUpGesture.direction = .up
+        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
+        UIView.animate(withDuration: 0.5, animations: {
+            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
+        })
+    }
 }
 
 extension ProfileMainViewController {
@@ -145,6 +161,15 @@ extension ProfileMainViewController {
         
         UserDefaults.standard.set(languageSwitcherShowValue, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
         UserDefaults.standard.synchronize()
+    }
+    
+    @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
+        guard let swipedView = gesture.view else { return }
+        UIView.animate(withDuration: 0.5, animations: {
+            swipedView.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        }, completion: { _ in
+            swipedView.removeFromSuperview()
+        })
     }
 }
 

@@ -34,7 +34,7 @@
                         <constraint firstAttribute="height" constant="1" id="V5b-eb-XMQ"/>
                     </constraints>
                 </view>
-                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="dhR-HA-y80">
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="dhR-HA-y80">
                     <rect key="frame" x="16" y="53" width="343" height="264"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vCy-g6-PwF" userLabel="FAQStack">
