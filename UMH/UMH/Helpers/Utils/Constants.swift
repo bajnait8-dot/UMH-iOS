@@ -37,6 +37,19 @@ struct Constants {
             static let memberID = "memberID"
             static let newInformation = "NewInformation"
         }
+        
+        struct ContactInformation {
+            static let contactCollection = "Contact"
+            static let contactID = "contactID"
+            static let newInformation = "NewInformation"
+            
+            // Contact information
+            static let contactName = "contactName"
+            static let contactPhone = "contactPhone"
+            static let contactEmail = "contactEmail"
+            static let contactAddress = "contactAddress"
+            static let contactType = "contactType"
+        }
     }
     
     struct PrivacyAndContactURL {

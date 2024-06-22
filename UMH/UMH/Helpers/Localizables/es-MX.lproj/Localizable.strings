@@ -236,9 +236,13 @@ tu perfil";
 "newGiftSelectFile" = "Seleccionar Archivo";
 
 // Familiar information
-"familiar InformationTitle" = "Información familiar";
-"familiarInformationAd Family" = "Agregar familia";
+"familiarInformationTitle" = "Información familiar";
+"familiarInformationAddFamily" = "Agregar familia";
 "familiarAddedSucces" = "Miembro de la familia agregado exitosamente";
+
+// Important contacts
+"importantContactsHeaderTitle" = "Tus contactos registrados";
+"importantContactsAddContact" = "Agregar Contacto";
 
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notas, pensamientos y creencias.";

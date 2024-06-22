@@ -18,7 +18,6 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var pinProviderOutlet: UIButton!
     @IBOutlet weak var pinOfflineOutlet: UIButton!
     @IBOutlet weak var importantContactsOutlet: UIButton!
-    
     @IBOutlet weak var contactSupportButton: UIButton!
     @IBOutlet weak var umhPlanButton: UIButton!
     @IBOutlet weak var faqQuestionsButton: UIButton!
@@ -62,8 +61,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func importantContectsAction(_ sender: Any) {
-//        let vc = FamilyTreeViewController.init()
-//        self.navigationController?.pushViewController(vc, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .importantContacts, delegate: self), animated: true)
     }
     
     @IBAction func contactSupportAction(_ sender: Any) {

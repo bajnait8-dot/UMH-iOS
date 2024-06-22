@@ -15,7 +15,10 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case yourCardsList, yourLovedOnes, yourRegisteredContacts, distributions, newFavourite, newGift, notesAndMoreStuff, unfinishedTasks, familiarInformation
+    case distributions, newFavourite, newGift, notesAndMoreStuff, unfinishedTasks
+    
+    // Prod
+    case familiarInformation, importantContacts
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -32,7 +35,7 @@ class InformationListGenericViewController: UIViewController {
     @IBOutlet weak var newElementStackView: UIStackView!
     @IBOutlet weak var filterSelectionTextField: UITextField!
     
-    var type: InformationListGenericType = .yourCardsList
+    var type: InformationListGenericType = .familiarInformation
     weak var delegate: InformationListGenericViewControllerDelegate?
     var viewModel: InformationListGenericViewModel?
     private var loaderView: UIView!
@@ -68,27 +71,6 @@ extension InformationListGenericViewController {
         layout.scrollDirection = .vertical
         elementsCollectionView.collectionViewLayout = layout
         switch type {
-        case .yourCardsList:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = true
-            headerTitle.text = NSLocalizedString("yourCardsMainTitle", comment: "")
-            newElementButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addCard")
-        case .yourLovedOnes:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = true
-            headerTitle.text = NSLocalizedString("yourCardsYourLovedOnesTitle", comment: "")
-            newElementButton.setTitle(NSLocalizedString("yourCardsYourLovedOnesAddLovedOne", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addLoved")
-        case .yourRegisteredContacts:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = true
-            headerTitle.text = NSLocalizedString("yourRegisteredContactsAddContact", comment: "")
-            newElementButton.setTitle(NSLocalizedString("yourRegisteredContacts", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addLoved")
         case .distributions:
             totalLabel.isHidden = false
             filterSelectionTextField.isHidden = true
@@ -124,6 +106,8 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("unfinishedTaskNewTask", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
+            
+        // Production start from here
         case .familiarInformation:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
@@ -132,6 +116,14 @@ extension InformationListGenericViewController {
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
+        case .importantContacts:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("importantContactsHeaderTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("importantContactsAddContact", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+            plusImageView.image = UIImage(named: "addContact")
         }
     }
     
@@ -146,12 +138,6 @@ extension InformationListGenericViewController {
     private func configuration() {
         setupBasicLoader()
         switch type {
-        case .yourCardsList:
-            break
-        case .yourLovedOnes:
-            break
-        case .yourRegisteredContacts:
-            break
         case .distributions:
             break
         case .newFavourite:
@@ -169,6 +155,18 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         print("Error \(error.localizedDescription)")
+                    } else {
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
+        case .importantContacts:
+            showBasicLoader()
+            viewModel?.getAllTheImportantContacts(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        print("Some error has been ocrred: \(error.localizedDescription)")
                     } else {
                         self.elementsCollectionView.reloadData()
                     }
@@ -200,12 +198,6 @@ extension InformationListGenericViewController {
 extension InformationListGenericViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         switch type {
-        case .yourCardsList:
-            return 0
-        case .yourLovedOnes:
-            return 0
-        case .yourRegisteredContacts:
-            return 0
         case .distributions:
             return 0
         case .newFavourite:
@@ -218,28 +210,41 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
             return 0
         case .familiarInformation:
             return viewModel?.familyMembers.count ?? 0
+        case .importantContacts:
+            return viewModel?.importantContactsModel.count ?? 0
         }
      }
     
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        // MARK: - Identifier cell
         let identifier: String
         switch type {
-        case .yourCardsList, .yourRegisteredContacts, .distributions, .newFavourite, .newGift, .notesAndMoreStuff, .unfinishedTasks:
+        case .distributions, .newGift, .notesAndMoreStuff, .unfinishedTasks:
             identifier = "InformationCardGenericCell"
+        
+        case .newFavourite:
+            identifier = "RoundedInformationCollectionViewCell"
             
         case .familiarInformation:
             identifier = "InformationCardGenericCell"
-            
-        case .yourLovedOnes:
-            identifier = "RoundedInformationCollectionViewCell"
+        case .importantContacts:
+            identifier = "InformationCardGenericCell"
         }
+        
+        // MARK: - Cell
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
-        case .yourCardsList, .yourRegisteredContacts, .distributions, .newFavourite, .newGift, .notesAndMoreStuff, .unfinishedTasks:
+        case .distributions, .newGift, .notesAndMoreStuff, .unfinishedTasks:
             if let informationCell = cell as? RoundedInformationCollectionViewCell {
                 informationCell.updateType(type)
             }
+            
+        case .newFavourite:
+            if let roundedCell = cell as? RoundedInformationCollectionViewCell {
+                roundedCell.updateType(type)
+            }
+            
         case .familiarInformation:
             if let familyMemberCell = cell as? InformationCardGenericCell, let member = viewModel?.familyMembers[indexPath.item] {
                 familyMemberCell.type = type
@@ -247,9 +252,13 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
                 familyMemberCell.setupUI()
                 familyMemberCell.configure(with: member)
             }
-        case .yourLovedOnes:
-            if let roundedCell = cell as? RoundedInformationCollectionViewCell {
-                roundedCell.updateType(type)
+            
+        case .importantContacts:
+            if let importantContactCell = cell as? InformationCardGenericCell, let contact = viewModel?.importantContactsModel[indexPath.item] {
+                importantContactCell.type = type
+                importantContactCell.delegate = self
+                importantContactCell.setupUI()
+                importantContactCell.configure(with: contact)
             }
         }
         return cell
@@ -259,12 +268,6 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         let cellWidth = collectionView.bounds.width
         let cellHeight: CGFloat
         switch type {
-        case .yourCardsList:
-            cellHeight = 65
-        case .yourLovedOnes:
-            cellHeight = 120.0
-        case .yourRegisteredContacts:
-            cellHeight = 65
         case .distributions:
             cellHeight = 65
         case .newFavourite:
@@ -276,7 +279,9 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         case .unfinishedTasks:
             cellHeight = 65
         case .familiarInformation:
-            cellHeight = 65
+            cellHeight = 65.0
+        case .importantContacts:
+            cellHeight = 65.0
         }
         
         return CGSize(width: cellWidth, height: cellHeight)
@@ -285,12 +290,6 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         let minimumSpacing: CGFloat
         switch type {
-        case .yourCardsList:
-            minimumSpacing = 5.0
-        case .yourLovedOnes:
-            minimumSpacing = 10.0
-        case .yourRegisteredContacts:
-            minimumSpacing = 5.0
         case .distributions:
             minimumSpacing = 5
         case .newFavourite:
@@ -303,46 +302,53 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
             minimumSpacing = 5.0
         case .familiarInformation:
             minimumSpacing = 5.0
+        case .importantContacts:
+            minimumSpacing = 5.0
         }
         return minimumSpacing
     }
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
-    func didTapUnfinishedTasks() {
-        // Did tap unfinished task
-    }
-    
-    func didTapNotesAndMoreStuffButton() {
-        // Notes and more stuff tap
-    }
-    
-    func didTapNewFavourite() {
-        // Define here another action
-    }
-    
     func didTapCardListButton() {
-        // Define here another action
+        // Do nothing
     }
     
     func didTapLovedButton() {
-        // Check tapped here
+        // Do nothing
     }
     
     func didTapRegisteredContactsAddContact() {
-        // Check tapped here
+        // Do nothing
     }
     
     func didTapNewDistribution() {
-        // Check tapped here
+        // Do nothing
+    }
+    
+    func didTapNewFavourite() {
+        // Do nothing
     }
     
     func didTapNewGift() {
-        // Check tapped here
+        // Do nothing
+    }
+    
+    func didTapNotesAndMoreStuffButton() {
+        // Do nothing
+    }
+    
+    func didTapUnfinishedTasks() {
+        // Do nothing
     }
     
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData) {
-        let vc = ViewControllerFactory.memberDetails(memberID: familyMember.memberID ?? "", name: familyMember.name ?? "", relationShip: familyMember.relationship ?? "", phone: familyMember.phone ?? "", mail: familyMember.email ?? "")
+        let vc = ViewControllerFactory.memberDetails(memberID: familyMember.memberID ?? "", name: familyMember.name ?? "", relationShip: familyMember.relationship ?? "", phone: familyMember.phone ?? "", mail: familyMember.email ?? "", hideAddressField: true, type: .familiarInformation)
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    func didTapContact(contactInformation: ImportantContactsResponseData) {
+        let vc = ViewControllerFactory.memberDetails(memberID: contactInformation.contactID ?? "", name: contactInformation.contactName ?? "", relationShip: contactInformation.contactType ?? "", phone: contactInformation.contactPhone ?? "", mail: contactInformation.contactEmail ?? "", hideAddressField: false, address: contactInformation.contactAddress ?? "", type: .importantContacts)
         self.navigationController?.pushViewController(vc, animated: true)
     }
 }

@@ -240,6 +240,10 @@ your profile";
 "familiarInformationAddFamily" = "Add familiy";
 "familiarAddedSucces" = "Family member successfully added";
 
+// Important contacts
+"importantContactsHeaderTitle" = "Your registered contacts";
+"importantContactsAddContact" = "Add Contact";
+
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notes, thoughts and beliefs";
 "notesAndMoreStuffButtonTitle" = "New note";

@@ -61,6 +61,18 @@ enum Endpoints: String {
     case getAllGifts = "api/msgifts/get_gifts"
     case deleteGift = "api/msgifts/delete_gift"
     case updateGift = "api/msgifts/update_gift"
+    
+    // MSNotes
+    case registerNewNote = "api/msnotes/register_note"
+    case getAllNotes = "api/msnotes/get_notes"
+    case deleteNote = "api/msnotes/delete_note"
+    case updateNote = "api/msnotes/update_note"
+    
+    // MSTask
+    case registerNewTask = "api/mstasks/register_task"
+    case getAlltask = "api/mstasks/get_tasks"
+    case deleteTask = "api/mstasks/delete_task"
+    case updateTask = "api/mstasks/update_task"
 }
 
 enum HTTPMethods: String {

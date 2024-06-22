@@ -176,6 +176,8 @@
 		8C2370032C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2370022C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift */; };
 		8C31F4C82BDAD7560032D36D /* ProfileCreationPhotoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */; };
 		8C31F4C92BDAD7560032D36D /* ProfileCreationPhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */; };
+		8C3537DE2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3537DC2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift */; };
+		8C3537DF2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C3537DD2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib */; };
 		8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */; };
 		8C3569552BD1B19D00FD3F39 /* ProfileMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */; };
 		8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */; };
@@ -327,6 +329,7 @@
 		8CCE67922C0FF7DF001FF4C2 /* SingleRelationshipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE67082C0FF7DE001FF4C2 /* SingleRelationshipView.swift */; };
 		8CCE67932C0FF7DF001FF4C2 /* SingleRelationshipViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE67092C0FF7DE001FF4C2 /* SingleRelationshipViewController.swift */; };
 		8CCE67942C0FF7DF001FF4C2 /* FamilyTreeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE670B2C0FF7DE001FF4C2 /* FamilyTreeViewController.swift */; };
+		8CD0B27C2C27173D009602B6 /* ImportantContactsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD0B27B2C27173D009602B6 /* ImportantContactsResponse.swift */; };
 		8CF54C412C23B3CD005AE10A /* ResetPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */; };
 		8CF54C422C23B3CD005AE10A /* ResetPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */; };
 		8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */; };
@@ -507,6 +510,8 @@
 		8C2370022C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationListGenericViewModel.swift; sourceTree = "<group>"; };
 		8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationPhotoViewController.swift; sourceTree = "<group>"; };
 		8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationPhotoViewController.xib; sourceTree = "<group>"; };
+		8C3537DC2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainHelpOptionsViewController.swift; sourceTree = "<group>"; };
+		8C3537DD2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileMainHelpOptionsViewController.xib; sourceTree = "<group>"; };
 		8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialManager.swift; sourceTree = "<group>"; };
 		8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainViewModel.swift; sourceTree = "<group>"; };
 		8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -658,6 +663,7 @@
 		8CCE67082C0FF7DE001FF4C2 /* SingleRelationshipView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SingleRelationshipView.swift; sourceTree = "<group>"; };
 		8CCE67092C0FF7DE001FF4C2 /* SingleRelationshipViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SingleRelationshipViewController.swift; sourceTree = "<group>"; };
 		8CCE670B2C0FF7DE001FF4C2 /* FamilyTreeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FamilyTreeViewController.swift; sourceTree = "<group>"; };
+		8CD0B27B2C27173D009602B6 /* ImportantContactsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportantContactsResponse.swift; sourceTree = "<group>"; };
 		8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewController.swift; sourceTree = "<group>"; };
 		8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ResetPasswordViewController.xib; sourceTree = "<group>"; };
 		8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeInfoResponse.swift; sourceTree = "<group>"; };
@@ -888,6 +894,8 @@
 				8CAE20932C08BCCD000C416F /* LettersViewController.xib */,
 				8CAE20962C08BF63000C416F /* LegacyViewController.swift */,
 				8CAE20972C08BF63000C416F /* LegacyViewController.xib */,
+				8C3537DC2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift */,
+				8C3537DD2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1268,16 +1276,15 @@
 		8C1B1E552BBB04050028BFDB /* Responses */ = {
 			isa = PBXGroup;
 			children = (
+				8CD0B27A2C271726009602B6 /* Contacts */,
+				8CD0B2792C271710009602B6 /* Me */,
+				8CD0B2782C271703009602B6 /* Family */,
 				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
 				8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */,
 				8C896FD82C08265100F252AD /* PrivacyLinksModel.swift */,
 				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
 				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
 				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
-				8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */,
-				8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */,
-				8C3F7CAD2C1D22C90094E511 /* FamilyMembersResponse.swift */,
-				8C3F7CAF2C1DE84D0094E511 /* AddFamilyMemberResponse.swift */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1677,6 +1684,32 @@
 			path = FamilyTree;
 			sourceTree = "<group>";
 		};
+		8CD0B2782C271703009602B6 /* Family */ = {
+			isa = PBXGroup;
+			children = (
+				8C3F7CAD2C1D22C90094E511 /* FamilyMembersResponse.swift */,
+				8C3F7CAF2C1DE84D0094E511 /* AddFamilyMemberResponse.swift */,
+			);
+			path = Family;
+			sourceTree = "<group>";
+		};
+		8CD0B2792C271710009602B6 /* Me */ = {
+			isa = PBXGroup;
+			children = (
+				8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */,
+				8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */,
+			);
+			path = Me;
+			sourceTree = "<group>";
+		};
+		8CD0B27A2C271726009602B6 /* Contacts */ = {
+			isa = PBXGroup;
+			children = (
+				8CD0B27B2C27173D009602B6 /* ImportantContactsResponse.swift */,
+			);
+			path = Contacts;
+			sourceTree = "<group>";
+		};
 		8CF047092BB9CF39005816C3 /* NetworkLayer */ = {
 			isa = PBXGroup;
 			children = (
@@ -1837,6 +1870,7 @@
 				658004A02B459E3A009A7E3C /* SignUpSocialSecurityNumberViewController.xib in Resources */,
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
 				8CCE672F2C0FF7DE001FF4C2 /* PlaceQuery.txt in Resources */,
+				8C3537DF2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib in Resources */,
 				65F1751F2B58BB2F00B31373 /* README.md in Resources */,
 				65DE57A42B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib in Resources */,
 				8CCE67252C0FF7DE001FF4C2 /* family_tree.json in Resources */,
@@ -2140,6 +2174,7 @@
 				6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */,
 				8C6828732BE91B6500F3E166 /* PasswordRecoveryViewController.swift in Sources */,
 				8CBB52452BDD79700098F9EF /* CardsTypesModel.swift in Sources */,
+				8CD0B27C2C27173D009602B6 /* ImportantContactsResponse.swift in Sources */,
 				65F175262B596AB900B31373 /* ProfileMainViewController.swift in Sources */,
 				8CCE67732C0FF7DE001FF4C2 /* UMHData+FamilyTree.swift in Sources */,
 				653667F22B4363050072F27C /* ViewControllerFactory.swift in Sources */,
@@ -2153,6 +2188,7 @@
 				8CCE67472C0FF7DE001FF4C2 /* UMHTextVC+SearchBar.swift in Sources */,
 				8CCE67822C0FF7DF001FF4C2 /* CharacterDetailsViewController.swift in Sources */,
 				8CCE67662C0FF7DE001FF4C2 /* CGRect+Extensions.swift in Sources */,
+				8C3537DE2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift in Sources */,
 				654658B92B5194BC00AE3E46 /* HomeTabBarViewController.swift in Sources */,
 				8CCE67452C0FF7DE001FF4C2 /* UMHTextVC+Layout.swift in Sources */,
 				8CCE67592C0FF7DE001FF4C2 /* ReadVC+Search.swift in Sources */,

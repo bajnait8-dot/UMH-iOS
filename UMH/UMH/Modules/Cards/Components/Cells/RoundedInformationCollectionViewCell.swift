@@ -18,7 +18,7 @@ class RoundedInformationCollectionViewCell: NibDesignableCollectionViewCell, Cel
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
     
-    var type: InformationListGenericType = .yourCardsList
+    var type: InformationListGenericType = .familiarInformation
     
     override func awakeFromNib() {
         super.awakeFromNib()
