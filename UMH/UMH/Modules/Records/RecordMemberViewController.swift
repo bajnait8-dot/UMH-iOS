@@ -80,7 +80,7 @@ class RecordMemberViewController: UIViewController {
         let relationshipPickerView = UIPickerView()
         relationshipPickerView.delegate = self
         relationshipTextField.isEnabled = true
-        relationshipTextField.placeholder = "Seleccione una relación"
+        relationshipTextField.placeholder = NSLocalizedString("selectRelationtTitle", comment: "")
         relationshipTextField.inputView = relationshipPickerView
         let firstPickerImageView = UIImageView(image: UIImage(named: "pickerImage"))
         firstPickerImageView.contentMode = .center
@@ -90,7 +90,7 @@ class RecordMemberViewController: UIViewController {
         let relationshipPickerToolbar = UIToolbar()
         relationshipPickerToolbar.sizeToFit()
         let relationshipPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let relationshipPickerTitleButton = UIBarButtonItem(title: "Seleccione una relación", style: .plain, target: nil, action: nil)
+        let relationshipPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("selectRelationtMessage", comment: ""), style: .plain, target: nil, action: nil)
         let relationshipPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
         relationshipPickerToolbar.setItems([relationshipPickerFlexibleSpace, relationshipPickerTitleButton, relationshipPickerFlexibleSpace, relationshipPickerDoneButton], animated: true)
         relationshipTextField.inputAccessoryView = relationshipPickerToolbar

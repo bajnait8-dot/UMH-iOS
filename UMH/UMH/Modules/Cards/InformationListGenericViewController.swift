@@ -10,7 +10,7 @@ import UIKit
 typealias cardsLovesOnesAction = (() -> Void)
 
 protocol InformationListGenericViewControllerDelegate: AnyObject {
-    func newCard(_ viewController: InformationListGenericViewController)
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType)
     func backButton(_ viewController: InformationListGenericViewController)
 }
 
@@ -55,7 +55,7 @@ class InformationListGenericViewController: UIViewController {
     }
     
     @IBAction func newCardAction(_ sender: Any) {
-        delegate?.newCard(self)
+        delegate?.newCard(self, type: type)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

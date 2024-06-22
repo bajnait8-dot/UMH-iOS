@@ -243,6 +243,9 @@ tu perfil";
 // Important contacts
 "importantContactsHeaderTitle" = "Tus contactos registrados";
 "importantContactsAddContact" = "Agregar Contacto";
+"importantContactAddedSuccess" = "Contácto agregado exitosamente";
+"importantContactsFillFieldsTitle" = "Campos sin llenar";
+"importantContactsFillFieldsMessage" = "Por favor, complete todos los campos antes de continuar.";
 
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notas, pensamientos y creencias.";
@@ -294,6 +297,18 @@ tu perfil";
 "relationship27" = "Hijastro";
 "relationship28" = "Hijastra";
 "relationship29" = "Otro";
+"selectRelationtTitle" = "Seleccione una relación";
+"selectRelationtMessage" = "Seleccione el típo de contácto";
+
+// Contacts
+"contactType1" = "Médico";
+"contactType2" = "Abogado";
+"contactType3" = "Contador";
+"contactType4" = "Ingeniero";
+"contactType5" = "Arquitecto";
+"contactType6" = "Consultor financiero";
+"contactType7" = "Agente de bienes raíces";
+"contactType8" = "Psicólogo";
 
 // Cards types
 "cardType1" = "Carta";

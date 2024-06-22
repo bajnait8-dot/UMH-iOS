@@ -42,10 +42,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hijo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZ2-aq-Pka">
-                    <rect key="frame" x="16" y="50" width="343" height="21"/>
+                    <rect key="frame" x="16" y="50" width="343" height="33"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="343" id="Eb3-pA-qXf"/>
-                        <constraint firstAttribute="height" constant="21" id="xv3-k1-1Ie"/>
+                        <constraint firstAttribute="height" constant="33" id="xv3-k1-1Ie"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="24"/>
                     <color key="textColor" red="0.27058823529411763" green="0.27843137254901962" blue="0.30196078431372547" alpha="1" colorSpace="calibratedRGB"/>
@@ -187,7 +187,7 @@
                 <constraint firstItem="vZ2-aq-Pka" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="aXM-WT-IaA"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="rIq-jL-gkQ" secondAttribute="trailing" constant="16" id="eDT-nB-bNR"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="p7f-Oj-7pc" secondAttribute="bottom" constant="20" id="eeC-MO-ToU"/>
-                <constraint firstItem="hzf-ec-pa7" firstAttribute="top" secondItem="vZ2-aq-Pka" secondAttribute="bottom" constant="37" id="fjy-Nl-Ohk"/>
+                <constraint firstItem="hzf-ec-pa7" firstAttribute="top" secondItem="vZ2-aq-Pka" secondAttribute="bottom" constant="25" id="fjy-Nl-Ohk"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RyW-lb-O80" secondAttribute="trailing" constant="16" id="ig7-3S-O9i"/>
                 <constraint firstItem="p7f-Oj-7pc" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="l3g-TS-WVG"/>
                 <constraint firstItem="Lqr-T7-4i8" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="mXe-UG-eWZ"/>

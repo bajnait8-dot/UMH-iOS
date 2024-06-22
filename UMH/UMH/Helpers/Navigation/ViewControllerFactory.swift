@@ -257,14 +257,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class var informationContact: ContactInformationDetailsViewController {
-        let returnable = controllerFromNib(type: ContactInformationDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        return returnable
-    }
-    
     class var newContact: NewContactViewController {
-        let returnabel = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        return returnabel
+        let returnable = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = RecordMemberViewmodel()
+        return returnable
     }
     
     // MARK: - New distribution

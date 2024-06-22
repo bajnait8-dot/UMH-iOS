@@ -149,8 +149,23 @@ extension ProfileMainViewController {
 }
 
 extension ProfileMainViewController: InformationListGenericViewControllerDelegate {
-    func newCard(_ viewController: InformationListGenericViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+        case .importantContacts:
+            self.navigationController?.pushViewController(ViewControllerFactory.newContact, animated: true)
+        }
     }
     
     func backButton(_ viewController: InformationListGenericViewController) {
