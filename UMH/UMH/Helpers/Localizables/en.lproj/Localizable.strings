@@ -240,6 +240,13 @@ your profile";
 "familiarInformationAddFamily" = "Add familiy";
 "familiarAddedSucces" = "Family member successfully added";
 
+// Important contacts
+"importantContactsHeaderTitle" = "Your registered contacts";
+"importantContactsAddContact" = "Add Contact";
+"importantContactAddedSuccess" = "Contact added successfully";
+"importantContactsFillFieldsTitle" = "Unfilled Fields";
+"importantContactsFillFieldsMessage" = "Please fill out all fields before continuing.";
+
 // Notes and more stuff
 "notesAndMoreStuffTitle" = "Notes, thoughts and beliefs";
 "notesAndMoreStuffButtonTitle" = "New note";
@@ -290,6 +297,18 @@ your profile";
 "relationship27" = "Stepson";
 "relationship28" = "Stepdaughter";
 "relationship29" = "Other";
+"selectRelationtTitle" = "Seleccione una relación";
+"selectRelationtMessage" = "Seleccione el típo de contácto";
+
+// Contacts
+"contactType1" = "Doctor";
+"contactType2" = "Lawyer";
+"contactType3" = "Counter";
+"contactType4" = "Engineer";
+"contactType5" = "Architect";
+"contactType6" = "Financial Consultant";
+"contactType7" = "Real Estate Agent";
+"contactType8" = "Psychologist";
 
 // Cards types
 "cardType1" = "Card";

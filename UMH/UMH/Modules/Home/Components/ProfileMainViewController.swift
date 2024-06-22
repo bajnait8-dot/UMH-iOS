@@ -18,7 +18,6 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var pinProviderOutlet: UIButton!
     @IBOutlet weak var pinOfflineOutlet: UIButton!
     @IBOutlet weak var importantContactsOutlet: UIButton!
-    
     @IBOutlet weak var contactSupportButton: UIButton!
     @IBOutlet weak var umhPlanButton: UIButton!
     @IBOutlet weak var faqQuestionsButton: UIButton!
@@ -62,8 +61,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func importantContectsAction(_ sender: Any) {
-//        let vc = FamilyTreeViewController.init()
-//        self.navigationController?.pushViewController(vc, animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .importantContacts, delegate: self), animated: true)
     }
     
     @IBAction func contactSupportAction(_ sender: Any) {
@@ -151,8 +149,23 @@ extension ProfileMainViewController {
 }
 
 extension ProfileMainViewController: InformationListGenericViewControllerDelegate {
-    func newCard(_ viewController: InformationListGenericViewController) {
-        self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+        case .importantContacts:
+            self.navigationController?.pushViewController(ViewControllerFactory.newContact, animated: true)
+        }
     }
     
     func backButton(_ viewController: InformationListGenericViewController) {

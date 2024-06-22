@@ -23,14 +23,22 @@ class NewContactViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     
+    var viewModel: RecordMemberViewmodel?
+    
     private let contactTypes = [
-        "Familiar", "Negocio",
-        "Abogado", "Dr."
+        NSLocalizedString("contactType1", comment: ""),
+        NSLocalizedString("contactType2", comment: ""),
+        NSLocalizedString("contactType4", comment: ""),
+        NSLocalizedString("contactType5", comment: ""),
+        NSLocalizedString("contactType6", comment: ""),
+        NSLocalizedString("contactType7", comment: ""),
+        NSLocalizedString("contactType8", comment: "")
     ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        setupLoaderView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -39,7 +47,7 @@ class NewContactViewController: UIViewController {
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-        
+        addContactMember()
     }
     
     @IBAction func notNowAction(_ sender: Any) {
@@ -54,7 +62,7 @@ extension NewContactViewController {
         let relationshipPickerView = UIPickerView()
         relationshipPickerView.delegate = self
         contactTypeTextField.isEnabled = true
-        contactTypeTextField.placeholder = "Seleccione una relación"
+        contactTypeTextField.placeholder = NSLocalizedString("selectRelationtTitle", comment: "")
         contactTypeTextField.inputView = relationshipPickerView
         let firstPickerImageView = UIImageView(image: UIImage(named: "pickerImage"))
         firstPickerImageView.contentMode = .center
@@ -64,7 +72,7 @@ extension NewContactViewController {
         let relationshipPickerToolbar = UIToolbar()
         relationshipPickerToolbar.sizeToFit()
         let relationshipPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let relationshipPickerTitleButton = UIBarButtonItem(title: "Seleccione el típo de contácto", style: .plain, target: nil, action: nil)
+        let relationshipPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("selectRelationtMessage", comment: ""), style: .plain, target: nil, action: nil)
         let relationshipPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
         relationshipPickerToolbar.setItems([relationshipPickerFlexibleSpace, relationshipPickerTitleButton, relationshipPickerFlexibleSpace, relationshipPickerDoneButton], animated: true)
         contactTypeTextField.inputAccessoryView = relationshipPickerToolbar
@@ -85,6 +93,9 @@ extension NewContactViewController {
         contactTypeTextField.placeholder = NSLocalizedString("recordMemberRelationshipPlaceholder", comment: "")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        continueButton.backgroundColor = UIColor(hex: "#E1E8FB")
+        continueButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+        notNowButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
     }
     
     private func setupTapGesture() {
@@ -100,6 +111,51 @@ extension NewContactViewController {
     @objc func doneButtonPressed() {
         contactTypeTextField.resignFirstResponder()
         contactTypeTextField.resignFirstResponder()
+    }
+    
+    private func addContactMember() {
+        guard let name = fullNameTextField.text, !name.isEmpty else {
+            showEmptyFieldsAlert()
+            return
+        }
+        guard let email = emailTextField.text, !email.isEmpty else {
+            showEmptyFieldsAlert()
+            return
+        }
+        guard let phone = cellPhoneTextField.text, !phone.isEmpty else {
+            showEmptyFieldsAlert()
+            return
+        }
+        guard let address = addressTextField.text, !address.isEmpty else {
+            showEmptyFieldsAlert()
+            return
+        }
+        guard let contactType = contactTypeTextField.text, !contactType.isEmpty else {
+            showEmptyFieldsAlert()
+            return
+        }
+        
+        showLoader()
+        viewModel?.addContact(name: name, email: email, phone: phone, address: address, contactType: contactType, completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
+                        self.hideLoader()
+                    }
+                } else {
+                    self.hideLoader()
+                    self.showSimpleErrorAlert(title: "Success", message: NSLocalizedString("importantContactAddedSuccess", comment: ""), buttonTitle: "Ok") { action in
+                        self.navigationController?.popViewController(animated: true)
+                    }
+                }
+            }
+        })
+    }
+    
+    private func showEmptyFieldsAlert() {
+        let alert = UIAlertController(title: NSLocalizedString("importantContactsFillFieldsTitle", comment: ""), message: NSLocalizedString("importantContactsFillFieldsMessage", comment: ""), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: nil))
+        present(alert, animated: true, completion: nil)
     }
 }
 

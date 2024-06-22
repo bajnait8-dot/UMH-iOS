@@ -189,6 +189,13 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var profileMainHelpOptions: ProfileMainHelpOptionsViewController {
+        let returnable = controllerFromNib(type: ProfileMainHelpOptionsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = ProfileMainViewModel()
+        returnable.modalPresentationStyle = .automatic
+        return returnable
+    }
+    
     class var profileDetails: ProfileDetailsViewController {
         let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
         returnable.viewModel = ProfileMainViewModel()
@@ -230,7 +237,7 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func memberDetails(memberID: String, name: String, relationShip: String, phone: String, mail: String) -> MemberDetailsViewController {
+    class func memberDetails(memberID: String, name: String, relationShip: String, phone: String, mail: String, hideAddressField: Bool, address: String? = nil, type: InformationListGenericType) -> MemberDetailsViewController {
         let returnable = controllerFromNib(type: MemberDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.viewModel = InformationListGenericViewModel()
         returnable.memberFullName = name
@@ -238,6 +245,9 @@ class ViewControllerFactory {
         returnable.memberMail = mail
         returnable.currentMemberID = memberID
         returnable.memberRelationship = relationShip
+        returnable.contactAddress = address
+        returnable.hideAddressStack = hideAddressField
+        returnable.flowType = type
         return returnable
     }
     
@@ -247,14 +257,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class var informationContact: ContactInformationDetailsViewController {
-        let returnable = controllerFromNib(type: ContactInformationDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        return returnable
-    }
-    
     class var newContact: NewContactViewController {
-        let returnabel = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        return returnabel
+        let returnable = controllerFromNib(type: NewContactViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = RecordMemberViewmodel()
+        return returnable
     }
     
     // MARK: - New distribution

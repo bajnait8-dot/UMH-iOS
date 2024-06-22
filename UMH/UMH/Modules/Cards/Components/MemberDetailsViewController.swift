@@ -20,6 +20,9 @@ class MemberDetailsViewController: UIViewController {
     @IBOutlet weak var mailStack: UIStackView!
     @IBOutlet weak var mail: UILabel!
     @IBOutlet weak var mailtextField: UITextField!
+    @IBOutlet weak var addressStack: UIStackView!
+    @IBOutlet weak var directionLabel: UILabel!
+    @IBOutlet weak var directionTextField: UITextField!
     @IBOutlet weak var buttonsStack: UIStackView!
     @IBOutlet weak var deleteOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!
@@ -30,12 +33,19 @@ class MemberDetailsViewController: UIViewController {
     var memberMail: String?
     var memberRelationship: String?
     var currentMemberID: String?
+    var contactAddress: String?
+    
+    var flowType: InformationListGenericType = .familiarInformation
+    
+    // Configurationvalues
+    var hideAddressStack: Bool = false
     
     // Original values
     private var originalFullName: String?
     private var originalPhone: String?
     private var originalMail: String?
     private var originalRelationship: String?
+    private var originalAddressValue: String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -73,27 +83,51 @@ extension MemberDetailsViewController {
         mail.text = NSLocalizedString("memberDetailsEmail", comment: "")
         deleteOutlet.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
         backOutlet.setTitle(NSLocalizedString("memberDetailsBack", comment: ""), for: .normal)
+        
         relationship.text = memberRelationship?.capitalized
         nameTextField.text = memberFullName?.capitalized
         phoneTextField.text = memberPhone
         mailtextField.text = memberMail
+        directionTextField.text = contactAddress?.capitalized
         
-        // Guardar valores originales
+        // Save original values
         originalFullName = memberFullName?.capitalized
         originalPhone = memberPhone
         originalMail = memberMail
         originalRelationship = memberRelationship?.capitalized
+        originalAddressValue = contactAddress?.capitalized
+        
+        if hideAddressStack {
+            addressStack.isHidden = true
+        }
     }
     
     private func hasDataChanged() -> Bool {
-        return originalFullName != nameTextField.text ||
-               originalPhone != phoneTextField.text ||
-               originalMail != mailtextField.text ||
-               originalRelationship != relationship.text
+        return originalFullName != nameTextField.text || originalPhone != phoneTextField.text || originalMail != mailtextField.text || originalRelationship != relationship.text || originalAddressValue != directionTextField.text
     }
     
     private func updateData() {
         showLoader()
+        
+        switch flowType {
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            updateFamiliarInformation()
+        case .importantContacts:
+            updateContactInformation()
+        }
+    }
+    
+    private func updateFamiliarInformation() {
         let updatedFullName = nameTextField.text ?? ""
         let updatedPhone = phoneTextField.text ?? ""
         let updatedMail = mailtextField.text ?? ""
@@ -109,8 +143,44 @@ extension MemberDetailsViewController {
         }
     }
     
+    private func updateContactInformation() {
+        let updatedFullName = nameTextField.text ?? ""
+        let updatedPhone = phoneTextField.text ?? ""
+        let updatedMail = mailtextField.text ?? ""
+        let updatedRelationship = relationship.text ?? ""
+        let updateAddress = directionTextField.text ?? ""
+        viewModel?.updateContact(contactID: currentMemberID ?? "", fullName: updatedFullName, phone: updatedPhone, mail: updatedMail, relationship: updatedRelationship, address: updateAddress, completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error by updating familiar: \(error)")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
+    }
+    
     private func deleteMember() {
         showLoader()
+        switch flowType {
+        case .distributions:
+            break
+        case .newFavourite:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .unfinishedTasks:
+            break
+        case .familiarInformation:
+            deleteFamiliarMember()
+        case .importantContacts:
+            deleteContact()
+        }
+    }
+    
+    private func deleteFamiliarMember() {
         viewModel?.deleteFamiliar(memberID: currentMemberID ?? "", completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()
@@ -122,5 +192,17 @@ extension MemberDetailsViewController {
             }
         })
     }
+    
+    private func deleteContact() {
+        viewModel?.deleteContact(contactID: currentMemberID ?? "", completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if error != nil {
+                    self.hideLoader()
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
+    }
 }
-
