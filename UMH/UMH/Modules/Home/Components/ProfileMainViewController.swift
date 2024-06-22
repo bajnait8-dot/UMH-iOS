@@ -18,12 +18,6 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var pinProviderOutlet: UIButton!
     @IBOutlet weak var pinOfflineOutlet: UIButton!
     @IBOutlet weak var importantContactsOutlet: UIButton!
-    @IBOutlet weak var contactSupportButton: UIButton!
-    @IBOutlet weak var umhPlanButton: UIButton!
-    @IBOutlet weak var faqQuestionsButton: UIButton!
-    @IBOutlet weak var tutorialButton: UIButton!
-    @IBOutlet weak var termsAndConditionsButton: UIButton!
-    @IBOutlet weak var privacyButton: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
     @IBOutlet weak var navigationBar: UINavigationBar!
     @IBOutlet weak var navigationBarRightButton: UIButton!
@@ -66,30 +60,6 @@ class ProfileMainViewController: UIViewController {
         self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .importantContacts, delegate: self), animated: true)
     }
     
-    @IBAction func contactSupportAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func umhPlanAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func faqQuestionsAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func tutorialAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func termsAction(_ sender: Any) {
-        
-    }
-    
-    @IBAction func privacyAction(_ sender: Any) {
-        
-    }
-    
     @IBAction func logoutAction(_ sender: Any) {
         signOutAndDeleteUserData()
     }
@@ -116,11 +86,8 @@ extension ProfileMainViewController {
         pinProviderOutlet.setTitle(NSLocalizedString("profilePINOffline", comment: ""), for: .normal)
         pinOfflineOutlet.setTitle(NSLocalizedString("profileImportantContacts", comment: ""), for: .normal)
         importantContactsOutlet.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
-        umhPlanButton.setTitle(NSLocalizedString("profileUMHPlan", comment: ""), for: .normal)
-        contactSupportButton.setTitle(NSLocalizedString("profileFAQ", comment: ""), for: .normal)
-        termsAndConditionsButton.setTitle(NSLocalizedString("profileTyC", comment: ""), for: .normal)
-        privacyButton.setTitle(NSLocalizedString("profilePrivacy", comment: ""), for: .normal)
         logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
+        logoutButton.layer.cornerRadius = 20
     }
     
     private func signOutAndDeleteUserData() {
