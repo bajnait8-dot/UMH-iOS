@@ -19,6 +19,12 @@ class NewCardViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     
+    var viewModel: CardsAndNotesViewModel?
+    var cardTitle: String?
+    var cardDestinationName: String?
+    
+    var selectedImage: UIImage?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         cardTextView.delegate = self
@@ -30,11 +36,11 @@ class NewCardViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        uploadInformation()
     }
     
     @IBAction func notNowAction(_ sender: Any) {
-        
+        backToCardsLists()
     }
 }
 
@@ -56,6 +62,63 @@ extension NewCardViewController {
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         notNowButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         addfileButton.setTitle(NSLocalizedString("yourCardsAddFile", comment: ""), for: .normal)
+    }
+    
+    private func uploadInformation() {
+        if let selectedImage = selectedImage {
+            viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { success, photoURLString, error in
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else if success, let photoURLString = photoURLString {
+                    guard let description = self.cardTextView.text else { return }
+                    self.continueUploadingInformationProcess(cardTitle: self.cardTitle ?? "", cardFamiliar: self.cardDestinationName ?? "", cardFileURL: photoURLString, cardMessage: description, completion: { error in
+                        if let error = error {
+                            self.showSimpleErrorAlert(title: "Error", message: "El servicio fallo", buttonTitle: "Ok", okActionHandler: { _ in
+                                self.uploadInformation()
+                            })
+                        } else {
+                            self.backToCardsLists()
+                        }
+                    })
+                } else {
+                    self.showSimpleErrorAlert(title: "Error", message: "Failed to upload photo", buttonTitle: "Ok")
+                }
+            })
+        } else {
+            guard let description = cardTextView.text else { return }
+            self.continueUploadingInformationProcess(cardTitle: cardTitle ?? "", cardFamiliar: cardDestinationName ?? "", cardFileURL: "", cardMessage: description, completion: { error in
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: "El servicio fallo", buttonTitle: "Ok", okActionHandler: { _ in
+                        self.uploadInformation()
+                    })
+                } else {
+                    self.backToCardsLists()
+                }
+            })
+        }
+    }
+    
+    private func continueUploadingInformationProcess(cardTitle: String, cardFamiliar: String, cardFileURL: String?, cardMessage: String, completion: @escaping (Error?) -> Void) {
+        viewModel?.addNewCard(cardTitle: cardTitle, cardFamiliar: cardFamiliar, cardFileURL: cardFileURL, cardMessage: cardMessage, completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    completion(error)
+                } else {
+                    completion(nil)
+                }
+            }
+        })
+    }
+    
+    private func backToCardsLists() {
+        if let viewControllers = navigationController?.viewControllers {
+            for viewController in viewControllers {
+                if let viewControllerB = viewController as? InformationListGenericViewController {
+                    navigationController?.popToViewController(viewControllerB, animated: true)
+                    break
+                }
+            }
+        }
     }
 }
 

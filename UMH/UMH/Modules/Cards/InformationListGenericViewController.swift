@@ -15,10 +15,10 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case distributions, newFavourite, newGift, notesAndMoreStuff, unfinishedTasks
+    case distributions, newGift, notesAndMoreStuff
     
     // Prod
-    case familiarInformation, importantContacts
+    case familiarInformation, importantContacts, cardsList
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -78,13 +78,6 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
-        case .newFavourite:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = false
-            headerTitle.text = NSLocalizedString("distributionTitle", comment: "")
-            newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addCard")
         case .newGift:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
@@ -97,13 +90,6 @@ extension InformationListGenericViewController {
             filterSelectionTextField.isHidden = true
             headerTitle.text = NSLocalizedString("notesAndMoreStuffTitle", comment: "")
             newElementButton.setTitle(NSLocalizedString("notesAndMoreStuffButtonTitle", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addCard")
-        case .unfinishedTasks:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = true
-            headerTitle.text = NSLocalizedString("unfinishedTaskTitleHeader", comment: "")
-            newElementButton.setTitle(NSLocalizedString("unfinishedTaskNewTask", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
             
@@ -124,6 +110,15 @@ extension InformationListGenericViewController {
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
             plusImageView.image = UIImage(named: "addContact")
+        case .cardsList:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("yourCardsMainTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("yourCardsNewCard", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+            plusImageView.image = UIImage(named: "addCard")
+            backButton.isHidden = false
         }
     }
     
@@ -140,13 +135,9 @@ extension InformationListGenericViewController {
         switch type {
         case .distributions:
             break
-        case .newFavourite:
-            break
         case .newGift:
             break
         case .notesAndMoreStuff:
-            break
-        case .unfinishedTasks:
             break
         case .familiarInformation:
             showBasicLoader()
@@ -163,6 +154,18 @@ extension InformationListGenericViewController {
         case .importantContacts:
             showBasicLoader()
             viewModel?.getAllTheImportantContacts(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        print("Some error has been ocrred: \(error.localizedDescription)")
+                    } else {
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
+        case .cardsList:
+            showBasicLoader()
+            viewModel?.getAllCards(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
                     if let error = error {
@@ -200,51 +203,42 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             return 0
-        case .newFavourite:
-            return 0
         case .newGift:
             return 0
         case .notesAndMoreStuff:
-            return 0
-        case .unfinishedTasks:
             return 0
         case .familiarInformation:
             return viewModel?.familyMembers.count ?? 0
         case .importantContacts:
             return viewModel?.importantContactsModel.count ?? 0
+        case .cardsList:
+            return viewModel?.cardsListModel.count ?? 0
         }
      }
-    
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         // MARK: - Identifier cell
         let identifier: String
         switch type {
-        case .distributions, .newGift, .notesAndMoreStuff, .unfinishedTasks:
-            identifier = "InformationCardGenericCell"
-        
-        case .newFavourite:
+        case .distributions, .newGift, .notesAndMoreStuff:
             identifier = "RoundedInformationCollectionViewCell"
-            
+
         case .familiarInformation:
             identifier = "InformationCardGenericCell"
         case .importantContacts:
+            identifier = "InformationCardGenericCell"
+            
+        case .cardsList:
             identifier = "InformationCardGenericCell"
         }
         
         // MARK: - Cell
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
-        case .distributions, .newGift, .notesAndMoreStuff, .unfinishedTasks:
+        case .distributions, .newGift, .notesAndMoreStuff:
             if let informationCell = cell as? RoundedInformationCollectionViewCell {
                 informationCell.updateType(type)
             }
-            
-        case .newFavourite:
-            if let roundedCell = cell as? RoundedInformationCollectionViewCell {
-                roundedCell.updateType(type)
-            }
-            
         case .familiarInformation:
             if let familyMemberCell = cell as? InformationCardGenericCell, let member = viewModel?.familyMembers[indexPath.item] {
                 familyMemberCell.type = type
@@ -260,6 +254,14 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
                 importantContactCell.setupUI()
                 importantContactCell.configure(with: contact)
             }
+            
+        case .cardsList:
+            if let cardCell = cell as? InformationCardGenericCell, let card = viewModel?.cardsListModel[indexPath.item] {
+                cardCell.type = type
+                cardCell.delegate = self
+                cardCell.setupUI()
+                cardCell.configure(with: card)
+            }
         }
         return cell
     }
@@ -270,17 +272,15 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             cellHeight = 65
-        case .newFavourite:
-            cellHeight = 65
         case .newGift:
             cellHeight = 65
         case .notesAndMoreStuff:
             cellHeight = 65
-        case .unfinishedTasks:
-            cellHeight = 65
         case .familiarInformation:
             cellHeight = 65.0
         case .importantContacts:
+            cellHeight = 65.0
+        case .cardsList:
             cellHeight = 65.0
         }
         
@@ -292,17 +292,15 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             minimumSpacing = 5
-        case .newFavourite:
-            minimumSpacing = 5.0
         case .newGift:
             minimumSpacing = 5.0
         case .notesAndMoreStuff:
             minimumSpacing = 5.0
-        case .unfinishedTasks:
-            minimumSpacing = 5.0
         case .familiarInformation:
             minimumSpacing = 5.0
         case .importantContacts:
+            minimumSpacing = 5.0
+        case .cardsList:
             minimumSpacing = 5.0
         }
         return minimumSpacing
@@ -310,36 +308,12 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
-    func didTapCardListButton() {
-        // Do nothing
-    }
-    
-    func didTapLovedButton() {
-        // Do nothing
-    }
-    
-    func didTapRegisteredContactsAddContact() {
-        // Do nothing
-    }
-    
     func didTapNewDistribution() {
-        // Do nothing
-    }
-    
-    func didTapNewFavourite() {
-        // Do nothing
+        // Do nothing yet
     }
     
     func didTapNewGift() {
-        // Do nothing
-    }
-    
-    func didTapNotesAndMoreStuffButton() {
-        // Do nothing
-    }
-    
-    func didTapUnfinishedTasks() {
-        // Do nothing
+        // Do nothing yet
     }
     
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData) {
@@ -350,5 +324,9 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     func didTapContact(contactInformation: ImportantContactsResponseData) {
         let vc = ViewControllerFactory.memberDetails(memberID: contactInformation.contactID ?? "", name: contactInformation.contactName ?? "", relationShip: contactInformation.contactType ?? "", phone: contactInformation.contactPhone ?? "", mail: contactInformation.contactEmail ?? "", hideAddressField: false, address: contactInformation.contactAddress ?? "", type: .importantContacts)
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    func didTapSpecificCard(cardInformation: CardsResponseData) {
+        print("Card tapped")
     }
 }

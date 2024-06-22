@@ -8,16 +8,11 @@
 import UIKit
 
 protocol InformationCardGenericCellDelegate: AnyObject {
-    func didTapCardListButton()
-    func didTapLovedButton()
-    func didTapRegisteredContactsAddContact()
     func didTapNewDistribution()
-    func didTapNewFavourite()
     func didTapNewGift()
-    func didTapNotesAndMoreStuffButton()
-    func didTapUnfinishedTasks()
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
     func didTapContact(contactInformation: ImportantContactsResponseData)
+    func didTapSpecificCard(cardInformation: CardsResponseData)
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -52,14 +47,10 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
         switch type {
         case .distributions:
             delegate?.didTapNewDistribution()
-        case .newFavourite:
-            delegate?.didTapNewFavourite()
         case .newGift:
             delegate?.didTapNewGift()
         case .notesAndMoreStuff:
-            delegate?.didTapNotesAndMoreStuffButton()
-        case .unfinishedTasks:
-            delegate?.didTapUnfinishedTasks()
+            break
         case .familiarInformation:
             if let familyMember = currentObject as? FamilyMembersResponseData {
                 delegate?.didTapFamiliarInformation(familyMember: familyMember)
@@ -67,6 +58,10 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
         case .importantContacts:
             if let contact = currentObject as? ImportantContactsResponseData {
                 delegate?.didTapContact(contactInformation: contact)
+            }
+        case .cardsList:
+            if let card = currentObject as? CardsResponseData {
+                delegate?.didTapSpecificCard(cardInformation: card)
             }
         }
     }
@@ -78,25 +73,26 @@ extension InformationCardGenericCell {
         switch type {
         case .distributions:
             break
-        case .newFavourite:
-            break
         case .newGift:
             break
         case .notesAndMoreStuff:
             break
-        case .unfinishedTasks:
-            break
         case .familiarInformation:
             if let familyMember = object as? FamilyMembersResponseData {
-                titleLabel.text = familyMember.relationship ?? "No relationship"
-                subTitleLabel.text = familyMember.name ?? "No name"
+                titleLabel.text = familyMember.relationship ?? ""
+                subTitleLabel.text = familyMember.name ?? ""
                 initialsLabel.text = familyMember.name?.initial() ?? "N"
             }
         case .importantContacts:
             if let contact = object as? ImportantContactsResponseData {
-                titleLabel.text = contact.contactType ?? "No type"
-                subTitleLabel.text = contact.contactName ?? "No name"
+                titleLabel.text = contact.contactType ?? ""
+                subTitleLabel.text = contact.contactName ?? ""
                 initialsLabel.text = contact.contactName?.initial() ?? "N"
+            }
+        case .cardsList:
+            if let card = object as? CardsResponseData {
+                titleLabel.text = "\(NSLocalizedString("dedicationCard", comment: "")) \(card.cardFamiliar ?? "")"
+                subTitleLabel.text = card.dateAdded
             }
         }
     }
@@ -116,33 +112,12 @@ extension InformationCardGenericCell {
             initialsView.clipsToBounds = true
             initialsLabel.font = UIFont(name: "Inter", size: 14.0)
             initialsLabel.textColor = .white
-        case .newFavourite:
-            imageView.isHidden = true
-            initialsView.isHidden = false
-            initialsLabel.isHidden = false
-            initialsView.layoutIfNeeded()
-            initialsLabel.layer.cornerRadius = initialsLabel.bounds.width / 2
-            initialsLabel.clipsToBounds = true
-            initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
-            initialsView.layoutIfNeeded()
-            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
-            initialsView.clipsToBounds = true
-            initialsLabel.font = UIFont(name: "Inter", size: 14.0)
-            initialsLabel.textColor = .white
         case .newGift:
             imageView.image = UIImage(named: "addCard")
             initialsView.isHidden = true
             initialsLabel.isHidden = true
         case .notesAndMoreStuff:
             break
-        case .unfinishedTasks:
-            initialsView.isHidden = false
-            initialsLabel.isHidden = true
-            imageView.isHidden = true
-            initialsView.backgroundColor = UIColor(fromHex: "#1B1B3A")
-            initialsView.layoutIfNeeded()
-            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
-            initialsView.clipsToBounds = true
         case .familiarInformation:
             initialsView.isHidden = false
             initialsLabel.isHidden = false
@@ -161,6 +136,16 @@ extension InformationCardGenericCell {
             initialsView.layoutIfNeeded()
             initialsView.layer.cornerRadius = initialsView.bounds.width / 2
             initialsView.clipsToBounds = true
+        case .cardsList:
+            initialsView.isHidden = true
+            initialsLabel.isHidden = true
+            initialsLabel.textColor = UIColor(fromHex: "#FFFFFF")
+            imageView.isHidden = false
+            initialsView.backgroundColor = UIColor(fromHex: "#ADC4E8")
+            initialsView.layoutIfNeeded()
+            initialsView.layer.cornerRadius = initialsView.bounds.width / 2
+            initialsView.clipsToBounds = true
+            imageView.image = UIImage(named: "cardImageLock")
         }
     }
     

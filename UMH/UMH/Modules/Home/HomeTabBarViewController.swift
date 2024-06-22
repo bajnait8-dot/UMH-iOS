@@ -27,7 +27,7 @@ class HomeTabBarViewController: UITabBarController {
 extension HomeTabBarViewController {
     private func setupTabBar() {
         let homeMain = HomeMainViewController()
-        let letters = LettersViewController()
+        let letters = ViewControllerFactory.cardsOrGiftsSelector
         let legacy = LegacyViewController()
         let profileMain = ProfileMainViewController()
         profileMain.viewModel = ProfileMainViewModel()

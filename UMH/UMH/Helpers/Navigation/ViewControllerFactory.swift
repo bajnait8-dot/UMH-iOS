@@ -212,20 +212,30 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class var newCard1sthStep: NewCardInformationViewController {
-        let returnable = controllerFromNib(type: NewCardInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.model = CardsAndNotesViewModel()
+    class var cardsOrGiftsSelector: CardsOrGiftSelectorViewController {
+        let returnable = controllerFromNib(type: CardsOrGiftSelectorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
-    class var newCardSecondStep: NewCardViewController {
-        let returnbale = controllerFromNib(type: NewCardViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        return returnbale
+    class var newCard1sthStep: NewCardInformationViewController {
+        let returnable = controllerFromNib(type: NewCardInformationViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
+        return returnable
+    }
+    
+    class func newCardSecondStep(cardTitle: String, cardDestinationName: String) -> NewCardViewController {
+        let returnable = controllerFromNib(type: NewCardViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
+        returnable.cardTitle = cardTitle
+        returnable.cardDestinationName = cardDestinationName
+        return returnable
     }
     
     // MARK: - PDF Loader
     class func pdfViewer(url: URL?) -> PDFViewerViewController {
         let returnable = controllerFromNib(type: PDFViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         returnable.pdfURL = url
         return returnable
     }
@@ -233,6 +243,7 @@ class ViewControllerFactory {
     // MARK: - ImageViewer
     class func imageViewer(image: UIImage?) -> ImageViewerViewController {
         let returnable = controllerFromNib(type: ImageViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         returnable.image = image
         return returnable
     }

@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "icn-mail.png",
+      "filename" : "icn-clock.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "icn-mail@2x.png",
+      "filename" : "icn-clock@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "icn-mail@3x.png",
+      "filename" : "icn-clock@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

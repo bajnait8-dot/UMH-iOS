@@ -118,6 +118,7 @@ tu perfil";
 "alertPhoneNumberAreNotCorrect" = "El número de teléfono no tiene un formato válido.";
 "alertPhoneCannotVerify" = "El teléfono no puede verificarse, intenta de nuevo más tarde";
 "alertErrorOnSingUpUser" = "Error al registrar el usuario";
+"otherFamilyMember" = "Other";
 
 // TabBar
 "profileTabBar" = "Yo";
@@ -166,6 +167,7 @@ tu perfil";
 "yourCardsUploadFile" = "Subir Archivo";
 "yourCardsYourLovedOnesTitle" = "Tus seres queridos";
 "yourCardsYourLovedOnesAddLovedOne" = "Agregar Ser Querido";
+"dedicationCard" = "Para";
 
 // Record member
 "recordMemberTitle" = "Registrar ser querido";

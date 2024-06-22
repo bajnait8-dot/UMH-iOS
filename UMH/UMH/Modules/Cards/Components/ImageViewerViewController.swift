@@ -15,6 +15,7 @@ class ImageViewerViewController: UIViewController {
     @IBOutlet weak var continueButtonOutlet: UIButton!
     
     var image: UIImage?
+    var viewModel: CardsAndNotesViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()

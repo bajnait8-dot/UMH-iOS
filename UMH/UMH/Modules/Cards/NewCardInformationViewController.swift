@@ -26,18 +26,18 @@ class NewCardInformationViewController: UIViewController {
         NSLocalizedString("cardType3", comment: "")
     ]
     
-    var model: CardsAndNotesViewModel?
+    var viewModel: CardsAndNotesViewModel?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        model?.fetchCardsDestinationsNames(completion: { [weak self] in
-            self?.updateDestinationsNamesPicker()
-        })
+        fetchFamilyMembers()
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        guard let cardTitle = titleTextField.text else { return }
+        guard let cardDestination = cardFirstPicker.text else { return }
+        self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep(cardTitle: cardTitle, cardDestinationName: cardDestination), animated: true)
     }
     
     @IBAction func afterAction(_ sender: Any) {
@@ -48,72 +48,68 @@ class NewCardInformationViewController: UIViewController {
 extension NewCardInformationViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        
         let firstPickerView = UIPickerView()
         firstPickerView.delegate = self
+        firstPickerView.dataSource = self
         cardFirstPicker.isEnabled = true
         cardFirstPicker.placeholder = NSLocalizedString("newCardPickerSelectorDestination", comment: "")
         cardFirstPicker.inputView = firstPickerView
-        let firstPickerToolbar = UIToolbar()
-        firstPickerToolbar.sizeToFit()
-        let firstPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let firstPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("newCardPickerSelectorSelectAndOption", comment: ""), style: .plain, target: nil, action: nil)
-        let firstPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
-        firstPickerToolbar.setItems([firstPickerFlexibleSpace, firstPickerTitleButton, firstPickerFlexibleSpace, firstPickerDoneButton], animated: true)
-        cardFirstPicker.inputAccessoryView = firstPickerToolbar
+        cardFirstPicker.inputAccessoryView = createPickerToolbar(selector: #selector(doneButtonPressed))
         
         let secondPickerView = UIPickerView()
         secondPickerView.delegate = self
+        secondPickerView.dataSource = self
         cardTypeTextField.isEnabled = true
         cardTypeTextField.placeholder = NSLocalizedString("newCardPickerSelectorOtherOption", comment: "")
         cardTypeTextField.inputView = secondPickerView
-        let secondPickerToolbar = UIToolbar()
-        secondPickerToolbar.sizeToFit()
-        let secondPickerFlexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let secondPickerTitleButton = UIBarButtonItem(title: NSLocalizedString("newCardPickerSelectorSelectAndOption", comment: ""), style: .plain, target: nil, action: nil)
-        let secondPickerDoneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(doneButtonPressed))
-        secondPickerToolbar.setItems([secondPickerFlexibleSpace, secondPickerTitleButton, secondPickerFlexibleSpace, secondPickerDoneButton], animated: true)
-        cardTypeTextField.inputAccessoryView = secondPickerToolbar
+        cardTypeTextField.inputAccessoryView = createPickerToolbar(selector: #selector(doneButtonPressed))
         
-        let firstPickerImageView = UIImageView(image: UIImage(named: "pickerImage"))
-        firstPickerImageView.contentMode = .center
-        firstPickerImageView.frame = CGRect(x: 0, y: 0, width: firstPickerImageView.frame.width + 43, height: firstPickerImageView.frame.height)
-        cardFirstPicker.rightView = firstPickerImageView
-        cardFirstPicker.rightViewMode = .always
-        
-        let secondPickerImageView = UIImageView(image: UIImage(named: "pickerImage"))
-        secondPickerImageView.contentMode = .center
-        secondPickerImageView.frame = CGRect(x: 0, y: 0, width: secondPickerImageView.frame.width + 43, height: secondPickerImageView.frame.height)
-        cardTypeTextField.rightView = secondPickerImageView
-        cardTypeTextField.rightViewMode = .always
+        setupRightView(for: cardFirstPicker, with: "pickerImage")
+        setupRightView(for: cardTypeTextField, with: "pickerImage")
         
         continueButton.layer.cornerRadius = 20
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        continueButton.backgroundColor = UIColor(hex: "#E1E8FB")
+        continueButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+        
         laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-        setupTapGesture()
+        laterButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+        
         newCardHeader.text = NSLocalizedString("yourCardsNewCard", comment: "")
         titleLabel.text = NSLocalizedString("yourCardsEnterTitle", comment: "")
         destinationLabel.text = NSLocalizedString("yourCardsSelectDestination", comment: "")
         cardType.text = NSLocalizedString("yourCardsCardType", comment: "")
-        laterButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
         titleTextField.placeholder = NSLocalizedString("yourCardsTitle", comment: "")
         cardFirstPicker.placeholder = NSLocalizedString("yourCardsDestination", comment: "")
         cardTypeTextField.placeholder = NSLocalizedString("yourCardsCreateCardUploadDocument", comment: "")
+        
+        setupTapGesture()
+    }
+    
+    private func createPickerToolbar(selector: Selector) -> UIToolbar {
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let titleButton = UIBarButtonItem(title: NSLocalizedString("newCardPickerSelectorSelectAndOption", comment: ""), style: .plain, target: nil, action: nil)
+        let doneButton = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: selector)
+        toolbar.setItems([flexibleSpace, titleButton, flexibleSpace, doneButton], animated: true)
+        return toolbar
+    }
+    
+    private func setupRightView(for textField: UITextField, with imageName: String) {
+        let imageView = UIImageView(image: UIImage(named: imageName))
+        imageView.contentMode = .center
+        imageView.frame = CGRect(x: 0, y: 0, width: imageView.frame.width + 43, height: imageView.frame.height)
+        textField.rightView = imageView
+        textField.rightViewMode = .always
     }
     
     private func updateDestinationsNamesPicker() {
-        if let destinationsModel = model?.destinationsModel {
-            destinationsNames = [""] + (destinationsModel.destinationsNames ?? [])
+        if let familyMembersNames = viewModel?.familyMembersNames {
+            destinationsNames = familyMembersNames.isEmpty ? [NSLocalizedString("otherFamilyMember", comment: "")] : [""] + familyMembersNames
             DispatchQueue.main.async {
                 self.cardFirstPicker.reloadInputViews()
-            }
-        }
-    }
-    
-    private func updateCardsTypesPicker() {
-        if let cardsTypesModel = model?.cardsTypesModel {
-            cardsTypesOptions = [""] + (cardsTypesModel.cardsTypesLists ?? [])
-            DispatchQueue.main.async {
-                self.cardTypeTextField.reloadInputViews()
             }
         }
     }
@@ -133,6 +129,16 @@ extension NewCardInformationViewController {
         cardFirstPicker.resignFirstResponder()
         cardTypeTextField.resignFirstResponder()
     }
+    
+    private func fetchFamilyMembers() {
+        viewModel?.getFamiliarInformation { [weak self] error in
+            if let error = error {
+                print("Error fetching family members: \(error)")
+            } else {
+                self?.updateDestinationsNamesPicker()
+            }
+        }
+    }
 }
 
 extension NewCardInformationViewController: UIPickerViewDataSource, UIPickerViewDelegate {
@@ -141,18 +147,36 @@ extension NewCardInformationViewController: UIPickerViewDataSource, UIPickerView
     }
 
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        return pickerView == cardFirstPicker.inputView ? destinationsNames.count : cardsTypesOptions.count
+        if pickerView == cardFirstPicker.inputView {
+            return destinationsNames.count
+        } else if pickerView == cardTypeTextField.inputView {
+            return cardsTypesOptions.count
+        }
+        return 0
     }
 
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return pickerView == cardFirstPicker.inputView ? destinationsNames[row] : cardsTypesOptions[row]
+        if pickerView == cardFirstPicker.inputView {
+            return destinationsNames[row]
+        } else if pickerView == cardTypeTextField.inputView {
+            return cardsTypesOptions[row]
+        }
+        return nil
     }
 
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         if pickerView == cardFirstPicker.inputView {
-            cardFirstPicker.text = destinationsNames[row]
+            if row < destinationsNames.count {
+                cardFirstPicker.text = destinationsNames[row]
+            } else {
+                print("Error: Index out of range for destinationsNames")
+            }
         } else if pickerView == cardTypeTextField.inputView {
-            cardTypeTextField.text = cardsTypesOptions[row]
+            if row < cardsTypesOptions.count {
+                cardTypeTextField.text = cardsTypesOptions[row]
+            } else {
+                print("Error: Index out of range for cardsTypesOptions")
+            }
         }
     }
 }

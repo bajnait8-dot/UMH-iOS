@@ -1,0 +1,90 @@
+//
+//  CardsOrGiftSelectorViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 22/06/24.
+//
+
+import UIKit
+
+class CardsOrGiftSelectorViewController: UIViewController {
+    
+    @IBOutlet weak var navigationBar: UINavigationBar!
+    @IBOutlet weak var buttonOutlet: UIButton!
+    @IBOutlet weak var cardsOutlet: UIButton!
+    @IBOutlet weak var giftOutlet: UIButton!
+    
+    var viewModel: CardsAndNotesViewModel?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    @IBAction func navigationAction(_ sender: Any) {
+        navigationbarOptions()
+    }
+    
+    @IBAction func cardsAction(_ sender: Any) {
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .cardsList, delegate: self), animated: true)
+    }
+    
+    @IBAction func giftAction(_ sender: Any) {
+        
+    }
+}
+
+extension CardsOrGiftSelectorViewController {
+    private func setupUI() {
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.shadowImage = UIImage()
+        navigationBar.isTranslucent = true
+        navigationBar.backgroundColor = .clear
+    }
+    
+    private func navigationbarOptions() {
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions
+        addChild(profileMainHelpOptionsVC)
+        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        self.view.addSubview(profileMainHelpOptionsVC.view)
+        profileMainHelpOptionsVC.didMove(toParent: self)
+        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
+        swipeUpGesture.direction = .up
+        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
+        UIView.animate(withDuration: 0.5, animations: {
+            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
+        })
+    }
+    
+    @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
+        guard let swipedView = gesture.view else { return }
+        UIView.animate(withDuration: 0.5, animations: {
+            swipedView.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        }, completion: { _ in
+            swipedView.removeFromSuperview()
+        })
+    }
+}
+
+extension CardsOrGiftSelectorViewController: InformationListGenericViewControllerDelegate {
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .distributions:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .familiarInformation:
+            break
+        case .importantContacts:
+            break
+        case .cardsList:
+            self.navigationController?.pushViewController(ViewControllerFactory.newCard1sthStep, animated: true)
+        }
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}

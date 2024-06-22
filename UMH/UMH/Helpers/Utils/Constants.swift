@@ -50,6 +50,15 @@ struct Constants {
             static let contactAddress = "contactAddress"
             static let contactType = "contactType"
         }
+        
+        struct Cards {
+            static let cardCollection = "Card"
+            static let cardID = "cardID"
+            static let cardFamiliar = "cardFamiliar"
+            static let cardFileURL = "cardFileURL"
+            static let cardMessage = "cardMessage"
+            static let cardTitle = "cardTitle"
+        }
     }
     
     struct PrivacyAndContactURL {

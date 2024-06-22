@@ -17,6 +17,7 @@ class PDFViewerViewController: UIViewController {
     
     var pdfURL: URL?
     var pdfViewer: PDFView?
+    var viewModel: CardsAndNotesViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()

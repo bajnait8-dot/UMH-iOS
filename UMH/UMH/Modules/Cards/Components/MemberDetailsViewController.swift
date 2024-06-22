@@ -112,18 +112,16 @@ extension MemberDetailsViewController {
         switch flowType {
         case .distributions:
             break
-        case .newFavourite:
-            break
         case .newGift:
             break
         case .notesAndMoreStuff:
-            break
-        case .unfinishedTasks:
             break
         case .familiarInformation:
             updateFamiliarInformation()
         case .importantContacts:
             updateContactInformation()
+        case .cardsList:
+            updateCards()
         }
     }
     
@@ -160,23 +158,25 @@ extension MemberDetailsViewController {
         })
     }
     
+    private func updateCards() {
+        
+    }
+    
     private func deleteMember() {
         showLoader()
         switch flowType {
         case .distributions:
             break
-        case .newFavourite:
-            break
         case .newGift:
             break
         case .notesAndMoreStuff:
-            break
-        case .unfinishedTasks:
             break
         case .familiarInformation:
             deleteFamiliarMember()
         case .importantContacts:
             deleteContact()
+        case .cardsList:
+            deleteCard()
         }
     }
     
@@ -204,5 +204,9 @@ extension MemberDetailsViewController {
                 }
             }
         })
+    }
+    
+    private func deleteCard() {
+        
     }
 }

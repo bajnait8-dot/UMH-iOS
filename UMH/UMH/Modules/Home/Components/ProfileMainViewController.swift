@@ -37,6 +37,10 @@ class ProfileMainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.shadowImage = UIImage()
+        navigationBar.isTranslucent = true
+        navigationBar.backgroundColor = .clear
     }
     
     // MARK: - Actions
@@ -145,18 +149,16 @@ extension ProfileMainViewController: InformationListGenericViewControllerDelegat
         switch type {
         case .distributions:
             break
-        case .newFavourite:
-            break
         case .newGift:
             break
         case .notesAndMoreStuff:
-            break
-        case .unfinishedTasks:
             break
         case .familiarInformation:
             self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
         case .importantContacts:
             self.navigationController?.pushViewController(ViewControllerFactory.newContact, animated: true)
+        case .cardsList:
+            print("To add new shit")
         }
     }
     

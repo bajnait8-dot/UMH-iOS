@@ -118,10 +118,11 @@ your profile";
 "alertPhoneNumberAreNotCorrect" = "The phone number is not in a valid format.";
 "alertPhoneCannotVerify" = "Phone cannot be verified, please try again later";
 "alertErrorOnSingUpUser" = "Error registering user";
+"otherFamilyMember" = "Otro";
 
 // TabBar
 "profileTabBar" = "Me";
-"homeTabBar" = "Shaped";
+"homeTabBar" = "Shaped Me";
 "lettersTabBar" = "Letters";
 "legacyTabBar" = "Legacy";
 
@@ -166,6 +167,7 @@ your profile";
 "yourCardsUploadFile" = "Upload File";
 "yourCardsYourLovedOnesTitle" = "Your loved ones";
 "yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
+"dedicationCard" = "To";
 
 // Record member
 "recordMemberTitle" = "Record loved one";
