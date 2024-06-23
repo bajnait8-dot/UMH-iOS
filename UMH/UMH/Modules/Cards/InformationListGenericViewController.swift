@@ -327,6 +327,7 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapSpecificCard(cardInformation: CardsResponseData) {
-        print("Card tapped")
+        let vc = ViewControllerFactory.cardDetails(currentCardID: cardInformation.cardID ?? "", cardFamiliarText: cardInformation.cardFamiliar ?? "", cardTitleText: cardInformation.cardTitle ?? "", cardFileURL: cardInformation.cardFileURL ?? "", cardMessage: cardInformation.cardMessage ?? "")
+        self.navigationController?.pushViewController(vc, animated: true)
     }
 }

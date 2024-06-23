@@ -179,6 +179,8 @@
 		8C3569532BD1A7BC00FD3F39 /* CredentialManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */; };
 		8C3569552BD1B19D00FD3F39 /* ProfileMainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */; };
 		8C3A15712C27751F0040DA66 /* AddedCardResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3A15702C27751F0040DA66 /* AddedCardResponse.swift */; };
+		8C3A15742C286E1E0040DA66 /* CardDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C3A15732C286E1E0040DA66 /* CardDetailsViewController.xib */; };
+		8C3A15752C286E1E0040DA66 /* CardDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3A15722C286E1E0040DA66 /* CardDetailsViewController.swift */; };
 		8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */; };
 		8C3BD54C2BCEBF4600C07876 /* SearchAccountRequestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */; };
 		8C3BD54E2BCEBF8600C07876 /* SearchAccountModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */; };
@@ -517,6 +519,8 @@
 		8C3569522BD1A7BC00FD3F39 /* CredentialManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialManager.swift; sourceTree = "<group>"; };
 		8C3569542BD1B19D00FD3F39 /* ProfileMainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainViewModel.swift; sourceTree = "<group>"; };
 		8C3A15702C27751F0040DA66 /* AddedCardResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddedCardResponse.swift; sourceTree = "<group>"; };
+		8C3A15722C286E1E0040DA66 /* CardDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewController.swift; sourceTree = "<group>"; };
+		8C3A15732C286E1E0040DA66 /* CardDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CardDetailsViewController.xib; sourceTree = "<group>"; };
 		8C3BD5492BCEBC7E00C07876 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8C3BD54B2BCEBF4600C07876 /* SearchAccountRequestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountRequestModel.swift; sourceTree = "<group>"; };
 		8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchAccountModelResponse.swift; sourceTree = "<group>"; };
@@ -742,6 +746,8 @@
 				6563A3512B6B506000171880 /* NewTaskViewController.xib */,
 				8C8732D42C2079A6003E20A4 /* MemberDetailsViewController.swift */,
 				8C8732D52C2079A6003E20A4 /* MemberDetailsViewController.xib */,
+				8C3A15722C286E1E0040DA66 /* CardDetailsViewController.swift */,
+				8C3A15732C286E1E0040DA66 /* CardDetailsViewController.xib */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1883,6 +1889,7 @@
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
 				8CCE672F2C0FF7DE001FF4C2 /* PlaceQuery.txt in Resources */,
 				8C3537DF2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.xib in Resources */,
+				8C3A15742C286E1E0040DA66 /* CardDetailsViewController.xib in Resources */,
 				65F1751F2B58BB2F00B31373 /* README.md in Resources */,
 				65DE57A42B6B458E00FBFFF7 /* DaillyRefectionsDetailsViewController.xib in Resources */,
 				8CCE67252C0FF7DE001FF4C2 /* family_tree.json in Resources */,
@@ -2249,6 +2256,7 @@
 				651526AD2B5B7B2D000176A0 /* UMHDropDown.swift in Sources */,
 				8CCE671B2C0FF7DE001FF4C2 /* TestamentSelector.swift in Sources */,
 				8CCE670E2C0FF7DE001FF4C2 /* HomeVC+Controls.swift in Sources */,
+				8C3A15752C286E1E0040DA66 /* CardDetailsViewController.swift in Sources */,
 				658775202BACFB460030643F /* UMHMainUserModel.swift in Sources */,
 				8CCE67712C0FF7DE001FF4C2 /* UMHData+Characters.swift in Sources */,
 				8CCE67432C0FF7DE001FF4C2 /* VersePopupView+Layout.swift in Sources */,

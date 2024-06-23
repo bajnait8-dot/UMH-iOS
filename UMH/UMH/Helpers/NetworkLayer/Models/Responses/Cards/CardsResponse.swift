@@ -14,7 +14,7 @@ struct CardsResponse: Codable {
 }
 
 struct CardsResponseData: Codable {
+    let cardMessage: String?
     let cardFileURL: String?
-    let cardID, cardType, cardFamiliar, cardTitle: String?
-    let dateAdded: String?
+    let cardFamiliar, cardID, cardTitle, dateAdded: String?
 }

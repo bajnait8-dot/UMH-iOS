@@ -1,0 +1,112 @@
+//
+//  CardDetailsViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 23/06/24.
+//
+
+import UIKit
+
+class CardDetailsViewController: UIViewController {
+    
+    @IBOutlet weak var cardFamiliar: UILabel!
+    @IBOutlet weak var cardDetailsOutlet: UILabel!
+    @IBOutlet weak var cardTitleStack: UIStackView!
+    @IBOutlet weak var titleOutlet: UILabel!
+    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var linkStack: UIStackView!
+    @IBOutlet weak var urlOutlet: UILabel!
+    @IBOutlet weak var urlTextField: UITextField!
+    @IBOutlet weak var messageStack: UIStackView!
+    @IBOutlet weak var messageLabel: UILabel!
+    @IBOutlet weak var messageTextView: UITextView!
+    @IBOutlet weak var deleteOutlet: UIButton!
+    @IBOutlet weak var backOutlet: UIButton!
+    
+    var viewModel: InformationListGenericViewModel?
+    var currentCardID: String?
+    var cardFamiliarText: String?
+    var cardTitleText: String?
+    var cardFileURL: String?
+    var cardMessage: String?
+    
+    // Original values
+    private var originalFamiliarValue: String?
+    private var originalCardTitle: String?
+    private var originaURL: String?
+    private var originalMessage: String?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    @IBAction func deleteAction(_ sender: Any) {
+        let alert = UIAlertController(title: NSLocalizedString("memberDetailsAreYouSureToDeleteWarning", comment: ""), message: NSLocalizedString("memberDetailsAreYouSureToDelete", comment: ""), preferredStyle: .alert)
+        
+        let yesAction = UIAlertAction(title: NSLocalizedString("memberDetailsmemberDetailsAreYouSureToDeleteYes", comment: ""), style: .destructive) { _ in
+            self.deleteCard()
+        }
+        
+        let noAction = UIAlertAction(title: NSLocalizedString("memberDetailsmemberDetailsAreYouSureToDeleteYesNo", comment: ""), style: .cancel, handler: nil)
+        alert.addAction(yesAction)
+        alert.addAction(noAction)
+        present(alert, animated: true, completion: nil)
+    }
+    
+    @IBAction func backAction(_ sender: Any) {
+        if hasDataChanged() {
+            updateData()
+        }
+        self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension CardDetailsViewController {
+    private func setupUI() {
+        cardFamiliar.text = cardFamiliarText?.capitalized
+        titleTextField.text = cardTitleText?.capitalized
+        urlTextField.text = cardFileURL
+        messageTextView.text = cardMessage?.capitalized
+        
+        // Save original values
+        originalFamiliarValue = cardFamiliarText?.capitalized
+        originalCardTitle = cardTitleText?.capitalized
+        originaURL = cardFileURL
+        originalMessage = cardMessage?.capitalized
+    }
+    
+    private func hasDataChanged() -> Bool {
+        return originalFamiliarValue != cardFamiliar.text || originalCardTitle != titleTextField.text || originaURL != urlTextField.text || originalMessage != messageTextView.text
+    }
+    
+    private func updateData() {
+        let updatecardFamiliar = cardFamiliar.text ?? ""
+        let updateCardTitle = titleTextField.text ?? ""
+        let updateCardURL = urlTextField.text ?? ""
+        let updateCardMessage = messageTextView.text ?? ""
+        viewModel?.updateCard(cardID: currentCardID ?? "", cardFamiliar: updatecardFamiliar, cardTitle: updateCardTitle, cardURL: updateCardURL, cardMessage: updateCardMessage, completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error by updating cards: \(error)")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
+    }
+    
+    private func deleteCard() {
+        showLoader()
+        viewModel?.deleteCard(cardID: currentCardID ?? "", completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if error != nil {
+                    self.hideLoader()
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
+    }
+}

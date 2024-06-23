@@ -52,6 +52,7 @@ struct Constants {
         }
         
         struct Cards {
+            static let newInformation = "NewInformation"
             static let cardCollection = "Card"
             static let cardID = "cardID"
             static let cardFamiliar = "cardFamiliar"

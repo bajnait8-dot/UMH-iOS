@@ -262,6 +262,17 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func cardDetails(currentCardID: String, cardFamiliarText: String, cardTitleText: String, cardFileURL: String, cardMessage: String) -> CardDetailsViewController {
+        let returnable = controllerFromNib(type: CardDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.currentCardID = currentCardID
+        returnable.cardFamiliarText = cardFamiliarText
+        returnable.cardTitleText = cardTitleText
+        returnable.cardFileURL =  cardFileURL
+        returnable.cardMessage = cardMessage
+        return returnable
+    }
+    
     class var recordMemberLoved: RecordMemberViewController {
         let returnable = controllerFromNib(type: RecordMemberViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.viewModel = RecordMemberViewmodel()

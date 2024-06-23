@@ -121,7 +121,7 @@ extension MemberDetailsViewController {
         case .importantContacts:
             updateContactInformation()
         case .cardsList:
-            updateCards()
+            break
         }
     }
     
@@ -158,10 +158,6 @@ extension MemberDetailsViewController {
         })
     }
     
-    private func updateCards() {
-        
-    }
-    
     private func deleteMember() {
         showLoader()
         switch flowType {
@@ -181,6 +177,7 @@ extension MemberDetailsViewController {
     }
     
     private func deleteFamiliarMember() {
+        showLoader()
         viewModel?.deleteFamiliar(memberID: currentMemberID ?? "", completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()
