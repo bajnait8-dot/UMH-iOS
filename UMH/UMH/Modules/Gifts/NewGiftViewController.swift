@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import PhotosUI
 import MobileCoreServices
 import UniformTypeIdentifiers
 
@@ -35,6 +36,7 @@ class NewGiftViewController: UIViewController {
     @IBOutlet weak var backButton: UIButton!
     
     var viewModel: CardsAndNotesViewModel?
+    var selectedImage: UIImage?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,11 +48,11 @@ class NewGiftViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        uploadGift()
     }
     
     @IBAction func backaction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
@@ -82,6 +84,40 @@ extension NewGiftViewController {
         selectFileButton.tintColor = UIColor(fromHex: "#4A4A4A")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+    }
+    
+    private func uploadGift() {
+        if let selectedImage = selectedImage {
+            viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.giftsPictures, completion: { success, photoURLString, error in
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else if success, let photoURLString = photoURLString {
+                    self.continueUploadingInformation(photoURL: photoURLString)
+                }
+            })
+        } else {
+            self.continueUploadingInformation(photoURL: "No URL")
+        }
+    }
+    
+    private func continueUploadingInformation(photoURL: String?) {
+        let lovedPerson = firstTextField.text ?? ""
+        let giftType = secondTextField.text ?? ""
+        let giftTypeDetailDescription = thirdTextField.text ?? ""
+        let giftToReason = fourthTextField.text ?? ""
+        let giftAccomplished = fifthTextField.text ?? ""
+        let giftDescripcion = sixthTextView.text ?? ""
+        showLoader()
+        viewModel?.addNewGift(lovedPersonToGift: lovedPerson, giftType: giftType, giftTypeDetailDescription: giftTypeDetailDescription, giftToReason: giftToReason, giftAccomplished: giftAccomplished, giftDescription: giftDescripcion, giftLinkURL: photoURL, completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
 }
 
@@ -149,5 +185,34 @@ extension NewGiftViewController: UIImagePickerControllerDelegate, UINavigationCo
 
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true, completion: nil)
+    }
+}
+
+extension NewGiftViewController: PHPickerViewControllerDelegate {
+    func showPhotoPicker() {
+        var configuration = PHPickerConfiguration()
+        configuration.filter = .images
+        
+        let picker = PHPickerViewController(configuration: configuration)
+        picker.delegate = self
+        present(picker, animated: true, completion: nil)
+    }
+    
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true, completion: nil)
+        
+        guard let itemProvider = results.first?.itemProvider else { return }
+        
+        if itemProvider.canLoadObject(ofClass: UIImage.self) {
+            itemProvider.loadObject(ofClass: UIImage.self) { [weak self] image, error in
+                if let error = error {
+                    print("Error loading image: \(error.localizedDescription)")
+                } else if let image = image as? UIImage {
+                    DispatchQueue.main.async {
+                        self?.selectedImage = image
+                    }
+                }
+            }
+        }
     }
 }

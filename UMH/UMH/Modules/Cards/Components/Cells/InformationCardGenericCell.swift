@@ -10,7 +10,7 @@ import UIKit
 protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewDistribution()
     
-    func didTapNewGift(gift: GiftResponseData)
+    func didTapGiftDetail(gift: GiftResponseData)
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
     func didTapContact(contactInformation: ImportantContactsResponseData)
     func didTapSpecificCard(cardInformation: CardsResponseData)
@@ -54,7 +54,7 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
             // MARK: - Integrated cases start from here
         case .newGift:
             if let gift = currentObject as? GiftResponseData {
-                delegate?.didTapNewGift(gift: gift)
+                delegate?.didTapGiftDetail(gift: gift)
             }
         case .familiarInformation:
             if let familyMember = currentObject as? FamilyMembersResponseData {

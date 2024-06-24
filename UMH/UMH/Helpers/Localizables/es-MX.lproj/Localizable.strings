@@ -347,3 +347,9 @@ tu perfil";
 
 // Reset password
 "resetPasswordLabel" = "Encontrarás un nuevo mensaje en tu correo con un link para reestablecer tu contraseña. Si no está en tu bandeja de entrada, busca en Spam.";
+
+// Alerts
+"alertModifyDataTitle" = "¡Espera!";
+"alertModifyDataMessage" = "Modificaste información y la guardaremos, estás seguro que todo esta bien?";
+"alertModifyDataButtonTitle" = "Si";
+"alertModifyDataButtonCancelTitle" = "Cancelar";

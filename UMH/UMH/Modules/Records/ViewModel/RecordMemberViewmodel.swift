@@ -17,7 +17,7 @@ final class RecordMemberViewmodel {
 
 // MARK: - Add family member
 extension RecordMemberViewmodel {
-    final func addFamilyMember(email: String, name: String, phone: String, relationship: String, completion: @escaping (Error?) -> Void) {
+    final func addFamilyMember(email: String?, name: String?, phone: String?, relationship: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
@@ -63,7 +63,7 @@ extension RecordMemberViewmodel {
 
 // MARK: - Add new contact
 extension RecordMemberViewmodel {
-    final func addContact(name: String, email: String, phone: String, address: String, contactType: String, completion: @escaping (Error?) -> Void) {
+    final func addContact(name: String?, email: String?, phone: String?, address: String?, contactType: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",

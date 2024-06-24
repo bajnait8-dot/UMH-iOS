@@ -117,4 +117,17 @@ extension UIViewController: Navigatable {
         alertController.addAction(okAction)
         present(alertController, animated: true, completion: nil)
     }
+    
+    func showConfirmationAlert(title: String, message: String, confirmButtonTitle: String = "Confirmar", cancelButtonTitle: String = "Cancelar", confirmActionHandler: (() -> Void)? = nil, cancelAction: (() -> Void)? = nil) {
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        let confirmAction = UIAlertAction(title: confirmButtonTitle, style: .default) { _ in
+            confirmActionHandler?()
+        }
+        alertController.addAction(confirmAction)
+        let cancelAction = UIAlertAction(title: cancelButtonTitle, style: .cancel) { _ in
+            cancelAction?()
+        }
+        alertController.addAction(cancelAction)
+        present(alertController, animated: true, completion: nil)
+    }
 }

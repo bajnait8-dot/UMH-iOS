@@ -54,6 +54,7 @@ class GiftDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        saveOriginalValues()
     }
     
     @IBAction func deleteAction(_ sender: Any) {
@@ -71,21 +72,27 @@ class GiftDetailsViewController: UIViewController {
     
     @IBAction func backAction(_ sender: Any) {
         if hasDataChanged() {
-            updateData()
+            self.showConfirmationAlert(title: NSLocalizedString("alertModifyDataTitle", comment: ""), message: NSLocalizedString("alertModifyDataMessage", comment: ""), confirmButtonTitle: NSLocalizedString("alertModifyDataButtonTitle", comment: ""), cancelButtonTitle: NSLocalizedString("alertModifyDataButtonCancelTitle", comment: ""), confirmActionHandler: {
+                self.updateData()
+            }, cancelAction: {
+                self.hideLoader()
+                self.navigationController?.popViewController(animated: true)
+            })
+        } else {
+            self.navigationController?.popViewController(animated: true)
         }
-        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension GiftDetailsViewController {
     private func setupUI() {
-        lovedPersonToGift.text = lovedPersonToGiftInfo?.capitalized
-        reasonTextField.text = giftToReason?.capitalized
-        descriptionTextField.text = giftTypeDetailDescription?.capitalized
-        typeTextField.text = giftType?.capitalized
-        complianceTextField.text = giftAccomplished?.capitalized
+        lovedPersonToGift.text = lovedPersonToGiftInfo
+        reasonTextField.text = giftToReason
+        descriptionTextField.text = giftTypeDetailDescription
+        typeTextField.text = giftType
+        complianceTextField.text = giftAccomplished
         urlTextField.text = giftLinkURL
-        messageTextView.text = giftDescription?.capitalized
+        messageTextView.text = giftDescription
         giftInformation.text = NSLocalizedString("giftDetailsGiftInformation", comment: "")
         reasonLabel.text = NSLocalizedString("giftDetailsReason", comment: "")
         descriptionLabel.text = NSLocalizedString("giftDetailsDescripcion", comment: "")
@@ -109,7 +116,8 @@ extension GiftDetailsViewController {
     
     private func updateData() {
         let updateLovedPersonToGift = lovedPersonToGift.text ?? ""
-        let updateGiftType = typeTextField.text ?? ""
+        let updateGiftType = typeTextField
+            .text ?? ""
         let updateGiftTypeDetailDescription = descriptionTextField.text ?? ""
         let updateGiftToReason = reasonTextField.text ?? ""
         let updateGiftAccomplished = complianceTextField.text ?? ""
@@ -140,5 +148,15 @@ extension GiftDetailsViewController {
                 }
             }
         })
+    }
+    
+    private func saveOriginalValues() {
+        originalValuelovedPersonToGiftInfo = lovedPersonToGiftInfo
+        originalValuegiftType = giftType
+        originalValuegiftTypeDetailDescription = giftTypeDetailDescription
+        originalValuegiftToReason = giftToReason
+        originalValuegiftAccomplished = giftAccomplished
+        originalValuegiftDescription = giftDescription
+        originalValuegiftLinkURL = giftLinkURL
     }
 }

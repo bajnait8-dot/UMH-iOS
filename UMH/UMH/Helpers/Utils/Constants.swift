@@ -62,8 +62,10 @@ struct Constants {
         }
         
         struct Gifts {
+            static let giftCollection = "Gift"
             static let newInfomration = "NewInformation"
             static let giftID = "giftID"
+            
             static let lovedPersonToGift = "lovedPersonToGift"
             static let giftType = "giftType"
             static let giftTypeDetailDescription = "giftTypeDetailDescription"
@@ -178,6 +180,7 @@ struct Constants {
         // MARK: - Firestore Storage values
         struct FirestoreStorageKeys {
             static let profilePictures = "ProfilePictures"
+            static let giftsPictures = "GiftsPictures"
         }
     }
     

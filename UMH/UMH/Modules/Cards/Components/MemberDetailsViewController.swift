@@ -84,18 +84,18 @@ extension MemberDetailsViewController {
         deleteOutlet.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
         backOutlet.setTitle(NSLocalizedString("memberDetailsBack", comment: ""), for: .normal)
         
-        relationship.text = memberRelationship?.capitalized
-        nameTextField.text = memberFullName?.capitalized
+        relationship.text = memberRelationship
+        nameTextField.text = memberFullName
         phoneTextField.text = memberPhone
         mailtextField.text = memberMail
-        directionTextField.text = contactAddress?.capitalized
+        directionTextField.text = contactAddress
         
         // Save original values
-        originalFullName = memberFullName?.capitalized
+        originalFullName = memberFullName
         originalPhone = memberPhone
         originalMail = memberMail
-        originalRelationship = memberRelationship?.capitalized
-        originalAddressValue = contactAddress?.capitalized
+        originalRelationship = memberRelationship
+        originalAddressValue = contactAddress
         
         if hideAddressStack {
             addressStack.isHidden = true

@@ -64,16 +64,16 @@ class CardDetailsViewController: UIViewController {
 
 extension CardDetailsViewController {
     private func setupUI() {
-        cardFamiliar.text = cardFamiliarText?.capitalized
-        titleTextField.text = cardTitleText?.capitalized
+        cardFamiliar.text = cardFamiliarText
+        titleTextField.text = cardTitleText
         urlTextField.text = cardFileURL
-        messageTextView.text = cardMessage?.capitalized
+        messageTextView.text = cardMessage
         
         // Save original values
-        originalFamiliarValue = cardFamiliarText?.capitalized
-        originalCardTitle = cardTitleText?.capitalized
+        originalFamiliarValue = cardFamiliarText
+        originalCardTitle = cardTitleText
         originaURL = cardFileURL
-        originalMessage = cardMessage?.capitalized
+        originalMessage = cardMessage
         
         cardDetailsOutlet.text = NSLocalizedString("cardDetailsCardDetailsHeaderTitle", comment: "")
         titleOutlet.text = NSLocalizedString("cardDetailsTitleText", comment: "")

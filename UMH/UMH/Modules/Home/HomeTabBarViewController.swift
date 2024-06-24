@@ -26,13 +26,13 @@ class HomeTabBarViewController: UITabBarController {
 
 extension HomeTabBarViewController {
     private func setupTabBar() {
-        let homeMain = HomeMainViewController()
-        let letters = ViewControllerFactory.cardsOrGiftsSelector
-        let legacy = LegacyViewController()
         let profileMain = ProfileMainViewController()
-        profileMain.viewModel = ProfileMainViewModel()
+        let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
+        let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
         
-        self.setViewControllers([profileMain, letters, homeMain, legacy], animated: false)
+        let legacy = LegacyViewController()
+        
+        self.setViewControllers([profileMain, cardsOrGiftsSelector, favoritesOrNotesSelector, legacy], animated: false)
         
         guard let items = self.tabBar.items else { return }
         

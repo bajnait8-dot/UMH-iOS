@@ -14,8 +14,6 @@ class CardsOrGiftSelectorViewController: UIViewController {
     @IBOutlet weak var cardsOutlet: UIButton!
     @IBOutlet weak var giftOutlet: UIButton!
     
-    var viewModel: CardsAndNotesViewModel?
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -72,7 +70,7 @@ extension CardsOrGiftSelectorViewController: InformationListGenericViewControlle
         case .distributions:
             break
         case .newGift:
-            break
+            self.navigationController?.pushViewController(ViewControllerFactory.newGift, animated: true)
         case .notesAndMoreStuff:
             break
         case .familiarInformation:

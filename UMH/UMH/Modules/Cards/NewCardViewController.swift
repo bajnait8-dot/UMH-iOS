@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import PhotosUI
 import MobileCoreServices
 import UniformTypeIdentifiers
 
@@ -22,7 +23,6 @@ class NewCardViewController: UIViewController {
     var viewModel: CardsAndNotesViewModel?
     var cardTitle: String?
     var cardDestinationName: String?
-    
     var selectedImage: UIImage?
     
     override func viewDidLoad() {
@@ -198,5 +198,34 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
 
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true, completion: nil)
+    }
+}
+
+extension NewCardViewController: PHPickerViewControllerDelegate {
+    func showPhotoPicker() {
+        var configuration = PHPickerConfiguration()
+        configuration.filter = .images
+        
+        let picker = PHPickerViewController(configuration: configuration)
+        picker.delegate = self
+        present(picker, animated: true, completion: nil)
+    }
+    
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true, completion: nil)
+        
+        guard let itemProvider = results.first?.itemProvider else { return }
+        
+        if itemProvider.canLoadObject(ofClass: UIImage.self) {
+            itemProvider.loadObject(ofClass: UIImage.self) { [weak self] image, error in
+                if let error = error {
+                    print("Error loading image: \(error.localizedDescription)")
+                } else if let image = image as? UIImage {
+                    DispatchQueue.main.async {
+                        self?.selectedImage = image
+                    }
+                }
+            }
+        }
     }
 }

@@ -347,3 +347,9 @@ your profile";
 
 // Reset password
 "resetPasswordLabel" = "You will find a new message in your email with a link to reset your password. If it is not in your inbox, check Spam.";
+
+// Alerts
+"alertModifyDataTitle" = "Wait!";
+"alertModifyDataMessage" = "You modified information and we will save it, are you sure everything is okay?";
+"alertModifyDataButtonTitle" = "Yes";
+"alertModifyDataButtonCancelTitle" = "Cancel";

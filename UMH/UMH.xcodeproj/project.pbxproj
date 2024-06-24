@@ -168,12 +168,15 @@
 		65F4BF122B67087A002A47F8 /* MyFavouritesSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */; };
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
+		8C06D0292C29F9F200A53BCB /* AddGiftResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C06D0282C29F9F200A53BCB /* AddGiftResponse.swift */; };
 		8C1B1E522BBA5E830028BFDB /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */; };
 		8C1B1E572BBB04400028BFDB /* TokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E562BBB04400028BFDB /* TokenResponse.swift */; };
 		8C2370032C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2370022C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift */; };
 		8C2A8BB72C29C04C00963A5F /* GiftResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A8BB62C29C04C00963A5F /* GiftResponse.swift */; };
 		8C2A8BBB2C29D56600963A5F /* GiftDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A8BB92C29D56600963A5F /* GiftDetailsViewController.swift */; };
 		8C2A8BBC2C29D56600963A5F /* GiftDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C2A8BBA2C29D56600963A5F /* GiftDetailsViewController.xib */; };
+		8C2A8BBF2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A8BBD2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift */; };
+		8C2A8BC22C29E7BC00963A5F /* FavoritesOrNotesSelectorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C2A8BC12C29E7BC00963A5F /* FavoritesOrNotesSelectorViewController.xib */; };
 		8C31F4C82BDAD7560032D36D /* ProfileCreationPhotoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */; };
 		8C31F4C92BDAD7560032D36D /* ProfileCreationPhotoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */; };
 		8C3537DE2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3537DC2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift */; };
@@ -510,12 +513,15 @@
 		65F4BF0E2B67087A002A47F8 /* MyFavouritesSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyFavouritesSelectionViewController.swift; sourceTree = "<group>"; };
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
+		8C06D0282C29F9F200A53BCB /* AddGiftResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGiftResponse.swift; sourceTree = "<group>"; };
 		8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		8C1B1E562BBB04400028BFDB /* TokenResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenResponse.swift; sourceTree = "<group>"; };
 		8C2370022C1BBA3F006EEDE4 /* InformationListGenericViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationListGenericViewModel.swift; sourceTree = "<group>"; };
 		8C2A8BB62C29C04C00963A5F /* GiftResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftResponse.swift; sourceTree = "<group>"; };
 		8C2A8BB92C29D56600963A5F /* GiftDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftDetailsViewController.swift; sourceTree = "<group>"; };
 		8C2A8BBA2C29D56600963A5F /* GiftDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GiftDetailsViewController.xib; sourceTree = "<group>"; };
+		8C2A8BBD2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesOrNotesSelectorViewController.swift; sourceTree = "<group>"; };
+		8C2A8BC12C29E7BC00963A5F /* FavoritesOrNotesSelectorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoritesOrNotesSelectorViewController.xib; sourceTree = "<group>"; };
 		8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationPhotoViewController.swift; sourceTree = "<group>"; };
 		8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationPhotoViewController.xib; sourceTree = "<group>"; };
 		8C3537DC2C27127D009E6D84 /* ProfileMainHelpOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMainHelpOptionsViewController.swift; sourceTree = "<group>"; };
@@ -1123,6 +1129,8 @@
 				65D87E932B5ABC840088B5C6 /* ProfileDetailsViewController.xib */,
 				8CD22EF62C275EDE0076BE6F /* CardsOrGiftSelectorViewController.swift */,
 				8CD22EF72C275EDE0076BE6F /* CardsOrGiftSelectorViewController.xib */,
+				8C2A8BBD2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift */,
+				8C2A8BC12C29E7BC00963A5F /* FavoritesOrNotesSelectorViewController.xib */,
 			);
 			path = DetailsComponents;
 			sourceTree = "<group>";
@@ -1315,6 +1323,7 @@
 			isa = PBXGroup;
 			children = (
 				8C2A8BB62C29C04C00963A5F /* GiftResponse.swift */,
+				8C06D0282C29F9F200A53BCB /* AddGiftResponse.swift */,
 			);
 			path = Gifts;
 			sourceTree = "<group>";
@@ -1893,6 +1902,7 @@
 				8C31F4C82BDAD7560032D36D /* ProfileCreationPhotoViewController.xib in Resources */,
 				8CCE672C2C0FF7DE001FF4C2 /* PeopleQuery.txt in Resources */,
 				653667FA2B436A960072F27C /* LanguageSwitchViewController.xib in Resources */,
+				8C2A8BC22C29E7BC00963A5F /* FavoritesOrNotesSelectorViewController.xib in Resources */,
 				65CBD11C2B6831B200526E95 /* NewGiftViewController.xib in Resources */,
 				658AD0052B43233D000029D5 /* Inter-Light.ttf in Resources */,
 				6523D0002B688D2400ECC548 /* RoundedInformationCollectionViewCell.xib in Resources */,
@@ -2168,6 +2178,7 @@
 				8CCE67942C0FF7DF001FF4C2 /* FamilyTreeViewController.swift in Sources */,
 				8C3F7CAE2C1D22C90094E511 /* FamilyMembersResponse.swift in Sources */,
 				654E99DA2B7171F700B6083E /* LoginMainViewController.swift in Sources */,
+				8C2A8BBF2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift in Sources */,
 				8CCE67772C0FF7DE001FF4C2 /* Verse.swift in Sources */,
 				8CBB52472BDD81B20098F9EF /* CardsModel.swift in Sources */,
 				8CCE678B2C0FF7DF001FF4C2 /* CharactersViewController.swift in Sources */,
@@ -2258,6 +2269,7 @@
 				8CCE67882C0FF7DF001FF4C2 /* CharacterVC+Pages.swift in Sources */,
 				65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */,
 				8CCE67532C0FF7DE001FF4C2 /* OTDivisionTableView.swift in Sources */,
+				8C06D0292C29F9F200A53BCB /* AddGiftResponse.swift in Sources */,
 				8CCE67762C0FF7DE001FF4C2 /* UMHVerseTag.swift in Sources */,
 				8CAE20992C08BF63000C416F /* LegacyViewController.swift in Sources */,
 				8C8732D72C2079A6003E20A4 /* MemberDetailsViewController.swift in Sources */,

@@ -214,7 +214,11 @@ class ViewControllerFactory {
     
     class var cardsOrGiftsSelector: CardsOrGiftSelectorViewController {
         let returnable = controllerFromNib(type: CardsOrGiftSelectorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.viewModel = CardsAndNotesViewModel()
+        return returnable
+    }
+    
+    class var favoritesOrNotes: FavoritesOrNotesSelectorViewController {
+        let returnable = controllerFromNib(type: FavoritesOrNotesSelectorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         return returnable
     }
     
