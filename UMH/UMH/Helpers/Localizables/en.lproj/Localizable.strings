@@ -240,6 +240,13 @@ your profile";
 "newGiftCompliancePlaceholder" = "Graduation/Anniversary Gift/Wedding";
 "newGiftDescriptionSecondElement" = "Description";
 "newGiftSelectFile" = "Select File";
+"giftDetailsGiftInformation" = "Gift Information";
+"giftDetailsReason" = "Reason:";
+"giftDetailsDescripcion" = "Description:";
+"giftDetailsType" = "Type:";
+"giftDetailsReasonDescripcion" = "Fulfillment:";
+"giftDetailsURL" = "Link:";
+"giftDetailsMessage" = "Message:";
 
 // Familiar information
 "familiarInformationTitle" = "Familiar Information";

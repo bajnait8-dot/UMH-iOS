@@ -79,7 +79,7 @@ extension CardDetailsViewController {
         titleOutlet.text = NSLocalizedString("cardDetailsTitleText", comment: "")
         urlOutlet.text = NSLocalizedString("cardDetailsURL", comment: "")
         messageLabel.text = NSLocalizedString("cardDetailsMessage", comment: "")
-        deleteOutlet.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        deleteOutlet.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
         backOutlet.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     

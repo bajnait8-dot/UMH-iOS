@@ -79,13 +79,22 @@ class GiftDetailsViewController: UIViewController {
 
 extension GiftDetailsViewController {
     private func setupUI() {
-        lovedPersonToGift.text = lovedPersonToGiftInfo
-        reasonTextField.text = giftToReason
-        descriptionTextField.text = giftTypeDetailDescription
-        typeTextField.text = giftType
-        complianceTextField.text = giftAccomplished
+        lovedPersonToGift.text = lovedPersonToGiftInfo?.capitalized
+        reasonTextField.text = giftToReason?.capitalized
+        descriptionTextField.text = giftTypeDetailDescription?.capitalized
+        typeTextField.text = giftType?.capitalized
+        complianceTextField.text = giftAccomplished?.capitalized
         urlTextField.text = giftLinkURL
-        messageTextView.text = giftDescription
+        messageTextView.text = giftDescription?.capitalized
+        giftInformation.text = NSLocalizedString("giftDetailsGiftInformation", comment: "")
+        reasonLabel.text = NSLocalizedString("giftDetailsReason", comment: "")
+        descriptionLabel.text = NSLocalizedString("giftDetailsDescripcion", comment: "")
+        typeLabel.text = NSLocalizedString("giftDetailsType", comment: "")
+        compliancelLabel.text = NSLocalizedString("giftDetailsReasonDescripcion", comment: "")
+        urlLabel.text = NSLocalizedString("giftDetailsURL", comment: "")
+        messageLabel.text = NSLocalizedString("giftDetailsMessage", comment: "")
+        deleteOutlet.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
+        backOutlet.setTitle(NSLocalizedString("memberDetailsBack", comment: ""), for: .normal)
     }
     
     private func hasDataChanged() -> Bool {
