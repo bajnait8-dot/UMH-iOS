@@ -34,6 +34,8 @@ class NewGiftViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var viewModel: CardsAndNotesViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()

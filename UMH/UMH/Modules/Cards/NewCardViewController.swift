@@ -73,7 +73,7 @@ extension NewCardViewController {
                     guard let description = self.cardTextView.text else { return }
                     self.continueUploadingInformationProcess(cardTitle: self.cardTitle ?? "", cardFamiliar: self.cardDestinationName ?? "", cardFileURL: photoURLString, cardMessage: description, completion: { error in
                         if let error = error {
-                            self.showSimpleErrorAlert(title: "Error", message: "El servicio fallo", buttonTitle: "Ok", okActionHandler: { _ in
+                            self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
                                 self.uploadInformation()
                             })
                         } else {
@@ -88,7 +88,7 @@ extension NewCardViewController {
             guard let description = cardTextView.text else { return }
             self.continueUploadingInformationProcess(cardTitle: cardTitle ?? "", cardFamiliar: cardDestinationName ?? "", cardFileURL: "", cardMessage: description, completion: { error in
                 if let error = error {
-                    self.showSimpleErrorAlert(title: "Error", message: "El servicio fallo", buttonTitle: "Ok", okActionHandler: { _ in
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
                         self.uploadInformation()
                     })
                 } else {

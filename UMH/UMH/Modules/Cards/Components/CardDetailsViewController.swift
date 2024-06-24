@@ -74,6 +74,13 @@ extension CardDetailsViewController {
         originalCardTitle = cardTitleText?.capitalized
         originaURL = cardFileURL
         originalMessage = cardMessage?.capitalized
+        
+        cardDetailsOutlet.text = NSLocalizedString("cardDetailsCardDetailsHeaderTitle", comment: "")
+        titleOutlet.text = NSLocalizedString("cardDetailsTitleText", comment: "")
+        urlOutlet.text = NSLocalizedString("cardDetailsURL", comment: "")
+        messageLabel.text = NSLocalizedString("cardDetailsMessage", comment: "")
+        deleteOutlet.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backOutlet.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
     private func hasDataChanged() -> Bool {
@@ -88,7 +95,9 @@ extension CardDetailsViewController {
         viewModel?.updateCard(cardID: currentCardID ?? "", cardFamiliar: updatecardFamiliar, cardTitle: updateCardTitle, cardURL: updateCardURL, cardMessage: updateCardMessage, completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    print("Error by updating cards: \(error)")
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                        self.navigationController?.popViewController(animated: true)
+                    })
                 } else {
                     self.navigationController?.popViewController(animated: true)
                 }

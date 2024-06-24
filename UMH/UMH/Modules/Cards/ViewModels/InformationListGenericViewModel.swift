@@ -18,6 +18,7 @@ final class InformationListGenericViewModel {
     var familyMembers: [FamilyMembersResponseData] = []
     var importantContactsModel: [ImportantContactsResponseData] = []
     var cardsListModel: [CardsResponseData] = []
+    var giftsModel: [GiftResponseData] = []
 }
 
 // MARK: - This extensions contains all the methods to manage the familiar information and the familiar records
@@ -299,6 +300,105 @@ extension InformationListGenericViewModel {
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .deleteCard, method: .DELETE, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}
+
+// MARK: - GIFTS
+extension InformationListGenericViewModel {
+    final func getAllGifts(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getAllGifts, method: .POST, headers: headers, body: bodyData, modelResponseType: GiftResponse.self, success: { [weak self] success in
+                self?.giftsModel = success.data
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+    
+    final func deleteGift(giftID: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Gifts.giftID: giftID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .deleteGift, method: .DELETE, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+    
+    final func updateGift(giftID: String, lovedPersonToGift: String, giftType: String, giftTypeDetailDescription: String, giftToReason: String, giftAccomplished: String, giftDescription: String, giftLinkURL: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Gifts.giftID: giftID,
+            Constants.APIEnvironment.Gifts.newInfomration: [
+                Constants.APIEnvironment.Gifts.lovedPersonToGift: lovedPersonToGift,
+                Constants.APIEnvironment.Gifts.giftType: giftType,
+                Constants.APIEnvironment.Gifts.giftTypeDetailDescription: giftTypeDetailDescription,
+                Constants.APIEnvironment.Gifts.giftToReason: giftToReason,
+                Constants.APIEnvironment.Gifts.giftAccomplished: giftAccomplished,
+                Constants.APIEnvironment.Gifts.giftDescription: giftDescription,
+                Constants.APIEnvironment.Gifts.giftLinkURL: giftLinkURL
+            ]
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .updateGift, method: .PATCH, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)

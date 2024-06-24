@@ -30,7 +30,7 @@ class CardsOrGiftSelectorViewController: UIViewController {
     }
     
     @IBAction func giftAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .newGift, delegate: self), animated: true)
     }
 }
 

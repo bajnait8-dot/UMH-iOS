@@ -273,6 +273,20 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func giftDetails(giftID: String, lovedPersonToGift: String, giftType: String, giftTypeDetailDescription: String, giftToReason: String, giftAccomplished: String, giftDescription: String, giftLinkURL: String) -> GiftDetailsViewController {
+        let returnable = controllerFromNib(type: GiftDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.giftID = giftID
+        returnable.lovedPersonToGiftInfo = lovedPersonToGift
+        returnable.giftType = giftType
+        returnable.giftTypeDetailDescription = giftTypeDetailDescription
+        returnable.giftToReason = giftToReason
+        returnable.giftAccomplished = giftAccomplished
+        returnable.giftDescription = giftDescription
+        returnable.giftLinkURL = giftLinkURL
+        return returnable
+    }
+    
     class var recordMemberLoved: RecordMemberViewController {
         let returnable = controllerFromNib(type: RecordMemberViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.viewModel = RecordMemberViewmodel()
@@ -306,6 +320,7 @@ class ViewControllerFactory {
     // MARK: - New gift
     class var newGift: NewGiftViewController {
         let returnable = controllerFromNib(type: NewGiftViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     

@@ -168,6 +168,10 @@ tu perfil";
 "yourCardsYourLovedOnesTitle" = "Tus seres queridos";
 "yourCardsYourLovedOnesAddLovedOne" = "Agregar Ser Querido";
 "dedicationCard" = "Para";
+"cardDetailsCardDetailsHeaderTitle" = "Detalle de la carta";
+"cardDetailsTitleText" = "Título";
+"cardDetailsURL" = "URL";
+"cardDetailsMessage" = "Mensaje";
 
 // Record member
 "recordMemberTitle" = "Registrar ser querido";

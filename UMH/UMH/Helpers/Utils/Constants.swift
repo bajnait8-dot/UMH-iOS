@@ -60,6 +60,18 @@ struct Constants {
             static let cardMessage = "cardMessage"
             static let cardTitle = "cardTitle"
         }
+        
+        struct Gifts {
+            static let newInfomration = "NewInformation"
+            static let giftID = "giftID"
+            static let lovedPersonToGift = "lovedPersonToGift"
+            static let giftType = "giftType"
+            static let giftTypeDetailDescription = "giftTypeDetailDescription"
+            static let giftToReason = "giftToReason"
+            static let giftAccomplished = "giftAccomplished"
+            static let giftDescription = "giftDescription"
+            static let giftLinkURL = "giftLinkURL"
+        }
     }
     
     struct PrivacyAndContactURL {

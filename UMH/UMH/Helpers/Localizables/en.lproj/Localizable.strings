@@ -168,6 +168,10 @@ your profile";
 "yourCardsYourLovedOnesTitle" = "Your loved ones";
 "yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
 "dedicationCard" = "To";
+"cardDetailsCardDetailsHeaderTitle" = "Card details";
+"cardDetailsTitleText" = "Title";
+"cardDetailsURL" = "URL";
+"cardDetailsMessage" = "Message";
 
 // Record member
 "recordMemberTitle" = "Record loved one";

@@ -9,7 +9,8 @@ import UIKit
 
 protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapNewDistribution()
-    func didTapNewGift()
+    
+    func didTapNewGift(gift: GiftResponseData)
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
     func didTapContact(contactInformation: ImportantContactsResponseData)
     func didTapSpecificCard(cardInformation: CardsResponseData)
@@ -47,10 +48,14 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
         switch type {
         case .distributions:
             delegate?.didTapNewDistribution()
-        case .newGift:
-            delegate?.didTapNewGift()
         case .notesAndMoreStuff:
             break
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            if let gift = currentObject as? GiftResponseData {
+                delegate?.didTapNewGift(gift: gift)
+            }
         case .familiarInformation:
             if let familyMember = currentObject as? FamilyMembersResponseData {
                 delegate?.didTapFamiliarInformation(familyMember: familyMember)
@@ -73,10 +78,15 @@ extension InformationCardGenericCell {
         switch type {
         case .distributions:
             break
-        case .newGift:
-            break
         case .notesAndMoreStuff:
             break
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            if let gift = object as? GiftResponseData {
+                titleLabel.text = gift.lovedPersonToGift ?? ""
+                subTitleLabel.text = gift.giftType ?? ""
+            }
         case .familiarInformation:
             if let familyMember = object as? FamilyMembersResponseData {
                 titleLabel.text = familyMember.relationship ?? ""
@@ -112,12 +122,18 @@ extension InformationCardGenericCell {
             initialsView.clipsToBounds = true
             initialsLabel.font = UIFont(name: "Inter", size: 14.0)
             initialsLabel.textColor = .white
-        case .newGift:
-            imageView.image = UIImage(named: "addCard")
-            initialsView.isHidden = true
-            initialsLabel.isHidden = true
         case .notesAndMoreStuff:
             break
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            initialsLabel.isHidden = true
+            initialsView.isHidden = false
+            initialsView.backgroundColor = UIColor(fromHex: "#273B80")
+            imageView.isHidden = true
+            titleLabel.textColor = UIColor(fromHex: "#050835")
+            titleLabel.font = UIFont(name: "Inter-Bold", size: 14.0)
+            subTitleLabel.textColor = UIColor(fromHex: "#4A4A4A")
         case .familiarInformation:
             initialsView.isHidden = false
             initialsLabel.isHidden = false

@@ -15,10 +15,10 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case distributions, newGift, notesAndMoreStuff
+    case distributions, notesAndMoreStuff
     
     // Prod
-    case familiarInformation, importantContacts, cardsList
+    case familiarInformation, importantContacts, cardsList, newGift
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -78,13 +78,6 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("distributionNewDistribution", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
-        case .newGift:
-            totalLabel.isHidden = true
-            filterSelectionTextField.isHidden = true
-            headerTitle.text = NSLocalizedString("newGiftTitle", comment: "")
-            newElementButton.setTitle(NSLocalizedString("newGiftNewGiftButton", comment: ""), for: .normal)
-            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            plusImageView.image = UIImage(named: "addCard")
         case .notesAndMoreStuff:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
@@ -92,8 +85,14 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("notesAndMoreStuffButtonTitle", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
-            
-        // Production start from here
+            // MARK: - Integrated things start from here
+        case .newGift:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("newGiftTitle", comment: "")
+            newElementButton.setTitle(NSLocalizedString("newGiftNewGiftButton", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addContact")
         case .familiarInformation:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
@@ -135,17 +134,33 @@ extension InformationListGenericViewController {
         switch type {
         case .distributions:
             break
-        case .newGift:
-            break
         case .notesAndMoreStuff:
             break
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            showBasicLoader()
+            viewModel?.getAllGifts(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
+                    } else{
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
         case .familiarInformation:
             showBasicLoader()
             viewModel?.getFamiliarInformation(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
                     if let error = error {
-                        print("Error \(error.localizedDescription)")
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
                     } else {
                         self.elementsCollectionView.reloadData()
                     }
@@ -157,7 +172,9 @@ extension InformationListGenericViewController {
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
                     if let error = error {
-                        print("Some error has been ocrred: \(error.localizedDescription)")
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
                     } else {
                         self.elementsCollectionView.reloadData()
                     }
@@ -169,7 +186,9 @@ extension InformationListGenericViewController {
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
                     if let error = error {
-                        print("Some error has been ocrred: \(error.localizedDescription)")
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
                     } else {
                         self.elementsCollectionView.reloadData()
                     }
@@ -203,10 +222,12 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             return 0
-        case .newGift:
-            return 0
         case .notesAndMoreStuff:
             return 0
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            return viewModel?.giftsModel.count ?? 0
         case .familiarInformation:
             return viewModel?.familyMembers.count ?? 0
         case .importantContacts:
@@ -214,20 +235,22 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         case .cardsList:
             return viewModel?.cardsListModel.count ?? 0
         }
-     }
+    }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         // MARK: - Identifier cell
         let identifier: String
         switch type {
-        case .distributions, .newGift, .notesAndMoreStuff:
+        case .distributions, .notesAndMoreStuff:
             identifier = "RoundedInformationCollectionViewCell"
-
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            identifier = "InformationCardGenericCell"
         case .familiarInformation:
             identifier = "InformationCardGenericCell"
         case .importantContacts:
             identifier = "InformationCardGenericCell"
-            
         case .cardsList:
             identifier = "InformationCardGenericCell"
         }
@@ -235,9 +258,18 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         // MARK: - Cell
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
-        case .distributions, .newGift, .notesAndMoreStuff:
+        case .distributions, .notesAndMoreStuff:
             if let informationCell = cell as? RoundedInformationCollectionViewCell {
                 informationCell.updateType(type)
+            }
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            if let giftcell = cell as? InformationCardGenericCell, let gift = viewModel?.giftsModel[indexPath.row] {
+                giftcell.type = type
+                giftcell.delegate = self
+                giftcell.setupUI()
+                giftcell.configure(with: gift)
             }
         case .familiarInformation:
             if let familyMemberCell = cell as? InformationCardGenericCell, let member = viewModel?.familyMembers[indexPath.item] {
@@ -272,10 +304,12 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             cellHeight = 65
-        case .newGift:
-            cellHeight = 65
         case .notesAndMoreStuff:
             cellHeight = 65
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
+            cellHeight = 65.0
         case .familiarInformation:
             cellHeight = 65.0
         case .importantContacts:
@@ -292,9 +326,11 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .distributions:
             minimumSpacing = 5
-        case .newGift:
-            minimumSpacing = 5.0
         case .notesAndMoreStuff:
+            minimumSpacing = 5.0
+            
+            // MARK: - Integrated cases start from here
+        case .newGift:
             minimumSpacing = 5.0
         case .familiarInformation:
             minimumSpacing = 5.0
@@ -312,8 +348,9 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
         // Do nothing yet
     }
     
-    func didTapNewGift() {
-        // Do nothing yet
+    func didTapNewGift(gift: GiftResponseData) {
+        let vc = ViewControllerFactory.giftDetails(giftID: gift.giftID ?? "", lovedPersonToGift: gift.lovedPersonToGift ?? "", giftType: gift.giftType ?? "", giftTypeDetailDescription: gift.giftTypeDetailDescription ?? "", giftToReason: gift.giftToReason ?? "", giftAccomplished: gift.giftAccomplished ?? "", giftDescription: gift.giftDescription ?? "", giftLinkURL: gift.giftLinkURL ?? "")
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData) {
