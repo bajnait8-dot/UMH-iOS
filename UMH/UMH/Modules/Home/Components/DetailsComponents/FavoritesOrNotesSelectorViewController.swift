@@ -28,11 +28,11 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
     }
     
     @IBAction func favoritesAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .favorites, delegate: self), animated: true)
     }
     
     @IBAction func notesAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .distributions, delegate: self), animated: true)
     }
 }
 
@@ -66,5 +66,32 @@ extension FavoritesOrNotesSelectorViewController {
             swipedView.removeFromSuperview()
         })
     }
+    
+}
 
+extension FavoritesOrNotesSelectorViewController: InformationListGenericViewControllerDelegate {
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .notesAndMoreStuff:
+            break
+        case .familiarInformation:
+            break
+        case .importantContacts:
+            break
+        case .cardsList:
+            break
+        case .newGift:
+            break
+            
+            // MARK: - This has been used to prod
+        case .distributions:
+            self.navigationController?.pushViewController(ViewControllerFactory.newDistribution, animated: true)
+        case .favorites:
+            self.navigationController?.pushViewController(ViewControllerFactory.newFavorite, animated: true)
+        }
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.popViewController(animated: true)
+    }
 }

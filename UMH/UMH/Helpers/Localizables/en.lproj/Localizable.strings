@@ -212,8 +212,13 @@ your profile";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "My Favorites";
 "favoriteDetailFirstOptionTitle" = "Title:";
-"favoriteDetailSecondOptionTItle" = "Singer:";
+"favoriteDetailSecondOptionTItle" = "Category:";
 "favoriteDetailThirdOptiionTitle" = "Link:";
+"favoriteCategory1" = "Book";
+"favoriteCategory2" = "Movie";
+"favoriteCategory3" = "Singer";
+"favoriteCategory4" = "Author";
+"favoriteCategory5" = "Director";
 
 // Distributions
 "distributionTitle" = "Distributions";

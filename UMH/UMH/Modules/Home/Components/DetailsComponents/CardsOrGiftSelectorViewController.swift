@@ -69,6 +69,8 @@ extension CardsOrGiftSelectorViewController: InformationListGenericViewControlle
         switch type {
         case .distributions:
             break
+        case .favorites:
+            self.navigationController?.pushViewController(ViewControllerFactory.newFavorite, animated: true)
         case .newGift:
             self.navigationController?.pushViewController(ViewControllerFactory.newGift, animated: true)
         case .notesAndMoreStuff:

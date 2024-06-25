@@ -212,8 +212,13 @@ tu perfil";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "Mis Favoritos";
 "favoriteDetailFirstOptionTitle" = "Titulo:";
-"favoriteDetailSecondOptionTItle" = "Cantante:";
+"favoriteDetailSecondOptionTItle" = "Categoría:";
 "favoriteDetailThirdOptiionTitle" = "Link:";
+"favoriteCategory1" = "Libro";
+"favoriteCategory2" = "Pelicula";
+"favoriteCategory3" = "Cantante";
+"favoriteCategory4" = "Author";
+"favoriteCategory5" = "Director";
 
 // Distributions
 "distributionTitle" = "Distribuciones";

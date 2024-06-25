@@ -32,12 +32,13 @@ class NewDistributionViewController: UIViewController {
     }
     
     @IBAction func backAction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension NewDistributionViewController {
     private func setupUI() {
+        continueButton.layer.cornerRadius = 20
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
     }
 }

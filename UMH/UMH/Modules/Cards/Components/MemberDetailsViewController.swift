@@ -69,9 +69,15 @@ class MemberDetailsViewController: UIViewController {
     
     @IBAction func backAction(_ sender: Any) {
         if hasDataChanged() {
-            updateData()
+            self.showConfirmationAlert(title: NSLocalizedString("alertModifyDataTitle", comment: ""), message: NSLocalizedString("alertModifyDataMessage", comment: ""), confirmButtonTitle: NSLocalizedString("alertModifyDataButtonTitle", comment: ""), cancelButtonTitle: NSLocalizedString("alertModifyDataButtonCancelTitle", comment: ""), confirmActionHandler: {
+                self.updateData()
+            }, cancelAction: {
+                self.hideLoader()
+                self.navigationController?.popViewController(animated: true)
+            })
+        } else {
+            self.navigationController?.popViewController(animated: true)
         }
-        self.navigationController?.popViewController(animated: true)
     }
 }
 
@@ -108,9 +114,10 @@ extension MemberDetailsViewController {
     
     private func updateData() {
         showLoader()
-        
         switch flowType {
         case .distributions:
+            break
+        case .favorites:
             break
         case .newGift:
             break
@@ -133,7 +140,7 @@ extension MemberDetailsViewController {
         viewModel?.updateFamiliar(memberID: currentMemberID ?? "", fullName: updatedFullName, phone: updatedPhone, mail: updatedMail, relationship: updatedRelationship) { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    print("Error by updating familiar: \(error)")
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else {
                     self.navigationController?.popViewController(animated: true)
                 }
@@ -150,7 +157,7 @@ extension MemberDetailsViewController {
         viewModel?.updateContact(contactID: currentMemberID ?? "", fullName: updatedFullName, phone: updatedPhone, mail: updatedMail, relationship: updatedRelationship, address: updateAddress, completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    print("Error by updating familiar: \(error)")
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else {
                     self.navigationController?.popViewController(animated: true)
                 }
@@ -162,6 +169,9 @@ extension MemberDetailsViewController {
         showLoader()
         switch flowType {
         case .distributions:
+            break
+            
+        case .favorites:
             break
         case .newGift:
             break
@@ -177,7 +187,6 @@ extension MemberDetailsViewController {
     }
     
     private func deleteFamiliarMember() {
-        showLoader()
         viewModel?.deleteFamiliar(memberID: currentMemberID ?? "", completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()

@@ -310,14 +310,22 @@ class ViewControllerFactory {
     }
     
     // MARK: - Favorites creation
-    class var newFavorite: MyFavouritesSelectionViewController {
-        let returnable = controllerFromNib(type: MyFavouritesSelectionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+    class var newFavorite: NewFavoriteSelectionViewController {
+        let returnable = controllerFromNib(type: NewFavoriteSelectionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
-    class func favouriteAndDistributionDetail(type: MyFavouritesAndDistributionsDetailsType) -> MyFavouritesAndDistributionsDetailsViewController {
-        let returnable = controllerFromNib(type: MyFavouritesAndDistributionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.type = type
+    class func favoriteOrDistributionDetails(idToDelete: String, zeroValue: String, firstValue: String, secondValue: String, thirdValue: String, fourthValue: String? = "", type: InformationListGenericType) -> MyFavoritesOrDistributionsDetailsViewController {
+        let returnable = controllerFromNib(type: MyFavoritesOrDistributionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.flowType = type
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.idToDeleteOrUpdate = idToDelete
+        returnable.zeroValue = zeroValue
+        returnable.firstValue = firstValue
+        returnable.secondValue = secondValue
+        returnable.thirdvalue = thirdValue
+        returnable.fourthValue = fourthValue
         return returnable
     }
     

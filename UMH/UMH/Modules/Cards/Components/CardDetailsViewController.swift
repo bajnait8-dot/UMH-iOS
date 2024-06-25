@@ -56,9 +56,15 @@ class CardDetailsViewController: UIViewController {
     
     @IBAction func backAction(_ sender: Any) {
         if hasDataChanged() {
-            updateData()
+            self.showConfirmationAlert(title: NSLocalizedString("alertModifyDataTitle", comment: ""), message: NSLocalizedString("alertModifyDataMessage", comment: ""), confirmButtonTitle: NSLocalizedString("alertModifyDataButtonTitle", comment: ""), cancelButtonTitle: NSLocalizedString("alertModifyDataButtonCancelTitle", comment: ""), confirmActionHandler: {
+                self.updateData()
+            }, cancelAction: {
+                self.hideLoader()
+                self.navigationController?.popViewController(animated: true)
+            })
+        } else {
+            self.navigationController?.popViewController(animated: true)
         }
-        self.navigationController?.popViewController(animated: true)
     }
 }
 

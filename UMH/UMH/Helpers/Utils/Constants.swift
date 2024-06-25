@@ -74,6 +74,17 @@ struct Constants {
             static let giftDescription = "giftDescription"
             static let giftLinkURL = "giftLinkURL"
         }
+        
+        struct Favorites {
+            static let favoriteCollection = "Favorite"
+            static let newInfomration = "NewInformation"
+            static let favoriteID = "favoriteID"
+            
+            static let favoriteTitle = "favoriteTitle"
+            static let favoriteType = "favoriteType"
+            static let favoriteCategory = "favoriteCategory"
+            static let favoriteLink = "favoriteLink"
+        }
     }
     
     struct PrivacyAndContactURL {

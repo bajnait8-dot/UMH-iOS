@@ -149,6 +149,8 @@ extension ProfileMainViewController: InformationListGenericViewControllerDelegat
         switch type {
         case .distributions:
             break
+        case .favorites:
+            break
         case .newGift:
             break
         case .notesAndMoreStuff:

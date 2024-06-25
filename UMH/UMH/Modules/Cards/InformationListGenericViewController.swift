@@ -18,7 +18,7 @@ enum InformationListGenericType {
     case distributions, notesAndMoreStuff
     
     // Prod
-    case familiarInformation, importantContacts, cardsList, newGift
+    case familiarInformation, importantContacts, cardsList, newGift, favorites
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -85,7 +85,16 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("notesAndMoreStuffButtonTitle", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
+            
+            
             // MARK: - Integrated things start from here
+        case .favorites:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = false
+            headerTitle.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")
+            newElementButton.setTitle(NSLocalizedString("newFavoriteNewFavoriteButton", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            plusImageView.image = UIImage(named: "addContact")
         case .newGift:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = true
@@ -138,6 +147,20 @@ extension InformationListGenericViewController {
             break
             
             // MARK: - Integrated cases start from here
+        case .favorites:
+            showBasicLoader()
+            viewModel?.getAllFavorites(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
+                    } else{
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
         case .newGift:
             showBasicLoader()
             viewModel?.getAllGifts(completion: { error in
@@ -197,7 +220,7 @@ extension InformationListGenericViewController {
         }
     }
     
-    func setupBasicLoader() {
+    private func setupBasicLoader() {
         loaderView = UIView(frame: UIScreen.main.bounds)
         loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
         let activityIndicator = UIActivityIndicatorView(style: .large)
@@ -208,11 +231,11 @@ extension InformationListGenericViewController {
         loaderView?.isHidden = true
     }
     
-    func showBasicLoader() {
+    private func showBasicLoader() {
         loaderView?.isHidden = false
     }
     
-    func hideBasicLoader() {
+    private func hideBasicLoader() {
         loaderView?.isHidden = true
     }
 }
@@ -226,6 +249,8 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
             return 0
             
             // MARK: - Integrated cases start from here
+        case .favorites:
+            return viewModel?.favoritesModel.count ?? 0
         case .newGift:
             return viewModel?.giftsModel.count ?? 0
         case .familiarInformation:
@@ -241,10 +266,14 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         // MARK: - Identifier cell
         let identifier: String
         switch type {
-        case .distributions, .notesAndMoreStuff:
+        case .notesAndMoreStuff:
             identifier = "RoundedInformationCollectionViewCell"
             
             // MARK: - Integrated cases start from here
+        case .distributions:
+            identifier = "InformationCardGenericCell"
+        case .favorites:
+            identifier = "InformationCardGenericCell"
         case .newGift:
             identifier = "InformationCardGenericCell"
         case .familiarInformation:
@@ -258,12 +287,25 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         // MARK: - Cell
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
-        case .distributions, .notesAndMoreStuff:
+        case .notesAndMoreStuff:
             if let informationCell = cell as? RoundedInformationCollectionViewCell {
                 informationCell.updateType(type)
             }
             
             // MARK: - Integrated cases start from here
+        case .distributions:
+            if let distribution = cell as? InformationCardGenericCell {
+                distribution.type = type
+                distribution.delegate = self
+                distribution.setupUI()
+            }
+        case .favorites:
+            if let favorite = cell as? InformationCardGenericCell, let favoriteData = viewModel?.favoritesModel[indexPath.row] {
+                favorite.type = type
+                favorite.delegate = self
+                favorite.setupUI()
+                favorite.configure(with: favoriteData)
+            }
         case .newGift:
             if let giftcell = cell as? InformationCardGenericCell, let gift = viewModel?.giftsModel[indexPath.row] {
                 giftcell.type = type
@@ -302,12 +344,14 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         let cellWidth = collectionView.bounds.width
         let cellHeight: CGFloat
         switch type {
-        case .distributions:
-            cellHeight = 65
         case .notesAndMoreStuff:
             cellHeight = 65
             
             // MARK: - Integrated cases start from here
+        case .distributions:
+            cellHeight = 65.0
+        case .favorites:
+            cellHeight = 65.0
         case .newGift:
             cellHeight = 65.0
         case .familiarInformation:
@@ -324,12 +368,14 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         let minimumSpacing: CGFloat
         switch type {
-        case .distributions:
-            minimumSpacing = 5
         case .notesAndMoreStuff:
             minimumSpacing = 5.0
             
             // MARK: - Integrated cases start from here
+        case .distributions:
+            minimumSpacing = 5
+        case .favorites:
+            minimumSpacing = 5.0
         case .newGift:
             minimumSpacing = 5.0
         case .familiarInformation:
@@ -344,8 +390,9 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
-    func didTapNewDistribution() {
-        // Do nothing yet
+    func didTapFavoriteDetail(favorite: FavoritesResponseData) {
+        let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: favorite.favoriteID ?? "", zeroValue: favorite.favoriteType ?? "", firstValue: favorite.favoriteTitle ?? "", secondValue: favorite.favoriteCategory ?? "", thirdValue: favorite.favoriteLink ?? "", type: .favorites)
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     func didTapGiftDetail(gift: GiftResponseData) {

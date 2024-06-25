@@ -8,8 +8,7 @@
 import UIKit
 
 protocol InformationCardGenericCellDelegate: AnyObject {
-    func didTapNewDistribution()
-    
+    func didTapFavoriteDetail(favorite: FavoritesResponseData)
     func didTapGiftDetail(gift: GiftResponseData)
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
     func didTapContact(contactInformation: ImportantContactsResponseData)
@@ -47,11 +46,15 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     @IBAction func cellButtonAction(_ sender: Any) {
         switch type {
         case .distributions:
-            delegate?.didTapNewDistribution()
+            break
         case .notesAndMoreStuff:
             break
             
             // MARK: - Integrated cases start from here
+        case .favorites:
+            if let favorite = currentObject as? FavoritesResponseData {
+                delegate?.didTapFavoriteDetail(favorite: favorite)
+            }
         case .newGift:
             if let gift = currentObject as? GiftResponseData {
                 delegate?.didTapGiftDetail(gift: gift)
@@ -82,22 +85,27 @@ extension InformationCardGenericCell {
             break
             
             // MARK: - Integrated cases start from here
+        case .favorites:
+            if let favorite = object as? FavoritesResponseData {
+                titleLabel.text = favorite.favoriteTitle
+                subTitleLabel.text = favorite.favoriteCategory
+            }
         case .newGift:
             if let gift = object as? GiftResponseData {
-                titleLabel.text = gift.lovedPersonToGift ?? ""
-                subTitleLabel.text = gift.giftType ?? ""
+                titleLabel.text = gift.lovedPersonToGift
+                subTitleLabel.text = gift.giftType
             }
         case .familiarInformation:
             if let familyMember = object as? FamilyMembersResponseData {
-                titleLabel.text = familyMember.relationship ?? ""
-                subTitleLabel.text = familyMember.name ?? ""
-                initialsLabel.text = familyMember.name?.initial() ?? "N"
+                titleLabel.text = familyMember.relationship
+                subTitleLabel.text = familyMember.name
+                initialsLabel.text = familyMember.name?.initial()
             }
         case .importantContacts:
             if let contact = object as? ImportantContactsResponseData {
-                titleLabel.text = contact.contactType ?? ""
-                subTitleLabel.text = contact.contactName ?? ""
-                initialsLabel.text = contact.contactName?.initial() ?? "N"
+                titleLabel.text = contact.contactType
+                subTitleLabel.text = contact.contactName
+                initialsLabel.text = contact.contactName?.initial()
             }
         case .cardsList:
             if let card = object as? CardsResponseData {
@@ -126,6 +134,14 @@ extension InformationCardGenericCell {
             break
             
             // MARK: - Integrated cases start from here
+        case .favorites:
+            initialsLabel.isHidden = true
+            initialsView.isHidden = false
+            initialsView.backgroundColor = UIColor(fromHex: "#273B80")
+            imageView.isHidden = true
+            titleLabel.textColor = UIColor(fromHex: "#050835")
+            titleLabel.font = UIFont(name: "Inter-Bold", size: 14.0)
+            subTitleLabel.textColor = UIColor(fromHex: "#4A4A4A")
         case .newGift:
             initialsLabel.isHidden = true
             initialsView.isHidden = false
