@@ -142,7 +142,7 @@ extension CardsAndNotesViewModel {
     }
 }
 
-// Favorites
+// MARK: - Favorites
 extension CardsAndNotesViewModel {
     final func addNewFavorite(favoriteTitle: String, favoriteType: String, favoriteCategory: String, favoriteLink: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
@@ -170,7 +170,45 @@ extension CardsAndNotesViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .registerCard, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .registerFavorite, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}
+
+// MARK: - CARDS
+extension CardsAndNotesViewModel {
+    final func addNewNote(noteTitle: String, noteMessage: String, noteFileURL: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Notes.noteCollection: [
+                [
+                    Constants.APIEnvironment.Notes.noteTitle: noteTitle,
+                    Constants.APIEnvironment.Notes.noteDescription: noteMessage,
+                    Constants.APIEnvironment.Notes.noteFileURL: noteFileURL
+                ]
+            ]
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .registerNewNote, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)

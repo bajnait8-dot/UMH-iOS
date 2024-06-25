@@ -214,11 +214,19 @@ class ViewControllerFactory {
     
     class var cardsOrGiftsSelector: CardsOrGiftSelectorViewController {
         let returnable = controllerFromNib(type: CardsOrGiftSelectorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
     class var favoritesOrNotes: FavoritesOrNotesSelectorViewController {
         let returnable = controllerFromNib(type: FavoritesOrNotesSelectorViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
+        return returnable
+    }
+    
+    class var distributionsTabBarView: DistributionsTabBarOptionsViewController {
+        let returnable = controllerFromNib(type: DistributionsTabBarOptionsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
@@ -339,12 +347,18 @@ class ViewControllerFactory {
     // MARK: - Add note
     class var addNote: NewNoteViewController {
         let returnable = controllerFromNib(type: NewNoteViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
     // MARK: - Dailly reflections
-    class var daillyReflectionsDetail: DaillyRefectionsDetailsViewController {
+    class func daillyReflectionsDetail(noteID: String, titleText: String, message: String, fileURL: String) -> DaillyRefectionsDetailsViewController {
         let returnable = controllerFromNib(type: DaillyRefectionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.noteID = noteID
+        returnable.titleText = titleText
+        returnable.message = message
+        returnable.fileURL = fileURL
         return returnable
     }
     

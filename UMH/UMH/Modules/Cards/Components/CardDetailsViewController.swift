@@ -116,8 +116,8 @@ extension CardDetailsViewController {
         viewModel?.deleteCard(cardID: currentCardID ?? "", completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()
-                if error != nil {
-                    self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else {
                     self.navigationController?.popViewController(animated: true)
                 }

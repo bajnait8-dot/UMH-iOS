@@ -81,7 +81,21 @@ extension NewFavoriteSelectionViewController {
     }
     
     private func saveData() {
-        
+        let elemtnType = elementTypePicker.text ?? ""
+        let title = titleTextField.text ?? ""
+        let description = descriptionTextField.text ?? ""
+        let url = linkTextField.text ?? ""
+        showLoader()
+        viewModel?.addNewFavorite(favoriteTitle: title, favoriteType: elemtnType, favoriteCategory: description, favoriteLink: url, completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
 }
 

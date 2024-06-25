@@ -14,6 +14,8 @@ class CardsOrGiftSelectorViewController: UIViewController {
     @IBOutlet weak var cardsOutlet: UIButton!
     @IBOutlet weak var giftOutlet: UIButton!
     
+    var viewModel: CardsAndNotesViewModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()

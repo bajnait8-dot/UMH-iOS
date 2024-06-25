@@ -29,8 +29,7 @@ extension HomeTabBarViewController {
         let profileMain = ProfileMainViewController()
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
         let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
-        
-        let legacy = LegacyViewController()
+        let legacy = ViewControllerFactory.distributionsTabBarView
         
         self.setViewControllers([profileMain, cardsOrGiftsSelector, favoritesOrNotesSelector, legacy], animated: false)
         

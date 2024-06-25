@@ -139,7 +139,7 @@ final class FirebaseManager: NSObject {
             }
         }
     }
-
+    
     // MARK: - This verifies the verification code sent by phone to user
     public final func verifyPhoneVerificationCode(verificationID: String, verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
         let credential = PhoneAuthProvider.provider().credential(
@@ -158,7 +158,7 @@ final class FirebaseManager: NSObject {
             completion(false, NSError(domain: "FirebaseAuth", code: 1, userInfo: [NSLocalizedDescriptionKey: "No current user"]))
         }
     }
-
+    
     // MARK: - This verifies the verification code sent by email to user
     public final func verifyEmailVerificationCode(email: String, verificationCode: String, completion: @escaping (Bool, Error?) -> Void) {
         let credential = EmailAuthProvider.credential(withEmail: email, password: verificationCode)
@@ -264,6 +264,63 @@ extension FirebaseManager {
                     completion(false, nil, NSError(domain: "UploadImageError", code: 3, userInfo: [NSLocalizedDescriptionKey: "Failed to get download URL"]))
                     return
                 }
+                completion(true, url.absoluteString, nil)
+            }
+        }
+    }
+    
+    // MARK: - This helps me to upload any file to firestore
+    public final func uploadFileToFirestore(content: Any, storageBucket: String, completion: @escaping (Bool, String?, Error?) -> Void) {
+        guard let userUID = auth.currentUser?.uid else {
+            completion(false, nil, NSError(domain: "UploadError", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to get user UID"]))
+            return
+        }
+        
+        let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(storageBucket)")
+        let contentName = "content_\(Date().timeIntervalSince1970)"
+        let contentRef = profilePhotosRef.child(contentName)
+        
+        var data: Data?
+        var fileName: String
+        var metadata: StorageMetadata
+        
+        if let image = content as? UIImage, let imageData = image.jpegData(compressionQuality: 0.2) {
+            data = imageData
+            fileName = "\(contentName).jpeg"
+            metadata = StorageMetadata()
+            metadata.contentType = "image/jpeg"
+        } else if let fileURL = content as? URL, let fileData = try? Data(contentsOf: fileURL) {
+            data = fileData
+            fileName = fileURL.lastPathComponent
+            metadata = StorageMetadata()
+            metadata.contentType = fileURL.mimeType()
+        } else {
+            completion(false, nil, NSError(domain: "UploadError", code: 2, userInfo: [NSLocalizedDescriptionKey: "Invalid content type"]))
+            return
+        }
+        
+        contentRef.child(fileName).putData(data!, metadata: metadata) { metadata, error in
+            if let error = error {
+                completion(false, nil, error)
+                return
+            }
+            
+            guard let _ = metadata else {
+                completion(false, nil, NSError(domain: "UploadError", code: 3, userInfo: [NSLocalizedDescriptionKey: "No metadata returned"]))
+                return
+            }
+            
+            contentRef.child(fileName).downloadURL { url, error in
+                if let error = error {
+                    completion(false, nil, error)
+                    return
+                }
+                
+                guard let url = url else {
+                    completion(false, nil, NSError(domain: "UploadError", code: 4, userInfo: [NSLocalizedDescriptionKey: "Failed to get download URL"]))
+                    return
+                }
+                
                 completion(true, url.absoluteString, nil)
             }
         }

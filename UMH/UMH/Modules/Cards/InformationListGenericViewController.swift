@@ -15,10 +15,7 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case distributions, notesAndMoreStuff
-    
-    // Prod
-    case familiarInformation, importantContacts, cardsList, newGift, favorites
+    case familiarInformation, importantContacts, cardsList, newGift, favorites, distributions, notesAndMoreStuff
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -85,9 +82,6 @@ extension InformationListGenericViewController {
             newElementButton.setTitle(NSLocalizedString("notesAndMoreStuffButtonTitle", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
-            
-            
-            // MARK: - Integrated things start from here
         case .favorites:
             totalLabel.isHidden = true
             filterSelectionTextField.isHidden = false
@@ -144,9 +138,19 @@ extension InformationListGenericViewController {
         case .distributions:
             break
         case .notesAndMoreStuff:
-            break
-            
-            // MARK: - Integrated cases start from here
+            showBasicLoader()
+            viewModel?.getAllNotes(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
+                    } else {
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
         case .favorites:
             showBasicLoader()
             viewModel?.getAllFavorites(completion: { error in
@@ -244,11 +248,9 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         switch type {
         case .distributions:
-            return 0
+            return viewModel?.distributionModel.count ?? 0
         case .notesAndMoreStuff:
-            return 0
-            
-            // MARK: - Integrated cases start from here
+            return viewModel?.notesModel.count ?? 0
         case .favorites:
             return viewModel?.favoritesModel.count ?? 0
         case .newGift:
@@ -268,8 +270,6 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .notesAndMoreStuff:
             identifier = "RoundedInformationCollectionViewCell"
-            
-            // MARK: - Integrated cases start from here
         case .distributions:
             identifier = "InformationCardGenericCell"
         case .favorites:
@@ -288,16 +288,18 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
         case .notesAndMoreStuff:
-            if let informationCell = cell as? RoundedInformationCollectionViewCell {
-                informationCell.updateType(type)
+            if let notesAndMoreStuff = cell as? RoundedInformationCollectionViewCell, let notesdata = viewModel?.notesModel[indexPath.row] {
+                notesAndMoreStuff.type = type
+                notesAndMoreStuff.setupUI()
+                notesAndMoreStuff.delegate = self
+                notesAndMoreStuff.configure(with: notesdata)
             }
-            
-            // MARK: - Integrated cases start from here
         case .distributions:
-            if let distribution = cell as? InformationCardGenericCell {
+            if let distribution = cell as? InformationCardGenericCell, let distributionData = viewModel?.distributionModel[indexPath.row] {
                 distribution.type = type
                 distribution.delegate = self
                 distribution.setupUI()
+                distribution.configure(with: distributionData)
             }
         case .favorites:
             if let favorite = cell as? InformationCardGenericCell, let favoriteData = viewModel?.favoritesModel[indexPath.row] {
@@ -345,9 +347,7 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         let cellHeight: CGFloat
         switch type {
         case .notesAndMoreStuff:
-            cellHeight = 65
-            
-            // MARK: - Integrated cases start from here
+            cellHeight = 110.0
         case .distributions:
             cellHeight = 65.0
         case .favorites:
@@ -370,10 +370,8 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         switch type {
         case .notesAndMoreStuff:
             minimumSpacing = 5.0
-            
-            // MARK: - Integrated cases start from here
         case .distributions:
-            minimumSpacing = 5
+            minimumSpacing = 5.0
         case .favorites:
             minimumSpacing = 5.0
         case .newGift:
@@ -390,6 +388,10 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
+    func didTapDistribution(distribution: DistributionResponseData) {
+        // Do anything yet
+    }
+    
     func didTapFavoriteDetail(favorite: FavoritesResponseData) {
         let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: favorite.favoriteID ?? "", zeroValue: favorite.favoriteType ?? "", firstValue: favorite.favoriteTitle ?? "", secondValue: favorite.favoriteCategory ?? "", thirdValue: favorite.favoriteLink ?? "", type: .favorites)
         self.navigationController?.pushViewController(vc, animated: true)
@@ -412,6 +414,13 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     
     func didTapSpecificCard(cardInformation: CardsResponseData) {
         let vc = ViewControllerFactory.cardDetails(currentCardID: cardInformation.cardID ?? "", cardFamiliarText: cardInformation.cardFamiliar ?? "", cardTitleText: cardInformation.cardTitle ?? "", cardFileURL: cardInformation.cardFileURL ?? "", cardMessage: cardInformation.cardMessage ?? "")
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension InformationListGenericViewController: RoundedInformationGenericCellDelegate {
+    func didTapNotesAndMoreStuff(notesAndMoreStuff: NotesResponseData) {
+        let vc = ViewControllerFactory.daillyReflectionsDetail(noteID: notesAndMoreStuff.noteID ?? "", titleText: notesAndMoreStuff.noteTitle ?? "", message: notesAndMoreStuff.noteDescription ?? "", fileURL: notesAndMoreStuff.noteFileURL ?? "")
         self.navigationController?.pushViewController(vc, animated: true)
     }
 }

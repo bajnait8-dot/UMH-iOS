@@ -13,6 +13,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapFamiliarInformation(familyMember: FamilyMembersResponseData)
     func didTapContact(contactInformation: ImportantContactsResponseData)
     func didTapSpecificCard(cardInformation: CardsResponseData)
+    func didTapDistribution(distribution: DistributionResponseData)
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -46,11 +47,12 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     @IBAction func cellButtonAction(_ sender: Any) {
         switch type {
         case .distributions:
-            break
+            if let distribution = currentObject as? DistributionResponseData {
+                delegate?.didTapDistribution(distribution: distribution)
+            }
         case .notesAndMoreStuff:
+            // No apply here
             break
-            
-            // MARK: - Integrated cases start from here
         case .favorites:
             if let favorite = currentObject as? FavoritesResponseData {
                 delegate?.didTapFavoriteDetail(favorite: favorite)
@@ -80,11 +82,12 @@ extension InformationCardGenericCell {
         currentObject = object
         switch type {
         case .distributions:
-            break
+            if let distribution = object as? DistributionResponseData {
+                titleLabel.text = distribution.distributionTo
+                subTitleLabel.text = distribution.distributionAmmount
+            }
         case .notesAndMoreStuff:
             break
-            
-            // MARK: - Integrated cases start from here
         case .favorites:
             if let favorite = object as? FavoritesResponseData {
                 titleLabel.text = favorite.favoriteTitle

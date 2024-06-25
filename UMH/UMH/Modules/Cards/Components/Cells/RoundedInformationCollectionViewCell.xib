@@ -20,6 +20,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RoundedInformationCollectionViewCell" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backgroundMainView" destination="yns-SC-dbz" id="Wna-Tc-SUT"/>
+                <outlet property="buttonOutet" destination="bqj-nO-JDY" id="rsB-Lz-sq6"/>
                 <outlet property="mainView" destination="8JK-F8-ueu" id="8kC-92-KPd"/>
                 <outlet property="messageLabel" destination="VwZ-Zf-H5B" id="Tn4-uK-fE2"/>
                 <outlet property="titleLabel" destination="JFz-fC-S4g" id="ML5-RN-YTt"/>
@@ -36,12 +37,13 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yns-SC-dbz">
                         <rect key="frame" x="8" y="8" width="343" height="77"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hoy me desperté con un sentimiento de agradecimiento por las pequeñas cosas...." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VwZ-Zf-H5B">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VwZ-Zf-H5B">
                                 <rect key="frame" x="15" y="32" width="328" height="31"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="31" id="O8r-ii-5wr"/>
                                     <constraint firstAttribute="width" constant="328" id="txS-SR-GOZ"/>
                                 </constraints>
+                                <string key="text">Hoy me desperté con un sentimiento de agradecimiento por las pequeñas cosas.. Hoy me desperté con un sentimiento de agradecimiento por las pequeñas cosas..</string>
                                 <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="12"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -56,18 +58,30 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bqj-nO-JDY">
+                                <rect key="frame" x="0.0" y="0.0" width="343" height="77"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain"/>
+                                <connections>
+                                    <action selector="buttonAction:" destination="-1" eventType="touchUpInside" id="3Mk-63-OB1"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstAttribute="bottom" secondItem="bqj-nO-JDY" secondAttribute="bottom" id="H7D-g0-Dhh"/>
                             <constraint firstAttribute="height" constant="77" id="Hxn-ZF-nfb"/>
                             <constraint firstAttribute="bottom" secondItem="VwZ-Zf-H5B" secondAttribute="bottom" constant="14" id="I47-Ko-Vz6"/>
                             <constraint firstAttribute="trailing" secondItem="JFz-fC-S4g" secondAttribute="trailing" id="JB8-wY-aFs"/>
+                            <constraint firstAttribute="trailing" secondItem="bqj-nO-JDY" secondAttribute="trailing" id="JcP-jZ-hp9"/>
                             <constraint firstItem="JFz-fC-S4g" firstAttribute="leading" secondItem="yns-SC-dbz" secondAttribute="leading" constant="14" id="T2t-SG-OiF"/>
                             <constraint firstItem="VwZ-Zf-H5B" firstAttribute="leading" secondItem="yns-SC-dbz" secondAttribute="leading" constant="15" id="Uim-Fl-xws"/>
                             <constraint firstAttribute="trailing" secondItem="VwZ-Zf-H5B" secondAttribute="trailing" id="Zeg-fc-CCw"/>
+                            <constraint firstItem="bqj-nO-JDY" firstAttribute="leading" secondItem="yns-SC-dbz" secondAttribute="leading" id="aRh-b9-Wfm"/>
                             <constraint firstAttribute="width" constant="343" id="dAh-tK-uaq"/>
                             <constraint firstItem="JFz-fC-S4g" firstAttribute="top" secondItem="yns-SC-dbz" secondAttribute="top" constant="8" id="dZV-KZ-D19"/>
                             <constraint firstItem="VwZ-Zf-H5B" firstAttribute="top" secondItem="JFz-fC-S4g" secondAttribute="bottom" constant="4" id="mZY-Rf-i4g"/>
+                            <constraint firstItem="bqj-nO-JDY" firstAttribute="top" secondItem="yns-SC-dbz" secondAttribute="top" id="oRT-gm-t4P"/>
                         </constraints>
                     </view>
                 </subviews>

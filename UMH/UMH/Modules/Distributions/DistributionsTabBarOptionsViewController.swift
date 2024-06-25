@@ -1,0 +1,93 @@
+//
+//  DistributionsTabBarOptionsViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 24/06/24.
+//
+
+import UIKit
+
+class DistributionsTabBarOptionsViewController: UIViewController {
+    
+    @IBOutlet weak var navigationBar: UINavigationBar!
+    @IBOutlet weak var helpButton: UIButton!
+    @IBOutlet weak var mainStack: UIStackView!
+    @IBOutlet weak var distributionButton: UIButton!
+    @IBOutlet weak var dreamButton: UIButton!
+    
+    var viewModel: CardsAndNotesViewModel?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    @IBAction func helpAction(_ sender: Any) {
+        navigationbarOptions()
+    }
+    
+    @IBAction func distributionActon(_ sender: Any) {
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .distributions, delegate: self), animated: true)
+    }
+    
+    @IBAction func dreamAction(_ sender: Any) {
+        
+    }
+}
+
+extension DistributionsTabBarOptionsViewController {
+    private func setupUI() {
+        navigationBar.setBackgroundImage(UIImage(), for: .default)
+        navigationBar.shadowImage = UIImage()
+        navigationBar.isTranslucent = true
+        navigationBar.backgroundColor = .clear
+    }
+    
+    private func navigationbarOptions() {
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions
+        addChild(profileMainHelpOptionsVC)
+        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        self.view.addSubview(profileMainHelpOptionsVC.view)
+        profileMainHelpOptionsVC.didMove(toParent: self)
+        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
+        swipeUpGesture.direction = .up
+        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
+        UIView.animate(withDuration: 0.5, animations: {
+            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
+        })
+    }
+    
+    @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
+        guard let swipedView = gesture.view else { return }
+        UIView.animate(withDuration: 0.5, animations: {
+            swipedView.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        }, completion: { _ in
+            swipedView.removeFromSuperview()
+        })
+    }
+}
+
+extension DistributionsTabBarOptionsViewController: InformationListGenericViewControllerDelegate{
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .distributions:
+            self.navigationController?.pushViewController(ViewControllerFactory.newDistribution, animated: true)
+        case .notesAndMoreStuff:
+            break
+        case .familiarInformation:
+            break
+        case .importantContacts:
+            break
+        case .cardsList:
+            break
+        case .newGift:
+            break
+        case .favorites:
+            break
+        }
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}
