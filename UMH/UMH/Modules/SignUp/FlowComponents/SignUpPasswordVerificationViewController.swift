@@ -103,7 +103,7 @@ extension SignUpPasswordVerificationViewController {
         guard let temporaryMail = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.TemporarySignUpUpKeys.signUpEmail) else { return }
         model.saveDataToModelAndUserDefaults(value: password, forKey: .password) { success in
             if success {
-                self.model.firebaseManager.registerUser(email: temporaryMail, password: password) { [weak self] uid, error in
+                self.model.firebaseManager.registerUserUsingFirebaseSDK(email: temporaryMail, password: password) { [weak self] uid, error in
                     guard let self = self else { return }
                     if let uid = uid {
                         UserDefaults.standard.setValue(uid, forKey: Constants.UserDefaultsKeys.firebaseUID)

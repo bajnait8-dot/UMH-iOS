@@ -144,9 +144,7 @@ extension NewContactViewController {
                     }
                 } else {
                     self.hideLoader()
-                    self.showSimpleErrorAlert(title: "Success", message: NSLocalizedString("importantContactAddedSuccess", comment: ""), buttonTitle: "Ok") { action in
-                        self.navigationController?.popViewController(animated: true)
-                    }
+                    self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .importantContactCreated, delegate: self), animated: true)
                 }
             }
         })
@@ -176,5 +174,22 @@ extension NewContactViewController: UIPickerViewDataSource, UIPickerViewDelegate
         if pickerView == contactTypeTextField.inputView {
             contactTypeTextField.text = contactTypes[row]
         }
+    }
+}
+
+extension NewContactViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        if let viewControllers = navigationController?.viewControllers {
+            for viewController in viewControllers {
+                if let viewControllerB = viewController as? InformationListGenericViewController {
+                    navigationController?.popToViewController(viewControllerB, animated: true)
+                    break
+                }
+            }
+        }
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do nothing
     }
 }

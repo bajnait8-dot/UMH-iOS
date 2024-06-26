@@ -129,6 +129,13 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func profileCreationPIN(type: PINCreationType) -> ProfileCreationPINViewController {
+        let returnable = controllerFromNib(type: ProfileCreationPINViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = ProfileMainViewModel()
+        returnable.type = type
+        return returnable
+    }
+    
     // MARK: - Biometrics
     class func genericInformationWhiteModal(type: GenericInformationWhiteModalType) -> GenericInformationWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericInformationWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
@@ -199,6 +206,14 @@ class ViewControllerFactory {
     class var profileDetails: ProfileDetailsViewController {
         let returnable = controllerFromNib(type: ProfileDetailsViewController.self, isNavigationBarHidden: false, hidesBackButton: false)
         returnable.viewModel = ProfileMainViewModel()
+        return returnable
+    }
+    
+    class func legacyContactFlow(type: LegacyContactScreenType, legacyContactData: LegacyContactData) -> LegacyContactGenericViewController {
+        let returnable = controllerFromNib(type: LegacyContactGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.type = type
+        returnable.viewModel = ProfileMainViewModel()
+        returnable.legacyContactData = legacyContactData
         return returnable
     }
     

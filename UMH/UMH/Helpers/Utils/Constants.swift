@@ -94,6 +94,16 @@ struct Constants {
             static let noteDescription = "noteDescription"
             static let noteFileURL = "noteFileURL"
         }
+        
+        struct Legacy {
+            static let legacyCollection = "Legacy"
+            static let newInformation = "NewInformation"
+            static let legacyID = "legacyID"
+            static let legacyFullName = "legacyFullName"
+            static let legacyEmail = "legacyEmail"
+            static let legacyPhone = "legacyPhone"
+            static let legacyPIN = "legacyPIN"
+        }
     }
     
     struct PrivacyAndContactURL {
@@ -135,6 +145,7 @@ struct Constants {
             static let photoURL = "photoURL"
             static let uid = "uid"
             static let userProfileImage = "userProfileImage"
+            static let pin = "pin"
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"

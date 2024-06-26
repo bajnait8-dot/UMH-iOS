@@ -123,6 +123,16 @@ open class CredentialManager {
         }
     }
     
+    open var offlinePIN: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin) as? String
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
     // MARK: - User Default's configuration values
     open var pushTokenAPN: String? {
         get {

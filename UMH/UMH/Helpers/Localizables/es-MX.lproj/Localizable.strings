@@ -87,6 +87,7 @@ tu perfil";
 "genericAccountCanAccessToYourInformationMessage" = "Este contacto podrá solicitar acceso a tu\ninformación";
 "genericResetPasswordSuccessTile" = "¡Listo!";
 "genericResetPasswordSuccessMessage" = "Se ha enviado un correo para restablecer la contraseña";
+"genericModalCreateLegacyContactMessage" = "Registra un usuario que pueda solicitar acceso a tu información";
 
 // Search account
 "searchAccountEnterMail" = "Ingresa un correo";
@@ -327,6 +328,9 @@ tu perfil";
 "contactType6" = "Consultor financiero";
 "contactType7" = "Agente de bienes raíces";
 "contactType8" = "Psicólogo";
+"contactCreatedTitle" = "¡Listo!";
+"contactCreatedMessage" = "Este contacto podrá solicitar acceso a tu información";
+"contactCreatedButtonTitle" = "Continuar";
 
 // Cards types
 "cardType1" = "Carta";
@@ -358,3 +362,31 @@ tu perfil";
 "alertModifyDataMessage" = "Modificaste información y la guardaremos, estás seguro que todo esta bien?";
 "alertModifyDataButtonTitle" = "Si";
 "alertModifyDataButtonCancelTitle" = "Cancelar";
+
+// Profile Creaton PIN
+"profileCreationPINFirstTitle" = "Crea un PIN para el usuario (4 Dígitos)";
+"profileCreationPINFirstPlaceHolder" = "****";
+"profileCreationPINSecondTitle" = "Confirma el PIN (4 Dígitos)";
+"profileCreationPINSecondPlaceHolder" = "****";
+"profileCreationPINContinueButton" = "Continuar";
+"profileCreationPINBackButton" = "Regresar";
+"profileCreationPINFCreateOwnPinTitle" = "Crea un PIN Offline (4 Dígitos)";
+"profileCreationPINFCreateOwnPinPlaceHolder" = "****";
+"profileCreationPINFCreateOwnPinConfirmationTitle" = "Confirma el PIN (4 Dígitos)";
+"profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
+
+// PIN
+"pinCreationTitleModal" = "¡Listo!";
+"pinCreationMessage" = "Se ha creado con éxito, ahora puedes acceder offline con este PIN";
+"pinCreationButtonTitle" = "Continuar";
+
+// Legacy
+"legacyFullnameTitle" = "Ingresa su nombre completo";
+"legacyFullnamePlaceHolder" = "Nombre completo";
+"legacyMailTitle" = "Ingresa su correo";
+"legacyMailPlaceHolder" = "email@mail.com";
+"legacyPhone" = "Ingresa su número celular";
+"legacyPhonePlaceHolder" = "10 digitos";
+"legacyPIN" = "Crea un PIN para el usuario (4 Dígitos)";
+"legacyPNPlaceHolder" = "****";
+"legacyPINConfirmation" = "Confirma el PIN (4 Dígitos)";

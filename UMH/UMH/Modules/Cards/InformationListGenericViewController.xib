@@ -42,7 +42,7 @@
                     <nil key="highlightedColor"/>
                 </label>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Lh9-6S-i0i" userLabel="PrincipalStack">
-                    <rect key="frame" x="12" y="97.5" width="343" height="77.5"/>
+                    <rect key="frame" x="12" y="97.5" width="343" height="84"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GHo-8h-Qu3" userLabel="NewElementStackView">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="33.5"/>
@@ -64,7 +64,7 @@
                             </subviews>
                         </stackView>
                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AE0-QI-1xn">
-                            <rect key="frame" x="0.0" y="43.5" width="343" height="34"/>
+                            <rect key="frame" x="0.0" y="43.5" width="343" height="40.5"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <textInputTraits key="textInputTraits"/>
                         </textField>
@@ -84,7 +84,7 @@
                     </connections>
                 </button>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="y67-v7-pnn">
-                    <rect key="frame" x="0.0" y="182" width="375" height="600.5"/>
+                    <rect key="frame" x="0.0" y="188.5" width="375" height="565"/>
                     <subviews>
                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="kkT-Ea-6dy">
                             <rect key="frame" x="0.0" y="0.0" width="375" height="565"/>
@@ -96,12 +96,6 @@
                                 <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                             </collectionViewFlowLayout>
                         </collectionView>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total: $90,000.00        " textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yyk-3R-WWa">
-                            <rect key="frame" x="0.0" y="581" width="375" height="19.5"/>
-                            <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
-                            <nil key="textColor"/>
-                            <nil key="highlightedColor"/>
-                        </label>
                     </subviews>
                     <constraints>
                         <constraint firstItem="kkT-Ea-6dy" firstAttribute="top" secondItem="y67-v7-pnn" secondAttribute="top" id="kuJ-fp-SKK"/>
@@ -109,22 +103,35 @@
                         <constraint firstAttribute="trailing" secondItem="kkT-Ea-6dy" secondAttribute="trailing" id="l4n-1y-5u4"/>
                     </constraints>
                 </stackView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total: $90,000.00" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yyk-3R-WWa">
+                    <rect key="frame" x="12" y="766.5" width="347" height="19.5"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="19.5" id="KnC-Go-POr"/>
+                        <constraint firstAttribute="width" constant="347" id="Y4T-mr-ukm"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Inter-Bold" family="Inter" pointSize="16"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="y67-v7-pnn" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="37z-3y-DW6"/>
+                <constraint firstItem="4k6-Rm-r4n" firstAttribute="top" secondItem="yyk-3R-WWa" secondAttribute="bottom" constant="7.5" id="AjL-mu-VbO"/>
+                <constraint firstItem="yyk-3R-WWa" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="12" id="D6l-SX-uKE"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="4k6-Rm-r4n" secondAttribute="trailing" constant="16" id="Huf-d9-Cn9"/>
                 <constraint firstItem="4k6-Rm-r4n" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="21" id="Oxf-rh-dYT"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Lh9-6S-i0i" secondAttribute="trailing" constant="20" id="PuB-Fh-RUf"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="33" id="Y0i-P7-AIw"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="24" id="Y88-jJ-Ais"/>
                 <constraint firstItem="Lh9-6S-i0i" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="12" id="dwN-vu-uTu"/>
-                <constraint firstItem="4k6-Rm-r4n" firstAttribute="top" secondItem="y67-v7-pnn" secondAttribute="bottom" constant="11" id="iMF-yx-Xfz"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="yyk-3R-WWa" secondAttribute="trailing" constant="16" id="hFO-Kx-P1X"/>
                 <constraint firstItem="y67-v7-pnn" firstAttribute="top" secondItem="Lh9-6S-i0i" secondAttribute="bottom" constant="7" id="ixu-Ra-B2R"/>
                 <constraint firstItem="Lh9-6S-i0i" firstAttribute="top" secondItem="T4S-kK-qnT" secondAttribute="bottom" constant="15" id="mMU-xb-4PX"/>
                 <constraint firstItem="y67-v7-pnn" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="nhL-AI-wtb"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="4k6-Rm-r4n" secondAttribute="bottom" constant="20.5" id="unR-d6-wYE"/>
+                <constraint firstItem="yyk-3R-WWa" firstAttribute="top" secondItem="y67-v7-pnn" secondAttribute="bottom" constant="13" id="vSC-xW-QLo"/>
                 <constraint firstItem="T4S-kK-qnT" firstAttribute="trailing" secondItem="i5M-Pr-FkT" secondAttribute="trailingMargin" id="yH8-IT-loD"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>

@@ -602,3 +602,35 @@ extension InformationListGenericViewModel {
         }
     }
 }
+
+// MARK: - Distributions
+extension InformationListGenericViewModel {
+    final func getAllDistributions(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getAllDistributions, method: .POST, headers: headers, body: bodyData, modelResponseType: DistributionResponse.self, success: { [weak self] success in
+                self?.distributionModel = success.data
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}

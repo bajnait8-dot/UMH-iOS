@@ -14,7 +14,65 @@ class ProfileMainViewModel {
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
     
-    func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
+    
+    
+    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
+        AF.request(url).responseData { response in
+            switch response.result {
+            case .success(let data):
+                if let image = UIImage(data: data) {
+                    completion(image, nil)
+                } else {
+                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
+                }
+            case .failure(let error):
+                completion(nil, error)
+            }
+        }
+    }
+    
+    // MARK: - To-do check develop this method to update user data
+    func updateDataOnUserDefaultsAndFirestore() {
+        guard let firebaseUID = firebaseManager.auth.currentUser?.uid else { return }
+        guard let currentEmail = credentialManager.userEmail,
+              let currentName = CredentialManager.shared.userName,
+              let currentPhoneNumber = CredentialManager.shared.userPhone,
+              let currentInsurancePolicy = CredentialManager.shared.insurancePolicy,
+              let currentWill = CredentialManager.shared.userHasWill else {
+            return
+        }
+        
+        var dataToUpdate: [String: Any] = [:]
+        
+        dataToUpdate = [Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: currentEmail, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: currentName, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: currentPhoneNumber, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy: currentInsurancePolicy, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will: currentWill]
+        
+        firebaseManager.updateMobileUser(uid: firebaseUID, newData: dataToUpdate, completion: { success, error in
+            if success {
+                // Manage success
+            } else if let error = error {
+                print(error.localizedDescription)
+            }
+        })
+    }
+    
+    final func fetchStates(completion: @escaping ([String]?, Error?) -> Void) {
+        firebaseManager.fetchStatesForSignUp { result, error in
+            if let error = error {
+                completion(nil, error)
+                return
+            }
+            
+            if let statesModel = result {
+                completion(statesModel.unitedStates, nil)
+            } else {
+                completion(nil, NSError(domain: "Data Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "No states found"]))
+            }
+        }
+    }
+}
+
+extension ProfileMainViewModel {
+    final func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
@@ -57,7 +115,7 @@ class ProfileMainViewModel {
         }
     }
     
-    func updateUserData(completion: @escaping (Error?) -> Void) {
+    final func updatePersonalUserData(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
             completion(NSError(domain: "life.unlockmyheart.ios", code: 402, userInfo: [NSLocalizedDescriptionKey: "Bearer token not found"]))
             return
@@ -111,58 +169,75 @@ class ProfileMainViewModel {
             completion(error)
         }
     }
-    
-    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
-        AF.request(url).responseData { response in
-            switch response.result {
-            case .success(let data):
-                if let image = UIImage(data: data) {
-                    completion(image, nil)
-                } else {
-                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
-                }
-            case .failure(let error):
-                completion(nil, error)
-            }
-        }
-    }
-    
-    // MARK: - To-do check developt this method to update user data
-    func updateDataOnUserDefaultsAndFirestore() {
-        guard let firebaseUID = firebaseManager.auth.currentUser?.uid else { return }
-        guard let currentEmail = credentialManager.userEmail,
-              let currentName = CredentialManager.shared.userName,
-              let currentPhoneNumber = CredentialManager.shared.userPhone,
-              let currentInsurancePolicy = CredentialManager.shared.insurancePolicy,
-              let currentWill = CredentialManager.shared.userHasWill else {
+}
+
+extension ProfileMainViewModel {
+    final func updateOwnPIN(pin: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
             return
         }
         
-        var dataToUpdate: [String: Any] = [:]
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin: pin
+        ]
         
-        dataToUpdate = [Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email: currentEmail, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name: currentName, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone: currentPhoneNumber, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy: currentInsurancePolicy, Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will: currentWill]
-        
-        firebaseManager.updateMobileUser(uid: firebaseUID, newData: dataToUpdate, completion: { success, error in
-            if success {
-                // Manage success
-            } else if let error = error {
-                print(error.localizedDescription)
-            }
-        })
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .updateProfileData, method: .PATCH, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+                self.credentialManager.offlinePIN = pin
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
     }
-    
-    final func fetchStates(completion: @escaping ([String]?, Error?) -> Void) {
-        firebaseManager.fetchStatesForSignUp { result, error in
-            if let error = error {
-                completion(nil, error)
-                return
-            }
-            
-            if let statesModel = result {
-                completion(statesModel.unitedStates, nil)
-            } else {
-                completion(nil, NSError(domain: "Data Error", code: 507, userInfo: [NSLocalizedDescriptionKey: "No states found"]))
-            }
+}
+
+// MARK: - MSLegacy
+extension ProfileMainViewModel {
+    final func addNewLegacyContact(legacyFullName: String, legacyEmail: String, legacyPIN: String, legacyPhone: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Legacy.legacyCollection: [
+                [
+                    Constants.APIEnvironment.Legacy.legacyFullName: legacyFullName,
+                    Constants.APIEnvironment.Legacy.legacyEmail: legacyEmail,
+                    Constants.APIEnvironment.Legacy.legacyPhone: legacyPhone,
+                    Constants.APIEnvironment.Legacy.legacyPIN: legacyPIN
+                ]
+            ]
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .registerNewLegacyContact, method: .POST, headers: headers, body: bodyData, modelResponseType: AddLegacyResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
         }
     }
 }

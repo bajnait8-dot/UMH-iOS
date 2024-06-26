@@ -107,7 +107,7 @@ class SignUpViewModel {
         }
     }
     
-    final func insertDataIntoFirestoreUsingAPI(completion: @escaping (Bool, Error?) -> Void) {
+    final func registerUserOnFinalStep(completion: @escaping (Bool, Error?) -> Void) {
         guard let firebaseUID = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.firebaseUID) else { return }
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else { return }
         let headers = [
@@ -128,7 +128,8 @@ class SignUpViewModel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay: CredentialManager.shared.birthDay ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state: CredentialManager.shared.state ?? "",
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.isBiometricActive: CredentialManager.shared.isBiometricsEnabled ?? false,
-            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL: CredentialManager.shared.profilePhotoURL ?? ""
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL: CredentialManager.shared.profilePhotoURL ?? "",
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin: CredentialManager.shared.offlinePIN ?? ""
         ]
         
         do {

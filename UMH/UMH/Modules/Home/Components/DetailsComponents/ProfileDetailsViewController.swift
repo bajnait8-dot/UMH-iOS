@@ -272,7 +272,7 @@ extension ProfileDetailsViewController {
     
     private func saveData() {
         updateData()
-        viewModel?.updateUserData(completion: { error in
+        viewModel?.updatePersonalUserData(completion: { error in
             if let error = error {
                 print(error.localizedDescription)
             } else {
@@ -287,7 +287,7 @@ extension ProfileDetailsViewController {
                 self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
             } else if success, let photoURLString = photoURLString {
                 self.viewModel?.credentialManager.profilePhotoURL = photoURLString
-                self.viewModel?.updateUserData(completion: { error in
+                self.viewModel?.updatePersonalUserData(completion: { error in
                     self.saveData()
                     if let error = error {
                         print("Error uploading profile picture: \(error.localizedDescription)")

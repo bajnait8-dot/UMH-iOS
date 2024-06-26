@@ -87,6 +87,7 @@ your profile";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 "genericResetPasswordSuccessTile" = "Done!";
 "genericResetPasswordSuccessMessage" = "A password reset email has been sent";
+"genericModalCreateLegacyContactMessage" = "Register a user who can request access to your information";
 
 // Search account
 "searchAccountEnterMail" = "Enter an email";
@@ -327,6 +328,9 @@ your profile";
 "contactType6" = "Financial Consultant";
 "contactType7" = "Real Estate Agent";
 "contactType8" = "Psychologist";
+"contactCreatedTitle" = "Done!";
+"contactCreatedMessage" = "This contact may request access to your information";
+"contactCreatedButtonTitle" = "Continue";
 
 // Cards types
 "cardType1" = "Card";
@@ -358,3 +362,31 @@ your profile";
 "alertModifyDataMessage" = "You modified information and we will save it, are you sure everything is okay?";
 "alertModifyDataButtonTitle" = "Yes";
 "alertModifyDataButtonCancelTitle" = "Cancel";
+
+// Profile Creaton PIN
+"profileCreationPINFirstTitle" = "Create a PIN for the user (4 Digits)";
+"profileCreationPINFirstPlaceHolder" = "****";
+"profileCreationPINSecondTitle" = "Confirm PIN (4 Digits)";
+"profileCreationPINSecondPlaceHolder" = "****";
+"profileCreationPINContinueButton" = "Continue";
+"profileCreationPINBackButton" = "Back";
+"profileCreationPINFCreateOwnPinTitle" = "Create an Offline PIN (4 Digits)";
+"profileCreationPINFCreateOwnPinPlaceHolder" = "****";
+"profileCreationPINFCreateOwnPinConfirmationTitle" = "Confirm PIN (4 Digits)";
+"profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
+
+// PIN
+"pinCreationTitleModal" = "Done!";
+"pinCreationMessage" = "It has been created successfully, you can now log in offline with this PIN";
+"pinCreationButtonTitle" = "Continue";
+
+// Legacy
+"legacyFullnameTitle" = "Enter your full name";
+"legacyFullnamePlaceHolder" = "Fullname";
+"legacyMailTitle" = "Enter your email";
+"legacyMailPlaceHolder" = "email@mail.com";
+"legacyPhone" = "Enter your cell phone number";
+"legacyPhonePlaceHolder" = "10 digits";
+"legacyPIN" = "Create a PIN for the user (4 Digits)";
+"legacyPNPlaceHolder" = "****";
+"legacyPINConfirmation" = "Confirm PIN (4 Digits)";

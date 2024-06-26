@@ -79,7 +79,8 @@ extension ProfileCreationPhotoViewController {
 
     private func continueSignUpProcess() {
         CredentialManager.shared.userCompletesTheirProfile = true
-        self.model?.insertDataIntoFirestoreUsingAPI(completion: { success, error in
+        
+        self.model?.registerUserOnFinalStep(completion: { success, error in
             if success {
                 self.model?.firebaseManager.startListeningAuthState()
                 self.model?.insertEmailForAnalytics(email: self.model?.credentialsManager.userEmail ?? "", uid: self.model?.credentialsManager.uidGeneratedByFirebase ?? "", completion: { success, error in

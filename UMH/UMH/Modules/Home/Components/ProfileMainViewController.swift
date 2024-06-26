@@ -53,11 +53,11 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func pinProviderAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .pinProviderCreationLegacyContact), animated: true)
     }
     
     @IBAction func offlinePINAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPIN(type: .ownPin), animated: true)
     }
     
     @IBAction func importantContectsAction(_ sender: Any) {

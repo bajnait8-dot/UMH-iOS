@@ -51,7 +51,7 @@ final class FirebaseManager: NSObject {
     }
     
     // MARK: - Register user in signUp flow
-    public final func registerUser(email: String, password: String, completion: @escaping (String?, Error?) -> Void) {
+    public final func registerUserUsingFirebaseSDK(email: String, password: String, completion: @escaping (String?, Error?) -> Void) {
         auth.createUser(withEmail: email, password: password) { authResult, error in
             if let error = error {
                 print("Error registering user: \(error.localizedDescription)")

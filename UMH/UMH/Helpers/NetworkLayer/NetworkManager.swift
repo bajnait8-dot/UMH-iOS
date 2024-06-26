@@ -73,6 +73,12 @@ enum Endpoints: String {
     case getAlltask = "api/mstasks/get_tasks"
     case deleteTask = "api/mstasks/delete_task"
     case updateTask = "api/mstasks/update_task"
+    
+    // MSLegacy
+    case registerNewLegacyContact = "api/mslegacy/register_legacy_contact"
+    case getAllLegacyContacts = "api/mslegacy/get_legacy_contacts"
+    case deleteLegacyContact = "api/mslegacy/delete_legacy_contact"
+    case updateLegacyContact = "api/mslegacy/update_legacy_contact"
 }
 
 enum HTTPMethods: String {
@@ -149,18 +155,37 @@ class NetworkManager {
             }
             
             if let httpResponse = response as? HTTPURLResponse {
-                if (200..<205).contains(httpResponse.statusCode) {
-                    guard let responseData = data else {
-                        failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
-                        return
-                    }
-                    
-                    do {
-                        let decoder = JSONDecoder()
-                        let model = try decoder.decode(Model.self, from: responseData)
-                        success(model)
-                    } catch {
-                        failure(error)
+                if (200..<206).contains(httpResponse.statusCode) || httpResponse.statusCode == 202 {
+                    if httpResponse.statusCode == 202 {
+                        let emptyDataResponse = Data("""
+                            {
+                                "message": "No data available",
+                                "data": []
+                            }
+                            """.utf8)
+                        
+                        do {
+                            let decoder = JSONDecoder()
+                            let model = try decoder.decode(Model.self, from: emptyDataResponse)
+                            success(model)
+                        } catch {
+                            failure(error)
+                        }
+                    } else if (200..<206).contains(httpResponse.statusCode) {
+                        guard let responseData = data else {
+                            failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
+                            return
+                        }
+                        
+                        do {
+                            let decoder = JSONDecoder()
+                            let model = try decoder.decode(Model.self, from: responseData)
+                            success(model)
+                        } catch {
+                            failure(error)
+                        }
+                    } else {
+                        failure(NSError(domain: "Unknown HTTP Response", code: httpResponse.statusCode, userInfo: nil))
                     }
                 } else {
                     failure(NSError(domain: "HTTP Response Error", code: httpResponse.statusCode, userInfo: nil))

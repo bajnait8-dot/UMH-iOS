@@ -136,7 +136,42 @@ extension InformationListGenericViewController {
         setupBasicLoader()
         switch type {
         case .distributions:
-            break
+            showBasicLoader()
+            viewModel?.getAllDistributions(completion: { [weak self] error in
+                DispatchQueue.main.async {
+                    self?.hideBasicLoader()
+                    if let error = error {
+                        self?.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self?.navigationController?.popViewController(animated: true)
+                        })
+                    } else {
+                        guard let distributions = self?.viewModel?.distributionModel, !distributions.isEmpty else {
+                            self?.totalLabel.text = "Total: $0.00"
+                            return
+                        }
+                        
+                        let totalAmount = distributions.reduce(0.0) { (sum, distribution) in
+                            guard let amountString = distribution.distributionAmmount,
+                                  let amount = Double(amountString) else {
+                                return sum
+                            }
+                            return sum + amount
+                        }
+                        
+                        let formatter = NumberFormatter()
+                        formatter.numberStyle = .currency
+                        formatter.currencySymbol = "Total: $"
+                        formatter.maximumFractionDigits = 2
+                        if let formattedTotal = formatter.string(from: NSNumber(value: totalAmount)) {
+                            self?.totalLabel.text = formattedTotal
+                        } else {
+                            self?.totalLabel.text = "Total: $0.00"
+                        }
+                        
+                        self?.elementsCollectionView.reloadData()
+                    }
+                }
+            })
         case .notesAndMoreStuff:
             showBasicLoader()
             viewModel?.getAllNotes(completion: { error in

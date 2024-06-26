@@ -1,0 +1,120 @@
+//
+//  ProfileCreationPINViewController.swift
+//  UMH
+//
+//  Created by Daniel Vázquez on 26/06/24.
+//
+
+import UIKit
+
+enum PINCreationType {
+    case ownPin
+    case otherPersonPin
+}
+
+class ProfileCreationPINViewController: UIViewController {
+    
+    @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var firsthLabel: UILabel!
+    @IBOutlet weak var firsthTextField: UITextField!
+    @IBOutlet weak var secondLabel: UILabel!
+    @IBOutlet weak var secondTextField: UITextField!
+    @IBOutlet weak var continueButton: UIButton!
+    @IBOutlet weak var backButton: UIButton!
+    
+    var viewModel: ProfileMainViewModel?
+    var type: PINCreationType = .ownPin
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+        setupTextFieldDelegates()
+    }
+    
+    @IBAction func continueAction(_ sender: Any) {
+        continueButtonAction()
+    }
+    
+    @IBAction func backAction(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension ProfileCreationPINViewController {
+    private func setupUI() {
+        continueButton.layer.cornerRadius = 20
+        continueButton.backgroundColor = UIColor(fromHex: "#E1E8FB")
+        continueButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        continueButton.setTitle(NSLocalizedString("profileCreationPINContinueButton", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("profileCreationPINBackButton", comment: ""), for: .normal)
+        firsthTextField.isSecureTextEntry = true
+        secondTextField.isSecureTextEntry = true
+        switch type {
+        case .ownPin:
+            firsthLabel.text = NSLocalizedString("profileCreationPINFCreateOwnPinTitle", comment: "")
+            firsthTextField.placeholder = NSLocalizedString("profileCreationPINFCreateOwnPinPlaceHolder", comment: "")
+            secondLabel.text = NSLocalizedString("profileCreationPINFCreateOwnPinConfirmationTitle", comment: "")
+            secondTextField.placeholder = NSLocalizedString("profileCreationPINFCreateOwnPinConfirmationPlaceHolder", comment: "")
+        case .otherPersonPin:
+            firsthLabel.text = ""
+        }
+    }
+    
+    private func setupTextFieldDelegates() {
+        firsthTextField.delegate = self
+        secondTextField.delegate = self
+        firsthTextField.keyboardType = .numberPad
+        secondTextField.keyboardType = .numberPad
+    }
+    
+    private func continueButtonAction() {
+        self.showLoader()
+        switch type {
+        case .ownPin:
+            guard let firstPin = firsthTextField.text, let secondPin = secondTextField.text else { return }
+            if firstPin == secondPin {
+                self.viewModel?.updateOwnPIN(pin: secondPin, completion: { error in
+                    DispatchQueue.main.async {
+                        self.hideLoader()
+                        if let error = error {
+                            self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                        } else {
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .pinCreated, delegate: self), animated: true)
+                        }
+                    }
+                })
+            } else {
+                self.hideLoader()
+                self.showSimpleErrorAlert(title: "Error", message: "PIN Are not equal", buttonTitle: "Ok")
+            }
+        case .otherPersonPin:
+            break
+        }
+    }
+}
+
+extension ProfileCreationPINViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let maxLength = 4
+        let currentString: NSString = textField.text as NSString? ?? ""
+        let newString: NSString = currentString.replacingCharacters(in: range, with: string) as NSString
+        return newString.length <= maxLength && CharacterSet.decimalDigits.isSuperset(of: CharacterSet(charactersIn: string))
+    }
+}
+
+extension ProfileCreationPINViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        if let viewControllers = navigationController?.viewControllers {
+            for viewController in viewControllers {
+                if let viewControllerB = viewController as? HomeTabBarViewController {
+                    navigationController?.popToViewController(viewControllerB, animated: true)
+                    break
+                }
+            }
+        }
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do nothing
+    }
+}

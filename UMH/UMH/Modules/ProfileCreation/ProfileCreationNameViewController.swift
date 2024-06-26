@@ -49,7 +49,6 @@ extension ProfileCreationNameViewController {
     
     private func registerUser() {
         guard let name = textField.text else { return }
-        guard let uid = model?.firebaseManager.auth.currentUser?.uid else { return }
         self.model?.saveDataToModelAndUserDefaults(value: name, forKey: .name, completion: { success in
             if success {
                 self.navigationController?.pushViewController(ViewControllerFactory.profileCreationBirthDay, animated: true)

@@ -176,6 +176,11 @@
 		8C29BE3C2C2B019F0088D7DB /* DistributionResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE3B2C2B019F0088D7DB /* DistributionResponse.swift */; };
 		8C29BE3F2C2B02100088D7DB /* NotesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE3E2C2B02100088D7DB /* NotesResponse.swift */; };
 		8C29BE412C2B372E0088D7DB /* URL+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE402C2B372E0088D7DB /* URL+Extensions.swift */; };
+		8C29BE432C2BB8920088D7DB /* GenericEmptyResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */; };
+		8C29BE462C2C57250088D7DB /* ProfileCreationPINViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C29BE452C2C57250088D7DB /* ProfileCreationPINViewController.xib */; };
+		8C29BE472C2C57250088D7DB /* ProfileCreationPINViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE442C2C57250088D7DB /* ProfileCreationPINViewController.swift */; };
+		8C29BE4B2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C29BE4A2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib */; };
+		8C29BE4C2C2C99AA0088D7DB /* LegacyContactGenericViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C29BE492C2C99AA0088D7DB /* LegacyContactGenericViewController.swift */; };
 		8C2A8BB72C29C04C00963A5F /* GiftResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A8BB62C29C04C00963A5F /* GiftResponse.swift */; };
 		8C2A8BBB2C29D56600963A5F /* GiftDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A8BB92C29D56600963A5F /* GiftDetailsViewController.swift */; };
 		8C2A8BBC2C29D56600963A5F /* GiftDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C2A8BBA2C29D56600963A5F /* GiftDetailsViewController.xib */; };
@@ -209,6 +214,8 @@
 		8C96ECCE2BDC583400FC5719 /* UIFont+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */; };
 		8C96ECD02BDC7C6700FC5719 /* CardsAndNotesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */; };
 		8C96ECD32BDC864300FC5719 /* DestinationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */; };
+		8C9CD4E62C2CA8B700B06486 /* LegacyContactData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */; };
+		8C9CD4E92C2CB83E00B06486 /* AddLegacyResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */; };
 		8C9E01D42C272E7C006CE5E3 /* ContactAddedResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D32C272E7C006CE5E3 /* ContactAddedResponse.swift */; };
 		8C9E01D72C273B27006CE5E3 /* CardsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D62C273B27006CE5E3 /* CardsResponse.swift */; };
 		8C9E01D92C273DE0006CE5E3 /* UINavigationController+Extensons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D82C273DE0006CE5E3 /* UINavigationController+Extensons.swift */; };
@@ -527,6 +534,11 @@
 		8C29BE3B2C2B019F0088D7DB /* DistributionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionResponse.swift; sourceTree = "<group>"; };
 		8C29BE3E2C2B02100088D7DB /* NotesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesResponse.swift; sourceTree = "<group>"; };
 		8C29BE402C2B372E0088D7DB /* URL+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Extensions.swift"; sourceTree = "<group>"; };
+		8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericEmptyResponse.swift; sourceTree = "<group>"; };
+		8C29BE442C2C57250088D7DB /* ProfileCreationPINViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationPINViewController.swift; sourceTree = "<group>"; };
+		8C29BE452C2C57250088D7DB /* ProfileCreationPINViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileCreationPINViewController.xib; sourceTree = "<group>"; };
+		8C29BE492C2C99AA0088D7DB /* LegacyContactGenericViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyContactGenericViewController.swift; sourceTree = "<group>"; };
+		8C29BE4A2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LegacyContactGenericViewController.xib; sourceTree = "<group>"; };
 		8C2A8BB62C29C04C00963A5F /* GiftResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftResponse.swift; sourceTree = "<group>"; };
 		8C2A8BB92C29D56600963A5F /* GiftDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftDetailsViewController.swift; sourceTree = "<group>"; };
 		8C2A8BBA2C29D56600963A5F /* GiftDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GiftDetailsViewController.xib; sourceTree = "<group>"; };
@@ -560,6 +572,8 @@
 		8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extensions.swift"; sourceTree = "<group>"; };
 		8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsAndNotesViewModel.swift; sourceTree = "<group>"; };
 		8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationsModel.swift; sourceTree = "<group>"; };
+		8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyContactData.swift; sourceTree = "<group>"; };
+		8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLegacyResponse.swift; sourceTree = "<group>"; };
 		8C9E01D32C272E7C006CE5E3 /* ContactAddedResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactAddedResponse.swift; sourceTree = "<group>"; };
 		8C9E01D62C273B27006CE5E3 /* CardsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsResponse.swift; sourceTree = "<group>"; };
 		8C9E01D82C273DE0006CE5E3 /* UINavigationController+Extensons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+Extensons.swift"; sourceTree = "<group>"; };
@@ -892,6 +906,8 @@
 				656DC3912B477EDB00817898 /* ProfileCreationBirthdayViewController.xib */,
 				8C31F4C62BDAD7560032D36D /* ProfileCreationPhotoViewController.swift */,
 				8C31F4C72BDAD7560032D36D /* ProfileCreationPhotoViewController.xib */,
+				8C29BE442C2C57250088D7DB /* ProfileCreationPINViewController.swift */,
+				8C29BE452C2C57250088D7DB /* ProfileCreationPINViewController.xib */,
 			);
 			path = ProfileCreation;
 			sourceTree = "<group>";
@@ -1192,6 +1208,7 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				8C29BE482C2C91D80088D7DB /* Legacy */,
 				6515269C2B5B633A000176A0 /* Cards */,
 				65C9A34E2B7D212500704246 /* CoreData */,
 				65FA65452B653463008AF80E /* Distributions */,
@@ -1311,6 +1328,7 @@
 		8C1B1E552BBB04050028BFDB /* Responses */ = {
 			isa = PBXGroup;
 			children = (
+				8C9CD4E72C2CB82500B06486 /* Legacy */,
 				8C29BE3D2C2B02070088D7DB /* Notes */,
 				8C29BE3A2C2B01550088D7DB /* Distributions */,
 				8C203E9D2C2A2B2000ACC040 /* Favorites */,
@@ -1325,6 +1343,7 @@
 				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
 				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
 				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
+				8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1359,6 +1378,16 @@
 				8C29BE3E2C2B02100088D7DB /* NotesResponse.swift */,
 			);
 			path = Notes;
+			sourceTree = "<group>";
+		};
+		8C29BE482C2C91D80088D7DB /* Legacy */ = {
+			isa = PBXGroup;
+			children = (
+				8C29BE492C2C99AA0088D7DB /* LegacyContactGenericViewController.swift */,
+				8C29BE4A2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib */,
+				8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */,
+			);
+			path = Legacy;
 			sourceTree = "<group>";
 		};
 		8C2A8BB52C29C03B00963A5F /* Gifts */ = {
@@ -1419,6 +1448,14 @@
 				8CBB52462BDD81B20098F9EF /* CardsModel.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		8C9CD4E72C2CB82500B06486 /* Legacy */ = {
+			isa = PBXGroup;
+			children = (
+				8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */,
+			);
+			path = Legacy;
 			sourceTree = "<group>";
 		};
 		8C9E01D52C273AF1006CE5E3 /* Cards */ = {
@@ -1952,6 +1989,7 @@
 				654E99E62B71AF2E00B6083E /* SearchAccountViewController.xib in Resources */,
 				659C711A2B43A434009C375E /* OnboardingViewController.xib in Resources */,
 				65D2A3AC2B75D9A100F16A97 /* GoogleService-Info.plist in Resources */,
+				8C29BE462C2C57250088D7DB /* ProfileCreationPINViewController.xib in Resources */,
 				658004A02B459E3A009A7E3C /* SignUpSocialSecurityNumberViewController.xib in Resources */,
 				651526A52B5B6693000176A0 /* InformationCardGenericCell.xib in Resources */,
 				8CCE672F2C0FF7DE001FF4C2 /* PlaceQuery.txt in Resources */,
@@ -1998,6 +2036,7 @@
 				659040382B45CDAD00B88105 /* GenericSuccessWhiteModalViewController.xib in Resources */,
 				659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */,
 				656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */,
+				8C29BE4B2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib in Resources */,
 				8CAE20982C08BF63000C416F /* LegacyViewController.xib in Resources */,
 				8CFCD03E2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib in Resources */,
 				65F4BF0F2B67087A002A47F8 /* NewFavoriteSelectionViewController.xib in Resources */,
@@ -2178,6 +2217,7 @@
 				8C8AA17C2C010E8B00981BAA /* GenericModelMessageResponse.swift in Sources */,
 				65D055362B43145900735938 /* UMHMainViewController.swift in Sources */,
 				65C9A3532B7D218F00704246 /* UMHOfflineDataModel.xcdatamodeld in Sources */,
+				8C29BE472C2C57250088D7DB /* ProfileCreationPINViewController.swift in Sources */,
 				8C29BE412C2B372E0088D7DB /* URL+Extensions.swift in Sources */,
 				8CCE678A2C0FF7DF001FF4C2 /* CharactersVC+TableView.swift in Sources */,
 				8CCE67362C0FF7DE001FF4C2 /* GraphQL_Place.swift in Sources */,
@@ -2225,6 +2265,7 @@
 				8C2A8BBF2C29E7AD00963A5F /* FavoritesOrNotesSelectorViewController.swift in Sources */,
 				8CCE67772C0FF7DE001FF4C2 /* Verse.swift in Sources */,
 				8CBB52472BDD81B20098F9EF /* CardsModel.swift in Sources */,
+				8C9CD4E62C2CA8B700B06486 /* LegacyContactData.swift in Sources */,
 				8CCE678B2C0FF7DF001FF4C2 /* CharactersViewController.swift in Sources */,
 				8CCE676A2C0FF7DE001FF4C2 /* Timer+Extensions.swift in Sources */,
 				8CCE67932C0FF7DF001FF4C2 /* SingleRelationshipViewController.swift in Sources */,
@@ -2250,6 +2291,7 @@
 				8CCE671C2C0FF7DE001FF4C2 /* UMHDataVersion.swift in Sources */,
 				8CD22EF92C275EDE0076BE6F /* CardsOrGiftSelectorViewController.swift in Sources */,
 				6590403B2B45DAE300B88105 /* GenericWhiteModalViewController.swift in Sources */,
+				8C29BE432C2BB8920088D7DB /* GenericEmptyResponse.swift in Sources */,
 				657A2DA22B5F3A4B00E11B90 /* PDFViewerViewController.swift in Sources */,
 				8CCE67652C0FF7DE001FF4C2 /* Stack.swift in Sources */,
 				8CCE67912C0FF7DF001FF4C2 /* NameLayer.swift in Sources */,
@@ -2295,6 +2337,7 @@
 				8CCE67902C0FF7DF001FF4C2 /* HorizontalPickerView.swift in Sources */,
 				65C9A3572B7D274400704246 /* OfflineUserDataModel.swift in Sources */,
 				8CCE67272C0FF7DE001FF4C2 /* Graphable.swift in Sources */,
+				8C9CD4E92C2CB83E00B06486 /* AddLegacyResponse.swift in Sources */,
 				8C2A8BB72C29C04C00963A5F /* GiftResponse.swift in Sources */,
 				65F4BF122B67087A002A47F8 /* NewFavoriteSelectionViewController.swift in Sources */,
 				8CCE67562C0FF7DE001FF4C2 /* LikedVersesController.swift in Sources */,
@@ -2368,6 +2411,7 @@
 				8C3569552BD1B19D00FD3F39 /* ProfileMainViewModel.swift in Sources */,
 				8CCE67142C0FF7DE001FF4C2 /* InfoViewController.swift in Sources */,
 				65DE579E2B69397C00FBFFF7 /* NewNoteViewController.swift in Sources */,
+				8C29BE4C2C2C99AA0088D7DB /* LegacyContactGenericViewController.swift in Sources */,
 				8CCE675C2C0FF7DE001FF4C2 /* VersionOptionsViewController.swift in Sources */,
 				8CCE67462C0FF7DE001FF4C2 /* UMHTextVC+Popup.swift in Sources */,
 				65F175222B596A1200B31373 /* HomeMainViewController.swift in Sources */,
@@ -2578,22 +2622,23 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Unlock My Heart";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take profile pictures";
 				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select profile pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = UMHMainViewController;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -2601,7 +2646,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2622,22 +2667,23 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMH/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Unlock My Heart";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take photos.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to take profile pictures";
 				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "We need access to your documents for certain features.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID/Touch ID to enhance the security of your app and protect your personal information.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone for certain features.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to add photos to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select photos.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to select profile pictures";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = UMHMainViewController;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -2645,7 +2691,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

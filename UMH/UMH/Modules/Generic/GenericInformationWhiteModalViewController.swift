@@ -16,7 +16,7 @@ protocol GenericInformationWhiteModalDelegate: AnyObject {
 }
 
 enum GenericInformationWhiteModalType {
-    case biometricsModal, welcomeCreateYourProfile
+    case biometricsModal, welcomeCreateYourProfile, pinProviderCreationLegacyContact
 }
 
 class GenericInformationWhiteModalViewController: UIViewController {
@@ -67,6 +67,8 @@ class GenericInformationWhiteModalViewController: UIViewController {
         case .welcomeCreateYourProfile:
             // MARK: - Define welcome action
             break
+        case .pinProviderCreationLegacyContact:
+            self.navigationController?.pushViewController(ViewControllerFactory.legacyContactFlow(type: .name, legacyContactData: LegacyContactData()), animated: true)
         }
     }
     
@@ -77,16 +79,20 @@ class GenericInformationWhiteModalViewController: UIViewController {
             self.navigationController?.popToRootViewController(animated: true)
         case .welcomeCreateYourProfile:
             self.navigationController?.popToRootViewController(animated: true)
+        case .pinProviderCreationLegacyContact:
+            break
         }
     }
 }
 
 extension GenericInformationWhiteModalViewController {
     private func setupUI() {
+        continueButton.layer.cornerRadius = 20
+        continueButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
+        continueButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
         switch type {
         case .biometricsModal:
             imageView.isHidden = true
-            continueButton.layer.cornerRadius = 20
             titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
             subtitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
@@ -94,11 +100,17 @@ extension GenericInformationWhiteModalViewController {
         case .welcomeCreateYourProfile:
             imageView.isHidden = false
             imageView.image = UIImage(named: "unlockMyHeart")
-            continueButton.layer.cornerRadius = 20
             titleLabel.text = NSLocalizedString("welcomeCreateYourProfileWhiteModalTitle", comment: "").localized
             subtitleLabel.text = NSLocalizedString("welcomeCreateYourProfileWhiteModalSubTitle", comment: "").localized
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             notNowButton.isHidden = true
+        case .pinProviderCreationLegacyContact:
+            notNowButton.isHidden = true
+            imageView.isHidden = false
+            imageView.image = UIImage(named: "logoCompleteWhite")
+            titleLabel.isHidden = true
+            subtitleLabel.text = NSLocalizedString("genericModalCreateLegacyContactMessage", comment: "").localized
+            
         }
     }
 }

@@ -21,6 +21,9 @@ enum SuccessWhiteModalType {
     case activateBiometrics
     case noInternet
     case resetPasswordEmailSended
+    
+    // MARK: - prod cases
+    case importantContactCreated, pinCreated
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -93,7 +96,7 @@ extension GenericSuccessWhiteModalViewController {
             continueButtonOutlet.isHidden = true
             imageView.image = UIImage(named: "SignUpSuccess")
         case .accountCanAccessToYourInformation:
-            titleLabel.text = "\(NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "").localized) \(userName)!"
+            titleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationMessage", comment: "").localized
             imageView.image = UIImage(named: "SignUpSuccess")
         case .accountFoundAfterCheckAccountExistence:
@@ -120,7 +123,18 @@ extension GenericSuccessWhiteModalViewController {
             subTitleLabel.text = NSLocalizedString("genericResetPasswordSuccessMessage", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "SignUpSuccess")
+        case .importantContactCreated:
             laterButton.isHidden = true
+            titleLabel.text = NSLocalizedString("contactCreatedTitle", comment: "")
+            subTitleLabel.text = NSLocalizedString("contactCreatedMessage", comment: "")
+            continueButtonOutlet.setTitle(NSLocalizedString("contactCreatedButtonTitle", comment: ""), for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+        case .pinCreated:
+            laterButton.isHidden = true
+            titleLabel.text = NSLocalizedString("pinCreationTitleModal", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("pinCreationMessage", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("pinCreationButtonTitle", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
         }
     }
 }
