@@ -12,6 +12,7 @@ import UniformTypeIdentifiers
 
 class TaskDetailsViewController: UIViewController {
     
+    // Outlets
     @IBOutlet weak var taskTitle: UILabel!
     @IBOutlet weak var taskDescription: UILabel!
     @IBOutlet weak var taskdefaultImageView: UIImageView!
@@ -26,6 +27,16 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var taskCompletedOutletLabel: UILabel!
     @IBOutlet weak var taskCompletedDateLabel: UILabel!
     
+    // Color for the completion button
+    private let checkColor = UIColor(named: "#1B1B3A") ?? .black
+    var viewModel: CardsAndNotesViewModel?
+    private var originalTaskID: String?
+    private var originalTaskTitle: String?
+    private var originalTaskDescription: String?
+    private var originalTaskDate: String?
+    private var originalTaskFileURL: String?
+    private var originalTaskCompleted: Bool?
+    
     // Retrieve values
     var taskID: String?
     var taskTitleFromService: String?
@@ -35,14 +46,7 @@ class TaskDetailsViewController: UIViewController {
     var taskCompleted: Bool? {
         didSet {
             updateCompletionButtonAppearance()
-        }
-    }
-    
-    private let checkColor = UIColor(named: "#1B1B3A") ?? .black
-    private var isCheckBoxChecked = false {
-        didSet {
-            updateCheckBoxAppearance()
-            updateContinueButtonState()
+            print("taskCompleted: \(taskCompleted ?? false)")
         }
     }
     
@@ -50,10 +54,15 @@ class TaskDetailsViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
         downloadImage()
+        saveOriginalValues()
     }
     
     @IBAction func completionAction(_ sender: Any) {
-        
+        if let currentTaskCompleted = taskCompleted {
+            taskCompleted = !currentTaskCompleted
+        } else {
+            taskCompleted = true
+        }
     }
     
     @IBAction func selectAction(_ sender: Any) {
@@ -61,11 +70,34 @@ class TaskDetailsViewController: UIViewController {
     }
     
     @IBAction func deleteAction(_ sender: Any) {
+        let alert = UIAlertController(title: NSLocalizedString("memberDetailsAreYouSureToDeleteWarning", comment: ""), message: NSLocalizedString("memberDetailsAreYouSureToDelete", comment: ""), preferredStyle: .alert)
         
+        let yesAction = UIAlertAction(title: NSLocalizedString("memberDetailsmemberDetailsAreYouSureToDeleteYes", comment: ""), style: .destructive) { _ in
+            self.deleteTask()
+        }
+        
+        let noAction = UIAlertAction(title: NSLocalizedString("memberDetailsmemberDetailsAreYouSureToDeleteYesNo", comment: ""), style: .cancel, handler: nil)
+        
+        alert.addAction(yesAction)
+        alert.addAction(noAction)
+        
+        present(alert, animated: true, completion: nil)
     }
     
     @IBAction func backAction(_ sender: Any) {
-        self.navigationController?.popViewController(animated: true)
+        if checkForChanges() {
+            viewModel?.updateTask(taskID: taskID ?? "", taskCompleted: taskCompleted ?? false, taskDescription: taskDescriptionFromService ?? "", taskName: taskTitleFromService ?? "", taskFileURL: taskFileURL ?? "", completion: { error in
+                DispatchQueue.main.async {
+                    if let error = error {
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                    } else {
+                        self.navigationController?.popViewController(animated: true)
+                    }
+                }
+            })
+        } else {
+            self.navigationController?.popViewController(animated: true)
+        }
     }
 }
 
@@ -83,20 +115,37 @@ extension TaskDetailsViewController {
         completionButton.layer.borderWidth = 2.0
         completionButton.layer.cornerRadius = 6.0
         completionButton.layer.masksToBounds = true
-
         updateCompletionButtonAppearance()
+        
+        taskTitle.text = NSLocalizedString("taskDetailsTitle", comment: "")
+        taskDetaillabel.text = NSLocalizedString("taskDetailsDetail", comment: "")
+        completionLabel.text = NSLocalizedString("taskDetailsMarkHasDone", comment: "")
+        selectFileButton.setTitle(NSLocalizedString("taskDetailsSelectFile", comment: ""), for: .normal)
+        backOutlet.setTitle(NSLocalizedString("taskDetailsBack", comment: ""), for: .normal)
+        taskCompletedOutletLabel.text = NSLocalizedString("taskDetailsDone", comment: "")
+        deleteOutlet.setTitle(NSLocalizedString("taskDetailsDelete", comment: ""), for: .normal)
+        taskImageView.layer.cornerRadius = 20
+        taskdefaultImageView.layer.cornerRadius = 20
+        
+        let currentDate = Date()
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "dd/MM/yyyy"
+        let formattedDate = dateFormatter.string(from: currentDate)
+        taskCompletedDateLabel.text = formattedDate
     }
     
-    private func updateCheckBoxAppearance() {
-        if isCheckBoxChecked {
-            completionButton.backgroundColor = checkColor
-        } else {
-            completionButton.backgroundColor = UIColor.clear
-        }
-    }
-    
-    private func updateContinueButtonState() {
-        completionButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
+    private func deleteTask() {
+        showLoader()
+        viewModel?.deleteTask(taskID: taskID ?? "", completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
     
     private func updateCompletionButtonAppearance() {
@@ -125,6 +174,35 @@ extension TaskDetailsViewController {
                     self.taskdefaultImageView.image = image
                 }
             }
+        }
+    }
+    
+    private func saveOriginalValues() {
+        originalTaskID = taskID
+        originalTaskTitle = taskTitleFromService
+        originalTaskDescription = taskDescriptionFromService
+        originalTaskDate = taskDate
+        originalTaskFileURL = taskFileURL
+        originalTaskCompleted = taskCompleted
+    }
+    
+    private func checkForChanges() -> Bool {
+        let changesDict: [String: Bool] = [
+            "Task ID": taskID != originalTaskID,
+            "Task Title": taskTitleFromService != originalTaskTitle,
+            "Task Description": taskDescriptionFromService != originalTaskDescription,
+            "Task Date": taskDate != originalTaskDate,
+            "Task File URL": taskFileURL != originalTaskFileURL,
+            "Task Completion status": taskCompleted != originalTaskCompleted
+        ]
+        
+        let changes = changesDict.filter { $0.value }.map { "\($0.key) changed" }
+        if changes.isEmpty {
+            print("No changes detected")
+            return false
+        } else {
+            changes.forEach { print($0) }
+            return true
         }
     }
 }
@@ -174,17 +252,23 @@ extension TaskDetailsViewController: UIImagePickerControllerDelegate, UINavigati
             self.taskCompletedOutletLabel.isHidden = true
             self.taskCompletedDateLabel.isHidden = true
         } else {
-            // Manejar otros tipos de archivos si es necesario
+            // Handle other file types if necessary
         }
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        // Manejar la cancelación del selector de documentos
+        // Handle document picker cancellation
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         picker.dismiss(animated: true) {
             if let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
+                let imageViewerVC = ViewControllerFactory.imageViewer(image: image) { downloadURL in
+                    if let url = downloadURL {
+                        self.taskFileURL = url
+                    }
+                }
+                self.navigationController?.pushViewController(imageViewerVC, animated: true)
                 self.taskImageView.isHidden = false
                 self.taskImageView.image = image
                 self.taskCompletedOutletLabel.isHidden = false

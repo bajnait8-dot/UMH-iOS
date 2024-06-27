@@ -268,11 +268,12 @@ class ViewControllerFactory {
     }
     
     // MARK: - ImageViewer
-    class func imageViewer(image: UIImage?) -> ImageViewerViewController {
-        let returnable = controllerFromNib(type: ImageViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
-        returnable.viewModel = CardsAndNotesViewModel()
-        returnable.image = image
-        return returnable
+    class func imageViewer(image: UIImage?, completion: @escaping (String?) -> Void) -> ImageViewerViewController {
+        let imageViewerVC = controllerFromNib(type: ImageViewerViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        imageViewerVC.viewModel = CardsAndNotesViewModel()
+        imageViewerVC.image = image
+        imageViewerVC.uploadCompletionHandler = completion
+        return imageViewerVC
     }
     
     class func memberDetails(memberID: String, name: String, relationShip: String, phone: String, mail: String, hideAddressField: Bool, address: String? = nil, type: InformationListGenericType) -> MemberDetailsViewController {
@@ -380,6 +381,7 @@ class ViewControllerFactory {
     // MARK: - New task
     class var newTask: NewTaskViewController {
         let returnable = controllerFromNib(type: NewTaskViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
@@ -392,6 +394,7 @@ class ViewControllerFactory {
         returnable.taskDate = taskDate
         returnable.taskFileURL = taskFileURL
         returnable.taskCompleted = taskCompleted
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
 }

@@ -390,3 +390,12 @@ your profile";
 "legacyPIN" = "Create a PIN for the user (4 Digits)";
 "legacyPNPlaceHolder" = "****";
 "legacyPINConfirmation" = "Confirm PIN (4 Digits)";
+
+// TASK
+"taskDetailsTitle" = "Task:";
+"taskDetailsDetail" = "Detail:";
+"taskDetailsMarkHasDone" = "Indicate that it was done";
+"taskDetailsSelectFile" = "Select File";
+"taskDetailsBack" = "Return";
+"taskDetailsDone" = "Done";
+"taskDetailsDelete" = "Delete";

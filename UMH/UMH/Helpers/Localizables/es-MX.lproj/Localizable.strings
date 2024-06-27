@@ -390,3 +390,12 @@ tu perfil";
 "legacyPIN" = "Crea un PIN para el usuario (4 Dígitos)";
 "legacyPNPlaceHolder" = "****";
 "legacyPINConfirmation" = "Confirma el PIN (4 Dígitos)";
+
+// TASK
+"taskDetailsTitle" = "Tarea:";
+"taskDetailsDetail" = "Detalle:";
+"taskDetailsMarkHasDone" = "Indicar que fué realizada";
+"taskDetailsSelectFile" = "Seleccionar Archivo";
+"taskDetailsBack" = "Regresar";
+"taskDetailsDone" = "Realizada";
+"taskDetailsDelete" = "Eliminar";

@@ -104,6 +104,16 @@ struct Constants {
             static let legacyPhone = "legacyPhone"
             static let legacyPIN = "legacyPIN"
         }
+        
+        struct Tasks {
+            static let newInformation = "NewInformation"
+            static let taskCollection = "Task"
+            static let taskID = "taskID"
+            static let taskCompleted = "taskCompleted"
+            static let taskName = "taskName"
+            static let taskDescription = "taskDescription"
+            static let taskFileURL = "taskFileURL"
+        }
     }
     
     struct PrivacyAndContactURL {
@@ -212,6 +222,10 @@ struct Constants {
         struct FirestoreStorageKeys {
             static let profilePictures = "ProfilePictures"
             static let giftsPictures = "GiftsPictures"
+        }
+        
+        struct Buckets {
+            static let savedImagesBucket = "SavedImages"
         }
     }
     

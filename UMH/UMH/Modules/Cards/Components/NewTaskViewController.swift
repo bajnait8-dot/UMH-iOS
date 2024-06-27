@@ -23,6 +23,9 @@ class NewTaskViewController: UIViewController {
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
+    var viewModel: CardsAndNotesViewModel?
+    private var fileURL: String?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -33,30 +36,48 @@ class NewTaskViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        addNewTask()
     }
     
     @IBAction func backAction(_ sender: Any) {
-        
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension NewTaskViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        backButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
         containerDescription.backgroundColor = UIColor.white
         containerDescription.layer.cornerRadius = 20
         descriptionTextView.backgroundColor = .clear
         descriptionTextView.font = UIFont(name: "Inter", size: 12.0)
         selectFilesButton.tintColor = UIColor(fromHex: "#4A4A4A")
-        continueButton.layer.cornerRadius = 20.0
         descriptionTextView.text = ""
         titleHeader.text = NSLocalizedString("newTaskTitleHeader", comment: "")
         titleLabel.text = NSLocalizedString("newTaskTitleLabel", comment: "")
         descriptionLabel.text = NSLocalizedString("newTaskDetailLabel", comment: "")
         selectFilesButton.setTitle(NSLocalizedString("newTaskSelectFile", comment: ""), for: .normal)
+        continueButton.layer.cornerRadius = 20.0
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+    }
+    
+    private func addNewTask() {
+        let title = titleTextField.text ?? ""
+        let message = descriptionTextView.text ?? ""
+        let fileURL = fileURL ?? ""
+        showLoader()
+        viewModel?.addNewTask(taskTitle: title, taskMessage: message, taskFileURL: fileURL, taskCompleted: false, completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
 }
 
@@ -117,7 +138,10 @@ extension NewTaskViewController: UIImagePickerControllerDelegate, UINavigationCo
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         self.dismiss(animated: true) {
             guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-            let imageViewerVC = ViewControllerFactory.imageViewer(image: image)
+            let imageViewerVC = ViewControllerFactory.imageViewer(image: image, completion: {  downloadURL in
+                guard let url = downloadURL else { return }
+                self.fileURL = downloadURL
+            })
             self.navigationController?.pushViewController(imageViewerVC, animated: true)
         }
     }

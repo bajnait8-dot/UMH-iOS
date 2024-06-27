@@ -191,7 +191,9 @@ extension NewCardViewController: UIImagePickerControllerDelegate, UINavigationCo
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         self.dismiss(animated: true) {
             guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-            let imageViewerVC = ViewControllerFactory.imageViewer(image: image)
+            let imageViewerVC = ViewControllerFactory.imageViewer(image: image, completion: { downloadUFL in
+                print(downloadUFL ?? "")
+            })
             self.navigationController?.pushViewController(imageViewerVC, animated: true)
         }
     }
