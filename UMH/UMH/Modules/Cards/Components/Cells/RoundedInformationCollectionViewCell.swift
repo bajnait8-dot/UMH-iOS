@@ -39,6 +39,8 @@ class RoundedInformationCollectionViewCell: NibDesignableCollectionViewCell, Cel
     
     @IBAction func buttonAction(_ sender: Any) {
         switch type {
+        case .newTask:
+            break
         case .familiarInformation:
             break
         case .importantContacts:
@@ -63,6 +65,8 @@ extension RoundedInformationCollectionViewCell {
     final func configure(with object: Any?) {
         currentObject = object
         switch type {
+        case .newTask:
+            break
         case .familiarInformation:
             break
         case .importantContacts:
@@ -85,6 +89,8 @@ extension RoundedInformationCollectionViewCell {
     
     final func setupUI() {
         switch type {
+        case .newTask:
+            break
         case .familiarInformation:
             break
         case .importantContacts:

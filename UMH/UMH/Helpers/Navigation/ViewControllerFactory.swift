@@ -384,8 +384,14 @@ class ViewControllerFactory {
     }
     
     // MARK: - Task details
-    class var taskDetails: TaskDetailsViewController {
+    class func taskDetails(taskID: String, taskTitleFromService: String, taskDescriptionFromService: String, taskDate: String, taskFileURL: String, taskCompleted: Bool) -> TaskDetailsViewController {
         let returnable = controllerFromNib(type: TaskDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.taskID = taskID
+        returnable.taskTitleFromService = taskTitleFromService
+        returnable.taskDescriptionFromService = taskDescriptionFromService
+        returnable.taskDate = taskDate
+        returnable.taskFileURL = taskFileURL
+        returnable.taskCompleted = taskCompleted
         return returnable
     }
 }

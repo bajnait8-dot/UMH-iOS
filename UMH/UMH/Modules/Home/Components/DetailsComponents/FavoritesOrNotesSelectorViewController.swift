@@ -71,6 +71,8 @@ extension FavoritesOrNotesSelectorViewController {
 extension FavoritesOrNotesSelectorViewController: InformationListGenericViewControllerDelegate {
     func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
         switch type {
+        case .newTask:
+            break
         case .notesAndMoreStuff:
             self.navigationController?.pushViewController(ViewControllerFactory.addNote, animated: true)
         case .familiarInformation:

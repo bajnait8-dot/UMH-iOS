@@ -31,7 +31,7 @@ class DistributionsTabBarOptionsViewController: UIViewController {
     }
     
     @IBAction func dreamAction(_ sender: Any) {
-        
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .newTask, delegate: self), animated: true)
     }
 }
 
@@ -84,6 +84,8 @@ extension DistributionsTabBarOptionsViewController: InformationListGenericViewCo
             break
         case .favorites:
             break
+        case .newTask:
+            self.navigationController?.pushViewController(ViewControllerFactory.newTask, animated: true)
         }
     }
     

@@ -15,7 +15,7 @@ protocol InformationListGenericViewControllerDelegate: AnyObject {
 }
 
 enum InformationListGenericType {
-    case familiarInformation, importantContacts, cardsList, newGift, favorites, distributions, notesAndMoreStuff
+    case familiarInformation, importantContacts, cardsList, newGift, favorites, distributions, notesAndMoreStuff, newTask
 }
 
 class InformationListGenericViewController: UIViewController {
@@ -121,6 +121,15 @@ extension InformationListGenericViewController {
             backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
             plusImageView.image = UIImage(named: "addCard")
             backButton.isHidden = false
+        case .newTask:
+            totalLabel.isHidden = true
+            filterSelectionTextField.isHidden = true
+            headerTitle.text = NSLocalizedString("unfinishedTaskTitleHeader", comment: "")
+            newElementButton.setTitle(NSLocalizedString("unfinishedTaskNewTask", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            backButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+            plusImageView.image = UIImage(named: "addContact")
+            backButton.isHidden = false
         }
     }
     
@@ -135,6 +144,20 @@ extension InformationListGenericViewController {
     private func configuration() {
         setupBasicLoader()
         switch type {
+        case .newTask:
+            showBasicLoader()
+            viewModel?.getAllTask(completion: { error in
+                DispatchQueue.main.async {
+                    self.hideBasicLoader()
+                    if let error = error {
+                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                            self.navigationController?.popViewController(animated: true)
+                        })
+                    } else {
+                        self.elementsCollectionView.reloadData()
+                    }
+                }
+            })
         case .distributions:
             showBasicLoader()
             viewModel?.getAllDistributions(completion: { [weak self] error in
@@ -282,6 +305,8 @@ extension InformationListGenericViewController {
 extension InformationListGenericViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         switch type {
+        case .newTask:
+            return viewModel?.taskModel.count ?? 0
         case .distributions:
             return viewModel?.distributionModel.count ?? 0
         case .notesAndMoreStuff:
@@ -303,6 +328,8 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         // MARK: - Identifier cell
         let identifier: String
         switch type {
+        case .newTask:
+            identifier = "InformationCardGenericCell"
         case .notesAndMoreStuff:
             identifier = "RoundedInformationCollectionViewCell"
         case .distributions:
@@ -322,6 +349,13 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         // MARK: - Cell
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: identifier, for: indexPath)
         switch type {
+        case .newTask:
+            if let task = cell as? InformationCardGenericCell, let taskData = viewModel?.taskModel[indexPath.row] {
+                task.type = type
+                task.setupUI()
+                task.delegate = self
+                task.configure(with: taskData)
+            }
         case .notesAndMoreStuff:
             if let notesAndMoreStuff = cell as? RoundedInformationCollectionViewCell, let notesdata = viewModel?.notesModel[indexPath.row] {
                 notesAndMoreStuff.type = type
@@ -381,6 +415,8 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         let cellWidth = collectionView.bounds.width
         let cellHeight: CGFloat
         switch type {
+        case .newTask:
+            cellHeight = 75.0
         case .notesAndMoreStuff:
             cellHeight = 110.0
         case .distributions:
@@ -403,6 +439,8 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         let minimumSpacing: CGFloat
         switch type {
+        case .newTask:
+            minimumSpacing = 5.0
         case .notesAndMoreStuff:
             minimumSpacing = 5.0
         case .distributions:
@@ -423,6 +461,11 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
 }
 
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
+    func didTapTask(task: TaskResponseData) {
+        let vc = ViewControllerFactory.taskDetails(taskID: task.taskID ?? "", taskTitleFromService: task.taskName ?? "", taskDescriptionFromService: task.taskDescription ?? "", taskDate: task.taskCreationDate ?? "", taskFileURL: task.taskFileURL ?? "", taskCompleted: task.taskCompleted ?? false)
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func didTapDistribution(distribution: DistributionResponseData) {
         // Do anything yet
     }

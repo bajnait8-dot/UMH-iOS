@@ -147,6 +147,8 @@ extension ProfileMainViewController {
 extension ProfileMainViewController: InformationListGenericViewControllerDelegate {
     func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
         switch type {
+        case .newTask:
+            break
         case .distributions:
             break
         case .favorites:

@@ -22,6 +22,7 @@ final class InformationListGenericViewModel {
     var favoritesModel: [FavoritesResponseData] = []
     var notesModel: [NotesResponseData] = []
     var distributionModel: [DistributionResponseData] = []
+    var taskModel: [TaskResponseData] = []
 }
 
 // MARK: - This extensions contains all the methods to manage the familiar information and the familiar records
@@ -625,6 +626,38 @@ extension InformationListGenericViewModel {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .getAllDistributions, method: .POST, headers: headers, body: bodyData, modelResponseType: DistributionResponse.self, success: { [weak self] success in
                 self?.distributionModel = success.data
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}
+
+// MARK: - TASK
+extension InformationListGenericViewModel {
+    final func getAllTask(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getAlltask, method: .POST, headers: headers, body: bodyData, modelResponseType: TaskResponse.self, success: { [weak self] success in
+                self?.taskModel = success.data
                 completion(nil)
             }, failure: { error in
                 completion(error)

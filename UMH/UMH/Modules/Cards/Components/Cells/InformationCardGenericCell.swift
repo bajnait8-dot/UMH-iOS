@@ -14,6 +14,7 @@ protocol InformationCardGenericCellDelegate: AnyObject {
     func didTapContact(contactInformation: ImportantContactsResponseData)
     func didTapSpecificCard(cardInformation: CardsResponseData)
     func didTapDistribution(distribution: DistributionResponseData)
+    func didTapTask(task: TaskResponseData)
 }
 
 class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -46,6 +47,10 @@ class InformationCardGenericCell: NibDesignableCollectionViewCell, CellConfigura
     
     @IBAction func cellButtonAction(_ sender: Any) {
         switch type {
+        case .newTask:
+            if let task = currentObject as? TaskResponseData {
+                delegate?.didTapTask(task: task)
+            }
         case .distributions:
             if let distribution = currentObject as? DistributionResponseData {
                 delegate?.didTapDistribution(distribution: distribution)
@@ -81,6 +86,20 @@ extension InformationCardGenericCell {
     func configure(with object: Any?) {
         currentObject = object
         switch type {
+        case .newTask:
+            if let task = object as? TaskResponseData {
+                titleLabel.text = task.taskName
+                if task.taskCompleted ?? false {
+                    imageView.image = UIImage(named: "taskBluecircleLigth")
+                    let date = task.taskCreationDate
+                    let message = task.taskDescription
+                    subTitleLabel.text = "\(message ?? "")\n\(date ?? "")"
+                    titleLabel.textColor = UIColor(fromHex: "#273B80")
+                } else {
+                    imageView.image = UIImage(named: "taskBlueCircleStrong")
+                    subTitleLabel.text = task.taskDescription
+                }
+            }
         case .distributions:
             if let distribution = object as? DistributionResponseData {
                 titleLabel.text = distribution.distributionTo
@@ -137,6 +156,15 @@ extension InformationCardGenericCell {
             break
             
             // MARK: - Integrated cases start from here
+            
+        case .newTask:
+            initialsLabel.isHidden = true
+            initialsView.isHidden = true
+            initialsView.backgroundColor = UIColor(fromHex: "#273B80")
+            imageView.isHidden = false
+            titleLabel.textColor = UIColor(fromHex: "#050835")
+            titleLabel.font = UIFont(name: "Inter-Bold", size: 14.0)
+            subTitleLabel.textColor = UIColor(fromHex: "#4A4A4A")
         case .favorites:
             initialsLabel.isHidden = true
             initialsView.isHidden = false

@@ -67,6 +67,8 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
             deleteAction {
                 self.deleteFavorite()
             }
+        case .newTask:
+            break
         }
     }
     
@@ -111,6 +113,8 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             firstTextField.text = firstValue
             secondTextField.text = secondValue
             thirdTextField.text = thirdvalue
+        case .newTask:
+            break
         }
     }
     
@@ -148,6 +152,8 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             updateDistribution()
         case .favorites:
             updateFavorite()
+        case .newTask:
+            break
         }
     }
     

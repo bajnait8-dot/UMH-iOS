@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Alamofire
 import MobileCoreServices
 import UniformTypeIdentifiers
 
@@ -13,17 +14,42 @@ class TaskDetailsViewController: UIViewController {
     
     @IBOutlet weak var taskTitle: UILabel!
     @IBOutlet weak var taskDescription: UILabel!
-    @IBOutlet weak var taskImageView: UIImageView!
+    @IBOutlet weak var taskdefaultImageView: UIImageView!
     @IBOutlet weak var taskDetaillabel: UILabel!
     @IBOutlet weak var taskTextView: UITextView!
     @IBOutlet weak var completionButton: UIButton!
     @IBOutlet weak var completionLabel: UILabel!
     @IBOutlet weak var selectFileButton: UIButton!
-    @IBOutlet weak var continueButton: UIButton!
+    @IBOutlet weak var taskImageView: UIImageView!
+    @IBOutlet weak var deleteOutlet: UIButton!
+    @IBOutlet weak var backOutlet: UIButton!
+    @IBOutlet weak var taskCompletedOutletLabel: UILabel!
+    @IBOutlet weak var taskCompletedDateLabel: UILabel!
+    
+    // Retrieve values
+    var taskID: String?
+    var taskTitleFromService: String?
+    var taskDescriptionFromService: String?
+    var taskDate: String?
+    var taskFileURL: String?
+    var taskCompleted: Bool? {
+        didSet {
+            updateCompletionButtonAppearance()
+        }
+    }
+    
+    private let checkColor = UIColor(named: "#1B1B3A") ?? .black
+    private var isCheckBoxChecked = false {
+        didSet {
+            updateCheckBoxAppearance()
+            updateContinueButtonState()
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        downloadImage()
     }
     
     @IBAction func completionAction(_ sender: Any) {
@@ -34,16 +60,72 @@ class TaskDetailsViewController: UIViewController {
         showAlert()
     }
     
-    @IBAction func continueAction(_ sender: Any) {
+    @IBAction func deleteAction(_ sender: Any) {
         
+    }
+    
+    @IBAction func backAction(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension TaskDetailsViewController {
     private func setupUI() {
         taskImageView.layer.cornerRadius = 20
+        taskImageView.isHidden = true
+        taskCompletedOutletLabel.isHidden = true
+        taskCompletedDateLabel.isHidden = true
         taskImageView.layer.masksToBounds = true
-        continueButton.layer.cornerRadius = 20.0
+        taskDescription.text = taskTitleFromService
+        taskTextView.text = taskDescriptionFromService
+        
+        completionButton.layer.borderColor = UIColor(named: "#1B1B3A")?.cgColor
+        completionButton.layer.borderWidth = 2.0
+        completionButton.layer.cornerRadius = 6.0
+        completionButton.layer.masksToBounds = true
+
+        updateCompletionButtonAppearance()
+    }
+    
+    private func updateCheckBoxAppearance() {
+        if isCheckBoxChecked {
+            completionButton.backgroundColor = checkColor
+        } else {
+            completionButton.backgroundColor = UIColor.clear
+        }
+    }
+    
+    private func updateContinueButtonState() {
+        completionButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
+    }
+    
+    private func updateCompletionButtonAppearance() {
+        guard let completionButton = completionButton else {
+            return
+        }
+        
+        if let taskCompleted = taskCompleted, taskCompleted {
+            completionButton.backgroundColor = checkColor
+            completionButton.layer.borderColor = UIColor.clear.cgColor
+            completionButton.setTitleColor(.white, for: .normal)
+        } else {
+            completionButton.backgroundColor = .clear
+            completionButton.layer.borderColor = checkColor.cgColor
+            completionButton.setTitleColor(checkColor, for: .normal)
+        }
+    }
+    
+    private func downloadImage() {
+        guard let urlString = taskFileURL, let url = URL(string: urlString) else {
+            return
+        }
+        AF.request(url).responseData { response in
+            if let data = response.data, let image = UIImage(data: data) {
+                DispatchQueue.main.async {
+                    self.taskdefaultImageView.image = image
+                }
+            }
+        }
     }
 }
 
@@ -86,26 +168,28 @@ extension TaskDetailsViewController: UIImagePickerControllerDelegate, UINavigati
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let selectedURL = urls.first, selectedURL.pathExtension.lowercased() == "pdf" else { return }
-        let pdfViewerVC = ViewControllerFactory.pdfViewer(url: selectedURL)
-        if let navigationController = self.navigationController {
-            navigationController.pushViewController(pdfViewerVC, animated: true)
+        guard let selectedURL = urls.first else { return }
+        if selectedURL.pathExtension.lowercased() == "pdf" {
+            self.taskImageView.isHidden = true
+            self.taskCompletedOutletLabel.isHidden = true
+            self.taskCompletedDateLabel.isHidden = true
         } else {
-            let navController = UINavigationController(rootViewController: pdfViewerVC)
-            navController.modalPresentationStyle = .fullScreen
-            self.present(navController, animated: true, completion: nil)
+            // Manejar otros tipos de archivos si es necesario
         }
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        // Handle cancellation of document picker
+        // Manejar la cancelación del selector de documentos
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-        self.dismiss(animated: true) {
-            guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-            let imageViewerVC = ViewControllerFactory.imageViewer(image: image)
-            self.navigationController?.pushViewController(imageViewerVC, animated: true)
+        picker.dismiss(animated: true) {
+            if let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
+                self.taskImageView.isHidden = false
+                self.taskImageView.image = image
+                self.taskCompletedOutletLabel.isHidden = false
+                self.taskCompletedDateLabel.isHidden = false
+            }
         }
     }
 

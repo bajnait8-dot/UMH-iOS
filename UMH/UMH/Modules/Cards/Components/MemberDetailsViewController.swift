@@ -129,6 +129,8 @@ extension MemberDetailsViewController {
             updateContactInformation()
         case .cardsList:
             break
+        case .newTask:
+            break
         }
     }
     
@@ -183,6 +185,8 @@ extension MemberDetailsViewController {
             deleteContact()
         case .cardsList:
             deleteCard()
+        case .newTask:
+            break
         }
     }
     
