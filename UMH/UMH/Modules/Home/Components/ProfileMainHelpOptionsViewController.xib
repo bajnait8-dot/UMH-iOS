@@ -12,6 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileMainHelpOptionsViewController" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="UMHPlan" destination="5fX-t3-OyM" id="wsN-t6-HNM"/>
+                <outlet property="closeOutlet" destination="eJf-fh-Mqe" id="rSj-dc-GWF"/>
                 <outlet property="contactSupport" destination="vCy-g6-PwF" id="Wv9-gg-wdX"/>
                 <outlet property="faqQuestions" destination="lCc-by-QlB" id="PiH-8A-NoV"/>
                 <outlet property="mainStack" destination="dhR-HA-y80" id="JyO-tf-Bd6"/>
@@ -141,21 +142,37 @@
                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="264" id="eqs-hP-772"/>
                     </constraints>
                 </stackView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eJf-fh-Mqe">
+                    <rect key="frame" x="163" y="609" width="48" height="38"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="38" id="KNa-73-UeM"/>
+                        <constraint firstAttribute="width" constant="48" id="tGN-xF-tSG"/>
+                    </constraints>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" image="closeButton"/>
+                    <connections>
+                        <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="LGc-eb-AbY"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="eJf-fh-Mqe" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="163" id="2fc-N4-YQK"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="dhR-HA-y80" secondAttribute="trailing" constant="16" id="6S8-7L-B8N"/>
                 <constraint firstItem="j8N-nH-QWW" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="16" id="LPa-uA-lqT"/>
                 <constraint firstItem="dhR-HA-y80" firstAttribute="top" secondItem="j8N-nH-QWW" secondAttribute="bottom" constant="32" id="Mb4-rQ-lhE"/>
                 <constraint firstItem="j8N-nH-QWW" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="NKf-YW-Yx4"/>
                 <constraint firstAttribute="trailing" secondItem="j8N-nH-QWW" secondAttribute="trailing" constant="121" id="ofG-2m-K7g"/>
                 <constraint firstItem="dhR-HA-y80" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="p04-fB-dyl"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="eJf-fh-Mqe" secondAttribute="trailing" constant="164" id="tr8-7c-4Ff"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="eJf-fh-Mqe" secondAttribute="bottom" constant="20" id="vsc-Q3-Tls"/>
             </constraints>
             <point key="canvasLocation" x="138" y="20"/>
         </view>
     </objects>
     <resources>
+        <image name="closeButton" width="24" height="24"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

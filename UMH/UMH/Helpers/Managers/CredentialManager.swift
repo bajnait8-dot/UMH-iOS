@@ -202,3 +202,34 @@ open class CredentialManager {
         }
     }
 }
+
+extension CredentialManager {
+    public func signOut() {
+        let keys = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.name,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.email,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.password,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.phone,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.socialSecurityNumber,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.birthDay,
+            Constants.MobileKeys.userEnabledBiometrics,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.insurancePolicy,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.will,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.state,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.photoURL,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pushApn,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromSignUp,
+            Constants.UserDefaultsKeys.bearerToken,
+            Constants.UserDefaultsKeys.firebaseUID,
+            Constants.UserDefaultsKeys.userCompletesTheirProfile,
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userProfileImage
+        ]
+        
+        for key in keys {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+        
+        UserDefaults.standard.synchronize()
+    }
+}

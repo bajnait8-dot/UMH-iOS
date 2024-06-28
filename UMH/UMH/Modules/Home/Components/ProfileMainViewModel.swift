@@ -14,8 +14,6 @@ class ProfileMainViewModel {
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
     
-    
-    
     private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
         AF.request(url).responseData { response in
             switch response.result {

@@ -46,7 +46,8 @@ class ProfileDetailsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupLoaderView()
+        setupBasicLoader()
+        fetchUserData()
         initialConfiguration()
         NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
     }
@@ -55,7 +56,6 @@ class ProfileDetailsViewController: UIViewController {
         super.viewWillAppear(animated)
         setupNavigationBar()
         fetchStates()
-        fetchUserData()
         updateFields()
     }
     
@@ -224,6 +224,22 @@ extension ProfileDetailsViewController {
         viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
     
+    private func removeData() {
+        viewModel?.credentialManager.userName = nil
+        viewModel?.credentialManager.userEmail = nil
+        viewModel?.credentialManager.userPhone = nil
+        viewModel?.credentialManager.socialSecurityNumber = nil
+        viewModel?.credentialManager.state = nil
+        viewModel?.credentialManager.userProfileImage = nil
+        viewModel?.updateDataOnUserDefaultsAndFirestore()
+        nameTextField.text = ""
+        profileImage.image = UIImage(named: "AddProfileImage")
+        emailTextField.text = ""
+        cellPhoneTextField.text = ""
+        socialSecurityNumberTextField.text = ""
+        statePicker.text = ""
+    }
+    
     private func configureStackView(_ stackView: UIStackView, borderColor: String) {
         stackView.layer.cornerRadius = 8.0
         stackView.layer.borderWidth = 1.0
@@ -255,19 +271,40 @@ extension ProfileDetailsViewController {
     }
     
     private func fetchUserData() {
-        showLoader()
+        showBasicLoader()
         viewModel?.getAndUpdateUserData(completion: { error in
-            if error != nil {
-                DispatchQueue.main.async {
-                    self.navigationController?.popViewController(animated: true)
-                }
-            } else {
-                UserDefaults.standard.synchronize()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    self.hideLoader()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                if let error = error {
+                    self.removeData()
+                    self.hideBasicLoader()
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
+                        self.dismiss(animated: true)
+                    })
+                } else {
+                    self.hideBasicLoader()
+                    UserDefaults.standard.synchronize()
                 }
             }
         })
+    }
+    
+    private func setupBasicLoader() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView!.center
+        activityIndicator.startAnimating()
+        loaderView?.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView!)
+        loaderView?.isHidden = true
+    }
+    
+    private func showBasicLoader() {
+        loaderView?.isHidden = false
+    }
+    
+    private func hideBasicLoader() {
+        loaderView?.isHidden = true
     }
     
     private func saveData() {

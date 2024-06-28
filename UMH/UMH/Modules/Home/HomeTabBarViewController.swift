@@ -15,11 +15,16 @@ class HomeTabBarViewController: UITabBarController {
         super.viewDidLoad()
         setupTabBar()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
-        guard let isUserCompleted = viewModel?.credentialManager.userCompletesTheirProfile else { return }
         if userComesFromSignUp {
             biometricConfiguration()
-        } else if !isUserCompleted {
-            completeProfile()
+        } else {
+            if let isUserCompleted = viewModel?.credentialManager.userCompletesTheirProfile {
+                if !isUserCompleted {
+                    completeProfile()
+                }
+            } else {
+                print("isUserCompleted is nil or data is not available yet")
+            }
         }
     }
 }

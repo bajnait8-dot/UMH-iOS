@@ -196,9 +196,10 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class var profileMainHelpOptions: ProfileMainHelpOptionsViewController {
+    class func profileMainHelpOptions(delegate: ProfileMainHelpOptionsDelegate?) -> ProfileMainHelpOptionsViewController {
         let returnable = controllerFromNib(type: ProfileMainHelpOptionsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.viewModel = ProfileMainViewModel()
+        returnable.delegate = delegate
         returnable.modalPresentationStyle = .automatic
         return returnable
     }

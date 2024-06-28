@@ -69,7 +69,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func navigationBarRightAction(_ sender: Any) {
-        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions(delegate: self)
         addChild(profileMainHelpOptionsVC)
         profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
         self.view.addSubview(profileMainHelpOptionsVC.view)
@@ -96,6 +96,7 @@ extension ProfileMainViewController {
     
     private func signOutAndDeleteUserData() {
         clearUserDefaults()
+        viewModel?.credentialManager.signOut()
         firebaseManager.signOut { success, error in
             if success {
                 DispatchQueue.main.async {
@@ -107,30 +108,7 @@ extension ProfileMainViewController {
         }
     }
     
-    private func fetchUserData() {
-        viewModel?.getAndUpdateUserData(completion: { error in
-            if let error = error {
-                // Manage error
-                print("Error occurred: \(error.localizedDescription)")
-            } else {
-                UserDefaults.standard.synchronize()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
-                    self.navigationController?.pushViewController(ViewControllerFactory.profileDetails, animated: true)
-                })
-            }
-        })
-    }
-    
     private func clearUserDefaults() {
-        let languageSwitcherShowValue = UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
-        let allKeys = UserDefaults.standard.dictionaryRepresentation().keys
-        for key in allKeys {
-            if key != Constants.UserDefaultsKeys.languageSwitcherShow {
-                UserDefaults.standard.removeObject(forKey: key)
-            }
-        }
-        
-        UserDefaults.standard.set(languageSwitcherShowValue, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
         UserDefaults.standard.synchronize()
     }
     
@@ -168,5 +146,18 @@ extension ProfileMainViewController: InformationListGenericViewControllerDelegat
     
     func backButton(_ viewController: InformationListGenericViewController) {
         self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension ProfileMainViewController: ProfileMainHelpOptionsDelegate {
+    func didTapClose() {
+        if let profileMainHelpOptionsVC = children.first(where: { $0 is ProfileMainHelpOptionsViewController }) {
+            UIView.animate(withDuration: 0.5, animations: {
+                profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+            }, completion: { _ in
+                profileMainHelpOptionsVC.view.removeFromSuperview()
+                profileMainHelpOptionsVC.removeFromParent()
+            })
+        }
     }
 }

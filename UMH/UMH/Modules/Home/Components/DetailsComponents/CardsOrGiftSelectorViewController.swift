@@ -43,7 +43,7 @@ extension CardsOrGiftSelectorViewController {
     }
     
     private func navigationbarOptions() {
-        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions(delegate: self)
         addChild(profileMainHelpOptionsVC)
         profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
         self.view.addSubview(profileMainHelpOptionsVC.view)
@@ -90,5 +90,18 @@ extension CardsOrGiftSelectorViewController: InformationListGenericViewControlle
     
     func backButton(_ viewController: InformationListGenericViewController) {
         self.navigationController?.popViewController(animated: true)
+    }
+}
+
+extension CardsOrGiftSelectorViewController: ProfileMainHelpOptionsDelegate {
+    func didTapClose() {
+        if let profileMainHelpOptionsVC = children.first(where: { $0 is ProfileMainHelpOptionsViewController }) {
+            UIView.animate(withDuration: 0.5, animations: {
+                profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+            }, completion: { _ in
+                profileMainHelpOptionsVC.view.removeFromSuperview()
+                profileMainHelpOptionsVC.removeFromParent()
+            })
+        }
     }
 }

@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol ProfileMainHelpOptionsDelegate: AnyObject {
+    func didTapClose()
+}
+
 class ProfileMainHelpOptionsViewController: UIViewController {
     
     @IBOutlet weak var mainStack: UIStackView!
@@ -16,8 +20,10 @@ class ProfileMainHelpOptionsViewController: UIViewController {
     @IBOutlet weak var tutorial: UIButton!
     @IBOutlet weak var termsAndConditions: UIButton!
     @IBOutlet weak var privacy: UIButton!
+    @IBOutlet weak var closeOutlet: UIButton!
     
     var viewModel: ProfileMainViewModel?
+    weak var delegate: ProfileMainHelpOptionsDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,6 +52,10 @@ class ProfileMainHelpOptionsViewController: UIViewController {
     
     @IBAction func privacyAction(_ sender: Any) {
         
+    }
+    
+    @IBAction func closeAction(_ sender: Any) {
+        delegate?.didTapClose()
     }
 }
 
