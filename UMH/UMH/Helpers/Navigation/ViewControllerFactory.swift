@@ -334,6 +334,16 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func distributionDetails(distributionTo: String, distributionAmmount: String, distributionReason: String, distributionRelationShip: String) -> DistributionDetailsViewController {
+        let returnable = controllerFromNib(type: DistributionDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = InformationListGenericViewModel()
+        returnable.distributionTo = distributionTo
+        returnable.distributionAmmount = distributionAmmount
+        returnable.distributionReason = distributionReason
+        returnable.distributionRelationShip = distributionRelationShip
+        return returnable
+    }
+    
     // MARK: - Favorites creation
     class var newFavorite: NewFavoriteSelectionViewController {
         let returnable = controllerFromNib(type: NewFavoriteSelectionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)

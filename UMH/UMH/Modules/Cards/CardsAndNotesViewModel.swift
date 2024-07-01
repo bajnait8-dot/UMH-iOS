@@ -221,7 +221,7 @@ extension CardsAndNotesViewModel {
 
 // MARK: - Task
 extension CardsAndNotesViewModel {
-    final func updateTask(taskID: String, taskCompleted: Bool, taskDescription: String, taskName: String, taskFileURL: String, completion: @escaping (Error?) -> Void) {
+    final func updateTask(taskID: String, taskCompleted: Bool, taskDescription: String, taskName: String, taskFileURL: String, taskDoneFileURL: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
@@ -240,7 +240,8 @@ extension CardsAndNotesViewModel {
                 Constants.APIEnvironment.Tasks.taskName: taskName,
                 Constants.APIEnvironment.Tasks.taskCompleted: taskCompleted,
                 Constants.APIEnvironment.Tasks.taskDescription: taskDescription,
-                Constants.APIEnvironment.Tasks.taskFileURL: taskFileURL
+                Constants.APIEnvironment.Tasks.taskFileURL: taskFileURL,
+                Constants.APIEnvironment.Tasks.taskDoneFileURL: taskDoneFileURL ?? ""
             ]
         ]
         

@@ -69,11 +69,13 @@ extension HomeTabBarViewController {
     
     private func fetchUserData() {
         viewModel?.getAndUpdateUserData(completion: { error in
-            if let error = error {
-                // Manage error
-                print("Error occurred: \(error.localizedDescription)")
-            } else {
-                // Manage success
+            DispatchQueue.main.async {
+                if let error = error {
+                    // Manage error
+                    print("Error occurred: \(error.localizedDescription)")
+                } else {
+                    // Manage success
+                }
             }
         })
     }

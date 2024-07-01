@@ -218,6 +218,8 @@
 		8C9CD4E62C2CA8B700B06486 /* LegacyContactData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */; };
 		8C9CD4E92C2CB83E00B06486 /* AddLegacyResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */; };
 		8C9CD4EE2C2DA2D400B06486 /* TaskResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4ED2C2DA2D400B06486 /* TaskResponse.swift */; };
+		8C9D35E32C2F980D00975164 /* DistributionDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9D35E12C2F980D00975164 /* DistributionDetailsViewController.swift */; };
+		8C9D35E42C2F980D00975164 /* DistributionDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C9D35E22C2F980D00975164 /* DistributionDetailsViewController.xib */; };
 		8C9E01D42C272E7C006CE5E3 /* ContactAddedResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D32C272E7C006CE5E3 /* ContactAddedResponse.swift */; };
 		8C9E01D72C273B27006CE5E3 /* CardsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D62C273B27006CE5E3 /* CardsResponse.swift */; };
 		8C9E01D92C273DE0006CE5E3 /* UINavigationController+Extensons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9E01D82C273DE0006CE5E3 /* UINavigationController+Extensons.swift */; };
@@ -578,6 +580,8 @@
 		8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyContactData.swift; sourceTree = "<group>"; };
 		8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLegacyResponse.swift; sourceTree = "<group>"; };
 		8C9CD4ED2C2DA2D400B06486 /* TaskResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskResponse.swift; sourceTree = "<group>"; };
+		8C9D35E12C2F980D00975164 /* DistributionDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionDetailsViewController.swift; sourceTree = "<group>"; };
+		8C9D35E22C2F980D00975164 /* DistributionDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DistributionDetailsViewController.xib; sourceTree = "<group>"; };
 		8C9E01D32C272E7C006CE5E3 /* ContactAddedResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactAddedResponse.swift; sourceTree = "<group>"; };
 		8C9E01D62C273B27006CE5E3 /* CardsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsResponse.swift; sourceTree = "<group>"; };
 		8C9E01D82C273DE0006CE5E3 /* UINavigationController+Extensons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+Extensons.swift"; sourceTree = "<group>"; };
@@ -1205,6 +1209,8 @@
 				658775292BACFEE30030643F /* DistributionModel.swift */,
 				8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */,
 				8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */,
+				8C9D35E12C2F980D00975164 /* DistributionDetailsViewController.swift */,
+				8C9D35E22C2F980D00975164 /* DistributionDetailsViewController.xib */,
 			);
 			path = Distributions;
 			sourceTree = "<group>";
@@ -1212,7 +1218,6 @@
 		65FBB8532B4315D20051208B /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				8C29BE482C2C91D80088D7DB /* Legacy */,
 				6515269C2B5B633A000176A0 /* Cards */,
 				65C9A34E2B7D212500704246 /* CoreData */,
 				65FA65452B653463008AF80E /* Distributions */,
@@ -1221,6 +1226,7 @@
 				65CBD1182B68319C00526E95 /* Gifts */,
 				656DC3942B4782B500817898 /* Home */,
 				65FBB85C2B431D1E0051208B /* LanguageSwitcher */,
+				8C29BE482C2C91D80088D7DB /* Legacy */,
 				654E99D72B7171E700B6083E /* Login */,
 				65FBB8562B43162C0051208B /* MainView */,
 				65DE579B2B69396900FBFFF7 /* Notes */,
@@ -2041,6 +2047,7 @@
 				658AD01D2B43233D000029D5 /* Inter-Regular.ttf in Resources */,
 				8CCE67632C0FF7DE001FF4C2 /* KRV.db in Resources */,
 				6590403C2B45DAE300B88105 /* GenericWhiteModalViewController.xib in Resources */,
+				8C9D35E42C2F980D00975164 /* DistributionDetailsViewController.xib in Resources */,
 				8CCE67622C0FF7DE001FF4C2 /* KJV.db in Resources */,
 				656DC3932B477EDB00817898 /* ProfileCreationBirthdayViewController.xib in Resources */,
 				659C711F2B43A523009C375E /* OnboardingSlides.xib in Resources */,
@@ -2421,6 +2428,7 @@
 				658775282BACFE850030643F /* MyFavouritesModel.swift in Sources */,
 				8CCE67182C0FF7DE001FF4C2 /* JKSegmentedControl.swift in Sources */,
 				8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */,
+				8C9D35E32C2F980D00975164 /* DistributionDetailsViewController.swift in Sources */,
 				8CCE67102C0FF7DE001FF4C2 /* HomeVC+ScrollView.swift in Sources */,
 				654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */,
 				659F93D72B73CA9A0048BE31 /* Constants.swift in Sources */,
@@ -2638,7 +2646,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2662,7 +2670,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2683,7 +2691,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2707,7 +2715,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = life.unlockmyheart.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -46,7 +46,7 @@
                     <nil key="highlightedColor"/>
                 </label>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="rSy-GC-Zuq" userLabel="DestinationStack">
-                    <rect key="frame" x="16" y="198" width="343" height="74"/>
+                    <rect key="frame" x="16" y="272" width="343" height="74"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa su número celular" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J4W-bx-Mzq">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
@@ -66,7 +66,7 @@
                     </constraints>
                 </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Ao9-fd-y0T" userLabel="CardType">
-                    <rect key="frame" x="16" y="292" width="343" height="74"/>
+                    <rect key="frame" x="16" y="84" width="343" height="74"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa su nombre completo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9JC-qJ-GbI">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
@@ -86,7 +86,7 @@
                     </constraints>
                 </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="jt9-wT-hSK" userLabel="CardTitleStack">
-                    <rect key="frame" x="16" y="104" width="343" height="74"/>
+                    <rect key="frame" x="16" y="178" width="343" height="74"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa su correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DcF-SN-hUu">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
@@ -133,7 +133,7 @@
                     </connections>
                 </button>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="skR-rc-OPO" userLabel="CardType">
-                    <rect key="frame" x="16" y="382" width="343" height="74"/>
+                    <rect key="frame" x="16" y="366" width="343" height="74"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa parentezco" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zzf-TR-PQq">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
@@ -157,18 +157,18 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="Ao9-fd-y0T" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="4Pg-X9-Gfk"/>
-                <constraint firstItem="rSy-GC-Zuq" firstAttribute="top" secondItem="jt9-wT-hSK" secondAttribute="bottom" constant="20" id="4e9-Wj-AGl"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="sto-kq-Xtu" secondAttribute="trailing" constant="49" id="5x7-K1-vY0"/>
                 <constraint firstItem="x9m-sY-Jjw" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="8e8-T5-ntc"/>
-                <constraint firstItem="skR-rc-OPO" firstAttribute="top" secondItem="Ao9-fd-y0T" secondAttribute="bottom" constant="16" id="9uI-zV-XqG"/>
-                <constraint firstItem="jt9-wT-hSK" firstAttribute="top" secondItem="sto-kq-Xtu" secondAttribute="bottom" constant="54" id="CxH-uX-mId"/>
                 <constraint firstItem="sto-kq-Xtu" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="FLu-72-WXI"/>
+                <constraint firstItem="rSy-GC-Zuq" firstAttribute="top" secondItem="jt9-wT-hSK" secondAttribute="bottom" constant="20" id="FTo-ai-qE7"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="x9m-sY-Jjw" secondAttribute="bottom" constant="20" id="GVk-lc-jtz"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="skR-rc-OPO" secondAttribute="trailing" constant="16" id="K2M-Iy-g5w"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="7LT-Nl-Lxa" secondAttribute="trailing" constant="27" id="NFg-U2-cPi"/>
                 <constraint firstItem="rSy-GC-Zuq" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Qvv-EZ-IhP"/>
-                <constraint firstItem="Ao9-fd-y0T" firstAttribute="top" secondItem="rSy-GC-Zuq" secondAttribute="bottom" constant="20" id="VDM-l7-ks4"/>
+                <constraint firstItem="skR-rc-OPO" firstAttribute="top" secondItem="rSy-GC-Zuq" secondAttribute="bottom" constant="20" id="TNG-H5-qX6"/>
                 <constraint firstItem="skR-rc-OPO" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Wsn-4D-qSf"/>
+                <constraint firstItem="jt9-wT-hSK" firstAttribute="top" secondItem="Ao9-fd-y0T" secondAttribute="bottom" constant="20" id="XuQ-gc-02S"/>
+                <constraint firstItem="Ao9-fd-y0T" firstAttribute="top" secondItem="sto-kq-Xtu" secondAttribute="bottom" constant="34" id="dI5-ga-c7Y"/>
                 <constraint firstItem="jt9-wT-hSK" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="ebk-7e-anQ"/>
                 <constraint firstItem="7LT-Nl-Lxa" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="gbL-Qq-R4G"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Ao9-fd-y0T" secondAttribute="trailing" constant="16" id="jjn-lc-kAu"/>

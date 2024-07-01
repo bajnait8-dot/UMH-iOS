@@ -43,6 +43,7 @@ class TaskDetailsViewController: UIViewController {
     var taskDescriptionFromService: String?
     var taskDate: String?
     var taskFileURL: String?
+    var taskDoneFileURL: String?
     var taskCompleted: Bool? {
         didSet {
             updateCompletionButtonAppearance()
@@ -86,7 +87,7 @@ class TaskDetailsViewController: UIViewController {
     
     @IBAction func backAction(_ sender: Any) {
         if checkForChanges() {
-            viewModel?.updateTask(taskID: taskID ?? "", taskCompleted: taskCompleted ?? false, taskDescription: taskDescriptionFromService ?? "", taskName: taskTitleFromService ?? "", taskFileURL: taskFileURL ?? "", completion: { error in
+            viewModel?.updateTask(taskID: taskID ?? "", taskCompleted: taskCompleted ?? false, taskDescription: taskDescriptionFromService ?? "", taskName: taskTitleFromService ?? "", taskFileURL: taskFileURL ?? "", taskDoneFileURL: taskDoneFileURL, completion: { error in
                 DispatchQueue.main.async {
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")

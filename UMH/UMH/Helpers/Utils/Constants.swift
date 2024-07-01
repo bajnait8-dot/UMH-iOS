@@ -113,6 +113,17 @@ struct Constants {
             static let taskName = "taskName"
             static let taskDescription = "taskDescription"
             static let taskFileURL = "taskFileURL"
+            static let taskDoneFileURL = "taskDoneFileURL"
+        }
+        
+        struct Distributions {
+            static let newInformation = "NewInformation"
+            static let distributionCollection = "Distribution"
+            static let distributionID = "distributionID"
+            static let distributionTo = "distributionTo"
+            static let distributionAmmount = "distributionAmmount"
+            static let distributionReason = "distributionReason"
+            static let distributionRelationShip = "distributionRelationShip"
         }
     }
     

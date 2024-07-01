@@ -71,22 +71,17 @@ extension SignUpCellPhoneViewController {
     }
     
     private func validatePhoneNumber() {
-        if let phoneNumber = textField.text {
-            let cleanedNumber = phoneNumber.trimmingCharacters(in: .whitespacesAndNewlines)
-            
-            let isValidUSANumber = cleanedNumber.count == 10 && cleanedNumber.range(of: "^[0-9]{10}$", options: .regularExpression) != nil
-            
-            if isValidUSANumber {
-                continueButton.isEnabled = true
-                continueButton.backgroundColor = UIColor(named: "UMHMidnightBlue")
-            } else {
-                continueButton.isEnabled = false
-                continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
-            }
-        } else {
+        guard let phoneNumber = textField.text else {
             continueButton.isEnabled = false
             continueButton.backgroundColor = UIColor(named: "UMHSkyBlue")
+            return
         }
+        
+        let cleanedNumber = phoneNumber.trimmingCharacters(in: .whitespacesAndNewlines)
+        let isValidUSANumber = cleanedNumber.count == 10 && cleanedNumber.range(of: "^[0-9]{10}$", options: .regularExpression) != nil
+        
+        continueButton.isEnabled = isValidUSANumber
+        continueButton.backgroundColor = isValidUSANumber ? UIColor(named: "UMHMidnightBlue") : UIColor(named: "UMHSkyBlue")
     }
     
     private func addDoneButtonToKeyboard() {
