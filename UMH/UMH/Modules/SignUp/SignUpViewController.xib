@@ -3,7 +3,7 @@
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -30,52 +30,52 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xeo-ES-7sV">
-                    <rect key="frame" x="16" y="509" width="343" height="40"/>
-                    <color key="backgroundColor" name="UMHMidnightBlue"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="siT-e2-3NH" userLabel="ButtonsStack">
+                    <rect key="frame" x="16" y="509" width="343" height="98"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xeo-ES-7sV">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="43.5"/>
+                            <color key="backgroundColor" name="UMHMidnightBlue"/>
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
+                            <connections>
+                                <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="R3S-yP-OQ1"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
+                            <rect key="frame" x="0.0" y="63.5" width="343" height="34.5"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
+                            <connections>
+                                <action selector="backButtonAction:" destination="-1" eventType="touchUpInside" id="qzA-YB-cSy"/>
+                            </connections>
+                        </button>
+                    </subviews>
                     <constraints>
-                        <constraint firstAttribute="width" constant="343" id="2qw-L7-MPZ"/>
-                        <constraint firstAttribute="height" constant="40" id="zJq-dn-sZw"/>
+                        <constraint firstAttribute="height" constant="98" id="RAg-oR-nIv"/>
                     </constraints>
-                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Continuar"/>
-                    <connections>
-                        <action selector="continueButtonAction:" destination="-1" eventType="touchUpInside" id="R3S-yP-OQ1"/>
-                    </connections>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
-                    <rect key="frame" x="16" y="578" width="343" height="35"/>
+                </stackView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="sKH-ot-ju7">
+                    <rect key="frame" x="16" y="218" width="343" height="70"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="19.5"/>
+                            <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                            <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
+                            <rect key="frame" x="0.0" y="29.5" width="343" height="40.5"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <textInputTraits key="textInputTraits"/>
+                        </textField>
+                    </subviews>
                     <constraints>
-                        <constraint firstAttribute="width" constant="343" id="Lkj-66-MOd"/>
-                        <constraint firstAttribute="height" constant="35" id="bnq-o1-Psz"/>
+                        <constraint firstAttribute="height" constant="70" id="eQY-sg-ZJ9"/>
                     </constraints>
-                    <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Regresar"/>
-                    <connections>
-                        <action selector="backButtonAction:" destination="-1" eventType="touchUpInside" id="qzA-YB-cSy"/>
-                    </connections>
-                </button>
-                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao">
-                    <rect key="frame" x="16" y="258" width="343" height="34"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="34" id="pXl-1n-9Lh"/>
-                        <constraint firstAttribute="width" constant="343" id="qdY-38-nFZ"/>
-                    </constraints>
-                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                    <textInputTraits key="textInputTraits"/>
-                </textField>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
-                    <rect key="frame" x="32" y="229" width="327" height="19"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="327" id="UDe-J1-5MY"/>
-                        <constraint firstAttribute="height" constant="19" id="kXp-oa-FXi"/>
-                    </constraints>
-                    <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
-                    <color key="textColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
-                    <nil key="highlightedColor"/>
-                </label>
+                </stackView>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SignUpMail" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
                     <rect key="frame" x="103" y="20" width="168" height="168"/>
                     <constraints>
@@ -87,21 +87,15 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iAh-XR-8nz" secondAttribute="bottom" constant="54" id="0lk-vk-3n8"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="tBt-36-RlC" secondAttribute="trailing" constant="16" id="1KR-Dc-ucc"/>
                 <constraint firstItem="t5Q-gI-0mY" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="103" id="2ej-dS-Gl0"/>
-                <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="8gk-ax-S91"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="41" id="ARv-V9-drP"/>
+                <constraint firstItem="sKH-ot-ju7" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="6va-CV-Hbh"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="t5Q-gI-0mY" secondAttribute="trailing" constant="104" id="C9g-8Q-R4H"/>
-                <constraint firstItem="iAh-XR-8nz" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="HgQ-2X-aWG"/>
-                <constraint firstItem="Kr1-ES-Rao" firstAttribute="top" secondItem="tBt-36-RlC" secondAttribute="bottom" constant="10" id="Llt-4n-YoT"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xeo-ES-7sV" secondAttribute="trailing" constant="16" id="M1c-Iz-rho"/>
-                <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="PJB-qZ-Z5m"/>
-                <constraint firstItem="iAh-XR-8nz" firstAttribute="top" secondItem="xeo-ES-7sV" secondAttribute="bottom" constant="29" id="SSo-7T-Oic"/>
+                <constraint firstItem="siT-e2-3NH" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Jdv-YN-mSV"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="siT-e2-3NH" secondAttribute="trailing" constant="16" id="KhF-vb-1Xh"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="siT-e2-3NH" secondAttribute="bottom" constant="60" id="Omb-A6-owu"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="sKH-ot-ju7" secondAttribute="trailing" constant="16" id="Q1K-Bs-7up"/>
                 <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="YnK-6T-x2S"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="iAh-XR-8nz" secondAttribute="trailing" constant="16" id="hsW-As-5Ky"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="nY4-1l-bGm"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kr1-ES-Rao" secondAttribute="trailing" constant="16" id="wKG-V0-FKr"/>
+                <constraint firstItem="sKH-ot-ju7" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="30" id="sIi-Ni-kB4"/>
             </constraints>
             <point key="canvasLocation" x="140" y="20.239880059970016"/>
         </view>
