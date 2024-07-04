@@ -114,11 +114,11 @@ extension SignUpPasswordVerificationViewController {
                             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
                         }
                     } else {
-                        self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                        self.navigationController?.pushViewController(ViewControllerFactory.genericErrorWhiteModal(type: .modalErrorFaill, delegate: self), animated: true)
                     }
                 }
             } else {
-                self.showAlert(message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""))
+                self.navigationController?.pushViewController(ViewControllerFactory.genericErrorWhiteModal(type: .modalErrorFaill, delegate: self), animated: true)
             }
         }
     }
@@ -146,5 +146,15 @@ extension SignUpPasswordVerificationViewController: UITextFieldDelegate {
         textField.resignFirstResponder()
         updateContinueButtonState()
         return true
+    }
+}
+
+extension SignUpPasswordVerificationViewController: GenericErrorWhiteModalDelegate {
+    func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+    func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController) {
+        self.navigationController?.popViewController(animated: true)
     }
 }

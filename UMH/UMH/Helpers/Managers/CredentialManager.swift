@@ -159,7 +159,7 @@ open class CredentialManager {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken) as? String
         }
         set {
-            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.bearerToken)
             UserDefaults.standard.synchronize()
         }
     }
@@ -169,7 +169,7 @@ open class CredentialManager {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID) as? String
         }
         set {
-            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.firebaseUID)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.firebaseUID)
             UserDefaults.standard.synchronize()
         }
     }
@@ -179,7 +179,7 @@ open class CredentialManager {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile) as? Bool
         }
         set {
-            UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
             UserDefaults.standard.synchronize()
         }
     }

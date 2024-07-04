@@ -14,7 +14,6 @@ class ProfileCreationNameViewController: UIViewController {
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
-    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     
     var model: SignUpViewModel?
     
@@ -28,7 +27,7 @@ class ProfileCreationNameViewController: UIViewController {
     }
     
     @IBAction func backAction(_ sender: Any) {
-        self.navigationController?.dismiss(animated: true)
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
@@ -38,7 +37,6 @@ extension ProfileCreationNameViewController {
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .default
-        heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         superiorLabel.text = NSLocalizedString("signUpProfileCreationNameTitle", comment: "")
         textField.placeholder = NSLocalizedString("signUpProfileCreationNamePlaceholder", comment: "")

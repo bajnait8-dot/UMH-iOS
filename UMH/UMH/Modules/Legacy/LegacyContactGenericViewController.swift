@@ -65,10 +65,8 @@ extension LegacyContactGenericViewController {
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             imageView.image = UIImage(named: "legacyContactName")
-            
-            elementTextField.keyboardType = .asciiCapable // Cambiado a .asciiCapable para permitir la entrada de texto
-            elementTextField.isUserInteractionEnabled = true // Asegura que el campo de texto sea interactivo
-            
+            elementTextField.keyboardType = .asciiCapable
+            elementTextField.isUserInteractionEnabled = true
         case .mail:
             backButton.isHidden = false
             secondTitleLabel.isHidden = true

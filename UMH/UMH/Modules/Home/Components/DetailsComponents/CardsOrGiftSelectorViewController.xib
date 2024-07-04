@@ -11,10 +11,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CardsOrGiftSelectorViewController" customModule="UMH" customModuleProvider="target">
             <connections>
-                <outlet property="buttonOutlet" destination="FCW-lS-5Fe" id="aeD-7X-qP5"/>
+                <outlet property="buttonOutlet" destination="vCz-0G-Psn" id="ckU-x8-EEm"/>
                 <outlet property="cardsOutlet" destination="VbW-a4-jeb" id="Nox-mh-O9I"/>
                 <outlet property="giftOutlet" destination="gr1-oX-FjB" id="mI8-pd-ag8"/>
-                <outlet property="navigationBar" destination="lrf-0o-QsM" id="08W-sf-qib"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -23,24 +22,6 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lrf-0o-QsM">
-                    <rect key="frame" x="0.0" y="20" width="375" height="44"/>
-                    <items>
-                        <navigationItem id="W6b-Sc-BQB">
-                            <barButtonItem key="rightBarButtonItem" style="plain" id="wl7-ge-0gR">
-                                <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="FCW-lS-5Fe">
-                                    <rect key="frame" x="276" y="3" width="83" height="38"/>
-                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" image="helpNavigation"/>
-                                    <connections>
-                                        <action selector="navigationAction:" destination="-1" eventType="touchUpInside" id="agu-d0-rbG"/>
-                                    </connections>
-                                </button>
-                            </barButtonItem>
-                        </navigationItem>
-                    </items>
-                </navigationBar>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="atT-Th-kcS">
                     <rect key="frame" x="16" y="94" width="343" height="104"/>
                     <subviews>
@@ -55,7 +36,7 @@
                                     <rect key="frame" x="19" y="0.0" width="311.5" height="52"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" title="Cards">
+                                    <buttonConfiguration key="configuration" style="plain" title="Letters">
                                         <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                                     </buttonConfiguration>
                                     <connections>
@@ -105,15 +86,35 @@
                         <constraint firstAttribute="width" constant="343" id="BAu-2g-qVV"/>
                     </constraints>
                 </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nfg-6q-i0j">
+                    <rect key="frame" x="0.0" y="20" width="375" height="51"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vCz-0G-Psn">
+                            <rect key="frame" x="327" y="6" width="48" height="38"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" image="helpNavigation"/>
+                            <connections>
+                                <action selector="navigationAction:" destination="-1" eventType="touchUpInside" id="DZ3-nI-g8e"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="vCz-0G-Psn" firstAttribute="top" secondItem="Nfg-6q-i0j" secondAttribute="top" constant="6" id="KgE-UI-fjm"/>
+                        <constraint firstItem="vCz-0G-Psn" firstAttribute="leading" secondItem="Nfg-6q-i0j" secondAttribute="leading" constant="327" id="oUu-Su-B41"/>
+                        <constraint firstAttribute="bottom" secondItem="vCz-0G-Psn" secondAttribute="bottom" constant="7" id="peU-Od-mbB"/>
+                        <constraint firstAttribute="trailing" secondItem="vCz-0G-Psn" secondAttribute="trailing" id="ujb-Mt-RpV"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="atT-Th-kcS" firstAttribute="top" secondItem="lrf-0o-QsM" secondAttribute="bottom" constant="30" id="ZhF-dB-XXz"/>
-                <constraint firstItem="lrf-0o-QsM" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="f7d-Ih-P1p"/>
-                <constraint firstItem="lrf-0o-QsM" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="j07-Wh-ewG"/>
+                <constraint firstItem="Nfg-6q-i0j" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="GWS-R3-kFp"/>
+                <constraint firstItem="Nfg-6q-i0j" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="HLo-vX-Ski"/>
+                <constraint firstItem="atT-Th-kcS" firstAttribute="top" secondItem="Nfg-6q-i0j" secondAttribute="bottom" constant="23" id="LIb-pq-lpa"/>
                 <constraint firstItem="atT-Th-kcS" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="nFy-FF-p7q"/>
-                <constraint firstItem="lrf-0o-QsM" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="x5c-p9-77e"/>
+                <constraint firstItem="Nfg-6q-i0j" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="wbG-8K-J3x"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="atT-Th-kcS" secondAttribute="trailing" constant="16" id="yKc-Kn-Iaj"/>
             </constraints>
             <point key="canvasLocation" x="-18.399999999999999" y="19.340329835082461"/>

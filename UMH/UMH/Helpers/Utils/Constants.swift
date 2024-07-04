@@ -125,6 +125,10 @@ struct Constants {
             static let distributionReason = "distributionReason"
             static let distributionRelationShip = "distributionRelationShip"
         }
+        
+        struct FirebaseStorage {
+            static let localizablesURL = "gs://umhbackend.appspot.com/Localizable.json"
+        }
     }
     
     struct PrivacyAndContactURL {

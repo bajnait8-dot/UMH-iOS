@@ -14,7 +14,6 @@ class ProfileCreationBirthdayViewController: UIViewController {
     @IBOutlet weak var textField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
-    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     
     var model: SignUpViewModel?
     
@@ -39,7 +38,6 @@ extension ProfileCreationBirthdayViewController {
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
         textField.keyboardType = .phonePad
-        heightConstraint.constant = 50
         continueButton.layer.cornerRadius = 20
         titleLabel.text = NSLocalizedString("signUpProfileCreationBirthdayTitle", comment: "")
         textField.placeholder = NSLocalizedString("signUpProfileCreationBirthdayPlaceholder", comment: "")

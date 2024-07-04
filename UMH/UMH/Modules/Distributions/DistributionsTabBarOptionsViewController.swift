@@ -9,7 +9,6 @@ import UIKit
 
 class DistributionsTabBarOptionsViewController: UIViewController {
     
-    @IBOutlet weak var navigationBar: UINavigationBar!
     @IBOutlet weak var helpButton: UIButton!
     @IBOutlet weak var mainStack: UIStackView!
     @IBOutlet weak var distributionButton: UIButton!
@@ -37,10 +36,7 @@ class DistributionsTabBarOptionsViewController: UIViewController {
 
 extension DistributionsTabBarOptionsViewController {
     private func setupUI() {
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
-        navigationBar.isTranslucent = true
-        navigationBar.backgroundColor = .clear
+        // Do something here
     }
     
     private func navigationbarOptions() {

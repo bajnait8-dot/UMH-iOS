@@ -13,7 +13,7 @@
 "onboardingSlideOneTitle" = "Who & What shaped me.";
 "onboardingSlideOneMessage" = "Create your profile to store important information and special moments.";
 "onboardingSlideTwoTitle" = "Your legacy scripted by your heart.";
-"onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you leave";
+"onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you leave.";
 "onboardingSlideThreeTitle" = "Lifetime of Letters.";
 "onboardingSlideThreeMessage" = "With you every step of the way.";
 "onboardingCreateAccount" = "Create Account";
@@ -68,14 +68,13 @@
 "signUpProfileCreationNamePlaceholder" = "Enter your full name";
 "signUpProfileCreationBirthdayTitle" = "Your date of Birth?";
 "signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yy";
-"signUpProfileCreationPhotoTitle" = "We want to meet you, upload a photo to
-your profile";
+"signUpProfileCreationPhotoTitle" = "We want to meet you, upload a photo to your profile";
 "signUpProfileCreationPhotoSelectPhoto" = "Select from my Gallery";
 "signUpProfileCreationPhotoTakeSelfie" = "Take Selfie";
 
 // Generic modals
 "genericNoInternetModalTitle" = "No Internet Connection!";
-"genericNoInternetModalSubTitle" = "You can Login with limited functions by entering your PIN";
+"genericNoInternetModalSubTitle" = "You can log in with limited functions by entering your PIN";
 "searchFamiliarAccountTitle" = "Search for a loved one's account";
 "searchFamiliarAccountSubTitle" = "Enter the registered contact information";
 "welcomeWhiteModalSuccessTitle" = "Welcome ";
@@ -382,11 +381,11 @@ your profile";
 "pinCreationButtonTitle" = "Continue";
 
 // Legacy
-"legacyFullnameTitle" = "Enter your full name";
+"legacyFullnameTitle" = "Enter their name of the person you trust";
 "legacyFullnamePlaceHolder" = "Fullname";
-"legacyMailTitle" = "Enter your email";
+"legacyMailTitle" = "Enter their email of the person you trust";
 "legacyMailPlaceHolder" = "email@mail.com";
-"legacyPhone" = "Enter your cell phone number";
+"legacyPhone" = "Enter their phone of the person you trust";
 "legacyPhonePlaceHolder" = "10 digits";
 "legacyPIN" = "Create a PIN for the user (4 Digits)";
 "legacyPNPlaceHolder" = "****";
@@ -400,3 +399,11 @@ your profile";
 "taskDetailsBack" = "Return";
 "taskDetailsDone" = "Done";
 "taskDetailsDelete" = "Delete";
+
+// Profile creation
+"profileCreationModalSuccessTitle" = "You have created your profile!";
+"profileCreationModalSuccessMessage" = "Your Personal Space is Ready! Start enjoying all the features.";
+
+// CardsOrGiftsSelector
+"cardsOrGiftsSelectorLettersOption" = "Letters";
+"cardsOrGiftsSelector" = "Gift of a lifetime";

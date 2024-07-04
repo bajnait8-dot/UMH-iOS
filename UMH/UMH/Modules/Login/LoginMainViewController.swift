@@ -73,7 +73,9 @@ extension LoginMainViewController {
                 self.model.credentialsManager.userEmail = email
                 self.model.credentialsManager.userPassword = password
                 self.model?.credentialsManager.userComesFromSignUp = false
-                self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: self.model?.credentialsManager.userName ?? "", delegate: self), animated: true)
+            } else {
+                
             }
         }
     }
@@ -108,5 +110,15 @@ extension LoginMainViewController {
     
     @objc func buttonAction() {
         loginUser()
+    }
+}
+
+extension LoginMainViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        self.navigationController?.popViewController(animated: true)
     }
 }

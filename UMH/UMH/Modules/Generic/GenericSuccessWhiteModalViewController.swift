@@ -16,14 +16,14 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess, accountFound, accountWelcome, accountCanAccessToYourInformation
+    case signUpSuccess, accountWelcome, accountCanAccessToYourInformation
     case accountFoundAfterCheckAccountExistence
     case activateBiometrics
     case noInternet
     case resetPasswordEmailSended
     
     // MARK: - prod cases
-    case importantContactCreated, pinCreated
+    case importantContactCreated, pinCreated, accountFound, profileCreated
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -71,11 +71,12 @@ class GenericSuccessWhiteModalViewController: UIViewController {
 extension GenericSuccessWhiteModalViewController {
     private func setupUI() {
 //        imageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
-        backgroundView.backgroundColor = UIColor(fromHex: "#273B80")
+        backgroundView.backgroundColor = UIColor.white
         imageView.contentMode = .scaleAspectFill
     }
     
     private func setupModal() {
+        continueButtonOutlet.isHidden = false
         laterButton.isHidden = true
         continueButtonOutlet.layer.cornerRadius = 20
         switch type {
@@ -93,8 +94,9 @@ extension GenericSuccessWhiteModalViewController {
         case .accountWelcome:
             titleLabel.text = "\(NSLocalizedString("welcomeWhiteModalSuccessTitle", comment: "").localized) \(userName)!"
             subTitleLabel.text = NSLocalizedString("welcomeWhiteModalSuccessSubTitle", comment: "").localized
-            continueButtonOutlet.isHidden = true
-            imageView.image = UIImage(named: "SignUpSuccess")
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            continueButtonOutlet.isHidden = false
+            imageView.image = UIImage(named: "welcomeLogint")
         case .accountCanAccessToYourInformation:
             titleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationMessage", comment: "").localized
@@ -134,6 +136,13 @@ extension GenericSuccessWhiteModalViewController {
             titleLabel.text = NSLocalizedString("pinCreationTitleModal", comment: "").localized
             subTitleLabel.text = NSLocalizedString("pinCreationMessage", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("pinCreationButtonTitle", comment: "").localized, for: .normal)
+            imageView.image = UIImage(named: "SignUpSuccess")
+        case .profileCreated:
+            laterButton.isHidden = true
+            titleLabel.text = "\(NSLocalizedString("profileCreationModalSuccessTitle", comment: "").localized) \(userName)!"
+            subTitleLabel.text = NSLocalizedString("profileCreationModalSuccessMessage", comment: "").localized
+            continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
+            continueButtonOutlet.isHidden = false
             imageView.image = UIImage(named: "SignUpSuccess")
         }
     }
