@@ -15,6 +15,6 @@ struct FavoritesResponse: Codable {
 
 struct FavoritesResponseData: Codable {
     let favoriteID, favoriteCategory, favoriteTitle, favoriteType: String?
-    let favoriteLink: String?
+    let favoriteNote: String?
     let dateAdded: String?
 }

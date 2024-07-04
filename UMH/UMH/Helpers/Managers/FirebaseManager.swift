@@ -278,46 +278,50 @@ extension FirebaseManager {
         
         let profilePhotosRef = storage.reference().child("\(Constants.FirestoreKeys.mobileUser)/\(userUID)/\(storageBucket)")
         let contentName = "content_\(Date().timeIntervalSince1970)"
-        let contentRef = profilePhotosRef.child(contentName)
         
         var data: Data?
         var fileName: String
-        var metadata: StorageMetadata
+        var metadata = StorageMetadata()
         
         if let image = content as? UIImage, let imageData = image.jpegData(compressionQuality: 0.2) {
             data = imageData
             fileName = "\(contentName).jpeg"
-            metadata = StorageMetadata()
             metadata.contentType = "image/jpeg"
         } else if let fileURL = content as? URL, let fileData = try? Data(contentsOf: fileURL) {
             data = fileData
             fileName = fileURL.lastPathComponent
-            metadata = StorageMetadata()
             metadata.contentType = fileURL.mimeType()
         } else {
             completion(false, nil, NSError(domain: "UploadError", code: 2, userInfo: [NSLocalizedDescriptionKey: "Invalid content type"]))
             return
         }
         
-        contentRef.child(fileName).putData(data!, metadata: metadata) { metadata, error in
+        guard let uploadData = data else {
+            completion(false, nil, NSError(domain: "UploadError", code: 3, userInfo: [NSLocalizedDescriptionKey: "Failed to convert content to data"]))
+            return
+        }
+        
+        let contentRef = profilePhotosRef.child(fileName)
+        
+        contentRef.putData(uploadData, metadata: metadata) { metadata, error in
             if let error = error {
                 completion(false, nil, error)
                 return
             }
             
             guard let _ = metadata else {
-                completion(false, nil, NSError(domain: "UploadError", code: 3, userInfo: [NSLocalizedDescriptionKey: "No metadata returned"]))
+                completion(false, nil, NSError(domain: "UploadError", code: 4, userInfo: [NSLocalizedDescriptionKey: "No metadata returned"]))
                 return
             }
             
-            contentRef.child(fileName).downloadURL { url, error in
+            contentRef.downloadURL { url, error in
                 if let error = error {
                     completion(false, nil, error)
                     return
                 }
                 
                 guard let url = url else {
-                    completion(false, nil, NSError(domain: "UploadError", code: 4, userInfo: [NSLocalizedDescriptionKey: "Failed to get download URL"]))
+                    completion(false, nil, NSError(domain: "UploadError", code: 5, userInfo: [NSLocalizedDescriptionKey: "Failed to get download URL"]))
                     return
                 }
                 

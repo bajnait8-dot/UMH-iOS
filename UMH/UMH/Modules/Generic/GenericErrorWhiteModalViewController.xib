@@ -3,7 +3,7 @@
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -78,7 +78,7 @@ contacta a soporte para obtener ayuda."</string>
                     <nil key="highlightedColor"/>
                 </label>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="TU8-l1-vPH">
-                    <rect key="frame" x="36" y="223" width="321" height="85"/>
+                    <rect key="frame" x="27" y="224" width="321" height="85"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9pf-Ri-PSK">
                             <rect key="frame" x="0.0" y="0.0" width="321" height="40"/>
@@ -113,17 +113,17 @@ contacta a soporte para obtener ayuda."</string>
             <viewLayoutGuide key="safeArea" id="rjP-9L-cGH"/>
             <color key="backgroundColor" name="UMHMidnightBlue"/>
             <constraints>
-                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="TU8-l1-vPH" secondAttribute="trailing" constant="18" id="Axy-XF-EsB"/>
+                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="TU8-l1-vPH" secondAttribute="trailing" constant="27" id="Axy-XF-EsB"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="bottom" secondItem="rjP-9L-cGH" secondAttribute="bottom" constant="37" id="Ht6-NY-mf0"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="trailing" secondItem="rjP-9L-cGH" secondAttribute="trailing" constant="18" id="RDd-dl-ZT9"/>
                 <constraint firstItem="WXe-PH-HFq" firstAttribute="top" secondItem="uoW-ts-BGq" secondAttribute="bottom" constant="8" id="XtM-6Y-wJg"/>
-                <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="TU8-l1-vPH" secondAttribute="bottom" constant="15" id="Zjn-Zm-46V"/>
+                <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="TU8-l1-vPH" secondAttribute="bottom" constant="14" id="Zjn-Zm-46V"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" id="ff8-lK-O8i"/>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="WXe-PH-HFq" secondAttribute="trailing" constant="35" id="g8r-uv-VVh"/>
                 <constraint firstItem="WXe-PH-HFq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="34" id="iJ7-Sf-4HA"/>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="uoW-ts-BGq" secondAttribute="trailing" constant="16" id="jPQ-qF-53M"/>
                 <constraint firstItem="uoW-ts-BGq" firstAttribute="top" secondItem="rjP-9L-cGH" secondAttribute="top" constant="3" id="mV5-PY-dZ0"/>
-                <constraint firstItem="TU8-l1-vPH" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="36" id="qkO-cg-gbL"/>
+                <constraint firstItem="TU8-l1-vPH" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="27" id="qkO-cg-gbL"/>
             </constraints>
             <point key="canvasLocation" x="135.19999999999999" y="19.340329835082461"/>
         </view>

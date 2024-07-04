@@ -13,9 +13,8 @@
             <connections>
                 <outlet property="favoritesOutlet" destination="daW-Ov-SBK" id="As6-hV-G8S"/>
                 <outlet property="firstStack" destination="mIO-jy-kso" id="xJX-db-7VJ"/>
-                <outlet property="helpButton" destination="XYd-g3-9ke" id="4PN-k5-EKH"/>
+                <outlet property="helpButton" destination="PA7-Jo-QaN" id="xAJ-3D-0go"/>
                 <outlet property="mainStack" destination="a4u-2p-DYj" id="Afv-ac-bev"/>
-                <outlet property="navigationBarMain" destination="492-Z6-Fd8" id="cr1-QH-CYf"/>
                 <outlet property="notesOutlet" destination="7cc-aZ-hHd" id="QPZ-wA-V3k"/>
                 <outlet property="view" destination="iqf-Ir-mbj" id="JHO-Xa-ihh"/>
             </connections>
@@ -25,24 +24,6 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="492-Z6-Fd8">
-                    <rect key="frame" x="0.0" y="20" width="375" height="44"/>
-                    <items>
-                        <navigationItem id="hwd-pH-4IF">
-                            <barButtonItem key="rightBarButtonItem" style="plain" id="gIm-e0-AHp">
-                                <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="XYd-g3-9ke">
-                                    <rect key="frame" x="276" y="3" width="83" height="38"/>
-                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain" image="helpNavigation"/>
-                                    <connections>
-                                        <action selector="helpAction:" destination="-1" eventType="touchUpInside" id="oHt-TZ-huN"/>
-                                    </connections>
-                                </button>
-                            </barButtonItem>
-                        </navigationItem>
-                    </items>
-                </navigationBar>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="a4u-2p-DYj">
                     <rect key="frame" x="16" y="94" width="343" height="104"/>
                     <subviews>
@@ -107,15 +88,35 @@
                         <constraint firstAttribute="width" constant="343" id="cDU-MA-r5g"/>
                     </constraints>
                 </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cbe-Sw-CSC">
+                    <rect key="frame" x="0.0" y="20" width="375" height="51"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PA7-Jo-QaN">
+                            <rect key="frame" x="327" y="6" width="48" height="38"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" image="helpNavigation"/>
+                            <connections>
+                                <action selector="helpAction:" destination="-1" eventType="touchUpInside" id="2oO-ev-FDD"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="PA7-Jo-QaN" secondAttribute="bottom" constant="7" id="FXu-td-fEP"/>
+                        <constraint firstItem="PA7-Jo-QaN" firstAttribute="leading" secondItem="Cbe-Sw-CSC" secondAttribute="leading" constant="327" id="IPk-b8-Zcw"/>
+                        <constraint firstAttribute="trailing" secondItem="PA7-Jo-QaN" secondAttribute="trailing" id="ruw-AR-ZB4"/>
+                        <constraint firstItem="PA7-Jo-QaN" firstAttribute="top" secondItem="Cbe-Sw-CSC" secondAttribute="top" constant="6" id="usc-NP-FeA"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="GVm-Vo-ctT"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="492-Z6-Fd8" firstAttribute="leading" secondItem="GVm-Vo-ctT" secondAttribute="leading" id="CrT-SV-lEX"/>
+                <constraint firstItem="Cbe-Sw-CSC" firstAttribute="leading" secondItem="GVm-Vo-ctT" secondAttribute="leading" id="7Ia-pJ-ENA"/>
                 <constraint firstItem="a4u-2p-DYj" firstAttribute="leading" secondItem="GVm-Vo-ctT" secondAttribute="leading" constant="16" id="Jyk-he-y0z"/>
-                <constraint firstItem="492-Z6-Fd8" firstAttribute="top" secondItem="GVm-Vo-ctT" secondAttribute="top" id="NHp-xI-NWF"/>
-                <constraint firstItem="a4u-2p-DYj" firstAttribute="top" secondItem="492-Z6-Fd8" secondAttribute="bottom" constant="30" id="SO1-HC-pN8"/>
-                <constraint firstItem="492-Z6-Fd8" firstAttribute="trailing" secondItem="GVm-Vo-ctT" secondAttribute="trailing" id="yI8-6G-CP7"/>
+                <constraint firstItem="Cbe-Sw-CSC" firstAttribute="top" secondItem="GVm-Vo-ctT" secondAttribute="top" id="Vtc-Vi-Q9D"/>
+                <constraint firstItem="a4u-2p-DYj" firstAttribute="top" secondItem="Cbe-Sw-CSC" secondAttribute="bottom" constant="23" id="eof-NC-Ydv"/>
+                <constraint firstItem="Cbe-Sw-CSC" firstAttribute="trailing" secondItem="GVm-Vo-ctT" secondAttribute="trailing" id="lKX-8f-eLG"/>
                 <constraint firstItem="GVm-Vo-ctT" firstAttribute="trailing" secondItem="a4u-2p-DYj" secondAttribute="trailing" constant="16" id="zPr-2i-1bf"/>
             </constraints>
             <point key="canvasLocation" x="-18.399999999999999" y="19.340329835082461"/>

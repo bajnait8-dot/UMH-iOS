@@ -23,8 +23,8 @@
                 <outlet property="elementTypeLabel" destination="5bi-zR-MHK" id="MZz-34-aph"/>
                 <outlet property="elementTypePicker" destination="veY-XP-Kbh" id="ttW-1C-Dm6"/>
                 <outlet property="linkLabel" destination="vFm-cg-sdi" id="iXz-9p-eQA"/>
-                <outlet property="linkTextField" destination="LeX-Su-Qar" id="PW7-ii-hf7"/>
                 <outlet property="myFavoritesHeaderLabel" destination="U76-Bv-y2o" id="a9R-c3-5Ov"/>
+                <outlet property="noteTextView" destination="zCG-Nq-WfW" id="9v1-qM-uPP"/>
                 <outlet property="titleLabel" destination="XB9-OS-bq0" id="aMk-gs-aMB"/>
                 <outlet property="titleTextField" destination="5HF-Hv-tlT" id="Yd5-7E-7jR"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -127,22 +127,24 @@
                     </constraints>
                 </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="kya-g7-wQa" userLabel="DestinationStack">
-                    <rect key="frame" x="16" y="273.5" width="343" height="54.5"/>
+                    <rect key="frame" x="16" y="273.5" width="343" height="250"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Link" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vFm-cg-sdi">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nota" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vFm-cg-sdi">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="20.5"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="LeX-Su-Qar">
-                            <rect key="frame" x="0.0" y="20.5" width="343" height="34"/>
+                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="zCG-Nq-WfW">
+                            <rect key="frame" x="0.0" y="20.5" width="343" height="229.5"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <color key="textColor" systemColor="labelColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                            <textInputTraits key="textInputTraits"/>
-                        </textField>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                        </textView>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="54.5" id="dAu-pj-06N"/>
+                        <constraint firstAttribute="height" constant="250" id="dAu-pj-06N"/>
                     </constraints>
                 </stackView>
             </subviews>
@@ -175,6 +177,9 @@
         </view>
     </objects>
     <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

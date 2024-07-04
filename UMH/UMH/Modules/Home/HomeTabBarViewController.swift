@@ -31,7 +31,7 @@ class HomeTabBarViewController: UITabBarController {
 
 extension HomeTabBarViewController {
     private func setupTabBar() {
-        let profileMain = ProfileMainViewController()
+        let profileMain = ViewControllerFactory.profileMain
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
         let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
         let legacy = ViewControllerFactory.distributionsTabBarView
@@ -53,13 +53,20 @@ extension HomeTabBarViewController {
         }
         
         self.tabBar.backgroundColor = .white
-        self.tabBar.tintColor = UIColor(fromHex: "#5C7190")
+        self.tabBar.tintColor = UIColor(fromHex: "#273B80")
+        self.tabBar.unselectedItemTintColor = UIColor(fromHex: "#BEBEBE")
     }
     
     private func biometricConfiguration() {
         guard let checkBiometrics = CredentialManager.shared.isBiometricsEnabled else { return }
         if !checkBiometrics {
             self.navigationController?.pushViewController(ViewControllerFactory.genericInformationWhiteModal(type: .biometricsModal), animated: true)
+        } else if let isUserCompleted = viewModel?.credentialManager.userCompletesTheirProfile {
+            if !isUserCompleted {
+                completeProfile()
+            }
+        } else {
+            completeProfile()
         }
     }
     

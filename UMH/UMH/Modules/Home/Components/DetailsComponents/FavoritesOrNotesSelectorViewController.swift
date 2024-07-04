@@ -9,7 +9,6 @@ import UIKit
 
 class FavoritesOrNotesSelectorViewController: UIViewController {
     
-    @IBOutlet weak var navigationBarMain: UINavigationBar!
     @IBOutlet weak var helpButton: UIButton!
     @IBOutlet weak var mainStack: UIStackView!
     @IBOutlet weak var firstStack: UIStackView!
@@ -38,10 +37,7 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
 
 extension FavoritesOrNotesSelectorViewController {
     private func setupUI() {
-        navigationBarMain.setBackgroundImage(UIImage(), for: .default)
-        navigationBarMain.shadowImage = UIImage()
-        navigationBarMain.isTranslucent = true
-        navigationBarMain.backgroundColor = .clear
+        // Do something here
     }
     
     private func navigationbarOptions() {

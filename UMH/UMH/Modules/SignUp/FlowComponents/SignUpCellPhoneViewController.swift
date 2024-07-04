@@ -31,7 +31,7 @@ class SignUpCellPhoneViewController: UIViewController {
         if phone.count == 10 && phone.isValidPhoneNumber() {
             let formattedPhone = "+1" + phone
             self.model.saveDataToModelAndUserDefaults(value: formattedPhone, forKey: .phoneNumber, completion: { _ in
-                self.navigationController?.pushViewController(ViewControllerFactory.signUpPasswordVerification(), animated: true)
+                self.navigationController?.pushViewController(ViewControllerFactory.signUpSecurityNumber, animated: true)
             })
         } else {
             showSimpleErrorAlert(title: "Success", message: NSLocalizedString("alertPhoneNumberAreNotCorrect", comment: ""), buttonTitle: "Ok")

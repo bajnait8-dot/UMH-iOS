@@ -79,14 +79,18 @@ extension ProfileCreationPhotoViewController {
 
     private func continueSignUpProcess() {
         CredentialManager.shared.userCompletesTheirProfile = true
-        
+        UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+        UserDefaults.standard.synchronize()
         self.model?.registerUserOnFinalStep(completion: { success, error in
             if success {
                 self.model?.firebaseManager.startListeningAuthState()
                 self.model?.insertEmailForAnalytics(email: self.model?.credentialsManager.userEmail ?? "", uid: self.model?.credentialsManager.uidGeneratedByFirebase ?? "", completion: { success, error in
                     if success {
                         DispatchQueue.main.async {
-                            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                            self.model?.credentialsManager.userCompletesTheirProfile = true
+                            UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile)
+                            UserDefaults.standard.synchronize()
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .profileCreated, delegate: self), animated: true)
                         }
                     } else if error != nil {
                         self.showSimpleErrorAlert(title: "Error", message: NSLocalizedString("alertErrorOnSingUpUser", comment: ""), buttonTitle: "Ok")
@@ -160,5 +164,15 @@ extension ProfileCreationPhotoViewController: UIImagePickerControllerDelegate, U
     
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         dismiss(animated: true, completion: nil)
+    }
+}
+
+extension ProfileCreationPhotoViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
 }

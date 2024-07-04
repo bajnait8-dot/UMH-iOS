@@ -19,7 +19,6 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var pinOfflineOutlet: UIButton!
     @IBOutlet weak var importantContactsOutlet: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
-    @IBOutlet weak var navigationBar: UINavigationBar!
     @IBOutlet weak var navigationBarRightButton: UIButton!
     
     private let firebaseManager = FirebaseManager()
@@ -37,10 +36,6 @@ class ProfileMainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
-        navigationBar.isTranslucent = true
-        navigationBar.backgroundColor = .clear
     }
     
     // MARK: - Actions

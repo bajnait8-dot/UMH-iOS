@@ -9,7 +9,6 @@ import UIKit
 
 class CardsOrGiftSelectorViewController: UIViewController {
     
-    @IBOutlet weak var navigationBar: UINavigationBar!
     @IBOutlet weak var buttonOutlet: UIButton!
     @IBOutlet weak var cardsOutlet: UIButton!
     @IBOutlet weak var giftOutlet: UIButton!
@@ -36,10 +35,7 @@ class CardsOrGiftSelectorViewController: UIViewController {
 
 extension CardsOrGiftSelectorViewController {
     private func setupUI() {
-        navigationBar.setBackgroundImage(UIImage(), for: .default)
-        navigationBar.shadowImage = UIImage()
-        navigationBar.isTranslucent = true
-        navigationBar.backgroundColor = .clear
+        
     }
     
     private func navigationbarOptions() {

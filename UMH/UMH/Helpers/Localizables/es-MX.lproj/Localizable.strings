@@ -68,8 +68,7 @@
 "signUpProfileCreationNamePlaceholder" = "Ingresa tu nombre completo";
 "signUpProfileCreationBirthdayTitle" = "¿Tú fecha de Nacimiento?";
 "signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yy";
-"signUpProfileCreationPhotoTitle" = "Querémos conocerte, carga una foto para
-tu perfil";
+"signUpProfileCreationPhotoTitle" = "Querémos conocerte, carga una foto para tu perfil";
 "signUpProfileCreationPhotoSelectPhoto" = "Seleccionar de mi Galería";
 "signUpProfileCreationPhotoTakeSelfie" = "Tomar Selfie";
 
@@ -209,12 +208,12 @@ tu perfil";
 "newFavoriteEnterTitlePlaceholder" = "Titulo";
 "newFavoriteFavouriteSample" = "Autor/Cantante/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Autor/Cantante/Director:";
-"newFavoriteLink" = "Link";
+"newFavoriteLink" = "Note:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "Mis Favoritos";
 "favoriteDetailFirstOptionTitle" = "Titulo:";
 "favoriteDetailSecondOptionTItle" = "Categoría:";
-"favoriteDetailThirdOptiionTitle" = "Link:";
+"favoriteDetailThirdOptiionTitle" = "Nota:";
 "favoriteCategory1" = "Libro";
 "favoriteCategory2" = "Pelicula";
 "favoriteCategory3" = "Cantante";
@@ -382,11 +381,11 @@ tu perfil";
 "pinCreationButtonTitle" = "Continuar";
 
 // Legacy
-"legacyFullnameTitle" = "Ingresa su nombre completo";
+"legacyFullnameTitle" = "Ingrese el nombre de la persona en quien confía";
 "legacyFullnamePlaceHolder" = "Nombre completo";
-"legacyMailTitle" = "Ingresa su correo";
+"legacyMailTitle" = "Ingrese el mail de la persona en quien confía";
 "legacyMailPlaceHolder" = "email@mail.com";
-"legacyPhone" = "Ingresa su número celular";
+"legacyPhone" = "Ingrese el teléfono de la persona en quien confía";
 "legacyPhonePlaceHolder" = "10 digitos";
 "legacyPIN" = "Crea un PIN para el usuario (4 Dígitos)";
 "legacyPNPlaceHolder" = "****";
@@ -400,3 +399,11 @@ tu perfil";
 "taskDetailsBack" = "Regresar";
 "taskDetailsDone" = "Realizada";
 "taskDetailsDelete" = "Eliminar";
+
+// Profile creation
+"profileCreationModalSuccessTitle" = "¡Haz creado tu perfil!";
+"profileCreationModalSuccessMessage" = "¡Tu Espacio Personal Está Listo! Comienza a disfrutar de todas las funciones.";
+
+// CardsOrGiftsSelector
+"cardsOrGiftsSelectorLettersOption" = "Cartas";
+"cardsOrGiftsSelector" = "Regalo de toda una vida";

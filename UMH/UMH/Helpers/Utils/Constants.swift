@@ -83,7 +83,7 @@ struct Constants {
             static let favoriteTitle = "favoriteTitle"
             static let favoriteType = "favoriteType"
             static let favoriteCategory = "favoriteCategory"
-            static let favoriteLink = "favoriteLink"
+            static let favoriteNote = "favoriteNote"
         }
         
         struct Notes {
@@ -124,6 +124,10 @@ struct Constants {
             static let distributionAmmount = "distributionAmmount"
             static let distributionReason = "distributionReason"
             static let distributionRelationShip = "distributionRelationShip"
+        }
+        
+        struct FirebaseStorage {
+            static let localizablesURL = "gs://umhbackend.appspot.com/Localizable.json"
         }
     }
     

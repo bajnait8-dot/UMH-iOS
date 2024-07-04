@@ -151,9 +151,10 @@ class ViewControllerFactory {
     }
     
     // MARK: - Generics modals
-    class func genericErrorWhiteModal(type: ErrorwhiteModalType) -> GenericErrorWhiteModalViewController {
+    class func genericErrorWhiteModal(type: ErrorwhiteModalType, delegate: GenericErrorWhiteModalDelegate? = nil) -> GenericErrorWhiteModalViewController {
         let returnable = controllerFromNib(type: GenericErrorWhiteModalViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.type = type
+        returnable.delegate = delegate
         returnable.modalPresentationStyle = .overCurrentContext
         return returnable
     }
