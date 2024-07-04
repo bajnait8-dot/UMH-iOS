@@ -16,14 +16,14 @@ protocol GenericSuccessWhiteModalDelegate: AnyObject {
 }
 
 enum SuccessWhiteModalType {
-    case signUpSuccess, accountWelcome, accountCanAccessToYourInformation
+    case signUpSuccess, accountCanAccessToYourInformation
     case accountFoundAfterCheckAccountExistence
     case activateBiometrics
     case noInternet
     case resetPasswordEmailSended
     
     // MARK: - prod cases
-    case importantContactCreated, pinCreated, accountFound, profileCreated
+    case importantContactCreated, pinCreated, accountFound, profileCreated, accountWelcome
 }
 
 class GenericSuccessWhiteModalViewController: UIViewController {
@@ -96,7 +96,7 @@ extension GenericSuccessWhiteModalViewController {
             subTitleLabel.text = NSLocalizedString("welcomeWhiteModalSuccessSubTitle", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             continueButtonOutlet.isHidden = false
-            imageView.image = UIImage(named: "welcomeLogint")
+            imageView.image = UIImage(named: "welcomeLogin")
         case .accountCanAccessToYourInformation:
             titleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationMessage", comment: "").localized

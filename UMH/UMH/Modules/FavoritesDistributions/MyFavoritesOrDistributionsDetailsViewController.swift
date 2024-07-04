@@ -97,7 +97,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             secondTitle.text = NSLocalizedString("favoriteDetailSecondOptionTItle", comment: "")
             thirdTitle.text = NSLocalizedString("favoriteDetailThirdOptiionTitle", comment: "")
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            
+            deleteButton.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
             firstTextField.text = firstValue
             secondTextField.text = secondValue
             thirdTextField.text = thirdvalue
@@ -109,7 +109,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             secondTitle.text = NSLocalizedString("favoriteDetailSecondOptionTItle", comment: "")
             thirdTitle.text = NSLocalizedString("favoriteDetailThirdOptiionTitle", comment: "")
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            
+            deleteButton.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
             firstTextField.text = firstValue
             secondTextField.text = secondValue
             thirdTextField.text = thirdvalue
@@ -160,9 +160,9 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     private func updateFavorite() {
         let title = firstTextField.text
         let category = secondTextField.text
-        let url = thirdTextField.text
+        let note = thirdTextField.text
         let type = zeroValue
-        viewModel?.updateFavorite(favoriteID: idToDeleteOrUpdate ?? "", favoriteTitle: title ?? "", favoriteType: type ?? "", favoriteCategory: category ?? "", favoriteLink: url ?? "", completion: { error in
+        viewModel?.updateFavorite(favoriteID: idToDeleteOrUpdate ?? "", favoriteTitle: title ?? "", favoriteType: type ?? "", favoriteCategory: category ?? "", favoriteNote: note ?? "", completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")

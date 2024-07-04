@@ -17,7 +17,7 @@ class NewFavoriteSelectionViewController: UIViewController {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var descriptionTextField: UITextField!
     @IBOutlet weak var linkLabel: UILabel!
-    @IBOutlet weak var linkTextField: UITextField!
+    @IBOutlet weak var noteTextView: UITextView!
     @IBOutlet weak var continueOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!
     
@@ -53,6 +53,15 @@ extension NewFavoriteSelectionViewController {
     private func setupUI() {
         continueOutlet.layer.cornerRadius = 20.0
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        noteTextView.delegate = self
+        noteTextView.layer.cornerRadius = 20
+        noteTextView.layer.borderWidth = 2.0
+        noteTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
+        
+        linkLabel.text = NSLocalizedString("newFavoriteLink", comment: "")
+        elementTypeLabel.text = NSLocalizedString("newFavoriteFavouriteElementType", comment: "")
+        myFavoritesHeaderLabel.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")
+        descriptionLabel.text = NSLocalizedString("newFavoriteFavouriteSample", comment: "")
     }
     
     private func setupPickerView() {
@@ -74,19 +83,18 @@ extension NewFavoriteSelectionViewController {
     }
     
     private func setupPlaceholders() {
-        elementTypePicker.placeholder = NSLocalizedString("Select Category", comment: "")
-        titleTextField.placeholder = NSLocalizedString("Enter title", comment: "")
-        descriptionTextField.placeholder = NSLocalizedString("Enter description", comment: "")
-        linkTextField.placeholder = NSLocalizedString("Enter link", comment: "")
+        elementTypePicker.placeholder = NSLocalizedString("newFavoriteFavouriteElementType", comment: "")
+        titleTextField.placeholder = NSLocalizedString("newFavoriteEnterTitle", comment: "")
+        descriptionTextField.placeholder = NSLocalizedString("newFavoriteFavouriteSamplePlaceholder", comment: "")
     }
     
     private func saveData() {
         let elemtnType = elementTypePicker.text ?? ""
         let title = titleTextField.text ?? ""
         let description = descriptionTextField.text ?? ""
-        let url = linkTextField.text ?? ""
+        let note = noteTextView.text ?? ""
         showLoader()
-        viewModel?.addNewFavorite(favoriteTitle: title, favoriteType: elemtnType, favoriteCategory: description, favoriteLink: url, completion: { error in
+        viewModel?.addNewFavorite(favoriteTitle: title, favoriteType: elemtnType, favoriteCategory: description, favoriteNote: note, completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()
                 if let error = error {
@@ -128,5 +136,21 @@ extension NewFavoriteSelectionViewController: UITextFieldDelegate {
             
         }
         return true
+    }
+}
+
+extension NewFavoriteSelectionViewController: UITextViewDelegate {
+    func textViewDidEndEditing(_ textView: UITextView) {
+        if textView.text.isEmpty {
+            textView.text = NSLocalizedString("notePlaceholder", comment: "")
+            textView.textColor = UIColor.lightGray
+        }
+    }
+
+    func textViewDidBeginEditing(_ textView: UITextView) {
+        if textView.textColor == UIColor.lightGray && textView.text == NSLocalizedString("notePlaceholder", comment: "") {
+            textView.text = nil
+            textView.textColor = UIColor.black
+        }
     }
 }

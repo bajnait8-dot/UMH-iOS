@@ -473,7 +473,7 @@ extension InformationListGenericViewModel {
         }
     }
     
-    final func updateFavorite(favoriteID: String, favoriteTitle: String, favoriteType: String, favoriteCategory: String, favoriteLink: String, completion: @escaping (Error?) -> Void) {
+    final func updateFavorite(favoriteID: String, favoriteTitle: String, favoriteType: String, favoriteCategory: String, favoriteNote: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
@@ -492,7 +492,7 @@ extension InformationListGenericViewModel {
                 Constants.APIEnvironment.Favorites.favoriteTitle: favoriteTitle,
                 Constants.APIEnvironment.Favorites.favoriteType: favoriteType,
                 Constants.APIEnvironment.Favorites.favoriteCategory: favoriteCategory,
-                Constants.APIEnvironment.Favorites.favoriteLink: favoriteLink,
+                Constants.APIEnvironment.Favorites.favoriteNote: favoriteNote,
             ]
         ]
         

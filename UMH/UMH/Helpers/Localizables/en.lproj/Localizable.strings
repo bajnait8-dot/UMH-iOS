@@ -208,12 +208,12 @@
 "newFavoriteEnterTitlePlaceholder" = "Title";
 "newFavoriteFavouriteSample" = "Author/Singer/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Author/Singer/Director:";
-"newFavoriteLink" = "Link";
+"newFavoriteLink" = "Nota:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "My Favorites";
 "favoriteDetailFirstOptionTitle" = "Title:";
 "favoriteDetailSecondOptionTItle" = "Category:";
-"favoriteDetailThirdOptiionTitle" = "Link:";
+"favoriteDetailThirdOptiionTitle" = "Note:";
 "favoriteCategory1" = "Book";
 "favoriteCategory2" = "Movie";
 "favoriteCategory3" = "Singer";

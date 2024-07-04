@@ -471,7 +471,7 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapFavoriteDetail(favorite: FavoritesResponseData) {
-        let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: favorite.favoriteID ?? "", zeroValue: favorite.favoriteType ?? "", firstValue: favorite.favoriteTitle ?? "", secondValue: favorite.favoriteCategory ?? "", thirdValue: favorite.favoriteLink ?? "", type: .favorites)
+        let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: favorite.favoriteID ?? "", zeroValue: favorite.favoriteType ?? "", firstValue: favorite.favoriteTitle ?? "", secondValue: favorite.favoriteCategory ?? "", thirdValue: favorite.favoriteNote ?? "", type: .favorites)
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

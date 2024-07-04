@@ -83,7 +83,7 @@ struct Constants {
             static let favoriteTitle = "favoriteTitle"
             static let favoriteType = "favoriteType"
             static let favoriteCategory = "favoriteCategory"
-            static let favoriteLink = "favoriteLink"
+            static let favoriteNote = "favoriteNote"
         }
         
         struct Notes {
