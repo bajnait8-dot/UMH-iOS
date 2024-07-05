@@ -322,3 +322,42 @@ extension CardsAndNotesViewModel {
         }
     }
 }
+
+// MARK: Distributions
+extension CardsAndNotesViewModel {
+    final func registerDistributon(distributionTo: String, distributionAmmount: String, distributionReason: String, distributionRelationShip: String, completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Distributions.distributionCollection: [
+                [
+                    Constants.APIEnvironment.Distributions.distributionTo: distributionTo,
+                    Constants.APIEnvironment.Distributions.distributionAmmount: distributionAmmount,
+                    Constants.APIEnvironment.Distributions.distributionReason: distributionReason,
+                    Constants.APIEnvironment.Distributions.distributionRelationShip: distributionRelationShip
+                ]
+            ]
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .registerNewdistribution, method: .POST, headers: headers, body: bodyData, modelResponseType: TaskGenericResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}

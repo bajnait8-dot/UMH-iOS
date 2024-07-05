@@ -120,6 +120,7 @@ struct Constants {
             static let newInformation = "NewInformation"
             static let distributionCollection = "Distribution"
             static let distributionID = "distributionID"
+            
             static let distributionTo = "distributionTo"
             static let distributionAmmount = "distributionAmmount"
             static let distributionReason = "distributionReason"

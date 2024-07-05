@@ -53,16 +53,6 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     
     @IBAction func deleteAction(_ sender: Any) {
         switch flowType {
-        case .notesAndMoreStuff:
-            break
-        case .familiarInformation:
-            break
-        case .importantContacts:
-            break
-        case .cardsList:
-            break
-        case .newGift:
-            break
         case .distributions:
             deleteAction {
                 self.deleteDistribution()
@@ -71,7 +61,7 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
             deleteAction {
                 self.deleteFavorite()
             }
-        case .newTask:
+        default:
             break
         }
     }
@@ -84,25 +74,17 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
 extension MyFavoritesOrDistributionsDetailsViewController {
     private func setupUI() {
         switch flowType {
-        case .notesAndMoreStuff:
-            break
-        case .familiarInformation:
-            break
-        case .importantContacts:
-            break
-        case .cardsList:
-            break
-        case .newGift:
-            break
         case .distributions:
             fourthStack.isHidden = false
             fiveStack.isHidden = true
-            titleHeader.text = NSLocalizedString("favoriteDetailTitle", comment: "")
-            firstTitle.text = NSLocalizedString("favoriteDetailFirstOptionTitle", comment: "")
-            secondTitle.text = NSLocalizedString("favoriteDetailSecondOptionTItle", comment: "")
-            thirdTitle.text = NSLocalizedString("favoriteDetailThirdOptiionTitle", comment: "")
+            titleHeader.text = NSLocalizedString("distributionDetailTitle", comment: "")
+            firstTitle.text = NSLocalizedString("distributionDetailFirstOptionTItle", comment: "")
+            secondTitle.text = NSLocalizedString("distributionDetailSecondOptionTitle", comment: "")
+            thirdTitle.text = NSLocalizedString("distributionDetailThirdOptionTitle", comment: "")
+            fourthTitle.text = NSLocalizedString("distributionDetailFourthOptionTItle", comment: "")
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             deleteButton.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
+            
             firstTextField.text = firstValue
             secondTextField.text = secondValue
             thirdTextField.text = thirdvalue
@@ -122,7 +104,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             fiveTextField.layer.borderWidth = 2.0
             fiveTextField.layer.borderColor = UIColor(hex: "#EEEEF2").cgColor
             fiveTextField.layer.cornerRadius = 20.0
-        case .newTask:
+        default:
             break
         }
     }
@@ -147,21 +129,11 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     private func updateData() {
         showLoader()
         switch flowType {
-        case .notesAndMoreStuff:
-            break
-        case .familiarInformation:
-            break
-        case .importantContacts:
-            break
-        case .cardsList:
-            break
-        case .newGift:
-            break
         case .distributions:
             updateDistribution()
         case .favorites:
             updateFavorite()
-        case .newTask:
+        default:
             break
         }
     }
@@ -213,6 +185,16 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     }
     
     private func deleteDistribution() {
-        
+        showLoader()
+        viewModel?.deleteDistribution(distributionID: idToDeleteOrUpdate ?? "", completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
 }

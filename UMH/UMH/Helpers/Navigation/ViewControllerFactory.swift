@@ -332,6 +332,7 @@ class ViewControllerFactory {
     // MARK: - New distribution
     class var newDistribution: NewDistributionViewController {
         let returnable = controllerFromNib(type: NewDistributionViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.viewModel = CardsAndNotesViewModel()
         return returnable
     }
     
@@ -352,7 +353,7 @@ class ViewControllerFactory {
         return returnable
     }
     
-    class func favoriteOrDistributionDetails(idToDelete: String, zeroValue: String, firstValue: String, secondValue: String, thirdValue: String, fourthValue: String? = "", type: InformationListGenericType) -> MyFavoritesOrDistributionsDetailsViewController {
+    class func favoriteOrDistributionDetails(idToDelete: String, zeroValue: String, firstValue: String, secondValue: String, thirdValue: String, fourthValue: String? = "", fiveValue: String? = "", type: InformationListGenericType) -> MyFavoritesOrDistributionsDetailsViewController {
         let returnable = controllerFromNib(type: MyFavoritesOrDistributionsDetailsViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.flowType = type
         returnable.viewModel = InformationListGenericViewModel()
@@ -362,6 +363,7 @@ class ViewControllerFactory {
         returnable.secondValue = secondValue
         returnable.thirdvalue = thirdValue
         returnable.fourthValue = fourthValue
+        returnable.fiveValue = fiveValue
         return returnable
     }
     
