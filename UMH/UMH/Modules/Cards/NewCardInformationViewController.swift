@@ -35,9 +35,11 @@ class NewCardInformationViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        guard let cardTitle = titleTextField.text else { return }
-        guard let cardDestination = cardFirstPicker.text else { return }
-        self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep(cardTitle: cardTitle, cardDestinationName: cardDestination), animated: true)
+        let cardTitle = titleTextField.text
+        let cardDestination = cardFirstPicker.text
+        if let cardTitleComprobation = cardTitle, !cardTitleComprobation.isEmpty {
+            self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep(cardTitle: cardTitle ?? "", cardDestinationName: cardDestination ?? ""), animated: true)
+        }
     }
     
     @IBAction func afterAction(_ sender: Any) {

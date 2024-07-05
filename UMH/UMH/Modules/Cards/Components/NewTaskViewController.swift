@@ -29,6 +29,46 @@ class NewTaskViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        setupTextChangeObservers()
+    }
+    
+    private func setupUI() {
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        backButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        containerDescription.backgroundColor = UIColor.white
+        containerDescription.layer.cornerRadius = 20
+        descriptionTextView.backgroundColor = .clear
+        descriptionTextView.font = UIFont(name: "Inter", size: 12.0)
+        selectFilesButton.tintColor = UIColor(fromHex: "#4A4A4A")
+        descriptionTextView.layer.cornerRadius = 20.0
+        descriptionTextView.layer.borderWidth = 2.0
+        descriptionTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
+        descriptionTextView.text = ""
+        titleHeader.text = NSLocalizedString("newTaskTitleHeader", comment: "")
+        titleLabel.text = NSLocalizedString("newTaskTitleLabel", comment: "")
+        descriptionLabel.text = NSLocalizedString("newTaskDetailLabel", comment: "")
+        selectFilesButton.setTitle(NSLocalizedString("newTaskSelectFile", comment: ""), for: .normal)
+        continueButton.layer.cornerRadius = 20.0
+        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        
+        
+        continueButton.isEnabled = false
+    }
+    
+    private func setupTextChangeObservers() {
+        titleTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        descriptionTextView.delegate = self
+    }
+    
+    @objc private func textFieldDidChange(_ textField: UITextField) {
+        updateContinueButtonState()
+    }
+    
+    private func updateContinueButtonState() {
+        let titleText = titleTextField.text ?? ""
+        let descriptionText = descriptionTextView.text ?? ""
+        continueButton.isEnabled = !titleText.isEmpty && !descriptionText.isEmpty
     }
     
     @IBAction func selectFilesAction(_ sender: Any) {
@@ -41,26 +81,6 @@ class NewTaskViewController: UIViewController {
     
     @IBAction func backAction(_ sender: Any) {
         self.navigationController?.popViewController(animated: true)
-    }
-}
-
-extension NewTaskViewController {
-    private func setupUI() {
-        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
-        backButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
-        containerDescription.backgroundColor = UIColor.white
-        containerDescription.layer.cornerRadius = 20
-        descriptionTextView.backgroundColor = .clear
-        descriptionTextView.font = UIFont(name: "Inter", size: 12.0)
-        selectFilesButton.tintColor = UIColor(fromHex: "#4A4A4A")
-        descriptionTextView.text = ""
-        titleHeader.text = NSLocalizedString("newTaskTitleHeader", comment: "")
-        titleLabel.text = NSLocalizedString("newTaskTitleLabel", comment: "")
-        descriptionLabel.text = NSLocalizedString("newTaskDetailLabel", comment: "")
-        selectFilesButton.setTitle(NSLocalizedString("newTaskSelectFile", comment: ""), for: .normal)
-        continueButton.layer.cornerRadius = 20.0
-        continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
-        backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
     private func addNewTask() {
@@ -81,7 +101,7 @@ extension NewTaskViewController {
     }
 }
 
-extension NewTaskViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIDocumentPickerDelegate {
+extension NewTaskViewController {
     private func showAlert() {
         let alert = UIAlertController(title: "Select file or image", message: "Choose the source of your file", preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: "Camera", style: .default, handler: {(action: UIAlertAction) in
@@ -106,7 +126,7 @@ extension NewTaskViewController: UIImagePickerControllerDelegate, UINavigationCo
     private func getImage(fromSourceType sourceType: UIImagePickerController.SourceType) {
         if UIImagePickerController.isSourceTypeAvailable(sourceType) {
             let imagePickerController = UIImagePickerController()
-            imagePickerController.delegate = self
+            imagePickerController.delegate = self as? UIImagePickerControllerDelegate & UINavigationControllerDelegate
             imagePickerController.sourceType = sourceType
             self.present(imagePickerController, animated: true, completion: nil)
         }
@@ -148,5 +168,15 @@ extension NewTaskViewController: UIImagePickerControllerDelegate, UINavigationCo
 
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true, completion: nil)
+    }
+}
+
+extension NewTaskViewController: UIDocumentPickerDelegate {
+    
+}
+
+extension NewTaskViewController: UITextViewDelegate {
+    func textViewDidChange(_ textView: UITextView) {
+        updateContinueButtonState()
     }
 }

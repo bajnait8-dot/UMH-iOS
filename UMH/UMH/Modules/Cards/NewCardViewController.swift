@@ -36,7 +36,11 @@ class NewCardViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        uploadInformation()
+        if let cardText = cardTextView.text?.trimmingCharacters(in: .whitespacesAndNewlines), !cardText.isEmpty {
+            uploadInformation()
+        } else {
+            self.showSimpleErrorAlert(title: "Error", message: "You have fields empty", buttonTitle: "Ok")
+        }
     }
     
     @IBAction func notNowAction(_ sender: Any) {

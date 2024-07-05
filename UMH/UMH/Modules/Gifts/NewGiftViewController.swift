@@ -48,7 +48,11 @@ class NewGiftViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        uploadGift()
+        if areFieldsFilled() {
+            uploadGift()
+        } else {
+            self.showSimpleErrorAlert(title: "Error", message: "You have fields empty", buttonTitle: "Ok")
+        }
     }
     
     @IBAction func backaction(_ sender: Any) {
@@ -84,6 +88,20 @@ extension NewGiftViewController {
         selectFileButton.tintColor = UIColor(fromHex: "#4A4A4A")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+    }
+    
+    private func areFieldsFilled() -> Bool {
+        let textFields = [firstTextField, secondTextField, thirdTextField, fourthTextField, fifthTextField]
+        let allTextFieldsFilled = textFields.allSatisfy { textField in
+            guard let text = textField?.text?.trimmingCharacters(in: .whitespacesAndNewlines) else {
+                return false
+            }
+            return !text.isEmpty
+        }
+        
+        let sixthTextViewFilled = !sixthTextView.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        
+        return allTextFieldsFilled && sixthTextViewFilled
     }
     
     private func uploadGift() {

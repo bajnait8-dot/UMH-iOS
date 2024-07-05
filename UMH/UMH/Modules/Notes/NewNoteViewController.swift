@@ -34,7 +34,11 @@ class NewNoteViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        addNewNote()
+        if areFieldsFilled() {
+            addNewNote()
+        } else {
+            self.showSimpleErrorAlert(title: "Error", message: "You have fields empty", buttonTitle: "Ok")
+        }
     }
     
     @IBAction func backAction(_ sender: Any) {
@@ -53,6 +57,16 @@ extension NewNoteViewController {
         descriptionTextView.layer.borderWidth = 2.0
         descriptionTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         descriptionTextView.text = "\n"
+    }
+    
+    private func areFieldsFilled() -> Bool {
+        guard let titleText = titleTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !titleText.isEmpty else {
+            return false
+        }
+        
+        let descriptionText = descriptionTextView.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !descriptionText.isEmpty
     }
     
     private func addNewNote() {

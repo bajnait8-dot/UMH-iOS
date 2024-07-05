@@ -38,6 +38,7 @@ class NewFavoriteSelectionViewController: UIViewController {
         setupUI()
         setupPickerView()
         setupPlaceholders()
+        updateContinueButtonState()
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -62,6 +63,11 @@ extension NewFavoriteSelectionViewController {
         elementTypeLabel.text = NSLocalizedString("newFavoriteFavouriteElementType", comment: "")
         myFavoritesHeaderLabel.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")
         descriptionLabel.text = NSLocalizedString("newFavoriteFavouriteSample", comment: "")
+        
+        // Configurar observadores de cambios en los text fields
+        titleTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        descriptionTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        noteTextView.addObserver(self, forKeyPath: "text", options: [.new], context: nil)
     }
     
     private func setupPickerView() {
@@ -105,6 +111,10 @@ extension NewFavoriteSelectionViewController {
             }
         })
     }
+    
+    @objc private func textFieldDidChange(_ textField: UITextField) {
+        updateContinueButtonState()
+    }
 }
 
 extension NewFavoriteSelectionViewController: UIPickerViewDelegate, UIPickerViewDataSource {
@@ -123,34 +133,34 @@ extension NewFavoriteSelectionViewController: UIPickerViewDelegate, UIPickerView
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         elementTypePicker.text = favoritesCategory[row]
-    }
-}
-
-extension NewFavoriteSelectionViewController: UITextFieldDelegate {
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        return false
-    }
-    
-    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
-        if textField == elementTypePicker {
-            
-        }
-        return true
+        updateContinueButtonState()
     }
 }
 
 extension NewFavoriteSelectionViewController: UITextViewDelegate {
-    func textViewDidEndEditing(_ textView: UITextView) {
-        if textView.text.isEmpty {
-            textView.text = NSLocalizedString("notePlaceholder", comment: "")
-            textView.textColor = UIColor.lightGray
-        }
+    func textViewDidChange(_ textView: UITextView) {
+        updateContinueButtonState()
     }
+}
 
-    func textViewDidBeginEditing(_ textView: UITextView) {
-        if textView.textColor == UIColor.lightGray && textView.text == NSLocalizedString("notePlaceholder", comment: "") {
-            textView.text = nil
-            textView.textColor = UIColor.black
+extension NewFavoriteSelectionViewController {
+    private func updateContinueButtonState() {
+        let titleNotEmpty = !(titleTextField.text?.isEmpty ?? true)
+        let descriptionNotEmpty = !(descriptionTextField.text?.isEmpty ?? true)
+        let noteNotEmpty = !(noteTextView.text.isEmpty || noteTextView.text == NSLocalizedString("notePlaceholder", comment: ""))
+        
+        continueOutlet.isEnabled = titleNotEmpty && descriptionNotEmpty && noteNotEmpty
+    }
+    
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        if keyPath == "text", let textView = object as? UITextView {
+            if textView == noteTextView {
+                updateContinueButtonState()
+            }
         }
     }
+}
+
+extension NewFavoriteSelectionViewController: UITextFieldDelegate {
+    
 }

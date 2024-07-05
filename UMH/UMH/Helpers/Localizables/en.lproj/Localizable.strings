@@ -200,7 +200,7 @@
 "yourRegisteredContactsContactTypePlaceholder" = "Ex. Family, Business, Lawyer, Dr";
 
 // Favorites
-"newFavoriteTitleHeader" = "My Favourites";
+"newFavoriteTitleHeader" = "My Favorites";
 "newFavoriteNewFavoriteButton" = "New favorite";
 "newFavoriteFavouriteElementType" = "Element type:";
 "newFavoriteFavouriteElementTypePlaceholder" = "Book / Song / Movie";
