@@ -37,10 +37,14 @@ class InformationListGenericViewController: UIViewController {
     var viewModel: InformationListGenericViewModel?
     private var loaderView: UIView!
     
+    // Filter search
+    private var filteredFavorites: [FavoritesResponseData] = []
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         elementsCollectionView.delegate = self
         elementsCollectionView.dataSource = self
+        filterSelectionTextField.delegate = self
         registercell()
         setupUI()
     }
@@ -219,7 +223,8 @@ extension InformationListGenericViewController {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
                             self.navigationController?.popViewController(animated: true)
                         })
-                    } else{
+                    } else {
+                        self.filteredFavorites = self.viewModel?.favoritesModel ?? []
                         self.elementsCollectionView.reloadData()
                     }
                 }
@@ -313,7 +318,7 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
         case .notesAndMoreStuff:
             return viewModel?.notesModel.count ?? 0
         case .favorites:
-            return viewModel?.favoritesModel.count ?? 0
+            return filteredFavorites.count
         case .newGift:
             return viewModel?.giftsModel.count ?? 0
         case .familiarInformation:
@@ -372,11 +377,12 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
                 distribution.configure(with: distributionData)
             }
         case .favorites:
-            if let favorite = cell as? InformationCardGenericCell, let favoriteData = viewModel?.favoritesModel[indexPath.row] {
+            if let favorite = cell as? InformationCardGenericCell {
+                let favoriteFilter = filteredFavorites[indexPath.row]
                 favorite.type = type
                 favorite.delegate = self
                 favorite.setupUI()
-                favorite.configure(with: favoriteData)
+                favorite.configure(with: favoriteFilter)
             }
         case .newGift:
             if let giftcell = cell as? InformationCardGenericCell, let gift = viewModel?.giftsModel[indexPath.row] {
@@ -461,6 +467,26 @@ extension InformationListGenericViewController: UICollectionViewDataSource, UICo
     }
 }
 
+extension InformationListGenericViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        var searchText = (textField.text! as NSString).replacingCharacters(in: range, with: string)
+        if searchText.isEmpty {
+            filteredFavorites = viewModel?.favoritesModel ?? []
+        } else {
+            searchText = searchText.lowercased()
+            filteredFavorites = viewModel?.favoritesModel.filter { favorite in
+                if let favoriteCategory = favorite.favoriteCategory {
+                    return favoriteCategory.lowercased().contains(searchText)
+                }
+                return false
+            } ?? []
+        }
+        
+        elementsCollectionView.reloadData()
+        return true
+    }
+}
+
 extension InformationListGenericViewController: InformationCardGenericCellDelegate {
     func didTapTask(task: TaskResponseData) {
         let vc = ViewControllerFactory.taskDetails(taskID: task.taskID ?? "", taskTitleFromService: task.taskName ?? "", taskDescriptionFromService: task.taskDescription ?? "", taskDate: task.taskCreationDate ?? "", taskFileURL: task.taskFileURL ?? "", taskCompleted: task.taskCompleted ?? false)
@@ -468,7 +494,7 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapDistribution(distribution: DistributionResponseData) {
-        // Do anything yet
+        
     }
     
     func didTapFavoriteDetail(favorite: FavoritesResponseData) {

@@ -23,9 +23,6 @@ final class InformationListGenericViewModel {
     var notesModel: [NotesResponseData] = []
     var distributionModel: [DistributionResponseData] = []
     var taskModel: [TaskResponseData] = []
-    
-    // Filter options
-    var categories: [String] = []
 }
 
 // MARK: - This extensions contains all the methods to manage the familiar information and the familiar records
@@ -438,7 +435,6 @@ extension InformationListGenericViewModel {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .getAllFavorites, method: .POST, headers: headers, body: bodyData, modelResponseType: FavoritesResponse.self, success: { [weak self] success in
                 self?.favoritesModel = success.data
-                self?.categories = success.data.compactMap { $0.favoriteCategory }
                 completion(nil)
             }, failure: { error in
                 completion(error)
@@ -649,6 +645,22 @@ extension InformationListGenericViewModel {
         guard let currentUID = firebaseManager.auth.currentUser?.uid else {
             completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
             return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
+            Constants.APIEnvironment.Distributions.distributionID: distributionID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .deleteDistribution, method: .DELETE, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
         }
     }
 }
