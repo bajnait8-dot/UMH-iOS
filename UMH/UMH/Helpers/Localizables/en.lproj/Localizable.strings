@@ -407,3 +407,6 @@
 // CardsOrGiftsSelector
 "cardsOrGiftsSelectorLettersOption" = "Letters";
 "cardsOrGiftsSelector" = "Gift of a lifetime";
+
+// Filter
+"filterSearchPlaceHolder" = "All/Books/Movies/Series/TV Show/Song";

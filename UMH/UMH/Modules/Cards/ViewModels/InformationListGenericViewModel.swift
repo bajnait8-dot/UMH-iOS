@@ -23,6 +23,9 @@ final class InformationListGenericViewModel {
     var notesModel: [NotesResponseData] = []
     var distributionModel: [DistributionResponseData] = []
     var taskModel: [TaskResponseData] = []
+    
+    // Filter options
+    var categories: [String] = []
 }
 
 // MARK: - This extensions contains all the methods to manage the familiar information and the familiar records
@@ -435,6 +438,7 @@ extension InformationListGenericViewModel {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .getAllFavorites, method: .POST, headers: headers, body: bodyData, modelResponseType: FavoritesResponse.self, success: { [weak self] success in
                 self?.favoritesModel = success.data
+                self?.categories = success.data.compactMap { $0.favoriteCategory }
                 completion(nil)
             }, failure: { error in
                 completion(error)

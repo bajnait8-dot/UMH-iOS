@@ -24,6 +24,9 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     @IBOutlet weak var fourthTextField: UITextField!
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
+    @IBOutlet weak var fiveStack: UIStackView!
+    @IBOutlet weak var fiveLabel: UILabel!
+    @IBOutlet weak var fiveTextField: UITextView!
     
     var flowType: InformationListGenericType = .familiarInformation
     var viewModel: InformationListGenericViewModel?
@@ -35,6 +38,7 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     var secondValue: String?
     var thirdvalue: String?
     var fourthValue: String?
+    var fiveValue: String?
     
     // Values to compare
     private var originalFirstValue: String?
@@ -92,6 +96,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             break
         case .distributions:
             fourthStack.isHidden = false
+            fiveStack.isHidden = true
             titleHeader.text = NSLocalizedString("favoriteDetailTitle", comment: "")
             firstTitle.text = NSLocalizedString("favoriteDetailFirstOptionTitle", comment: "")
             secondTitle.text = NSLocalizedString("favoriteDetailSecondOptionTItle", comment: "")
@@ -104,6 +109,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             fourthTextField.text = fourthValue
         case .favorites:
             fourthStack.isHidden = true
+            thirdStack.isHidden = true
             titleHeader.text = NSLocalizedString("favoriteDetailTitle", comment: "")
             firstTitle.text = NSLocalizedString("favoriteDetailFirstOptionTitle", comment: "")
             secondTitle.text = NSLocalizedString("favoriteDetailSecondOptionTItle", comment: "")
@@ -112,7 +118,10 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             deleteButton.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
             firstTextField.text = firstValue
             secondTextField.text = secondValue
-            thirdTextField.text = thirdvalue
+            fiveTextField.text = thirdvalue
+            fiveTextField.layer.borderWidth = 2.0
+            fiveTextField.layer.borderColor = UIColor(hex: "#EEEEF2").cgColor
+            fiveTextField.layer.cornerRadius = 20.0
         case .newTask:
             break
         }

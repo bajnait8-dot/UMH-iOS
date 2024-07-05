@@ -67,6 +67,7 @@ extension InformationListGenericViewController {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .vertical
         elementsCollectionView.collectionViewLayout = layout
+        filterSelectionTextField.placeholder = NSLocalizedString("filterSearchPlaceHolder", comment: "")
         switch type {
         case .distributions:
             totalLabel.isHidden = false
