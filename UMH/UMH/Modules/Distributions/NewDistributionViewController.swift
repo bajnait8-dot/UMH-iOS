@@ -132,7 +132,7 @@ extension NewDistributionViewController: UIPickerViewDataSource, UIPickerViewDel
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         if pickerView == firstTextField.inputView {
             if row < destinationsNames.count {
-                var selectedMember = destinationsNames[row]
+                let selectedMember = destinationsNames[row]
                 firstTextField.text = selectedMember
                 if let familyMembers = viewModel?.familyMembers {
                     for member in familyMembers {

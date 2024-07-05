@@ -494,7 +494,7 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapDistribution(distribution: DistributionResponseData) {
-        let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: distribution.distributionID ?? "", zeroValue: "Juan", firstValue: "Daniel", secondValue: "Alvarez", thirdValue: "Vazquez", fourthValue: "Cuarto valor", type: .distributions)
+        let vc = ViewControllerFactory.favoriteOrDistributionDetails(idToDelete: distribution.distributionID ?? "", zeroValue: "", firstValue: distribution.distributionTo ?? "", secondValue: distribution.distributionRelationShip ?? "", thirdValue: distribution.distributionAmmount ?? "", fourthValue: distribution.distributionReason ?? "", type: .distributions)
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

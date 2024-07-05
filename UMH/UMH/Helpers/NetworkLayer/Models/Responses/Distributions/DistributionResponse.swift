@@ -15,7 +15,7 @@ struct DistributionResponse: Codable {
 
 struct DistributionResponseData: Codable {
     
-    let distributionTo, distributionAmmount, distributionID, distributionReason: String?
-    let dateAdded: String?
+    let distributionTo, distributionID, distributionReason, dateAdded: String?
+    let distributionRelationShip, distributionAmmount: String?
     
 }

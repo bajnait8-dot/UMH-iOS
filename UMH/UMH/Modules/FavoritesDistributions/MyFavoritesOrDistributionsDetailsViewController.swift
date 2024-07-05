@@ -40,12 +40,6 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     var fourthValue: String?
     var fiveValue: String?
     
-    // Values to compare
-    private var originalFirstValue: String?
-    private var originalSecondValue: String?
-    private var originalThirdvalue: String?
-    private var originalFourthValue: String?
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -67,7 +61,7 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     }
     
     @IBAction func backAction(_ sender: Any) {
-        updateAction()
+        dataHasChanged()
     }
 }
 
@@ -87,7 +81,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
             
             firstTextField.text = firstValue
             secondTextField.text = secondValue
-            thirdTextField.text = thirdvalue
+            thirdTextField.text = "$\(thirdvalue ?? "")"
             fourthTextField.text = fourthValue
         case .favorites:
             fourthStack.isHidden = true
@@ -109,7 +103,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
         }
     }
     
-    private func updateAction() {
+    private func dataHasChanged() {
         if hasDataChanged() {
             self.showConfirmationAlert(title: NSLocalizedString("alertModifyDataTitle", comment: ""), message: NSLocalizedString("alertModifyDataMessage", comment: ""), confirmButtonTitle: NSLocalizedString("alertModifyDataButtonTitle", comment: ""), cancelButtonTitle: NSLocalizedString("alertModifyDataButtonCancelTitle", comment: ""), confirmActionHandler: {
                 self.updateData()
@@ -123,7 +117,7 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     }
     
     private func hasDataChanged() -> Bool {
-        return firstValue != firstTextField.text || secondValue != secondTextField.text || thirdvalue != thirdTextField.text || fourthValue != fourthTextField.text
+        return firstValue != firstTextField.text || secondValue != secondTextField.text || thirdvalue != thirdTextField.text || fourthValue != fourthTextField.text || fiveValue != fiveTextField.text
     }
     
     private func updateData() {
@@ -155,7 +149,19 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     }
     
     private func updateDistribution() {
-        
+        let distributionTo = firstTextField.text
+        let distributionRelation = secondTextField.text
+        let distributionAmmmount = thirdTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines).first == "$" ? String(thirdTextField.text?.dropFirst() ?? "") : thirdTextField.text
+        let distributionReason = fourthTextField.text
+        viewModel?.updateDistribution(distributionID: idToDeleteOrUpdate ?? "", distributionTo: distributionTo ?? "", distributionAmmount: distributionAmmmount ?? "", distributionReason: distributionReason ?? "", distributionRelationShip: distributionRelation ?? "", completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.navigationController?.popViewController(animated: true)
+                }
+            }
+        })
     }
     
     private func deleteAction(confirmAction: @escaping () -> Void) {

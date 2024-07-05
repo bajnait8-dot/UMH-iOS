@@ -103,7 +103,7 @@ extension InformationCardGenericCell {
         case .distributions:
             if let distribution = object as? DistributionResponseData {
                 titleLabel.text = distribution.distributionTo
-                subTitleLabel.text = distribution.distributionAmmount
+                subTitleLabel.text = "$\(distribution.distributionAmmount ?? "")"
             }
         case .notesAndMoreStuff:
             break
