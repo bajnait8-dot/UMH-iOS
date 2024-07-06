@@ -85,7 +85,7 @@ extension CardsAndNotesViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .registerCard, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .registerNewLetter, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)

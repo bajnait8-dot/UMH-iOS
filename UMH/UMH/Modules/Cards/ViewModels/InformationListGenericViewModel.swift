@@ -238,7 +238,7 @@ extension InformationListGenericViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .getRecordedCards, method: .POST, headers: headers, body: bodyData, modelResponseType: CardsResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .getAllLetters, method: .POST, headers: headers, body: bodyData, modelResponseType: CardsResponse.self, success: { success in
                 self.cardsListModel = success.data
                 completion(nil)
             }, failure: { error in
@@ -274,7 +274,7 @@ extension InformationListGenericViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .updateCard, method: .PATCH, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .updateLetter, method: .PATCH, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)
@@ -303,7 +303,7 @@ extension InformationListGenericViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .deleteCard, method: .DELETE, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .deleteLetter, method: .DELETE, headers: headers, body: bodyData, modelResponseType: GenericModelMessageResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)

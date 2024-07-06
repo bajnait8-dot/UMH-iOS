@@ -33,10 +33,10 @@ enum Endpoints: String {
     case updateFamilyMemberInformation = "api/msusers/update_familiar"
     
     // MSLetters
-    case registerCard = "api/msletters/register_letter"
-    case getRecordedCards = "api/msletters/get_letters"
-    case deleteCard = "api/msletters/delete_letter"
-    case updateCard = "api/msletters/update_letter"
+    case registerNewLetter = "api/msletters/register_letter"
+    case getAllLetters = "api/msletters/get_letters"
+    case deleteLetter = "api/msletters/delete_letter"
+    case updateLetter = "api/msletters/update_letter"
     
     // MSContacts
     case registerNewContact = "api/mscontacts/new_contact"
