@@ -152,7 +152,7 @@ extension CardsAndNotesViewModel {
 
 // MARK: - Favorites
 extension CardsAndNotesViewModel {
-    final func addNewFavorite(favoriteTitle: String, favoriteType: String, favoriteCategory: String, favoriteNote: String, completion: @escaping (Error?) -> Void) {
+    final func addNewFavorite(favoriteTitle: String, favoriteURL: String, favoriteType: String, favoriteCategory: String, favoriteNote: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
@@ -172,6 +172,7 @@ extension CardsAndNotesViewModel {
                     Constants.APIEnvironment.Favorites.favoriteType: favoriteType,
                     Constants.APIEnvironment.Favorites.favoriteCategory: favoriteCategory,
                     Constants.APIEnvironment.Favorites.favoriteNote: favoriteNote,
+                    Constants.APIEnvironment.Favorites.favoriteURL: favoriteURL
                 ]
             ]
         ]

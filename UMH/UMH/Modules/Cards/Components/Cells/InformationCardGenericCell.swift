@@ -111,6 +111,18 @@ extension InformationCardGenericCell {
             if let favorite = object as? FavoritesResponseData {
                 titleLabel.text = favorite.favoriteTitle
                 subTitleLabel.text = favorite.favoriteCategory
+                let url = favorite.favoriteURL ?? ""
+                if url.isEmpty {
+                    imageView.isHidden = true
+                    initialsView.isHidden = false
+                    initialsView.backgroundColor = UIColor(fromHex: "#273B80")
+                } else {
+                    downloadImage(from: url, completion: { [weak self] image in
+                        DispatchQueue.main.async {
+                            self?.imageView.image = image
+                        }
+                    })
+                }
             }
         case .newGift:
             if let gift = object as? GiftResponseData {
@@ -135,6 +147,31 @@ extension InformationCardGenericCell {
                 subTitleLabel.text = card.dateAdded
             }
         }
+    }
+    
+    private func downloadImage(from urlString: String, completion: @escaping (UIImage?) -> Void) {
+        guard let url = URL(string: urlString) else {
+            completion(nil)
+            return
+        }
+        
+        URLSession.shared.dataTask(with: url) { (data, response, error) in
+            if error != nil {
+                completion(nil)
+                return
+            }
+            
+            guard let imageData = data else {
+                completion(nil)
+                return
+            }
+            
+            if let image = UIImage(data: imageData) {
+                completion(image)
+            } else {
+                completion(nil)
+            }
+        }.resume()
     }
     
     final func setupUI() {
@@ -167,9 +204,9 @@ extension InformationCardGenericCell {
             subTitleLabel.textColor = UIColor(fromHex: "#4A4A4A")
         case .favorites:
             initialsLabel.isHidden = true
-            initialsView.isHidden = false
+            initialsView.isHidden = true
             initialsView.backgroundColor = UIColor(fromHex: "#273B80")
-            imageView.isHidden = true
+            imageView.isHidden = false
             titleLabel.textColor = UIColor(fromHex: "#050835")
             titleLabel.font = UIFont(name: "Inter-Bold", size: 14.0)
             subTitleLabel.textColor = UIColor(fromHex: "#4A4A4A")

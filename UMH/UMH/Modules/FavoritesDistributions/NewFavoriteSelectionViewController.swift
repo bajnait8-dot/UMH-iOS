@@ -23,6 +23,7 @@ class NewFavoriteSelectionViewController: UIViewController {
     
     var viewModel: CardsAndNotesViewModel?
     
+    private var pickerSelectedURL: String?
     private var pickerView: UIPickerView!
     
     override func viewDidLoad() {
@@ -100,8 +101,9 @@ extension NewFavoriteSelectionViewController {
         let title = titleTextField.text ?? ""
         let description = descriptionTextField.text ?? ""
         let note = noteTextView.text ?? ""
+        let url = pickerSelectedURL ?? ""
         showLoader()
-        viewModel?.addNewFavorite(favoriteTitle: title, favoriteType: elemtnType, favoriteCategory: description, favoriteNote: note, completion: { error in
+        viewModel?.addNewFavorite(favoriteTitle: title, favoriteURL: url, favoriteType: elemtnType, favoriteCategory: description, favoriteNote: note, completion: { error in
             DispatchQueue.main.async {
                 self.hideLoader()
                 if let error = error {
@@ -133,7 +135,12 @@ extension NewFavoriteSelectionViewController: UIPickerViewDelegate, UIPickerView
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        elementTypePicker.text = viewModel?.favoritesCategory[row].category
+        if let selectedCategory = viewModel?.favoritesCategory[row] {
+            elementTypePicker.text = selectedCategory.category
+            if let imageUrl = selectedCategory.image {
+                pickerSelectedURL = imageUrl
+            }
+        }
         updateContinueButtonState()
     }
 }
