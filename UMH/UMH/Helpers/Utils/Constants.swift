@@ -192,6 +192,18 @@ struct Constants {
         static let emails = "emails"
         static let configurationValues = "configuration_values"
         
+        struct CardsTypes {
+            static let collectionName = "CardsTypes"
+            static let cardsTypesListEN = "CardsTypesListEN"
+            static let cardsTypesListES = "CardsTypesListES"
+        }
+        
+        struct CategoryType {
+            static let collectionName = "CategoryType"
+            static let categoryTypeEn = "CategoryTypeEn"
+            static let categoryTypeEs = "categoryTypeEs"
+        }
+        
         struct Links {
             static let linksCollection = "Links"
             static let privacyURL = "PrivacyURL"

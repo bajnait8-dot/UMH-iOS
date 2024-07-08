@@ -16,6 +16,7 @@ final class CardsAndNotesViewModel {
     var userInformation: UserInformationModelResponse?
     var destinationsModel: DestinationsModel?
     var cardsTypesModel: CardsTypesModel?
+    var favoritesCategory: [CategoryType] = []
     
     // Models
     var familyMembers: [FamilyMembersResponseData] = []
@@ -92,6 +93,13 @@ extension CardsAndNotesViewModel {
             })
         } catch {
             completion(error)
+        }
+    }
+    
+    func loadFavoritesCategory(completion: @escaping () -> Void) {
+        firebaseManager.fetchCardsTypes { [weak self] categories in
+            self?.favoritesCategory = categories ?? []
+            completion()
         }
     }
 }

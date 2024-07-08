@@ -23,14 +23,6 @@ class NewFavoriteSelectionViewController: UIViewController {
     
     var viewModel: CardsAndNotesViewModel?
     
-    private let favoritesCategory = [
-        NSLocalizedString("favoriteCategory1", comment: ""),
-        NSLocalizedString("favoriteCategory2", comment: ""),
-        NSLocalizedString("favoriteCategory3", comment: ""),
-        NSLocalizedString("favoriteCategory4", comment: ""),
-        NSLocalizedString("favoriteCategory5", comment: "")
-    ]
-    
     private var pickerView: UIPickerView!
     
     override func viewDidLoad() {
@@ -39,6 +31,7 @@ class NewFavoriteSelectionViewController: UIViewController {
         setupPickerView()
         setupPlaceholders()
         updateContinueButtonState()
+        loadCategories()
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -68,6 +61,14 @@ extension NewFavoriteSelectionViewController {
         titleTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         descriptionTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         noteTextView.addObserver(self, forKeyPath: "text", options: [.new], context: nil)
+    }
+    
+    private func loadCategories() {
+        viewModel?.loadFavoritesCategory { [weak self] in
+            DispatchQueue.main.async {
+                self?.pickerView.reloadAllComponents()
+            }
+        }
     }
     
     private func setupPickerView() {
@@ -124,15 +125,15 @@ extension NewFavoriteSelectionViewController: UIPickerViewDelegate, UIPickerView
     }
     
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        return favoritesCategory.count
+        return viewModel?.favoritesCategory.count ?? 0
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return favoritesCategory[row]
+        return viewModel?.favoritesCategory[row].category
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        elementTypePicker.text = favoritesCategory[row]
+        elementTypePicker.text = viewModel?.favoritesCategory[row].category
         updateContinueButtonState()
     }
 }
@@ -162,5 +163,7 @@ extension NewFavoriteSelectionViewController {
 }
 
 extension NewFavoriteSelectionViewController: UITextFieldDelegate {
-    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        updateContinueButtonState()
+    }
 }

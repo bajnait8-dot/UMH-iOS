@@ -12,6 +12,12 @@ import FirebaseStorage
 import FirebaseFunctions
 import FirebaseFirestore
 
+struct CategoryType {
+    let category: String
+    let image: String?
+    let id: String?
+}
+
 final class FirebaseManager: NSObject {
     
     static let shared = FirebaseManager()
@@ -281,7 +287,7 @@ extension FirebaseManager {
         
         var data: Data?
         var fileName: String
-        var metadata = StorageMetadata()
+        let metadata = StorageMetadata()
         
         if let image = content as? UIImage, let imageData = image.jpegData(compressionQuality: 0.2) {
             data = imageData
@@ -432,6 +438,37 @@ extension FirebaseManager {
         destinationReference.addDocument(data: cardData) { error in
             if let error = error {
                 completion(error)
+            } else {
+                completion(nil)
+            }
+        }
+    }
+    
+    func fetchCardsTypes(completion: @escaping ([CategoryType]?) -> Void) {
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage) ?? "en"
+        let docRef = firestore.collection(Constants.FirestoreKeys.configurationValues).document(Constants.FirestoreKeys.CategoryType.collectionName)
+        docRef.getDocument { (document, error) in
+            if error != nil {
+                completion(nil)
+                return
+            }
+            
+            guard let document = document, document.exists else {
+                completion(nil)
+                return
+            }
+            
+            let data = document.data()
+            let fieldKey = selectedLanguageCode == "es-MX" ? Constants.FirestoreKeys.CategoryType.categoryTypeEs : Constants.FirestoreKeys.CategoryType.categoryTypeEn
+            
+            if let categoriesArray = data?[fieldKey] as? [[String: Any]] {
+                let categories = categoriesArray.compactMap { dict -> CategoryType? in
+                    let category = dict["category"] as? String
+                    let image = dict["image"] as? String
+                    let id = dict["id"] as? String
+                    return CategoryType(category: category ?? "", image: image, id: id)
+                }
+                completion(categories)
             } else {
                 completion(nil)
             }
