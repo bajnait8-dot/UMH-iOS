@@ -364,6 +364,7 @@
 		8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */; };
 		8CFCD03E2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */; };
 		8CFCD03F2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */; };
+		8CFED2242C3C84F600F95D40 /* RelationShipsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */; };
 		8CFFA1182BFD7DD900BBB10F /* SignUpGenericModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */; };
 		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
 /* End PBXBuildFile section */
@@ -729,6 +730,7 @@
 		8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeInfoResponse.swift; sourceTree = "<group>"; };
 		8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionsTabBarOptionsViewController.swift; sourceTree = "<group>"; };
 		8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DistributionsTabBarOptionsViewController.xib; sourceTree = "<group>"; };
+		8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelationShipsResponse.swift; sourceTree = "<group>"; };
 		8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpGenericModelResponse.swift; sourceTree = "<group>"; };
 		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
 		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -1346,23 +1348,24 @@
 		8C1B1E552BBB04050028BFDB /* Responses */ = {
 			isa = PBXGroup;
 			children = (
-				8C9CD4EA2C2DA2BE00B06486 /* Task */,
-				8C9CD4E72C2CB82500B06486 /* Legacy */,
-				8C29BE3D2C2B02070088D7DB /* Notes */,
-				8C29BE3A2C2B01550088D7DB /* Distributions */,
-				8C203E9D2C2A2B2000ACC040 /* Favorites */,
-				8C2A8BB52C29C03B00963A5F /* Gifts */,
-				8C9E01D52C273AF1006CE5E3 /* Cards */,
-				8CD0B27A2C271726009602B6 /* Contacts */,
-				8CD0B2792C271710009602B6 /* Me */,
-				8CD0B2782C271703009602B6 /* Family */,
+				8CFED2222C3C84E200F95D40 /* MSConfigurations */,
 				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
+				8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */,
 				8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */,
 				8C896FD82C08265100F252AD /* PrivacyLinksModel.swift */,
 				8C3BD54D2BCEBF8600C07876 /* SearchAccountModelResponse.swift */,
 				8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */,
 				8C1B1E562BBB04400028BFDB /* TokenResponse.swift */,
-				8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */,
+				8C9E01D52C273AF1006CE5E3 /* Cards */,
+				8CD0B27A2C271726009602B6 /* Contacts */,
+				8C29BE3A2C2B01550088D7DB /* Distributions */,
+				8CD0B2782C271703009602B6 /* Family */,
+				8C203E9D2C2A2B2000ACC040 /* Favorites */,
+				8C2A8BB52C29C03B00963A5F /* Gifts */,
+				8C9CD4E72C2CB82500B06486 /* Legacy */,
+				8CD0B2792C271710009602B6 /* Me */,
+				8C29BE3D2C2B02070088D7DB /* Notes */,
+				8C9CD4EA2C2DA2BE00B06486 /* Task */,
 			);
 			path = Responses;
 			sourceTree = "<group>";
@@ -1874,6 +1877,14 @@
 				8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */,
 			);
 			path = NetworkLayer;
+			sourceTree = "<group>";
+		};
+		8CFED2222C3C84E200F95D40 /* MSConfigurations */ = {
+			isa = PBXGroup;
+			children = (
+				8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */,
+			);
+			path = MSConfigurations;
 			sourceTree = "<group>";
 		};
 		A931B88F0D614951837700D6 /* Frameworks */ = {
@@ -2420,6 +2431,7 @@
 				658775202BACFB460030643F /* UMHMainUserModel.swift in Sources */,
 				8C53AEE92C364C16009A3F44 /* UMHLocalizables.swift in Sources */,
 				8CCE67712C0FF7DE001FF4C2 /* UMHData+Characters.swift in Sources */,
+				8CFED2242C3C84F600F95D40 /* RelationShipsResponse.swift in Sources */,
 				8CCE67432C0FF7DE001FF4C2 /* VersePopupView+Layout.swift in Sources */,
 				65D0553C2B43145900735938 /* UMH.xcdatamodeld in Sources */,
 				8C96ECCE2BDC583400FC5719 /* UIFont+Extensions.swift in Sources */,

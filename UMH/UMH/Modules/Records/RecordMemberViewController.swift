@@ -22,43 +22,18 @@ class RecordMemberViewController: UIViewController {
     @IBOutlet weak var notNowButton: UIButton!
     
     var viewModel: RecordMemberViewmodel?
-    
-    private let relationshipTags = [
-        NSLocalizedString("relationship1", comment: ""),
-        NSLocalizedString("relationship2", comment: ""),
-        NSLocalizedString("relationship3", comment: ""),
-        NSLocalizedString("relationship4", comment: ""),
-        NSLocalizedString("relationship5", comment: ""),
-        NSLocalizedString("relationship6", comment: ""),
-        NSLocalizedString("relationship7", comment: ""),
-        NSLocalizedString("relationship8", comment: ""),
-        NSLocalizedString("relationship9", comment: ""),
-        NSLocalizedString("relationship10", comment: ""),
-        NSLocalizedString("relationship11", comment: ""),
-        NSLocalizedString("relationship12", comment: ""),
-        NSLocalizedString("relationship13", comment: ""),
-        NSLocalizedString("relationship14", comment: ""),
-        NSLocalizedString("relationship15", comment: ""),
-        NSLocalizedString("relationship16", comment: ""),
-        NSLocalizedString("relationship17", comment: ""),
-        NSLocalizedString("relationship18", comment: ""),
-        NSLocalizedString("relationship19", comment: ""),
-        NSLocalizedString("relationship20", comment: ""),
-        NSLocalizedString("relationship21", comment: ""),
-        NSLocalizedString("relationship22", comment: ""),
-        NSLocalizedString("relationship23", comment: ""),
-        NSLocalizedString("relationship24", comment: ""),
-        NSLocalizedString("relationship25", comment: ""),
-        NSLocalizedString("relationship26", comment: ""),
-        NSLocalizedString("relationship27", comment: ""),
-        NSLocalizedString("relationship28", comment: ""),
-        NSLocalizedString("relationship29", comment: "")
-    ]
+    private let relationshipPickerView = UIPickerView()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         setupLoaderView()
+        fetchRelationShips()
+        relationshipPickerView.delegate = self
+        relationshipPickerView.dataSource = self
+        relationshipTextField.isEnabled = true
+        relationshipTextField.placeholder = NSLocalizedString("selectRelationtTitle", comment: "")
+        relationshipTextField.inputView = relationshipPickerView
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -113,6 +88,18 @@ class RecordMemberViewController: UIViewController {
         notNowButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
     }
     
+    private func fetchRelationShips() {
+        viewModel?.fetchFamiliarRelationShips(completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Errroooorrr")
+                } else {
+                    self.relationshipPickerView.reloadAllComponents()
+                }
+            }
+        })
+    }
+    
     private func setupTapGesture() {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
         tapGesture.cancelsTouchesInView = false
@@ -154,18 +141,24 @@ extension RecordMemberViewController: UIPickerViewDataSource, UIPickerViewDelega
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
     }
-
+    
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        return pickerView == relationshipTextField.inputView ? relationshipTags.count : 0
+        if pickerView == relationshipPickerView {
+            return viewModel?.familiarRelationships.count ?? 0
+        }
+        return 0
     }
-
+    
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return pickerView == relationshipTextField.inputView ? relationshipTags[row] : nil
+        if pickerView == relationshipPickerView {
+            return viewModel?.familiarRelationships[row]
+        }
+        return nil
     }
-
+    
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        if pickerView == relationshipTextField.inputView {
-            relationshipTextField.text = relationshipTags[row]
+        if pickerView == relationshipPickerView {
+            relationshipTextField.text = viewModel?.familiarRelationships[row]
         }
     }
 }

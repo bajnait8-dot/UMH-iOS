@@ -444,6 +444,7 @@ extension FirebaseManager {
         }
     }
     
+    // MARK: - Fetch the cards types
     func fetchCardsTypes(completion: @escaping ([CategoryType]?) -> Void) {
         let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage) ?? "en"
         let docRef = firestore.collection(Constants.FirestoreKeys.configurationValues).document(Constants.FirestoreKeys.CategoryType.collectionName)

@@ -13,6 +13,8 @@ final class RecordMemberViewmodel {
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
     
+    // Relationships
+    var familiarRelationships: [String] = []
 }
 
 // MARK: - Add family member
@@ -52,6 +54,43 @@ extension RecordMemberViewmodel {
             }
             networkManager.genericRequestToEndpoint(endpoint: .addFamilyMember, method: .POST, headers: headers, body: bodyData, modelResponseType: AddFamilyMemberResponse.self, success: { success in
                 completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+    
+    final func fetchFamiliarRelationShips(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage)?.lowercased() ?? "en"
+        
+        let languageEnum: Language
+        switch selectedLanguageCode {
+        case "en", "en-us":
+            languageEnum = .english(.us)
+        case "es-mx":
+            languageEnum = .spanish(.mx)
+        default:
+            completion(NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid language code"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.FirestoreKeys.FamiliarRelationShipsTypes.familyCode: selectedLanguageCode
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getFamiliarrelationShips, method: .POST, headers: headers, body: bodyData, modelResponseType: RelationShipsResponse.self, success: { success in
+                completion(nil)
+                self.familiarRelationships = success.data ?? []
             }, failure: { error in
                 completion(error)
             })

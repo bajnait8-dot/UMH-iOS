@@ -215,6 +215,10 @@ struct Constants {
             static let statesDocument = "States"
             static let unitedStatesData = "unitedStates"
         }
+        
+        enum FamiliarRelationShipsTypes {
+            static let familyCode = "familyCode"
+        }
 
         // MARK: - Cards subcollections
         struct CardsCollection {
