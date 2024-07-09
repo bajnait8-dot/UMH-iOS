@@ -85,6 +85,7 @@ enum Endpoints: String {
     case getFamiliarrelationShips = "api/msconfigurations/get_familiar_relationships"
     case getContactTypes = "api/msconfigurations/get_contact_types"
     case getCategoryTypes = "api/msconfigurations/get_category_types"
+    case getCategoriesOfSpecialOcassions = "api/msconfigurations/get_special_ocassion_types"
 }
 
 enum HTTPMethods: String {

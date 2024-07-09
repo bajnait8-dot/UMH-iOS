@@ -34,18 +34,18 @@ class ImageViewerViewController: UIViewController {
     }
     
     @IBAction func uploadFileAction(_ sender: Any) {
-          guard let fileURL = image else { return }
+        guard let fileURL = image else { return }
         viewModel?.firebaseManager.uploadFileToFirestore(content: fileURL, storageBucket: Constants.FirestoreKeys.Buckets.savedImagesBucket) { success, downloadURL, error in
-              if success {
-                  DispatchQueue.main.async {
-                      self.uploadCompletionHandler?(downloadURL)
-                      self.navigationController?.popViewController(animated: true)
-                  }
-              } else {
-                  self.showSimpleErrorAlert(title: "Error", message: error?.localizedDescription ?? "", buttonTitle: "Ok")
-              }
-          }
-      }
+            if success {
+                DispatchQueue.main.async {
+                    self.uploadCompletionHandler?(downloadURL)
+                    self.navigationController?.popViewController(animated: true)
+                }
+            } else {
+                self.showSimpleErrorAlert(title: "Error", message: error?.localizedDescription ?? "", buttonTitle: "Ok")
+            }
+        }
+    }
 }
 
 extension ImageViewerViewController {

@@ -37,4 +37,20 @@ extension UIImageView {
         self.clipsToBounds = true
         self.contentMode = .scaleAspectFill
     }
+    
+    func loadImage(from url: URL) {
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            if let error = error {
+                return
+            }
+            
+            guard let data = data, let image = UIImage(data: data) else {
+                return
+            }
+            
+            DispatchQueue.main.async {
+                self.image = image
+            }
+        }.resume()
+    }
 }

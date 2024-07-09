@@ -10,51 +10,63 @@ import UIKit
 class GiftDetailsViewController: UIViewController {
     
     @IBOutlet weak var lovedPersonToGift: UILabel!
-    @IBOutlet weak var giftInformation: UILabel!
     @IBOutlet weak var reasonStackView: UIStackView!
     @IBOutlet weak var reasonLabel: UILabel!
-    @IBOutlet weak var reasonTextField: UITextField!
-    @IBOutlet weak var descriptionStack: UIStackView!
-    @IBOutlet weak var descriptionLabel: UILabel!
-    @IBOutlet weak var descriptionTextField: UITextField!
-    @IBOutlet weak var giftTypeStack: UIStackView!
-    @IBOutlet weak var typeLabel: UILabel!
-    @IBOutlet weak var typeTextField: UITextField!
-    @IBOutlet weak var compliancelLabel: UILabel!
-    @IBOutlet weak var complianceTextField: UITextField!
-    @IBOutlet weak var urlStack: UIStackView!
-    @IBOutlet weak var urlLabel: UILabel!
-    @IBOutlet weak var urlTextField: UITextField!
+    @IBOutlet weak var lovedPersonTextField: UITextField!
+    @IBOutlet weak var specialOcassionStack: UIStackView!
+    @IBOutlet weak var specialOcassionLabel: UILabel!
+    @IBOutlet weak var specialOcassionTextField: UITextField!
     @IBOutlet weak var messageStack: UIStackView!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var messageTextView: UITextView!
     @IBOutlet weak var optionsStack: UIStackView!
     @IBOutlet weak var deleteOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!
+    @IBOutlet weak var editButton: UIButton!
+    @IBOutlet weak var changeFilesButton: UIButton!
+    @IBOutlet weak var charactersCountLabel: UILabel!
+    @IBOutlet weak var fileImageURL: UIImageView!
     
     var viewModel: InformationListGenericViewModel?
+    
+    // Retrieved values
     var giftID: String?
     var lovedPersonToGiftInfo: String?
-    var giftType: String?
-    var giftTypeDetailDescription: String?
-    var giftToReason: String?
-    var giftAccomplished: String?
+    var giftSpecialOcassion: String?
     var giftDescription: String?
     var giftLinkURL: String?
     
     // Original values
     private var originalValuelovedPersonToGiftInfo: String?
-    private var originalValuegiftType: String?
-    private var originalValuegiftTypeDetailDescription: String?
-    private var originalValuegiftToReason: String?
-    private var originalValuegiftAccomplished: String?
+    private var originalValuegiftSpecialOcassion: String?
     private var originalValuegiftDescription: String?
     private var originalValuegiftLinkURL: String?
     
+    // Edit mode state
+    private var isEditingMode = false
+    
+    // New image state
+    private var selectedImage: UIImage?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupUI()
         saveOriginalValues()
+        setupUI()
+        messageTextView.delegate = self
+        updateCharacterCount()
+        setEditingState(isEditing: false)
+    }
+    
+    @IBAction func editAction(_ sender: Any) {
+        isEditingMode.toggle()
+        setEditingState(isEditing: isEditingMode)
+        if !isEditingMode {
+            updateData()
+        }
+    }
+    
+    @IBAction func changeFileButton(_ sender: Any) {
+        showAlert()
     }
     
     @IBAction func deleteAction(_ sender: Any) {
@@ -71,60 +83,93 @@ class GiftDetailsViewController: UIViewController {
     }
     
     @IBAction func backAction(_ sender: Any) {
-        if hasDataChanged() {
-            self.showConfirmationAlert(title: NSLocalizedString("alertModifyDataTitle", comment: ""), message: NSLocalizedString("alertModifyDataMessage", comment: ""), confirmButtonTitle: NSLocalizedString("alertModifyDataButtonTitle", comment: ""), cancelButtonTitle: NSLocalizedString("alertModifyDataButtonCancelTitle", comment: ""), confirmActionHandler: {
-                self.updateData()
-            }, cancelAction: {
-                self.hideLoader()
-                self.navigationController?.popViewController(animated: true)
-            })
-        } else {
-            self.navigationController?.popViewController(animated: true)
-        }
+        self.navigationController?.popViewController(animated: true)
     }
 }
 
 extension GiftDetailsViewController {
     private func setupUI() {
-        lovedPersonToGift.text = lovedPersonToGiftInfo
-        reasonTextField.text = giftToReason
-        descriptionTextField.text = giftTypeDetailDescription
-        typeTextField.text = giftType
-        complianceTextField.text = giftAccomplished
-        urlTextField.text = giftLinkURL
+        lovedPersonToGift.text = "\(NSLocalizedString("giftToTitle", comment: ""))\(originalValuelovedPersonToGiftInfo ?? "")"
+        lovedPersonTextField.text = lovedPersonToGiftInfo
+        specialOcassionTextField.text = giftSpecialOcassion
         messageTextView.text = giftDescription
-        giftInformation.text = NSLocalizedString("giftDetailsGiftInformation", comment: "")
-        reasonLabel.text = NSLocalizedString("giftDetailsReason", comment: "")
-        descriptionLabel.text = NSLocalizedString("giftDetailsDescripcion", comment: "")
-        typeLabel.text = NSLocalizedString("giftDetailsType", comment: "")
-        compliancelLabel.text = NSLocalizedString("giftDetailsReasonDescripcion", comment: "")
-        urlLabel.text = NSLocalizedString("giftDetailsURL", comment: "")
+        if let url = URL(string: giftLinkURL ?? "") {
+            fileImageURL.loadImage(from: url)
+        }
+        
+        changeFilesButton.setTitle(NSLocalizedString("giftChangePhoto", comment: ""), for: .normal)
         messageLabel.text = NSLocalizedString("giftDetailsMessage", comment: "")
+        specialOcassionLabel.text = NSLocalizedString("giftSpecialOcassion", comment: "")
+        reasonLabel.text = NSLocalizedString("newGiftToBeLoved", comment: "")
+        messageTextView.layer.cornerRadius = 20.0
+        messageTextView.layer.backgroundColor = UIColor(hex: "#8C8C8C").cgColor
+        
         deleteOutlet.setTitle(NSLocalizedString("memberDetailsDelete", comment: ""), for: .normal)
         backOutlet.setTitle(NSLocalizedString("memberDetailsBack", comment: ""), for: .normal)
     }
     
+    private func showAlert() {
+        let alert = UIAlertController(title: "Select file or image", message: "Choose the source of your file", preferredStyle: .actionSheet)
+        alert.addAction(UIAlertAction(title: "Camera", style: .default, handler: { [weak self] _ in
+            self?.getImage(fromSourceType: .camera)
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Photo Album", style: .default, handler: { [weak self] _ in
+            self?.getImage(fromSourceType: .photoLibrary)
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        self.present(alert, animated: true, completion: nil)
+    }
+    
+    private func getImage(fromSourceType sourceType: UIImagePickerController.SourceType) {
+        if UIImagePickerController.isSourceTypeAvailable(sourceType) {
+            let imagePickerController = UIImagePickerController()
+            imagePickerController.delegate = self
+            imagePickerController.sourceType = sourceType
+            self.present(imagePickerController, animated: true, completion: nil)
+        }
+    }
+    
+    private func updateCharacterCount() {
+        let characterCount = messageTextView.text.count
+        charactersCountLabel.text = "\(characterCount)/250"
+    }
+    
     private func hasDataChanged() -> Bool {
-        return lovedPersonToGift.text != originalValuelovedPersonToGiftInfo ||
-               typeTextField.text != originalValuegiftType ||
-               descriptionTextField.text != originalValuegiftTypeDetailDescription ||
-               reasonTextField.text != originalValuegiftToReason ||
-               complianceTextField.text != originalValuegiftAccomplished ||
-               messageTextView.text != originalValuegiftDescription ||
-               urlTextField.text != originalValuegiftLinkURL
+        return lovedPersonTextField.text != originalValuelovedPersonToGiftInfo || messageTextView.text != originalValuegiftDescription || selectedImage != nil
     }
     
     private func updateData() {
-        let updateLovedPersonToGift = lovedPersonToGift.text ?? ""
-        let updateGiftType = typeTextField
-            .text ?? ""
-        let updateGiftTypeDetailDescription = descriptionTextField.text ?? ""
-        let updateGiftToReason = reasonTextField.text ?? ""
-        let updateGiftAccomplished = complianceTextField.text ?? ""
-        let updateGiftLinkURL = urlTextField.text ?? ""
+        showLoader()
+        if let image = selectedImage {
+            showLoader()
+            viewModel?.firebaseManager.uploadFileToFirestore(content: image, storageBucket: Constants.FirestoreKeys.Buckets.savedImagesBucket) { success, url, error in
+                self.hideLoader()
+                if success, let url = url {
+                    self.giftLinkURL = url
+                    self.updateGiftDetails()
+                } else {
+                    self.hideLoader()
+                    self.showSimpleErrorAlert(title: "Error", message: error?.localizedDescription ?? "Upload failed", buttonTitle: "Ok", okActionHandler: { _ in
+                        self.dismiss(animated: true)
+                    })
+                }
+            }
+        } else {
+            updateGiftDetails()
+        }
+    }
+    
+    private func updateGiftDetails() {
+        let updateLovedPersonToGift = lovedPersonTextField.text ?? ""
         let updateGiftDescription = messageTextView.text ?? ""
-        viewModel?.updateGift(giftID: giftID ?? "", lovedPersonToGift: updateLovedPersonToGift, giftType: updateGiftType, giftTypeDetailDescription: updateGiftTypeDetailDescription, giftToReason: updateGiftToReason, giftAccomplished: updateGiftAccomplished, giftDescription: updateGiftDescription, giftLinkURL: updateGiftLinkURL, completion: { error in
+        let specialOcassion = specialOcassionTextField.text ?? ""
+        guard let url = giftLinkURL else { return }
+        showLoader()
+        viewModel?.updateGift(giftID: giftID ?? "", lovedPersonToGift: updateLovedPersonToGift, giftType: specialOcassion, giftDescription: updateGiftDescription, giftLinkURL: url, completion: { error in
             DispatchQueue.main.async {
+                self.hideLoader()
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
                         self.navigationController?.popViewController(animated: true)
@@ -152,11 +197,43 @@ extension GiftDetailsViewController {
     
     private func saveOriginalValues() {
         originalValuelovedPersonToGiftInfo = lovedPersonToGiftInfo
-        originalValuegiftType = giftType
-        originalValuegiftTypeDetailDescription = giftTypeDetailDescription
-        originalValuegiftToReason = giftToReason
-        originalValuegiftAccomplished = giftAccomplished
+        originalValuegiftSpecialOcassion = giftSpecialOcassion
         originalValuegiftDescription = giftDescription
         originalValuegiftLinkURL = giftLinkURL
+    }
+    
+    private func setEditingState(isEditing: Bool) {
+        lovedPersonTextField.isUserInteractionEnabled = isEditing
+        specialOcassionTextField.isUserInteractionEnabled = isEditing
+        messageTextView.isUserInteractionEnabled = isEditing
+        changeFilesButton.isUserInteractionEnabled = isEditing
+        editButton.setTitle(isEditing ? NSLocalizedString("profileSave", comment: "") : NSLocalizedString("profileEdit", comment: ""), for: .normal)
+    }
+}
+
+extension GiftDetailsViewController: UITextViewDelegate {
+    func textViewDidChange(_ textView: UITextView) {
+        updateCharacterCount()
+    }
+    
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let currentText = textView.text ?? ""
+        guard let stringRange = Range(range, in: currentText) else { return false }
+        let updatedText = currentText.replacingCharacters(in: stringRange, with: text)
+        return updatedText.count <= 250
+    }
+}
+
+extension GiftDetailsViewController: UIDocumentPickerDelegate, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        self.dismiss(animated: true) {
+            guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
+            self.fileImageURL.image = image
+            self.selectedImage = image
+        }
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        self.dismiss(animated: true, completion: nil)
     }
 }

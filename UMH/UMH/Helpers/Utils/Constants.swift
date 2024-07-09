@@ -68,11 +68,11 @@ struct Constants {
             
             static let lovedPersonToGift = "lovedPersonToGift"
             static let giftType = "giftType"
-            static let giftTypeDetailDescription = "giftTypeDetailDescription"
             static let giftToReason = "giftToReason"
             static let giftAccomplished = "giftAccomplished"
             static let giftDescription = "giftDescription"
             static let giftLinkURL = "giftLinkURL"
+            static let giftFileURL = "giftFileURL"
         }
         
         struct Favorites {
@@ -216,8 +216,8 @@ struct Constants {
             static let unitedStatesData = "unitedStates"
         }
         
-        enum FamiliarRelationShipsTypes {
-            static let familyCode = "familyCode"
+        enum LanguageCodeField {
+            static let languageCodeBody = "languageCode"
         }
 
         // MARK: - Cards subcollections

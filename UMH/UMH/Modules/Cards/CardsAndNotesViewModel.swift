@@ -106,7 +106,7 @@ extension CardsAndNotesViewModel {
 
 // MARK: - GIFTS Methods here
 extension CardsAndNotesViewModel {
-    final func addNewGift(lovedPersonToGift: String, giftType: String, giftTypeDetailDescription: String, giftToReason: String, giftAccomplished: String, giftDescription: String, giftLinkURL: String?, completion: @escaping (Error?) -> Void) {
+    final func addNewGift(lovedPersonToGift: String, giftType: String, giftDescription: String, giftFileURL: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         
         let headers = [
@@ -122,15 +122,10 @@ extension CardsAndNotesViewModel {
         var giftDict: [String: Any] = [
             Constants.APIEnvironment.Gifts.lovedPersonToGift: lovedPersonToGift,
             Constants.APIEnvironment.Gifts.giftType: giftType,
-            Constants.APIEnvironment.Gifts.giftTypeDetailDescription: giftTypeDetailDescription,
-            Constants.APIEnvironment.Gifts.giftToReason: giftToReason,
-            Constants.APIEnvironment.Gifts.giftAccomplished: giftAccomplished,
-            Constants.APIEnvironment.Gifts.giftDescription: giftDescription
+            Constants.APIEnvironment.Gifts.giftDescription: giftDescription,
+            Constants.APIEnvironment.Gifts.giftFileURL: giftFileURL
         ]
         
-        if let giftLinkURL = giftLinkURL {
-            giftDict[Constants.APIEnvironment.Gifts.giftLinkURL] = giftLinkURL
-        }
         
         let bodyDict: [String: Any] = [
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
@@ -139,7 +134,7 @@ extension CardsAndNotesViewModel {
         
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
-            networkManager.genericRequestToEndpoint(endpoint: .registerNewGift, method: .POST, headers: headers, body: bodyData, modelResponseType: AddedCardResponse.self, success: { success in
+            networkManager.genericRequestToEndpoint(endpoint: .registerNewGift, method: .POST, headers: headers, body: bodyData, modelResponseType: AddGiftResponse.self, success: { success in
                 completion(nil)
             }, failure: { error in
                 completion(error)

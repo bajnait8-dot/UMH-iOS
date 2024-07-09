@@ -504,7 +504,7 @@ extension InformationListGenericViewController: InformationCardGenericCellDelega
     }
     
     func didTapGiftDetail(gift: GiftResponseData) {
-        let vc = ViewControllerFactory.giftDetails(giftID: gift.giftID ?? "", lovedPersonToGift: gift.lovedPersonToGift ?? "", giftType: gift.giftType ?? "", giftTypeDetailDescription: gift.giftTypeDetailDescription ?? "", giftToReason: gift.giftToReason ?? "", giftAccomplished: gift.giftAccomplished ?? "", giftDescription: gift.giftDescription ?? "", giftLinkURL: gift.giftLinkURL ?? "")
+        let vc = ViewControllerFactory.giftDetails(giftID: gift.giftID ?? "", lovedPersonToGift: gift.lovedPersonToGift ?? "", giftType: gift.giftType ?? "", giftDescription: gift.giftDescription ?? "", giftLinkURL: gift.giftFileURL ?? "")
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

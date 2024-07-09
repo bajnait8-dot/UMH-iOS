@@ -251,7 +251,10 @@
 "giftDetailsType" = "Típo:";
 "giftDetailsReasonDescripcion" = "Cumplimiento:";
 "giftDetailsURL" = "Link:";
-"giftDetailsMessage" = "Mensaje:";
+"giftDetailsMessage" = "Mensaje";
+"giftToTitle" = "Regalo para ";
+"giftSpecialOcassion" = "Ocasión Especial";
+"giftChangePhoto" = "Cambiar foto";
 
 // Familiar information
 "familiarInformationTitle" = "Información familiar";

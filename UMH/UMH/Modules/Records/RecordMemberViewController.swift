@@ -92,7 +92,7 @@ class RecordMemberViewController: UIViewController {
         viewModel?.fetchFamiliarRelationShips(completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    print("Errroooorrr")
+                    print(error)
                 } else {
                     self.relationshipPickerView.reloadAllComponents()
                 }

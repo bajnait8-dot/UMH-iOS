@@ -14,8 +14,6 @@ struct GiftResponse: Codable {
 }
 
 struct GiftResponseData: Codable {
-    let giftID, lovedPersonToGift, giftToReason: String?
-    let giftLinkURL: String?
-    let giftTypeDetailDescription, giftType, giftAccomplished, giftDescription: String?
-    let dateAdded: String?
+    let giftFileURL, giftID, lovedPersonToGift, giftType: String?
+    let giftDescription, dateAdded: String?
 }

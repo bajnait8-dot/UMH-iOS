@@ -72,7 +72,7 @@ extension NewNoteViewController {
     private func addNewNote() {
         if let content = selectedContent {
             showLoader()
-            viewModel?.firebaseManager.uploadFileToFirestore(content: content, storageBucket: "yourStorageBucket") { success, url, error in
+            viewModel?.firebaseManager.uploadFileToFirestore(content: content, storageBucket: Constants.FirestoreKeys.Buckets.savedImagesBucket) { success, url, error in
                 if success, let url = url {
                     self.saveNote(fileURL: url, completion: { error in
                         self.hideLoader()

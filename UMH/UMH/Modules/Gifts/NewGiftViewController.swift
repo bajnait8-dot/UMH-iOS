@@ -19,28 +19,27 @@ class NewGiftViewController: UIViewController {
     @IBOutlet weak var secondStack: UIStackView!
     @IBOutlet weak var secondLabel: UILabel!
     @IBOutlet weak var secondTextField: UITextField!
-    @IBOutlet weak var thirdStack: UIStackView!
-    @IBOutlet weak var thirdLabel: UILabel!
-    @IBOutlet weak var thirdTextField: UITextField!
-    @IBOutlet weak var fourhtStack: UIStackView!
-    @IBOutlet weak var fourthLabel: UILabel!
-    @IBOutlet weak var fourthTextField: UITextField!
-    @IBOutlet weak var fifthStack: UIStackView!
-    @IBOutlet weak var fifthLabel: UILabel!
-    @IBOutlet weak var fifthTextField: UITextField!
     @IBOutlet weak var sixthStack: UIStackView!
     @IBOutlet weak var sixthLabel: UILabel!
     @IBOutlet weak var sixthTextView: UITextView!
     @IBOutlet weak var selectFileButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
+    @IBOutlet weak var charactersCountLabel: UILabel!
+    @IBOutlet weak var imageViewer: UIImageView!
     
     var viewModel: CardsAndNotesViewModel?
     var selectedImage: UIImage?
+    private var fileURL: String?
+    private var loaderView: UIView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        sixthTextView.delegate = self
+        updateCharacterCount()
+        setupBasicLoader()
+        updateContinueButtonState()
     }
     
     @IBAction func selectFileAction(_ sender: Any) {
@@ -48,11 +47,7 @@ class NewGiftViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        if areFieldsFilled() {
-            uploadGift()
-        } else {
-            self.showSimpleErrorAlert(title: "Error", message: "You have fields empty", buttonTitle: "Ok")
-        }
+        uploadGift()
     }
     
     @IBAction func backaction(_ sender: Any) {
@@ -69,19 +64,13 @@ extension NewGiftViewController {
         sixthTextView.font = UIFont.systemFont(ofSize: 16)
         sixthTextView.layer.borderWidth = 2.0
         sixthTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
-        sixthTextView.text = "\n"
+        sixthTextView.text = ""
         sixthTextView.textContainerInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
         titleHeader.text = NSLocalizedString("newGiftNewGiftTile", comment: "")
         firstLabel.text = NSLocalizedString("newGiftToBeLoved", comment: "")
         firstTextField.placeholder = NSLocalizedString("newGiftToBeLovedPlaceHolder", comment: "")
         secondLabel.text = NSLocalizedString("newGiftGiftType", comment: "")
         secondTextField.placeholder = NSLocalizedString("newGiftGiftTypePlaceholder", comment: "")
-        thirdLabel.text = NSLocalizedString("newGiftGiftFirstDescription", comment: "")
-        thirdTextField.placeholder = NSLocalizedString("newGiftGiftFirstDescriptionPlaceholder", comment: "")
-        fourthLabel.text = NSLocalizedString("newGiftReason", comment: "")
-        fourthTextField.placeholder = NSLocalizedString("newGiftReasonPlaceholder", comment: "")
-        fifthLabel.text = NSLocalizedString("newGiftCompliance", comment: "")
-        fifthTextField.placeholder = NSLocalizedString("newGiftCompliancePlaceholder", comment: "")
         sixthLabel.text = NSLocalizedString("newGiftDescriptionSecondElement", comment: "")
         selectFileButton.setTitle(NSLocalizedString("newGiftSelectFile", comment: ""), for: .normal)
         selectFileButton.titleLabel?.font = UIFont(name: "Inter", size: 12.0)
@@ -90,8 +79,12 @@ extension NewGiftViewController {
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
     
+    private func updateContinueButtonState() {
+        continueButton.isEnabled = areFieldsFilled()
+    }
+    
     private func areFieldsFilled() -> Bool {
-        let textFields = [firstTextField, secondTextField, thirdTextField, fourthTextField, fifthTextField]
+        let textFields = [firstTextField, secondTextField]
         let allTextFieldsFilled = textFields.allSatisfy { textField in
             guard let text = textField?.text?.trimmingCharacters(in: .whitespacesAndNewlines) else {
                 return false
@@ -105,11 +98,14 @@ extension NewGiftViewController {
     }
     
     private func uploadGift() {
+        showBasicLoader()
         if let selectedImage = selectedImage {
             viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.giftsPictures, completion: { success, photoURLString, error in
+                self.hideBasicLoader()
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else if success, let photoURLString = photoURLString {
+                    self.fileURL = photoURLString
                     self.continueUploadingInformation(photoURL: photoURLString)
                 }
             })
@@ -121,14 +117,12 @@ extension NewGiftViewController {
     private func continueUploadingInformation(photoURL: String?) {
         let lovedPerson = firstTextField.text ?? ""
         let giftType = secondTextField.text ?? ""
-        let giftTypeDetailDescription = thirdTextField.text ?? ""
-        let giftToReason = fourthTextField.text ?? ""
-        let giftAccomplished = fifthTextField.text ?? ""
         let giftDescripcion = sixthTextView.text ?? ""
-        showLoader()
-        viewModel?.addNewGift(lovedPersonToGift: lovedPerson, giftType: giftType, giftTypeDetailDescription: giftTypeDetailDescription, giftToReason: giftToReason, giftAccomplished: giftAccomplished, giftDescription: giftDescripcion, giftLinkURL: photoURL, completion: { error in
+        let fileURL = fileURL ?? ""
+        showBasicLoader()
+        viewModel?.addNewGift(lovedPersonToGift: lovedPerson, giftType: giftType, giftDescription: giftDescripcion, giftFileURL: fileURL, completion: { error in
             DispatchQueue.main.async {
-                self.hideLoader()
+                self.hideBasicLoader()
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                 } else {
@@ -136,6 +130,31 @@ extension NewGiftViewController {
                 }
             }
         })
+    }
+    
+    private func updateCharacterCount() {
+        let currentLength = sixthTextView.text.count
+        let remainingLength = 250 - currentLength
+        charactersCountLabel.text = "\(remainingLength)/250"
+    }
+    
+    private func setupBasicLoader() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView!.center
+        activityIndicator.startAnimating()
+        loaderView?.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView!)
+        loaderView?.isHidden = true
+    }
+    
+    private func showBasicLoader() {
+        loaderView?.isHidden = false
+    }
+    
+    private func hideBasicLoader() {
+        loaderView?.isHidden = true
     }
 }
 
@@ -150,17 +169,13 @@ extension NewGiftViewController: UIImagePickerControllerDelegate, UINavigationCo
             self.getImage(fromSourceType: .photoLibrary)
         }))
         
-        alert.addAction(UIAlertAction(title: "iCloud Drive", style: .default, handler: {(action: UIAlertAction) in
-            self.showDocumentPicker()
-        }))
-        
         let separatorView = UIView(frame: CGRect(x: 0, y: 0, width: alert.view.frame.size.width, height: 0.5))
         separatorView.backgroundColor = .gray
         alert.view.addSubview(separatorView)
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
         self.present(alert, animated: true, completion: nil)
     }
-
+    
     private func getImage(fromSourceType sourceType: UIImagePickerController.SourceType) {
         if UIImagePickerController.isSourceTypeAvailable(sourceType) {
             let imagePickerController = UIImagePickerController()
@@ -169,14 +184,14 @@ extension NewGiftViewController: UIImagePickerControllerDelegate, UINavigationCo
             self.present(imagePickerController, animated: true, completion: nil)
         }
     }
-
+    
     private func showDocumentPicker() {
         let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [UTType.item], asCopy: true)
         documentPicker.delegate = self
         documentPicker.modalPresentationStyle = .formSheet
         self.present(documentPicker, animated: true, completion: nil)
     }
-
+    
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         guard let selectedURL = urls.first, selectedURL.pathExtension.lowercased() == "pdf" else { return }
         let pdfViewerVC = ViewControllerFactory.pdfViewer(url: selectedURL)
@@ -187,22 +202,22 @@ extension NewGiftViewController: UIImagePickerControllerDelegate, UINavigationCo
             navController.modalPresentationStyle = .fullScreen
             self.present(navController, animated: true, completion: nil)
         }
+        
+        self.fileURL = selectedURL.absoluteString
     }
-
+    
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        // Handle cancellation of document picker
+        
     }
-
+    
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         self.dismiss(animated: true) {
-            guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else { return }
-            let imageViewerVC = ViewControllerFactory.imageViewer(image: image, completion: {  downloadURL in
-                print(downloadURL ?? "")
-            })
-            self.navigationController?.pushViewController(imageViewerVC, animated: true)
+            guard let image = info[.originalImage] as? UIImage else { return }
+            self.imageViewer.image = image
+            self.selectedImage = image
         }
     }
-
+    
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true, completion: nil)
     }
@@ -234,5 +249,17 @@ extension NewGiftViewController: PHPickerViewControllerDelegate {
                 }
             }
         }
+    }
+}
+
+extension NewGiftViewController: UITextViewDelegate {
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let newText = (textView.text as NSString).replacingCharacters(in: range, with: text)
+        return newText.count <= 250
+    }
+    
+    func textViewDidChange(_ textView: UITextView) {
+        updateCharacterCount()
+        updateContinueButtonState()
     }
 }

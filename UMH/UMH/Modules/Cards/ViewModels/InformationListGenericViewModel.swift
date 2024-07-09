@@ -374,7 +374,7 @@ extension InformationListGenericViewModel {
         }
     }
     
-    final func updateGift(giftID: String, lovedPersonToGift: String, giftType: String, giftTypeDetailDescription: String, giftToReason: String, giftAccomplished: String, giftDescription: String, giftLinkURL: String, completion: @escaping (Error?) -> Void) {
+    final func updateGift(giftID: String, lovedPersonToGift: String, giftType: String, giftDescription: String, giftLinkURL: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
@@ -392,11 +392,8 @@ extension InformationListGenericViewModel {
             Constants.APIEnvironment.Gifts.newInfomration: [
                 Constants.APIEnvironment.Gifts.lovedPersonToGift: lovedPersonToGift,
                 Constants.APIEnvironment.Gifts.giftType: giftType,
-                Constants.APIEnvironment.Gifts.giftTypeDetailDescription: giftTypeDetailDescription,
-                Constants.APIEnvironment.Gifts.giftToReason: giftToReason,
-                Constants.APIEnvironment.Gifts.giftAccomplished: giftAccomplished,
                 Constants.APIEnvironment.Gifts.giftDescription: giftDescription,
-                Constants.APIEnvironment.Gifts.giftLinkURL: giftLinkURL
+                Constants.APIEnvironment.Gifts.giftFileURL: giftLinkURL
             ]
         ]
         

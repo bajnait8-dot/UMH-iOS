@@ -83,7 +83,7 @@ extension RecordMemberViewmodel {
         }
         
         let bodyDict: [String: Any] = [
-            Constants.FirestoreKeys.FamiliarRelationShipsTypes.familyCode: selectedLanguageCode
+            Constants.FirestoreKeys.LanguageCodeField.languageCodeBody: selectedLanguageCode
         ]
         
         do {
