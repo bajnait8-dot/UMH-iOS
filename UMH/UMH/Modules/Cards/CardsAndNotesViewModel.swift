@@ -16,7 +16,8 @@ final class CardsAndNotesViewModel {
     var userInformation: UserInformationModelResponse?
     var destinationsModel: DestinationsModel?
     var cardsTypesModel: CardsTypesModel?
-    var favoritesCategory: [CategoryType] = []
+    var favoritesCategory: [CategoriesResponseData] = []
+    var giftsCategories: [String] = []
     
     // Models
     var familyMembers: [FamilyMembersResponseData] = []
@@ -96,10 +97,40 @@ extension CardsAndNotesViewModel {
         }
     }
     
-    func loadFavoritesCategory(completion: @escaping () -> Void) {
-        firebaseManager.fetchCardsTypes { [weak self] categories in
-            self?.favoritesCategory = categories ?? []
-            completion()
+    final func loadFavoritesCategory(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage)?.lowercased() ?? "en"
+        
+        let languageEnum: Language
+        switch selectedLanguageCode {
+        case "en", "en-us":
+            languageEnum = .english(.us)
+        case "es-mx":
+            languageEnum = .spanish(.mx)
+        default:
+            completion(NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid language code"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.FirestoreKeys.LanguageCodeField.languageCodeBody: selectedLanguageCode
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getCategoryTypes, method: .POST, headers: headers, body: bodyData, modelResponseType: CategoriesResponse.self, success: { success in
+                completion(nil)
+                self.favoritesCategory = success.data ?? []
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
         }
     }
 }
@@ -136,6 +167,43 @@ extension CardsAndNotesViewModel {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .registerNewGift, method: .POST, headers: headers, body: bodyData, modelResponseType: AddGiftResponse.self, success: { success in
                 completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+    
+    final func getGiftCategories(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage)?.lowercased() ?? "en"
+        
+        let languageEnum: Language
+        switch selectedLanguageCode {
+        case "en", "en-us":
+            languageEnum = .english(.us)
+        case "es-mx":
+            languageEnum = .spanish(.mx)
+        default:
+            completion(NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid language code"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.FirestoreKeys.LanguageCodeField.languageCodeBody: selectedLanguageCode
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .getCategoriesOfSpecialOcassions, method: .POST, headers: headers, body: bodyData, modelResponseType: RelationShipsResponse.self, success: { success in
+                completion(nil)
+                self.giftsCategories = success.data ?? []
             }, failure: { error in
                 completion(error)
             })

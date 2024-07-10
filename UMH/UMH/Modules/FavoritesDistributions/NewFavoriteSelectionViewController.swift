@@ -58,16 +58,15 @@ extension NewFavoriteSelectionViewController {
         myFavoritesHeaderLabel.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")
         descriptionLabel.text = NSLocalizedString("newFavoriteFavouriteSample", comment: "")
         
-        // Configurar observadores de cambios en los text fields
         titleTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         descriptionTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
         noteTextView.addObserver(self, forKeyPath: "text", options: [.new], context: nil)
     }
     
     private func loadCategories() {
-        viewModel?.loadFavoritesCategory { [weak self] in
+        viewModel?.loadFavoritesCategory { error in
             DispatchQueue.main.async {
-                self?.pickerView.reloadAllComponents()
+                self.pickerView.reloadAllComponents()
             }
         }
     }

@@ -359,6 +359,7 @@
 		8CD0B27C2C27173D009602B6 /* ImportantContactsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD0B27B2C27173D009602B6 /* ImportantContactsResponse.swift */; };
 		8CD22EF82C275EDE0076BE6F /* CardsOrGiftSelectorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CD22EF72C275EDE0076BE6F /* CardsOrGiftSelectorViewController.xib */; };
 		8CD22EF92C275EDE0076BE6F /* CardsOrGiftSelectorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD22EF62C275EDE0076BE6F /* CardsOrGiftSelectorViewController.swift */; };
+		8CF06BA82C3DCB3F0011B465 /* CategoriesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF06BA72C3DCB3F0011B465 /* CategoriesResponse.swift */; };
 		8CF54C412C23B3CD005AE10A /* ResetPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */; };
 		8CF54C422C23B3CD005AE10A /* ResetPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */; };
 		8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */; };
@@ -725,6 +726,7 @@
 		8CD0B27B2C27173D009602B6 /* ImportantContactsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportantContactsResponse.swift; sourceTree = "<group>"; };
 		8CD22EF62C275EDE0076BE6F /* CardsOrGiftSelectorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsOrGiftSelectorViewController.swift; sourceTree = "<group>"; };
 		8CD22EF72C275EDE0076BE6F /* CardsOrGiftSelectorViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CardsOrGiftSelectorViewController.xib; sourceTree = "<group>"; };
+		8CF06BA72C3DCB3F0011B465 /* CategoriesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesResponse.swift; sourceTree = "<group>"; };
 		8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewController.swift; sourceTree = "<group>"; };
 		8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ResetPasswordViewController.xib; sourceTree = "<group>"; };
 		8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeInfoResponse.swift; sourceTree = "<group>"; };
@@ -1883,6 +1885,7 @@
 			isa = PBXGroup;
 			children = (
 				8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */,
+				8CF06BA72C3DCB3F0011B465 /* CategoriesResponse.swift */,
 			);
 			path = MSConfigurations;
 			sourceTree = "<group>";
@@ -2393,6 +2396,7 @@
 				8C9CD4E92C2CB83E00B06486 /* AddLegacyResponse.swift in Sources */,
 				8C2A8BB72C29C04C00963A5F /* GiftResponse.swift in Sources */,
 				65F4BF122B67087A002A47F8 /* NewFavoriteSelectionViewController.swift in Sources */,
+				8CF06BA82C3DCB3F0011B465 /* CategoriesResponse.swift in Sources */,
 				8CCE67562C0FF7DE001FF4C2 /* LikedVersesController.swift in Sources */,
 				654E99E52B71AF2E00B6083E /* SearchAccountViewController.swift in Sources */,
 				8C9E01D42C272E7C006CE5E3 /* ContactAddedResponse.swift in Sources */,
@@ -2678,7 +2682,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2723,7 +2727,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = UMH/UMH.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = M9XR7FP937;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

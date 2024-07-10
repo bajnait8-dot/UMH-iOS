@@ -28,6 +28,7 @@ class NewGiftViewController: UIViewController {
     @IBOutlet weak var charactersCountLabel: UILabel!
     @IBOutlet weak var imageViewer: UIImageView!
     
+    private let giftCategoriesPickerView = UIPickerView()
     var viewModel: CardsAndNotesViewModel?
     var selectedImage: UIImage?
     private var fileURL: String?
@@ -39,7 +40,12 @@ class NewGiftViewController: UIViewController {
         sixthTextView.delegate = self
         updateCharacterCount()
         setupBasicLoader()
+        fetchCategories()
         updateContinueButtonState()
+        giftCategoriesPickerView.delegate = self
+        giftCategoriesPickerView.dataSource = self
+        secondTextField.isEnabled = true
+        secondTextField.inputView = giftCategoriesPickerView
     }
     
     @IBAction func selectFileAction(_ sender: Any) {
@@ -58,6 +64,7 @@ class NewGiftViewController: UIViewController {
 extension NewGiftViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        setupTapGesture()
         continueButton.layer.cornerRadius = 20.0
         sixthTextView.layer.cornerRadius = 25
         sixthTextView.textAlignment = .left
@@ -77,6 +84,32 @@ extension NewGiftViewController {
         selectFileButton.tintColor = UIColor(fromHex: "#4A4A4A")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+    }
+    
+    private func fetchCategories() {
+        viewModel?.getGiftCategories(completion: { error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print(error)
+                } else {
+                    self.giftCategoriesPickerView.reloadAllComponents()
+                }
+            }
+        })
+    }
+    
+    private func setupTapGesture() {
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        tapGesture.cancelsTouchesInView = false
+        view.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc private func handleTap() {
+        secondTextField.resignFirstResponder()
+    }
+    
+    @objc func doneButtonPressed() {
+        secondTextField.resignFirstResponder()
     }
     
     private func updateContinueButtonState() {
@@ -261,5 +294,31 @@ extension NewGiftViewController: UITextViewDelegate {
     func textViewDidChange(_ textView: UITextView) {
         updateCharacterCount()
         updateContinueButtonState()
+    }
+}
+
+extension NewGiftViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        if pickerView == giftCategoriesPickerView {
+            return viewModel?.giftsCategories.count ?? 0
+        }
+        return 0
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        if pickerView == giftCategoriesPickerView {
+            return viewModel?.giftsCategories[row]
+        }
+        return nil
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        if pickerView == giftCategoriesPickerView {
+            secondTextField.text = viewModel?.giftsCategories[row]
+        }
     }
 }
