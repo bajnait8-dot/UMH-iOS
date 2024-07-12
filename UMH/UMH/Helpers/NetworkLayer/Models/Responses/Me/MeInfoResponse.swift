@@ -15,17 +15,11 @@ struct MeInfoResponse: Codable {
 
 struct MeInfoResponseData: Codable {
     
-    let birthDay: String?
-    let generatedByAPI: Bool?
-    let platform: String?
+    let birthDay, platform: String?
     let photoURL: String?
-    let phone, socialSecurityNumber, will, name, state: String?
-    let email: String?
-    let pushTokenAPN: String?
+    let uid, password: String?
+    let isBiometricActive: Bool?
+    let state, email, socialSecurityNumber, name: String?
+    let pin, phone: String?
     
-    enum CodingKeys: String, CodingKey {
-        case birthDay
-        case generatedByAPI = "generatedByApi"
-        case platform, photoURL, phone, will, socialSecurityNumber, name, state, email, pushTokenAPN
-    }
 }

@@ -13,27 +13,48 @@ struct SearchAccountModelResponse: Codable {
 }
 
 struct SearchAccountModelResponseResult: Codable {
-    let password: String?
-    let pin: Int?
-    let registrationDateAndTime: RegistrationDateAndTime?
-    let pushTokenAPN: String?
-    let generatedByAPI: Bool?
-    let platform, phone, name, email: String?
-    let id, collection: String?
+    
+    let birthDay: String?
+    let generatedByAPI: GeneratedByAPI?
+    let platform: String?
+    let photoURL: String?
+    let uid, password: String?
+    let isBiometricActive: Bool?
+    let pushTokenAPN, state, email, socialSecurityNumber: String?
+    let name, pin, phone, id: String?
+    let collection: String?
 
     enum CodingKeys: String, CodingKey {
-        case password, pin, registrationDateAndTime, pushTokenAPN
+        case birthDay
         case generatedByAPI = "generatedByApi"
-        case platform, phone, name, email, id, collection
+        case platform, photoURL, uid, password, isBiometricActive, pushTokenAPN, state, email, socialSecurityNumber, name, pin, phone, id, collection
     }
 }
 
-struct RegistrationDateAndTime: Codable {
-    
-    let seconds, nanoseconds: Int?
+enum GeneratedByAPI: Codable {
+    case bool(Bool)
+    case string(String)
 
-    enum CodingKeys: String, CodingKey {
-        case seconds = "_seconds"
-        case nanoseconds = "_nanoseconds"
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let x = try? container.decode(Bool.self) {
+            self = .bool(x)
+            return
+        }
+        if let x = try? container.decode(String.self) {
+            self = .string(x)
+            return
+        }
+        throw DecodingError.typeMismatch(GeneratedByAPI.self, DecodingError.Context(codingPath: decoder.codingPath, debugDescription: "Wrong type for GeneratedByAPI"))
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .bool(let x):
+            try container.encode(x)
+        case .string(let x):
+            try container.encode(x)
+        }
     }
 }

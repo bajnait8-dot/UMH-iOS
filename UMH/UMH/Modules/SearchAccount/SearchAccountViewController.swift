@@ -32,33 +32,11 @@ class SearchAccountViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
         populateTextField()
+        setupLoaderView()
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        viewModel?.searchData[type] = textField.text ?? ""
-        switch type {
-        case .email:
-            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .phone, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
-        case .phone:
-            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .name, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
-        case .name:
-            viewModel?.searchSpecificUser { result in
-                switch result {
-                case .success(_):
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
-                        let modal = ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence)
-                        modal.delegate = self
-                        self.navigationController?.pushViewController(modal, animated: true)
-                    })
-                case .failure(_):
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: {
-                        let modal = ViewControllerFactory.genericErrorWhiteModal(type: .accountNotFound)
-                        modal.delegate = self
-                        self.navigationController?.pushViewController(modal, animated: true)
-                    })
-                }
-            }
-        }
+        searchAccount()
     }
     
     @IBAction func backAction(_ sender: Any) {
@@ -100,6 +78,32 @@ extension SearchAccountViewController {
         }
     }
     
+    private func searchAccount() {
+        viewModel?.searchData[type] = textField.text ?? ""
+        switch type {
+        case .email:
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .phone, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
+        case .phone:
+            self.navigationController?.pushViewController(ViewControllerFactory.searchAccountGeneric(type: .name, viewModel: viewModel ?? SearchAccountViewModel()), animated: true)
+        case .name:
+            showLoader()
+            viewModel?.searchSpecificUser { error in
+                DispatchQueue.main.async {
+                    self.hideLoader()
+                    if error != nil {
+                        let modal = ViewControllerFactory.genericErrorWhiteModal(type: .accountNotFound)
+                        modal.delegate = self
+                        self.navigationController?.pushViewController(modal, animated: true)
+                    } else {
+                        let modal = ViewControllerFactory.genericSuccessWhiteModal(type: .accountFoundAfterCheckAccountExistence)
+                        modal.delegate = self
+                        self.navigationController?.pushViewController(modal, animated: true)
+                    }
+                }
+            }
+        }
+    }
+    
     private func populateTextField() {
         if let text = viewModel?.searchData[type] {
             textField.text = text
@@ -115,22 +119,31 @@ extension SearchAccountViewController {
 
 extension SearchAccountViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        self.viewModel?.credentialsManager.userComesFromSignUp = false
+        self.viewModel?.credentialManager.userComesFromSignUp = false
         self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
     
     func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        // Do something
+        // Do Anything
     }
 }
 
 extension SearchAccountViewController: GenericErrorWhiteModalDelegate {
     func tryAgainButtonTapped(_ viewController: GenericErrorWhiteModalViewController) {
-        self.navigationController?.popToRootViewController(animated: true)
+        switch viewController.type {
+        case .modalErrorFaill:
+            switch type {
+            case .name:
+                searchAccount()
+            default:
+                self.navigationController?.popToRootViewController(animated: true)
+            }
+        case .accountNotFound:
+            self.navigationController?.popToRootViewController(animated: true)
+        }
     }
     
     func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController) {
-        // MARK: Remove this
         openPrivacyAndTerms()
     }
 }

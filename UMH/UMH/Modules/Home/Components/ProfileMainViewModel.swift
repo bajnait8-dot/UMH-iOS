@@ -14,21 +14,6 @@ class ProfileMainViewModel {
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
     
-    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
-        AF.request(url).responseData { response in
-            switch response.result {
-            case .success(let data):
-                if let image = UIImage(data: data) {
-                    completion(image, nil)
-                } else {
-                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
-                }
-            case .failure(let error):
-                completion(nil, error)
-            }
-        }
-    }
-    
     // MARK: - To-do check develop this method to update user data
     func updateDataOnUserDefaultsAndFirestore() {
         guard let firebaseUID = firebaseManager.auth.currentUser?.uid else { return }
@@ -110,6 +95,21 @@ extension ProfileMainViewModel {
             })
         } catch {
             completion(error)
+        }
+    }
+    
+    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
+        AF.request(url).responseData { response in
+            switch response.result {
+            case .success(let data):
+                if let image = UIImage(data: data) {
+                    completion(image, nil)
+                } else {
+                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
+                }
+            case .failure(let error):
+                completion(nil, error)
+            }
         }
     }
     
