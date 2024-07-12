@@ -15,6 +15,7 @@ class HomeTabBarViewController: UITabBarController {
         super.viewDidLoad()
         setupTabBar()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
+        guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }
         if userComesFromSignUp {
             biometricConfiguration()
         } else {

@@ -1252,12 +1252,10 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
-    - abseil
     - Alamofire
     - BoringSSL-GRPC
     - Firebase
     - FirebaseABTesting
-    - FirebaseAnalytics
     - FirebaseAuth
     - FirebaseAuthInterop
     - FirebaseCoreExtension
@@ -1276,15 +1274,12 @@ SPEC REPOS:
     - FirebaseSharedSwift
     - FirebaseStorage
     - GoogleAppMeasurement
-    - GoogleUtilities
     - "gRPC-C++"
-    - gRPC-Core
     - GTMSessionFetcher
     - IQKeyboardManagerSwift
     - leveldb-library
     - lottie-ios
     - Material
-    - Motion
     - nanopb
     - PromisesSwift
     - ReachabilitySwift

@@ -154,6 +154,16 @@ open class CredentialManager {
         }
     }
     
+    open var userComesFromOfflineMode: Bool? {
+        get {
+            return UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromOfflineMode)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.userComesFromOfflineMode)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
     open var bearerToken: String? {
         get {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.bearerToken) as? String
