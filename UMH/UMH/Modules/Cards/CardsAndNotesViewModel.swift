@@ -35,7 +35,7 @@ extension CardsAndNotesViewModel {
     final func getFamiliarInformation(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -64,7 +64,7 @@ extension CardsAndNotesViewModel {
     final func addNewCard(cardTitle: String, cardFamiliar: String, cardFileURL: String?, cardMessage: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -100,7 +100,7 @@ extension CardsAndNotesViewModel {
     final func loadFavoritesCategory(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -141,7 +141,7 @@ extension CardsAndNotesViewModel {
         guard let bearerToken = credentialManager.bearerToken else { return }
         
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -178,7 +178,7 @@ extension CardsAndNotesViewModel {
     final func getGiftCategories(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -218,7 +218,7 @@ extension CardsAndNotesViewModel {
     final func addNewFavorite(favoriteTitle: String, favoriteURL: String, favoriteType: String, favoriteCategory: String, favoriteNote: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -258,7 +258,7 @@ extension CardsAndNotesViewModel {
     final func addNewNote(noteTitle: String, noteMessage: String, noteFileURL: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -296,7 +296,7 @@ extension CardsAndNotesViewModel {
     final func updateTask(taskID: String, taskCompleted: Bool, taskDescription: String, taskName: String, taskFileURL: String, taskDoneFileURL: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -332,7 +332,7 @@ extension CardsAndNotesViewModel {
     final func deleteTask(taskID: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -361,7 +361,7 @@ extension CardsAndNotesViewModel {
     final func addNewTask(taskTitle: String, taskMessage: String, taskFileURL: String, taskCompleted: Bool? = false, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: bearerToken,
+            Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -400,7 +400,7 @@ extension CardsAndNotesViewModel {
     final func registerDistributon(distributionTo: String, distributionAmmount: String, distributionReason: String, distributionRelationShip: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         

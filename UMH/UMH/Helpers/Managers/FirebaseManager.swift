@@ -30,8 +30,9 @@ final class FirebaseManager: NSObject {
     // Listener of user
     private var user: User?
     private var authStateListenerHandle: AuthStateDidChangeListenerHandle?
+    
     var isLoggedIn: Bool {
-        return user != nil
+        return Auth.auth().currentUser != nil
     }
     
     override init() {

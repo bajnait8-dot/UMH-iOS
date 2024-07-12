@@ -22,7 +22,7 @@ class HomeMainViewModel {
         }
         
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         

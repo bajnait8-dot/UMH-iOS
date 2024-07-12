@@ -20,7 +20,7 @@ struct Constants {
         }
         
         struct APIValuesHeaders {
-            static let autorization = "Authorization"
+            static let authorization = "Authorization"
             static let headerOCPMSubscriptionKey = "Ocp-Apim-Subscription-Key"
             static let contentType = "Content-Type"
             static let applicationJSON = "application/json"

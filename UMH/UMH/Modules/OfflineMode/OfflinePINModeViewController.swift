@@ -46,7 +46,7 @@ extension OfflinePINModeViewController {
     }
     
     private func tryToReconnectToInternet() {
-        if InternetConnection.isReachable() {
+        if InternetConnection.shared.connectionAvailable {
             self.navigationController?.popToRootViewController(animated: true)
         }
     }

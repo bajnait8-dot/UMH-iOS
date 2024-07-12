@@ -91,7 +91,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     private func getAPIToken() {
-        if InternetConnection.isReachable() {
+        if InternetConnection.shared.connectionAvailable {
             UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.bearerToken)
             let headers = [Constants.APIEnvironment.APIValuesHeaders.headerOCPMSubscriptionKey: Constants.APIEnvironment.Secrets.oocpmSubscriptionKey]
             networkManager.genericRequestToEndpoint(endpoint: .newToken, method: .GET, headers: headers, body: nil, modelResponseType: TokenResponse.self, success: { tokenResponse in

@@ -14,22 +14,31 @@ class UMHMainViewController: UIViewController {
     @IBOutlet weak var animationView: LottieAnimationView!
     
     private var model = MainViewModel()
+    private var noInternetViewController: GenericWhiteModalViewController?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         model.firebaseManager.startListeningAuthState()
+        // Listen for connection status changes
+        NotificationCenter.default.addObserver(self, selector: #selector(connectionStatusChanged(_:)), name: .connectionStatusChanged, object: nil)
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: {
+        // Start main configuration after a delay to allow the view to appear
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             self.mainConfiguration()
-//            self.redirectToTests()
-        })
+        }
+    }
+    
+    deinit {
+        // Remove observer on deinit
+        NotificationCenter.default.removeObserver(self, name: .connectionStatusChanged, object: nil)
     }
 }
 
+// Initial setup method
 extension UMHMainViewController {
     private func setupUI() {
         animationView?.backgroundColor = .clear
@@ -39,60 +48,74 @@ extension UMHMainViewController {
         animationView?.play()
     }
     
-    private func redirectToTests() {
-        self.navigationController?.pushViewController(ViewControllerFactory.profileCreationPhoto, animated: true)
-    }
-    
-    private func mainConfiguration() {
-        if InternetConnection.isReachable() {
-            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
-                showLanguageSelection()
-            } else {
+    // Method to handle connection status changes
+    @objc private func connectionStatusChanged(_ notification: Notification) {
+        if let isConnected = notification.object as? Bool {
+            if isConnected {
+                // If connected, check login status and show appropriate screen
                 if model.firebaseManager.isLoggedIn {
                     showHome()
                 } else {
                     showOnboarding()
                 }
-            }
-        } else {
-            if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
-                UserDefaults.standard.set(true, forKey: Constants.UserDefaultsKeys.languageSwitcherShow)
-                showLanguageSelection()
             } else {
-                noInternet()
+                // If not connected, show no internet view
+                showNoInternet()
             }
         }
     }
     
-    private func showLanguageSelection() {
-        self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
+    // Main configuration based on connection status and login status
+    private func mainConfiguration() {
+        if InternetConnection.shared.connectionAvailable {
+            if model.firebaseManager.isLoggedIn {
+                showHome()
+            } else {
+                showOnboarding()
+            }
+        } else {
+            showNoInternet()
+        }
     }
     
+    // Show onboarding screen
     private func showOnboarding() {
-        self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
+        // Check if language switcher has been shown
+        if !UserDefaults.standard.bool(forKey: Constants.UserDefaultsKeys.languageSwitcherShow) {
+            self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
+        } else {
+            // Push onboarding screen
+            self.navigationController?.pushViewController(ViewControllerFactory.onboarding, animated: true)
+        }
     }
     
+    // Show home screen
     private func showHome() {
         self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
     }
     
-    private func showLoginScreeen() {
-        self.navigationController?.pushViewController(ViewControllerFactory.signUpPhone, animated: true)
-    }
-    
-    private func noInternet() {
-        let vc = ViewControllerFactory.genericWhiteModal(type: .noInternet)
-        vc.delegate = self
-        self.navigationController?.pushViewController(vc, animated: true)
+    // Show no internet view
+    private func showNoInternet() {
+        // Show no internet view if not already presented
+        if noInternetViewController == nil {
+            let vc = ViewControllerFactory.genericWhiteModal(type: .noInternet)
+            vc.delegate = self
+            noInternetViewController = vc
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
     }
 }
 
+// Implement GenericWhiteModalViewController delegate
 extension UMHMainViewController: GenericWhiteModalDelegate {
     func continueButton(_ viewController: GenericWhiteModalViewController) {
-        if !InternetConnection.isReachable() {
-            self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
-        } else {
+        // Handle continue button action based on internet connection status
+        if InternetConnection.shared.connectionAvailable {
+            // If internet is available, go back to root view controller
             self.navigationController?.popToRootViewController(animated: true)
+        } else {
+            // If no internet, show PIN verification screen for offline mode
+            self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
         }
     }
 }

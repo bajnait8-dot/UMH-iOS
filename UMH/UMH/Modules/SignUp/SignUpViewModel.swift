@@ -111,7 +111,7 @@ class SignUpViewModel {
         guard let firebaseUID = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.firebaseUID) else { return }
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else { return }
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
@@ -150,7 +150,7 @@ class SignUpViewModel {
         }
         
         let headers = [
-            Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         

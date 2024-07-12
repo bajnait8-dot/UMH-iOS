@@ -35,7 +35,7 @@ class SearchAccountViewModel {
                 return
             }
             let headers = [
-                Constants.APIEnvironment.APIValuesHeaders.autorization: "\(bearerToken)",
+                Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
                 Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
             ]
             networkManager.genericRequestToEndpoint(endpoint: .searchSpecificUser, method: .POST, headers: headers, body: bodyData, modelResponseType: SearchAccountModelResponse.self, success: { data in

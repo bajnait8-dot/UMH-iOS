@@ -23,6 +23,7 @@ class LoginMainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        setupLoaderView()
     }
     
     @IBAction func resetPasswordAction(_ sender: Any) {
@@ -69,13 +70,25 @@ extension LoginMainViewController {
             if let error = error {
                 self.showAlert(title: NSLocalizedString("loginErrorTitle", comment: ""), message: error.localizedDescription, actionTitle: NSLocalizedString("loginErrorButtonTitle", comment: ""))
             }
+            
             if success {
-                self.model.credentialsManager.userEmail = email
-                self.model.credentialsManager.userPassword = password
-                self.model?.credentialsManager.userComesFromSignUp = false
-                self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: self.model?.credentialsManager.userName ?? "", delegate: self), animated: true)
-            } else {
-                
+                self.model.credentialManager.userEmail = email
+                self.model.credentialManager.userPassword = password
+                self.model.credentialManager.userComesFromSignUp = false
+                self.showLoader()
+                self.model.getAndUpdateUserData { [weak self] error in
+                    guard let self = self else { return }
+                    DispatchQueue.main.async {
+                        if let error = error {
+                            self.hideLoader()
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: "", delegate: self), animated: true)
+                        } else {
+                            let userName = self.model.meResponseData.first?.name
+                            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: userName, delegate: self), animated: true)
+                            self.hideLoader()
+                        }
+                    }
+                }
             }
         }
     }
