@@ -33,6 +33,7 @@ class SearchAccountViewController: UIViewController {
         setupUI()
         populateTextField()
         setupLoaderView()
+        textField.delegate = self
     }
     
     @IBAction func continueAction(_ sender: Any) {
@@ -63,18 +64,21 @@ extension SearchAccountViewController {
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             imageView.image = UIImage(named: "SearchAccountEmail")
+            textField.keyboardType = .emailAddress
         case .phone:
             label.text = NSLocalizedString("searchAccountEnterPhone", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterPhonePlaceholder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             imageView.image = UIImage(named: "SearchAccountPhone")
+            textField.keyboardType = .numberPad
         case .name:
             label.text = NSLocalizedString("searchAccountEnterYourName", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterYourNamePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
             imageView.image = UIImage(named: "SearchAccountBye")
+            textField.keyboardType = .default
         }
     }
     
@@ -119,12 +123,35 @@ extension SearchAccountViewController {
 
 extension SearchAccountViewController: GenericSuccessWhiteModalDelegate {
     func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        self.viewModel?.credentialManager.userComesFromSignUp = false
-        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+        showLoader()
+        viewModel?.temporaryFetchMeInfo(completion: { error in
+            DispatchQueue.main.async {
+                self.hideLoader()
+                if let error = error {
+                    self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                } else {
+                    self.viewModel?.temporaryFetchMeInfo(completion: { error in
+                        DispatchQueue.main.async {
+                            if let error = error {
+                                self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                            } else {
+                                self.viewModel?.loginWithAccount(email: self.viewModel?.meInfoResponseModel.first?.email ?? "", password: self.viewModel?.meInfoResponseModel.first?.password ?? "", completion: { success, error in
+                                    if success {
+                                        self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+                                    } else if let error = error {
+                                        self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+                                    }
+                                })
+                            }
+                        }
+                    })
+                }
+            }
+        })
     }
     
     func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
-        // Do Anything
+        // Do something
     }
 }
 
@@ -145,5 +172,17 @@ extension SearchAccountViewController: GenericErrorWhiteModalDelegate {
     
     func supportContactAction(_ viewcontroller: GenericErrorWhiteModalViewController) {
         openPrivacyAndTerms()
+    }
+}
+
+extension SearchAccountViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if type == .phone {
+            let currentText = textField.text ?? ""
+            guard let stringRange = Range(range, in: currentText) else { return false }
+            let updatedText = currentText.replacingCharacters(in: stringRange, with: string)
+            return updatedText.count <= 10
+        }
+        return true
     }
 }

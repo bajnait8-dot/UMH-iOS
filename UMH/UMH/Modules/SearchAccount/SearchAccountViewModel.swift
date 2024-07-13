@@ -17,6 +17,7 @@ class SearchAccountViewModel {
     
     // Models
     var meInfoResponseModel: [MeInfoResponseData] = []
+    var searchModel : [SearchAccountModelResponseResult] = []
     
 }
 
@@ -45,6 +46,7 @@ extension SearchAccountViewModel {
                 Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
             ]
             networkManager.genericRequestToEndpoint(endpoint: .searchSpecificUser, method: .POST, headers: headers, body: bodyData, modelResponseType: SearchAccountModelResponse.self, success: { success in
+                self.searchModel = success.results ?? []
                 completion(nil)
             }, failure: { error in
                 completion(error)
@@ -65,14 +67,14 @@ extension SearchAccountViewModel {
         })
     }
     
-    final func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
+    final func temporaryFetchMeInfo(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
         ]
         
-        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+        guard let currentUID = searchModel.first?.uid else {
             completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
             return
         }
