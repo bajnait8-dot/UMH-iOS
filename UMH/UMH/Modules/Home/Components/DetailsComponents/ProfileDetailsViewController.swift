@@ -275,14 +275,14 @@ extension ProfileDetailsViewController {
         viewModel?.getAndUpdateUserData(completion: { error in
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 if let error = error {
-                    self.removeData()
                     self.hideBasicLoader()
+                    self.removeData()
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
                         self.dismiss(animated: true)
                     })
                 } else {
-                    self.hideBasicLoader()
                     UserDefaults.standard.synchronize()
+                    self.hideBasicLoader()
                 }
             }
         })
@@ -325,11 +325,13 @@ extension ProfileDetailsViewController {
             } else if success, let photoURLString = photoURLString {
                 self.viewModel?.credentialManager.profilePhotoURL = photoURLString
                 self.viewModel?.updatePersonalUserData(completion: { error in
-                    self.saveData()
-                    if let error = error {
-                        print("Error uploading profile picture: \(error.localizedDescription)")
-                    } else {
-                        // Manage success
+                    DispatchQueue.main.async {
+                        self.saveData()
+                        if let error = error {
+                            print("Error uploading profile picture: \(error.localizedDescription)")
+                        } else {
+                            // Manage success
+                        }
                     }
                 })
             } else {

@@ -86,13 +86,13 @@ extension SearchAccountViewModel {
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .me, method: .POST, headers: headers, body: bodyData, modelResponseType: MeInfoResponse.self, success: { success in
-                self.meInfoResponseModel = success.data
-                self.credentialManager.userName = success.data.first?.name
-                self.credentialManager.userEmail = success.data.first?.email
-                self.credentialManager.userPhone = success.data.first?.phone
-                self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
-                self.credentialManager.state = success.data.first?.state
-                if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
+                self.meInfoResponseModel = success.data ?? []
+                self.credentialManager.userName = success.data?.first?.name
+                self.credentialManager.userEmail = success.data?.first?.email
+                self.credentialManager.userPhone = success.data?.first?.phone
+                self.credentialManager.socialSecurityNumber = success.data?.first?.socialSecurityNumber
+                self.credentialManager.state = success.data?.first?.state
+                if let photoURLString = success.data?.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
                     self.downloadImage(with: photoURL) { image, error in
                         if let image = image {
                             self.credentialManager.userProfileImage = image

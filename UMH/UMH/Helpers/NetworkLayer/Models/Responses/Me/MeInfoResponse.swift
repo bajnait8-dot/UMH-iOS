@@ -9,7 +9,7 @@ import Foundation
 
 struct MeInfoResponse: Codable {
     
-    let data: [MeInfoResponseData]
+    let data: [MeInfoResponseData]?
     
 }
 

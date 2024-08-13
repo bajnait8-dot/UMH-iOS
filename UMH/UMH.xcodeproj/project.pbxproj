@@ -7,8 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		04D975EE271E6D472C3D168E /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */; };
-		4C354C5F776F6811DB20148A /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */; };
+		05EAC0A765C54947612AB3A5 /* Pods_UMHTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E872DDE341081FE4468C825 /* Pods_UMHTests.framework */; };
 		6507ACF42B5EAE8D003E8BA2 /* NewCardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6507ACF22B5EAE8D003E8BA2 /* NewCardViewController.swift */; };
 		6507ACF52B5EAE8D003E8BA2 /* NewCardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6507ACF32B5EAE8D003E8BA2 /* NewCardViewController.xib */; };
 		6515269F2B5B635C000176A0 /* InformationListGenericViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6515269D2B5B635C000176A0 /* InformationListGenericViewController.swift */; };
@@ -168,6 +167,7 @@
 		65F4BF122B67087A002A47F8 /* NewFavoriteSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F4BF0E2B67087A002A47F8 /* NewFavoriteSelectionViewController.swift */; };
 		65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA65462B653478008AF80E /* NewDistributionViewController.swift */; };
 		65FA65492B653478008AF80E /* NewDistributionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 65FA65472B653478008AF80E /* NewDistributionViewController.xib */; };
+		6D76319502E2786625EC071D /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CE3217183109A1815C47550 /* Pods_UMH_UMHUITests.framework */; };
 		8C06D0292C29F9F200A53BCB /* AddGiftResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C06D0282C29F9F200A53BCB /* AddGiftResponse.swift */; };
 		8C1B1E522BBA5E830028BFDB /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */; };
 		8C1B1E572BBB04400028BFDB /* TokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1B1E562BBB04400028BFDB /* TokenResponse.swift */; };
@@ -367,7 +367,7 @@
 		8CFCD03F2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */; };
 		8CFED2242C3C84F600F95D40 /* RelationShipsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */; };
 		8CFFA1182BFD7DD900BBB10F /* SignUpGenericModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */; };
-		8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */; };
+		AE781F332B781D5FD82290C9 /* Pods_UMH.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DC56CABA54EA591193A630E /* Pods_UMH.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -388,12 +388,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.release.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.release.xcconfig"; sourceTree = "<group>"; };
-		386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
-		3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.release.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.release.xcconfig"; sourceTree = "<group>"; };
-		3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.debug.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		127A1E255B73A4ED33AEF8B0 /* Pods-UMHTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.release.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.release.xcconfig"; sourceTree = "<group>"; };
+		1DC56CABA54EA591193A630E /* Pods_UMH.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		20B57E6F7609BD00AB9D0B5A /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
+		2B3C1751DC469D532DFF25A1 /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
+		3CE3217183109A1815C47550 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B12FA49926677D759C9F498 /* Pods-UMH-UMHUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.debug.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		5E143ABC5B1822CAF927CFFF /* Pods-UMH-UMHUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH-UMHUITests.release.xcconfig"; path = "Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests.release.xcconfig"; sourceTree = "<group>"; };
 		6507ACF22B5EAE8D003E8BA2 /* NewCardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCardViewController.swift; sourceTree = "<group>"; };
 		6507ACF32B5EAE8D003E8BA2 /* NewCardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewCardViewController.xib; sourceTree = "<group>"; };
 		6515269D2B5B635C000176A0 /* InformationListGenericViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationListGenericViewController.swift; sourceTree = "<group>"; };
@@ -535,6 +536,7 @@
 		65F4BF0E2B67087A002A47F8 /* NewFavoriteSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewFavoriteSelectionViewController.swift; sourceTree = "<group>"; };
 		65FA65462B653478008AF80E /* NewDistributionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDistributionViewController.swift; sourceTree = "<group>"; };
 		65FA65472B653478008AF80E /* NewDistributionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewDistributionViewController.xib; sourceTree = "<group>"; };
+		7E53625B54E3B03491E897F5 /* Pods-UMH.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.release.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.release.xcconfig"; sourceTree = "<group>"; };
 		8C06D0282C29F9F200A53BCB /* AddGiftResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGiftResponse.swift; sourceTree = "<group>"; };
 		8C1B1E512BBA5E830028BFDB /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		8C1B1E562BBB04400028BFDB /* TokenResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenResponse.swift; sourceTree = "<group>"; };
@@ -734,9 +736,7 @@
 		8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DistributionsTabBarOptionsViewController.xib; sourceTree = "<group>"; };
 		8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelationShipsResponse.swift; sourceTree = "<group>"; };
 		8CFFA1172BFD7DD900BBB10F /* SignUpGenericModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpGenericModelResponse.swift; sourceTree = "<group>"; };
-		92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMH.debug.xcconfig"; path = "Target Support Files/Pods-UMH/Pods-UMH.debug.xcconfig"; sourceTree = "<group>"; };
-		C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-UMHTests.debug.xcconfig"; path = "Target Support Files/Pods-UMHTests/Pods-UMHTests.debug.xcconfig"; sourceTree = "<group>"; };
-		C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMH_UMHUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E872DDE341081FE4468C825 /* Pods_UMHTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_UMHTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -745,7 +745,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				65A4A9152B45A8260024050D /* LocalAuthentication.framework in Frameworks */,
-				4C354C5F776F6811DB20148A /* Pods_UMH.framework in Frameworks */,
+				AE781F332B781D5FD82290C9 /* Pods_UMH.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -753,7 +753,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				04D975EE271E6D472C3D168E /* Pods_UMHTests.framework in Frameworks */,
+				05EAC0A765C54947612AB3A5 /* Pods_UMHTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -761,7 +761,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8DB727EC4C8D9CF478DE270A /* Pods_UMH_UMHUITests.framework in Frameworks */,
+				6D76319502E2786625EC071D /* Pods_UMH_UMHUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1894,9 +1894,9 @@
 			isa = PBXGroup;
 			children = (
 				65A4A9132B45A81E0024050D /* LocalAuthentication.framework */,
-				3F2C7FCD893EC879C7183C80 /* Pods_UMH.framework */,
-				C7816EE461A2268B6C0C5E55 /* Pods_UMH_UMHUITests.framework */,
-				6435EAAD5DAF3D2687491CFE /* Pods_UMHTests.framework */,
+				1DC56CABA54EA591193A630E /* Pods_UMH.framework */,
+				3CE3217183109A1815C47550 /* Pods_UMH_UMHUITests.framework */,
+				9E872DDE341081FE4468C825 /* Pods_UMHTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1904,12 +1904,12 @@
 		C151433319ED42B7EB48CDE2 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */,
-				386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */,
-				625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */,
-				3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */,
-				C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */,
-				049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */,
+				2B3C1751DC469D532DFF25A1 /* Pods-UMH.debug.xcconfig */,
+				7E53625B54E3B03491E897F5 /* Pods-UMH.release.xcconfig */,
+				4B12FA49926677D759C9F498 /* Pods-UMH-UMHUITests.debug.xcconfig */,
+				5E143ABC5B1822CAF927CFFF /* Pods-UMH-UMHUITests.release.xcconfig */,
+				20B57E6F7609BD00AB9D0B5A /* Pods-UMHTests.debug.xcconfig */,
+				127A1E255B73A4ED33AEF8B0 /* Pods-UMHTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1921,11 +1921,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555B2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMH" */;
 			buildPhases = (
-				FD653D0814D31B764FCCA792 /* [CP] Check Pods Manifest.lock */,
+				67E56AA1E098FD628613BBF1 /* [CP] Check Pods Manifest.lock */,
 				65D0552A2B43145900735938 /* Sources */,
 				65D0552B2B43145900735938 /* Frameworks */,
 				65D0552C2B43145900735938 /* Resources */,
-				7804AD1C3BE77FF43874987D /* [CP] Embed Pods Frameworks */,
+				FFFAB5E876B11913F69A18C1 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1940,7 +1940,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D0555E2B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHTests" */;
 			buildPhases = (
-				ECC7E686B3C1BF202894B263 /* [CP] Check Pods Manifest.lock */,
+				EC118C81A4DCD49BA790E7E8 /* [CP] Check Pods Manifest.lock */,
 				65D055432B43145B00735938 /* Sources */,
 				65D055442B43145B00735938 /* Frameworks */,
 				65D055452B43145B00735938 /* Resources */,
@@ -1959,11 +1959,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 65D055612B43145B00735938 /* Build configuration list for PBXNativeTarget "UMHUITests" */;
 			buildPhases = (
-				26B5922A7F7AC3358F6BC73F /* [CP] Check Pods Manifest.lock */,
+				6CC04405498802B0297968CD /* [CP] Check Pods Manifest.lock */,
 				65D0554D2B43145B00735938 /* Sources */,
 				65D0554E2B43145B00735938 /* Frameworks */,
 				65D0554F2B43145B00735938 /* Resources */,
-				F5F7C30567ABF79AA139A21D /* [CP] Embed Pods Frameworks */,
+				B4FA0D232CE0E96BA2EFFE84 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -2153,7 +2153,29 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		26B5922A7F7AC3358F6BC73F /* [CP] Check Pods Manifest.lock */ = {
+		67E56AA1E098FD628613BBF1 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-UMH-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		6CC04405498802B0297968CD /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -2175,24 +2197,24 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		7804AD1C3BE77FF43874987D /* [CP] Embed Pods Frameworks */ = {
+		B4FA0D232CE0E96BA2EFFE84 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		ECC7E686B3C1BF202894B263 /* [CP] Check Pods Manifest.lock */ = {
+		EC118C81A4DCD49BA790E7E8 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -2214,43 +2236,21 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F5F7C30567ABF79AA139A21D /* [CP] Embed Pods Frameworks */ = {
+		FFFAB5E876B11913F69A18C1 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH-UMHUITests/Pods-UMH-UMHUITests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		FD653D0814D31B764FCCA792 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-UMH-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-UMH/Pods-UMH-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -2676,7 +2676,7 @@
 		};
 		65D0555C2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 92FFFEBB5DBF983C4E278C4D /* Pods-UMH.debug.xcconfig */;
+			baseConfigurationReference = 2B3C1751DC469D532DFF25A1 /* Pods-UMH.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -2721,7 +2721,7 @@
 		};
 		65D0555D2B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 386BCEE4930337803B7E911C /* Pods-UMH.release.xcconfig */;
+			baseConfigurationReference = 7E53625B54E3B03491E897F5 /* Pods-UMH.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -2766,7 +2766,7 @@
 		};
 		65D0555F2B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C19FF7D22503FD367A7D6BCB /* Pods-UMHTests.debug.xcconfig */;
+			baseConfigurationReference = 20B57E6F7609BD00AB9D0B5A /* Pods-UMHTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -2787,7 +2787,7 @@
 		};
 		65D055602B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 049F998411AA13C7C0F712A0 /* Pods-UMHTests.release.xcconfig */;
+			baseConfigurationReference = 127A1E255B73A4ED33AEF8B0 /* Pods-UMHTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -2808,7 +2808,7 @@
 		};
 		65D055622B43145B00735938 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 625FC47CEC8A8B70CD1FAC94 /* Pods-UMH-UMHUITests.debug.xcconfig */;
+			baseConfigurationReference = 4B12FA49926677D759C9F498 /* Pods-UMH-UMHUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -2827,7 +2827,7 @@
 		};
 		65D055632B43145B00735938 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B4B1DC1E07598479C1AF033 /* Pods-UMH-UMHUITests.release.xcconfig */;
+			baseConfigurationReference = 5E143ABC5B1822CAF927CFFF /* Pods-UMH-UMHUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
