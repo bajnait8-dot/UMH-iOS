@@ -123,6 +123,7 @@
 // TabBar
 "profileTabBar" = "Yo";
 "homeTabBar" = "¿Quien y que?";
+"homeMainView" = "Home";
 "lettersTabBar" = "Cartas";
 "legacyTabBar" = "Legado";
 
