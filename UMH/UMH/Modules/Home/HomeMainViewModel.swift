@@ -15,6 +15,44 @@ class HomeMainViewModel {
     var signUpModel = SignUpModel()
     let credentialManager = CredentialManager.shared
     
+    // Models
+    var statisticsModel: StatisticsResponseData?
+    
+}
+
+extension HomeMainViewModel {
+    final func getStatistics(completion: @escaping (Error?) -> Void) {
+        
+        guard let bearerToken = credentialManager.bearerToken else { return }
+        let headers = [
+            Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
+            Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
+        ]
+        
+        guard let currentUID = firebaseManager.auth.currentUser?.uid else {
+            completion(NSError(domain: "life.unlockmyheart.ios", code: 400, userInfo: [NSLocalizedDescriptionKey: "Current user ID not found"]))
+            return
+        }
+        
+        let bodyDict: [String: Any] = [
+            Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID
+        ]
+        
+        do {
+            let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
+            networkManager.genericRequestToEndpoint(endpoint: .statisticsForhome, method: .POST, headers: headers, body: bodyData, modelResponseType: StatisticsResponse.self, success: { [weak self] success in
+                self?.statisticsModel = success.data
+                completion(nil)
+            }, failure: { error in
+                completion(error)
+            })
+        } catch {
+            completion(error)
+        }
+    }
+}
+
+extension HomeMainViewModel {
     func getAndUpdateUserData(completion: @escaping (Error?) -> Void) {
         guard let bearerToken = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.bearerToken) else {
             completion(NSError(domain: "life.unlockmyheart.ios", code: 401, userInfo: [NSLocalizedDescriptionKey: "Bearer token not found"]))

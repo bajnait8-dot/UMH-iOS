@@ -150,7 +150,7 @@ extension CardsAndNotesViewModel {
             return
         }
         
-        var giftDict: [String: Any] = [
+        let giftDict: [String: Any] = [
             Constants.APIEnvironment.Gifts.lovedPersonToGift: lovedPersonToGift,
             Constants.APIEnvironment.Gifts.giftType: giftType,
             Constants.APIEnvironment.Gifts.giftDescription: giftDescription,

@@ -40,6 +40,11 @@ class HomeMainViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        fetchStatistics()
+    }
 
     @IBAction func navigationBarAction(_ sender: Any) {
         
@@ -50,6 +55,16 @@ extension HomeMainViewController {
     private func setupUI() {
         cardsPlanConfiguration()
         configureCollectionView()
+    }
+    
+    private func fetchStatistics() {
+        viewModel?.getStatistics(completion: { error in
+            if let error = error {
+                print("Error en la request")
+            } else {
+                print("Request exitosa")
+            }
+        })
     }
 
     private func configureCollectionView() {

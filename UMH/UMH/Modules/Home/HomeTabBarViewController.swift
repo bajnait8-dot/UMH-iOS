@@ -13,6 +13,7 @@ class HomeTabBarViewController: UITabBarController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        viewModel = HomeMainViewModel()
         setupTabBar()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
         guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }

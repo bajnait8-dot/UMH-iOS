@@ -236,6 +236,7 @@
 		8CBB52452BDD79700098F9EF /* CardsTypesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52442BDD79700098F9EF /* CardsTypesModel.swift */; };
 		8CBB52472BDD81B20098F9EF /* CardsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52462BDD81B20098F9EF /* CardsModel.swift */; };
 		8CBB52492BDD86CD0098F9EF /* NSNotification+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52482BDD86CD0098F9EF /* NSNotification+Extensions.swift */; };
+		8CCD8F882C8164E00067CD82 /* StatisticsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD8F872C8164E00067CD82 /* StatisticsResponse.swift */; };
 		8CCE670D2C0FF7DE001FF4C2 /* ContentOffsetObservableScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66692C0FF7DD001FF4C2 /* ContentOffsetObservableScrollView.swift */; };
 		8CCE670E2C0FF7DE001FF4C2 /* HomeVC+Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE666A2C0FF7DD001FF4C2 /* HomeVC+Controls.swift */; };
 		8CCE670F2C0FF7DE001FF4C2 /* HomeVC+Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE666B2C0FF7DD001FF4C2 /* HomeVC+Layout.swift */; };
@@ -605,6 +606,7 @@
 		8CBB52442BDD79700098F9EF /* CardsTypesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsTypesModel.swift; sourceTree = "<group>"; };
 		8CBB52462BDD81B20098F9EF /* CardsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsModel.swift; sourceTree = "<group>"; };
 		8CBB52482BDD86CD0098F9EF /* NSNotification+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSNotification+Extensions.swift"; sourceTree = "<group>"; };
+		8CCD8F872C8164E00067CD82 /* StatisticsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsResponse.swift; sourceTree = "<group>"; };
 		8CCE66692C0FF7DD001FF4C2 /* ContentOffsetObservableScrollView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentOffsetObservableScrollView.swift; sourceTree = "<group>"; };
 		8CCE666A2C0FF7DD001FF4C2 /* HomeVC+Controls.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HomeVC+Controls.swift"; sourceTree = "<group>"; };
 		8CCE666B2C0FF7DD001FF4C2 /* HomeVC+Layout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HomeVC+Layout.swift"; sourceTree = "<group>"; };
@@ -1355,6 +1357,7 @@
 		8C1B1E552BBB04050028BFDB /* Responses */ = {
 			isa = PBXGroup;
 			children = (
+				8CCD8F862C8164CC0067CD82 /* Statistics */,
 				8C7F47332BD0CBAF0038F7B1 /* APIGenericUIDResponse.swift */,
 				8C29BE422C2BB8920088D7DB /* GenericEmptyResponse.swift */,
 				8C8AA17B2C010E8B00981BAA /* GenericModelMessageResponse.swift */,
@@ -1521,6 +1524,14 @@
 				8CA32F522C81545600865A31 /* CardHomeComponentCollectionViewCell.xib */,
 			);
 			path = Cells;
+			sourceTree = "<group>";
+		};
+		8CCD8F862C8164CC0067CD82 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				8CCD8F872C8164E00067CD82 /* StatisticsResponse.swift */,
+			);
+			path = Statistics;
 			sourceTree = "<group>";
 		};
 		8CCE66682C0FF794001FF4C2 /* FamilyTree */ = {
@@ -2326,6 +2337,7 @@
 				65B781E82B462E85007817B0 /* PasswordRecoveryPhoneViewController.swift in Sources */,
 				8CCE67552C0FF7DE001FF4C2 /* HighlightVersesController.swift in Sources */,
 				8C9CD4EE2C2DA2D400B06486 /* TaskResponse.swift in Sources */,
+				8CCD8F882C8164E00067CD82 /* StatisticsResponse.swift in Sources */,
 				6523CFFF2B688D2400ECC548 /* RoundedInformationCollectionViewCell.swift in Sources */,
 				8CCE67922C0FF7DF001FF4C2 /* SingleRelationshipView.swift in Sources */,
 				8CCE676F2C0FF7DE001FF4C2 /* UMHFamiliarTreeData+Constants.swift in Sources */,
