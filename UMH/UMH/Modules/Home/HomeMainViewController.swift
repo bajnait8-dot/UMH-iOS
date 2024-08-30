@@ -47,7 +47,17 @@ class HomeMainViewController: UIViewController {
     }
 
     @IBAction func navigationBarAction(_ sender: Any) {
-        
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions(delegate: self)
+        addChild(profileMainHelpOptionsVC)
+        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        self.view.addSubview(profileMainHelpOptionsVC.view)
+        profileMainHelpOptionsVC.didMove(toParent: self)
+        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
+        swipeUpGesture.direction = .up
+        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
+        UIView.animate(withDuration: 0.5, animations: {
+            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
+        })
     }
 }
 
@@ -55,31 +65,67 @@ extension HomeMainViewController {
     private func setupUI() {
         cardsPlanConfiguration()
         configureCollectionView()
+        firstTitle.text = NSLocalizedString("lettersFirst", comment: "")
+        umhPlanLabel.text = NSLocalizedString("umhPlanText", comment: "")
+        myPlanLink.text = NSLocalizedString("myUMHPlanURL", comment: "")
     }
     
     private func fetchStatistics() {
-        viewModel?.getStatistics(completion: { error in
-            if let error = error {
-                print("Error en la request")
-            } else {
-                print("Request exitosa")
+        viewModel?.getStatistics(completion: { [weak self] error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error on request: \(error)")
+                } else {
+                    self?.updateLabelsWithStatistics()
+                }
             }
+        })
+        
+        viewModel?.getAllCards(completion: { [weak self] error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error on request: \(error)")
+                } else {
+                    self?.cardsCollectionView.reloadData()
+                }
+            }
+        })
+    }
+    
+    @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
+        guard let swipedView = gesture.view else { return }
+        UIView.animate(withDuration: 0.5, animations: {
+            swipedView.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        }, completion: { _ in
+            swipedView.removeFromSuperview()
         })
     }
 
     private func configureCollectionView() {
         cardsCollectionView.register(CardHomeComponentCollectionViewCell.self, forCellWithReuseIdentifier: "CardHomeComponentCollectionViewCell")
+        cardsCollectionView.register(AddCardHomeComponentCollectionViewCell.self, forCellWithReuseIdentifier: "AddCardHomeComponentCollectionViewCell")
         cardsCollectionView.delegate = self
         cardsCollectionView.dataSource = self
     }
     
+    private func updateLabelsWithStatistics() {
+        guard let statistics = viewModel?.statisticsModel else { return }
+        DispatchQueue.main.async {
+            self.cardsLabel.text = "\(NSLocalizedString("lettersFirst", comment: "")) \(statistics.letters ?? 0)/5"
+            self.contactsLabel.text = "\(NSLocalizedString("homeContactsSection", comment: "")) \(statistics.contacts ?? 0)/5"
+            self.familiarLabel.text = "\(NSLocalizedString("homeFamiliarSection", comment: "")) \(statistics.family ?? 0)/5"
+            self.giftsLabel.text = "\(NSLocalizedString("homeGiftsSection", comment: "")) \(statistics.gifts ?? 0)/5"
+            self.notesLabel.text = "\(NSLocalizedString("homeNotesSection", comment: "")) \(statistics.notes ?? 0)/5"
+        }
+    }
+    
     private func cardsPlanConfiguration() {
         let viewInfos: [ViewInfo] = [
-            ViewInfo(view: cardsView, label: cardsLabel, text: "Cartas 0/5", backgroundColor: UIColor(fromHex: "#E1E8FB")),
-            ViewInfo(view: contactsView, label: contactsLabel, text: "Contactos 2/5", backgroundColor: UIColor(fromHex: "#E1E8FB")),
-            ViewInfo(view: familiarView, label: familiarLabel, text: "Familiares 2/5", backgroundColor: UIColor(fromHex: "#E1E8FB")),
-            ViewInfo(view: giftsView, label: giftsLabel, text: "Regalos 2/5", backgroundColor: UIColor(fromHex: "#E1E8FB")),
-            ViewInfo(view: notesView, label: notesLabel, text: "Notas 5/5", backgroundColor: UIColor(fromHex: "#F3D2D2"))
+            ViewInfo(view: cardsView, label: cardsLabel, text: "", backgroundColor: UIColor(fromHex: "#E1E8FB")),
+            ViewInfo(view: contactsView, label: contactsLabel, text: "", backgroundColor: UIColor(fromHex: "#E1E8FB")),
+            ViewInfo(view: familiarView, label: familiarLabel, text: "", backgroundColor: UIColor(fromHex: "#E1E8FB")),
+            ViewInfo(view: giftsView, label: giftsLabel, text: "", backgroundColor: UIColor(fromHex: "#E1E8FB")),
+            ViewInfo(view: notesView, label: notesLabel, text: "", backgroundColor: UIColor(fromHex: "#F3D2D2"))
         ]
         
         for viewInfo in viewInfos {
@@ -96,20 +142,29 @@ extension HomeMainViewController {
             viewInfo.view.clipsToBounds = false
             
             viewInfo.label.text = viewInfo.text
+            viewInfo.label.font = UIFont.interFont(weight: .bold, ofSize: 16.0)
         }
     }
 }
 
 extension HomeMainViewController: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
-    
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 4
+        return (viewModel?.cardsListModel.count ?? 0) > 0 ? (viewModel?.cardsListModel.count ?? 0) : 1
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CardHomeComponentCollectionViewCell", for: indexPath) as! CardHomeComponentCollectionViewCell
-        cell.configure(with: nil)
-        return cell
+        if (viewModel?.cardsListModel.count ?? 0) == 0 {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "AddCardHomeComponentCollectionViewCell", for: indexPath) as! AddCardHomeComponentCollectionViewCell
+            cell.delegate = self
+            return cell
+        } else {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CardHomeComponentCollectionViewCell", for: indexPath) as! CardHomeComponentCollectionViewCell
+            let card = viewModel?.cardsListModel[indexPath.item]
+            cell.delegate = self
+            cell.configure(with: card)
+            return cell
+        }
     }
 
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -118,5 +173,32 @@ extension HomeMainViewController: UICollectionViewDelegate, UICollectionViewData
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
         return UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 0)
+    }
+}
+
+extension HomeMainViewController: AddCardHomeComponentDelegate {
+    func didTapAddLetter() {
+        let vc = ViewControllerFactory.newCard1sthStep
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension HomeMainViewController: CardHomeComponentCollectionViewCellDelegate {
+    func didTapCard(withInformation cardInformation: CardsResponseData) {
+        let vc = ViewControllerFactory.cardDetails(currentCardID: cardInformation.cardID ?? "", cardFamiliarText: cardInformation.cardFamiliar ?? "", cardTitleText: cardInformation.cardTitle ?? "", cardFileURL: cardInformation.cardFileURL ?? "", cardMessage: cardInformation.cardMessage ?? "")
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension HomeMainViewController: ProfileMainHelpOptionsDelegate {
+    func didTapClose() {
+        if let profileMainHelpOptionsVC = children.first(where: { $0 is ProfileMainHelpOptionsViewController }) {
+            UIView.animate(withDuration: 0.5, animations: {
+                profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+            }, completion: { _ in
+                profileMainHelpOptionsVC.view.removeFromSuperview()
+                profileMainHelpOptionsVC.removeFromParent()
+            })
+        }
     }
 }

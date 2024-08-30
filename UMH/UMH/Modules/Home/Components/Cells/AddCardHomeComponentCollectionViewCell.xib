@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AddCardHomeComponentCollectionViewCell" customModule="UMH" customModuleProvider="target">
+            <connections>
+                <outlet property="addLetterButton" destination="txQ-8l-EZ1" id="fJZ-Kw-wl2"/>
+                <outlet property="viewContainer" destination="reh-m1-nfd" id="ncb-mU-KfZ"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="eDI-cM-vxm">
+            <rect key="frame" x="0.0" y="0.0" width="157" height="80"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="157" height="80"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="reh-m1-nfd">
+                        <rect key="frame" x="0.0" y="0.0" width="157" height="80"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="txQ-8l-EZ1">
+                                <rect key="frame" x="0.0" y="0.0" width="157" height="80"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Agregar Carta +"/>
+                                <connections>
+                                    <action selector="addLetterAction:" destination="-1" eventType="touchUpInside" id="A1v-3h-DOM"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="txQ-8l-EZ1" secondAttribute="bottom" id="Lov-ld-cAN"/>
+                            <constraint firstItem="txQ-8l-EZ1" firstAttribute="top" secondItem="reh-m1-nfd" secondAttribute="top" id="PqB-rg-E49"/>
+                            <constraint firstAttribute="trailing" secondItem="txQ-8l-EZ1" secondAttribute="trailing" id="aIg-EM-nNn"/>
+                            <constraint firstItem="txQ-8l-EZ1" firstAttribute="leading" secondItem="reh-m1-nfd" secondAttribute="leading" id="z9l-kQ-hli"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="eex-RW-pRd"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="reh-m1-nfd" secondAttribute="trailing" id="6l3-DG-CFb"/>
+                <constraint firstItem="reh-m1-nfd" firstAttribute="top" secondItem="eDI-cM-vxm" secondAttribute="top" id="6rH-uZ-JNa"/>
+                <constraint firstItem="reh-m1-nfd" firstAttribute="leading" secondItem="eDI-cM-vxm" secondAttribute="leading" id="U6t-oT-rp0"/>
+                <constraint firstAttribute="bottom" secondItem="reh-m1-nfd" secondAttribute="bottom" id="nHq-ri-NqW"/>
+            </constraints>
+            <size key="customSize" width="234" height="50"/>
+            <point key="canvasLocation" x="133.58778625954199" y="-11.267605633802818"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

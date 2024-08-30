@@ -385,3 +385,12 @@
 
 // Filter
 "filterSearchPlaceHolder" = "Todos/Libros/Películas/Series/TV Show/Canción";
+
+// Home Main
+"lettersFirst" = "Cartas";
+"umhPlanText" = "Mi Plan UHM";
+"myUMHPlanURL" = "Mi Plan";
+"homeContactsSection" = "Contactos";
+"homeFamiliarSection" = "Familiares";
+"homeGiftsSection" = "Regalos";
+"homeNotesSection" = "Notas";

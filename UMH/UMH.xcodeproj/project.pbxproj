@@ -237,6 +237,8 @@
 		8CBB52472BDD81B20098F9EF /* CardsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52462BDD81B20098F9EF /* CardsModel.swift */; };
 		8CBB52492BDD86CD0098F9EF /* NSNotification+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB52482BDD86CD0098F9EF /* NSNotification+Extensions.swift */; };
 		8CCD8F882C8164E00067CD82 /* StatisticsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD8F872C8164E00067CD82 /* StatisticsResponse.swift */; };
+		8CCD8F8B2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CCD8F8A2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.xib */; };
+		8CCD8F8C2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD8F892C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.swift */; };
 		8CCE670D2C0FF7DE001FF4C2 /* ContentOffsetObservableScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE66692C0FF7DD001FF4C2 /* ContentOffsetObservableScrollView.swift */; };
 		8CCE670E2C0FF7DE001FF4C2 /* HomeVC+Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE666A2C0FF7DD001FF4C2 /* HomeVC+Controls.swift */; };
 		8CCE670F2C0FF7DE001FF4C2 /* HomeVC+Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE666B2C0FF7DD001FF4C2 /* HomeVC+Layout.swift */; };
@@ -607,6 +609,8 @@
 		8CBB52462BDD81B20098F9EF /* CardsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsModel.swift; sourceTree = "<group>"; };
 		8CBB52482BDD86CD0098F9EF /* NSNotification+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSNotification+Extensions.swift"; sourceTree = "<group>"; };
 		8CCD8F872C8164E00067CD82 /* StatisticsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsResponse.swift; sourceTree = "<group>"; };
+		8CCD8F892C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardHomeComponentCollectionViewCell.swift; sourceTree = "<group>"; };
+		8CCD8F8A2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddCardHomeComponentCollectionViewCell.xib; sourceTree = "<group>"; };
 		8CCE66692C0FF7DD001FF4C2 /* ContentOffsetObservableScrollView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentOffsetObservableScrollView.swift; sourceTree = "<group>"; };
 		8CCE666A2C0FF7DD001FF4C2 /* HomeVC+Controls.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HomeVC+Controls.swift"; sourceTree = "<group>"; };
 		8CCE666B2C0FF7DD001FF4C2 /* HomeVC+Layout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "HomeVC+Layout.swift"; sourceTree = "<group>"; };
@@ -1522,6 +1526,8 @@
 			children = (
 				8CA32F512C81545600865A31 /* CardHomeComponentCollectionViewCell.swift */,
 				8CA32F522C81545600865A31 /* CardHomeComponentCollectionViewCell.xib */,
+				8CCD8F892C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.swift */,
+				8CCD8F8A2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -2084,6 +2090,7 @@
 				655A97AA2B44F3F9006C2718 /* LaunchScreen.storyboard in Resources */,
 				8CCE67202C0FF7DE001FF4C2 /* BookTableViewCell.xib in Resources */,
 				8CCE67642C0FF7DE001FF4C2 /* LSG.db in Resources */,
+				8CCD8F8B2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.xib in Resources */,
 				8CCE672B2C0FF7DE001FF4C2 /* BookFindWritersQuery.txt in Resources */,
 				8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */,
 				659040432B45F41700B88105 /* OfflinePINModeViewController.xib in Resources */,
@@ -2361,6 +2368,7 @@
 				659C71262B43B873009C375E /* ScreenSize.swift in Sources */,
 				8CCE67172C0FF7DE001FF4C2 /* TopicViewController.swift in Sources */,
 				8C896FD92C08265100F252AD /* PrivacyLinksModel.swift in Sources */,
+				8CCD8F8C2C816D3E0067CD82 /* AddCardHomeComponentCollectionViewCell.swift in Sources */,
 				8CCE67802C0FF7DF001FF4C2 /* CharacterConcordanceLayout.swift in Sources */,
 				8CCE675A2C0FF7DE001FF4C2 /* ReadVC+TableView.swift in Sources */,
 				651526A42B5B6693000176A0 /* InformationCardGenericCell.swift in Sources */,

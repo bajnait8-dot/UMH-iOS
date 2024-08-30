@@ -32,9 +32,21 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wKy-Qz-JfD">
+                                <rect key="frame" x="0.0" y="0.0" width="157" height="80"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title=""/>
+                                <connections>
+                                    <action selector="didTapCardDetailsAction:" destination="-1" eventType="touchUpInside" id="kMx-Hc-3uV"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstAttribute="trailing" secondItem="wKy-Qz-JfD" secondAttribute="trailing" id="84C-UG-V8r"/>
+                            <constraint firstAttribute="bottom" secondItem="wKy-Qz-JfD" secondAttribute="bottom" id="LOs-gW-gW9"/>
+                            <constraint firstItem="wKy-Qz-JfD" firstAttribute="top" secondItem="x0H-QU-PUu" secondAttribute="top" id="LyN-4B-j9M"/>
+                            <constraint firstItem="wKy-Qz-JfD" firstAttribute="leading" secondItem="x0H-QU-PUu" secondAttribute="leading" id="ccy-yQ-HEc"/>
                             <constraint firstAttribute="bottom" secondItem="ERH-G4-LIq" secondAttribute="bottom" constant="9" id="ls9-nd-mNi"/>
                             <constraint firstAttribute="trailing" secondItem="ERH-G4-LIq" secondAttribute="trailing" constant="6" id="vjV-YN-lko"/>
                             <constraint firstItem="ERH-G4-LIq" firstAttribute="leading" secondItem="x0H-QU-PUu" secondAttribute="leading" constant="8" id="xkq-EL-zF1"/>
