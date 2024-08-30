@@ -79,7 +79,12 @@ extension ProfileCreationPINViewController {
                         if let error = error {
                             self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                         } else {
-                            self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .pinCreated, delegate: self), animated: true)
+                            let localSecurityManager = LocalSecurityManager()
+                            if localSecurityManager.savePIN(secondPin) {
+                                self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .pinCreated, delegate: self), animated: true)
+                            } else {
+                                self.showSimpleErrorAlert(title: "Error", message: "Failed to save PIN", buttonTitle: "Ok")
+                            }
                         }
                     }
                 })

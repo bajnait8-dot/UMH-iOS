@@ -11,6 +11,7 @@ import Foundation
 class LocalSecurityManager {
     
     private let service = Constants.KeyChainKeys.offlinePinServiceAuth
+    private let offlinePin = Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.pin
     private var savedPIN: String?
     
     func savePIN(_ pin: String) -> Bool {
@@ -19,6 +20,7 @@ class LocalSecurityManager {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
+            kSecAttrService as String: offlinePin,
             kSecAttrAccount as String: "pin",
             kSecValueData as String: pinData ?? Data()
         ]
@@ -38,6 +40,7 @@ class LocalSecurityManager {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
+            kSecAttrService as String: offlinePin,
             kSecAttrAccount as String: "pin",
             kSecMatchLimit as String: kSecMatchLimitOne,
             kSecReturnData as String: true
@@ -61,6 +64,7 @@ class LocalSecurityManager {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
+            kSecAttrService as String: offlinePin,
             kSecAttrAccount as String: "pin"
         ]
         

@@ -176,6 +176,9 @@ struct Constants {
             
             // User configuration
             static let userComesFromSignUp = "userComesFromSignUp"
+            
+            // Offline mode
+            static let userComesFromOfflineMode = "userComesFromOfflineMode"
         }
     }
     

@@ -189,6 +189,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func homeMainView() -> HomeMainViewController {
+        let returnable = controllerFromNib(type: HomeMainViewController.self)
+        returnable.viewModel = HomeMainViewModel()
+        return returnable
+    }
+    
     // MARK: - Profile
     class var profileMain: ProfileMainViewController {
         let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)

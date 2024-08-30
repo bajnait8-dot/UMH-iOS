@@ -62,6 +62,7 @@ extension OfflinePINModeViewController {
         
         if enteredPin == savedPin {
             CredentialManager.shared.userComesFromSignUp = true
+            CredentialManager.shared.userComesFromOfflineMode = true
             self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
         } else {
             showAlert(message: NSLocalizedString("wrongPin", comment: ""))

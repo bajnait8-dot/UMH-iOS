@@ -13,8 +13,10 @@ class HomeTabBarViewController: UITabBarController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        viewModel = HomeMainViewModel()
         setupTabBar()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
+        guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }
         if userComesFromSignUp {
             biometricConfiguration()
         } else {
@@ -31,17 +33,19 @@ class HomeTabBarViewController: UITabBarController {
 
 extension HomeTabBarViewController {
     private func setupTabBar() {
+        
         let profileMain = ViewControllerFactory.profileMain
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
+        let homeMainView = ViewControllerFactory.homeMainView()
         let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
         let legacy = ViewControllerFactory.distributionsTabBarView
         
-        self.setViewControllers([profileMain, cardsOrGiftsSelector, favoritesOrNotesSelector, legacy], animated: false)
+        self.setViewControllers([profileMain, cardsOrGiftsSelector, homeMainView, favoritesOrNotesSelector, legacy], animated: false)
         
         guard let items = self.tabBar.items else { return }
         
-        let images = ["profileImageHome", "lettersImage", "homeImage", "legacyImage"]
-        let titles = ["profileTabBar", "lettersTabBar", "homeTabBar", "legacyTabBar"].map { NSLocalizedString($0, comment: "") }
+        let images = ["profileImageHome", "lettersImage", "homeTabBarIcon", "homeImage", "legacyImage"]
+        let titles = ["profileTabBar", "lettersTabBar", "homeMainView", "homeTabBar", "legacyTabBar"].map { NSLocalizedString($0, comment: "") }
         
         for (index, item) in items.enumerated() {
             if index < images.count {

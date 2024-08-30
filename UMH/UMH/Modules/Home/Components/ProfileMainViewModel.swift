@@ -14,21 +14,6 @@ class ProfileMainViewModel {
     let firebaseManager = FirebaseManager()
     let networkManager = NetworkManager.shared
     
-    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
-        AF.request(url).responseData { response in
-            switch response.result {
-            case .success(let data):
-                if let image = UIImage(data: data) {
-                    completion(image, nil)
-                } else {
-                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
-                }
-            case .failure(let error):
-                completion(nil, error)
-            }
-        }
-    }
-    
     // MARK: - To-do check develop this method to update user data
     func updateDataOnUserDefaultsAndFirestore() {
         guard let firebaseUID = firebaseManager.auth.currentUser?.uid else { return }
@@ -89,12 +74,12 @@ extension ProfileMainViewModel {
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .me, method: .POST, headers: headers, body: bodyData, modelResponseType: MeInfoResponse.self, success: { success in
-                self.credentialManager.userName = success.data.first?.name
-                self.credentialManager.userEmail = success.data.first?.email
-                self.credentialManager.userPhone = success.data.first?.phone
-                self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
-                self.credentialManager.state = success.data.first?.state
-                if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
+                self.credentialManager.userName = success.data?.first?.name
+                self.credentialManager.userEmail = success.data?.first?.email
+                self.credentialManager.userPhone = success.data?.first?.phone
+                self.credentialManager.socialSecurityNumber = success.data?.first?.socialSecurityNumber
+                self.credentialManager.state = success.data?.first?.state
+                if let photoURLString = success.data?.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
                     self.downloadImage(with: photoURL) { image, error in
                         if let image = image {
                             self.credentialManager.userProfileImage = image
@@ -110,6 +95,21 @@ extension ProfileMainViewModel {
             })
         } catch {
             completion(error)
+        }
+    }
+    
+    private func downloadImage(with url: URL, completion: @escaping (UIImage?, Error?) -> Void) {
+        AF.request(url).responseData { response in
+            switch response.result {
+            case .success(let data):
+                if let image = UIImage(data: data) {
+                    completion(image, nil)
+                } else {
+                    completion(nil, NSError(domain: "life.unlockmyheart.ios", code: 500, userInfo: [NSLocalizedDescriptionKey: "Failed to convert data to image"]))
+                }
+            case .failure(let error):
+                completion(nil, error)
+            }
         }
     }
     
@@ -144,12 +144,12 @@ extension ProfileMainViewModel {
         do {
             let bodyData = try JSONSerialization.data(withJSONObject: bodyDict)
             networkManager.genericRequestToEndpoint(endpoint: .updateProfileData, method: .PATCH, headers: headers, body: bodyData, modelResponseType: MeInfoResponse.self, success: { success in
-                self.credentialManager.userName = success.data.first?.name
-                self.credentialManager.userEmail = success.data.first?.email
-                self.credentialManager.userPhone = success.data.first?.phone
-                self.credentialManager.socialSecurityNumber = success.data.first?.socialSecurityNumber
-                self.credentialManager.state = success.data.first?.state
-                if let photoURLString = success.data.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
+                self.credentialManager.userName = success.data?.first?.name
+                self.credentialManager.userEmail = success.data?.first?.email
+                self.credentialManager.userPhone = success.data?.first?.phone
+                self.credentialManager.socialSecurityNumber = success.data?.first?.socialSecurityNumber
+                self.credentialManager.state = success.data?.first?.state
+                if let photoURLString = success.data?.first?.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
                     self.downloadImage(with: photoURL) { image, error in
                         if let image = image {
                             self.credentialManager.userProfileImage = image

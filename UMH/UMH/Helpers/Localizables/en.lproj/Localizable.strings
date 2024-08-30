@@ -123,6 +123,7 @@
 // TabBar
 "profileTabBar" = "Me";
 "homeTabBar" = "Shaped Me";
+"homeMainView" = "Home";
 "lettersTabBar" = "Letters";
 "legacyTabBar" = "Legacy";
 
@@ -384,3 +385,12 @@
 
 // Filter
 "filterSearchPlaceHolder" = "All/Books/Movies/Series/TV Show/Song";
+
+// Home Main
+"lettersFirst" = "Letters";
+"umhPlanText" = "My UMH plan";
+"myUMHPlanURL" = "My plan";
+"homeContactsSection" = "Contacts";
+"homeFamiliarSection" = "Family";
+"homeGiftsSection" = "Gifts";
+"homeNotesSection" = "Notes";

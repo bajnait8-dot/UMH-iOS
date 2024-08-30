@@ -14,7 +14,7 @@ class UMHMainViewController: UIViewController {
     @IBOutlet weak var animationView: LottieAnimationView!
     
     private var model = MainViewModel()
-    private var noInternetViewController: GenericWhiteModalViewController?
+    private var noInternetViewController: GenericSuccessWhiteModalViewController?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -98,17 +98,15 @@ extension UMHMainViewController {
     private func showNoInternet() {
         // Show no internet view if not already presented
         if noInternetViewController == nil {
-            let vc = ViewControllerFactory.genericWhiteModal(type: .noInternet)
-            vc.delegate = self
+            let vc = ViewControllerFactory.genericSuccessWhiteModal(type: .noInternet, delegate: self)
             noInternetViewController = vc
             self.navigationController?.pushViewController(vc, animated: true)
         }
     }
 }
 
-// Implement GenericWhiteModalViewController delegate
-extension UMHMainViewController: GenericWhiteModalDelegate {
-    func continueButton(_ viewController: GenericWhiteModalViewController) {
+extension UMHMainViewController: GenericSuccessWhiteModalDelegate {
+    func continueButton(_ viewController: GenericSuccessWhiteModalViewController) {
         // Handle continue button action based on internet connection status
         if InternetConnection.shared.connectionAvailable {
             // If internet is available, go back to root view controller
@@ -117,5 +115,9 @@ extension UMHMainViewController: GenericWhiteModalDelegate {
             // If no internet, show PIN verification screen for offline mode
             self.navigationController?.pushViewController(ViewControllerFactory.pinVerificatorForOnlineMode, animated: true)
         }
+    }
+    
+    func laterButton(_ viewController: GenericSuccessWhiteModalViewController) {
+        // Do anything
     }
 }

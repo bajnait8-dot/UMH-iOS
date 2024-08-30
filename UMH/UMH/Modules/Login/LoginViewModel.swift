@@ -46,13 +46,13 @@ extension LoginViewModel {
             networkManager.genericRequestToEndpoint(endpoint: .me, method: .POST, headers: headers, body: bodyData, modelResponseType: MeInfoResponse.self, success: { [weak self] success in
                 guard let self = self else { return }
                 
-                if let userData = success.data.first {
+                if let userData = success.data?.first {
+                    self.meResponseData = success.data ?? []
                     self.credentialManager.userName = userData.name
                     self.credentialManager.userEmail = userData.email
                     self.credentialManager.userPhone = userData.phone
                     self.credentialManager.socialSecurityNumber = userData.socialSecurityNumber
                     self.credentialManager.state = userData.state
-                    self.meResponseData = success.data
                     if let photoURLString = userData.photoURL, !photoURLString.isEmpty, let photoURL = URL(string: photoURLString) {
                         self.downloadImage(with: photoURL) { image, error in
                             if let image = image {
