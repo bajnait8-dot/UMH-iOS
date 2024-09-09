@@ -150,7 +150,6 @@ extension InformationListGenericViewController {
         setupBasicLoader()
         switch type {
         case .newTask:
-            showBasicLoader()
             viewModel?.getAllTask(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -164,7 +163,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .distributions:
-            showBasicLoader()
             viewModel?.getAllDistributions(completion: { [weak self] error in
                 DispatchQueue.main.async {
                     self?.hideBasicLoader()
@@ -201,7 +199,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .notesAndMoreStuff:
-            showBasicLoader()
             viewModel?.getAllNotes(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -215,7 +212,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .favorites:
-            showBasicLoader()
             viewModel?.getAllFavorites(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -230,7 +226,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .newGift:
-            showBasicLoader()
             viewModel?.getAllGifts(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -244,7 +239,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .familiarInformation:
-            showBasicLoader()
             viewModel?.getFamiliarInformation(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -258,7 +252,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .importantContacts:
-            showBasicLoader()
             viewModel?.getAllTheImportantContacts(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()
@@ -272,7 +265,6 @@ extension InformationListGenericViewController {
                 }
             })
         case .cardsList:
-            showBasicLoader()
             viewModel?.getAllCards(completion: { error in
                 DispatchQueue.main.async {
                     self.hideBasicLoader()

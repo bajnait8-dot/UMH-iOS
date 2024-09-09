@@ -24,8 +24,7 @@ extension OnboardingSlidesStyle {
 
 struct OnboardingSlideOne: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingGeneralTitle", comment: "") }
-    var slideDescription: String { NSLocalizedString("", comment: "") }
-//    var slideImage: UIImage? { UIImage(named: "OnboardingOne") }
+    var slideDescription: String { NSLocalizedString("onboardingSlideOneMessage", comment: "") }
     var slideImage: UIImage? { UIImage(named: "OnboardingThree") }
     var pageControl: Int { 0 }
 }

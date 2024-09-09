@@ -9,16 +9,16 @@
 // Onboarding
 "onBoardingAboutButton" = "About";
 "onBoardingContactButton" = "Contact";
-"onboardingSearchAccountButton" = "Look up an account...";
-"onboardingSlideOneTitle" = "Who & What shaped me.";
-"onboardingSlideOneMessage" = "Create your profile to store important information and special moments.";
-"onboardingSlideTwoTitle" = "Your legacy scripted by your heart.";
-"onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you leave.";
-"onboardingSlideThreeTitle" = "Lifetime of Letters.";
+"onboardingSearchAccountButton" = "Search account...";
+"onboardingSlideOneTitle" = "Save your memories in a special place";
+"onboardingSlideOneMessage" = "Explore your past, share meaningful experiences, and preserve memories for your loved ones.";
+"onboardingSlideTwoTitle" = "Your legacy written from the heart";
+"onboardingSlideTwoMessage" = "Write messages and instructions for your loved ones after you’re gone.";
+"onboardingSlideThreeTitle" = "Letters for Life";
 "onboardingSlideThreeMessage" = "With you every step of the way.";
 "onboardingCreateAccount" = "Create Account";
-"onboardingLogin" = "Login";
-"onboardingGeneralTitle" = "Welcome to unlock my heart";
+"onboardingLogin" = "Log In";
+"onboardingGeneralTitle" = "Who and what has marked me";
 
 // SignUp
 "signUpmailEnterMail" = "Enter your email";
@@ -129,7 +129,7 @@
 
 // Profile
 "myProfileTitle" = "Profile";
-"profilePINProvider" = "Familiar Information";
+"profilePINProvider" = "Family Information";
 "profilePINOffline" = "PIN provider";
 "profileImportantContacts" = "PIN Offline";
 "profileContactSupport" = "Important Contacts";
@@ -394,3 +394,4 @@
 "homeFamiliarSection" = "Family";
 "homeGiftsSection" = "Gifts";
 "homeNotesSection" = "Notes";
+"addLetterBanner" = "Add letter +";

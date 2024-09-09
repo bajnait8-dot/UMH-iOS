@@ -21,6 +21,7 @@ final class RecordMemberViewmodel {
 extension RecordMemberViewmodel {
     final func addFamilyMember(email: String?, name: String?, phone: String?, relationship: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
+        guard let familyTreeInternalValue = credentialManager.idGeneratedToUseOnfamilyTree else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.authorization: "\(bearerToken)",
             Constants.APIEnvironment.APIValuesHeaders.contentType: Constants.APIEnvironment.APIValuesHeaders.applicationJSON
@@ -35,10 +36,28 @@ extension RecordMemberViewmodel {
             Constants.UserDefaultsKeys.UserDefaultsDataStorageKeys.uid: currentUID,
             Constants.APIEnvironment.AddFamilyMembersInformation.membersCollection: [
                 [
-                    Constants.APIEnvironment.AddFamilyMembersInformation.email: email,
-                    Constants.APIEnvironment.AddFamilyMembersInformation.name: name,
-                    Constants.APIEnvironment.AddFamilyMembersInformation.phone: phone,
-                    Constants.APIEnvironment.AddFamilyMembersInformation.relationShip: relationship
+                    Constants.APIEnvironment.AddFamilyMembersInformation.email: email ?? "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.name: name ?? "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.phone: phone ?? "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.relationShip: relationship ?? "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.parentOf: "\(familyTreeInternalValue)",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.childOf: "\(familyTreeInternalValue)",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.memberID: currentUID,
+                    
+                    // Additional values for family tree
+                    Constants.APIEnvironment.AddFamilyMembersInformation.id: 0,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.gender: 1,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.description: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.osisRef: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.birthYear: 2024,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.deathYear: 2024,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.birthPlaceID: 2024,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.deathPlaceID: 2024,
+                    Constants.APIEnvironment.AddFamilyMembersInformation.alsoCalled: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.writerOf: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.partnerOf: "\(familyTreeInternalValue)",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.knows: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.dateAdded: ""
                 ]
             ]
         ]

@@ -11,14 +11,14 @@
 "onBoardingContactButton" = "Contacto";
 "onboardingSearchAccountButton" = "Buscar cuenta...";
 "onboardingSlideOneTitle" = "Guarda tus recuerdos en un lugar especial";
-"onboardingSlideOneMessage" = "Crea tu perfil para almacenar información importante y momentos especiales.";
-"onboardingSlideTwoTitle" = "Comunica con el corazón";
-"onboardingSlideTwoMessage" = "Escribe mensajes e instrucciones para tus seres queridos después de tu partida";
-"onboardingSlideThreeTitle" = "Construye tu legado";
-"onboardingSlideThreeMessage" = "Revive y comparte recuerdos especiales con tus seres queridos.";
+"onboardingSlideOneMessage" = "Explora tu pasado, comparte experiencias significativas y conserva recuerdos para tus seres queridos.";
+"onboardingSlideTwoTitle" = "Tu legado escrito con el corazón";
+"onboardingSlideTwoMessage" = "Escribe mensajes e instrucciones para tus seres queridos después de tu partida.";
+"onboardingSlideThreeTitle" = "Cartas de por Vida";
+"onboardingSlideThreeMessage" = "Contigo en cada paso del camino.";
 "onboardingCreateAccount" = "Crear Cuenta";
 "onboardingLogin" = "Iniciar Sesión";
-"onboardingGeneralTitle" = "Bienvenido a unlock my heart";
+"onboardingGeneralTitle" = "Quien y qué me ha marcado";
 
 // SignUp
 "signUpmailEnterMail" = "Ingresa tu correo";
@@ -394,3 +394,4 @@
 "homeFamiliarSection" = "Familiares";
 "homeGiftsSection" = "Regalos";
 "homeNotesSection" = "Notas";
+"addLetterBanner" = "Agregar carta +";

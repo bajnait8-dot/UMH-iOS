@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "wordmark-slogan-high-png 1.png",
+      "filename" : "umh1.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "wordmark-slogan-high-png 1@2x.png",
+      "filename" : "umh1@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "wordmark-slogan-high-png 1@3x.png",
+      "filename" : "umh1@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

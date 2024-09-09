@@ -32,10 +32,27 @@ struct Constants {
             static let name = "name"
             static let relationShip = "relationship"
             static let phone = "phone"
+            static let parentOf = "parentOf"
+            static let childOf = "childOf"
             
             // Is necesary to update data
             static let memberID = "memberID"
             static let newInformation = "NewInformation"
+            
+            // Additional values for family tree
+            static let id = "id"
+            static let gender = "gender"
+            static let description = "description"
+            static let osisRef = "osisRef"
+            static let birthYear = "birthYear"
+            static let deathYear = "deathYear"
+            static let birthPlaceID = "birthPlaceID"
+            static let deathPlaceID = "deathPlaceID"
+            static let alsoCalled = "alsoCalled"
+            static let writerOf = "writerOf"
+            static let partnerOf = "partnerOf"
+            static let knows = "knows"
+            static let dateAdded = "dateAdded"
         }
         
         struct ContactInformation {
@@ -148,6 +165,11 @@ struct Constants {
         static let firebaseUID = "firebaseUID"
         static let uidGeneratedByAPI = "uidGeneratedByAPI"
         static let userCompletesTheirProfile = "userCompletesTheirProfile"
+        
+        struct FamilyTree {
+            static let jsonURL = "jsonURL"
+            static let userID = "id"
+        }
         
         struct TemporarySignUpUpKeys {
             static let signUpEmail = "SignUpEmail"

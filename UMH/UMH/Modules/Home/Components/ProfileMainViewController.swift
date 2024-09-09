@@ -18,6 +18,7 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var pinProviderOutlet: UIButton!
     @IBOutlet weak var pinOfflineOutlet: UIButton!
     @IBOutlet weak var importantContactsOutlet: UIButton!
+    @IBOutlet weak var familiyTreeOutlet: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
     @IBOutlet weak var navigationBarRightButton: UIButton!
     
@@ -36,6 +37,7 @@ class ProfileMainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        fetchFamilyTree()
     }
     
     // MARK: - Actions
@@ -57,6 +59,11 @@ class ProfileMainViewController: UIViewController {
     
     @IBAction func importantContectsAction(_ sender: Any) {
         self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .importantContacts, delegate: self), animated: true)
+    }
+    
+    @IBAction func familyTreeActiion(_ sender: Any) {
+        let vc = FamilyTreeViewController()
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func logoutAction(_ sender: Any) {
@@ -101,6 +108,17 @@ extension ProfileMainViewController {
                 
             }
         }
+    }
+    
+    // MARK: - Fetching family tree
+    private func fetchFamilyTree() {
+        viewModel?.getFamilyTree(completion: { error in
+            if let error = error {
+                print("Error while fetching familiar information: \(error)")
+            } else {
+                UMHData.configurationToParsiFamilyMembersResponsengJSON(filename: "UMHFamilyTree")
+            }
+        })
     }
     
     private func clearUserDefaults() {

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Alamofire
 import Foundation
 
 struct API {
@@ -89,6 +90,9 @@ enum Endpoints: String {
     
     // Statistics
     case statisticsForhome = "apI/statistics/get_statistics"
+    
+    // MSUtils
+    case fetchFammilyTree = "api/msutils/family_tree"
 }
 
 enum HTTPMethods: String {
@@ -99,7 +103,6 @@ enum HTTPMethods: String {
 }
 
 class NetworkManager {
-    
     static let shared = NetworkManager(baseURL: URL(string: API.baseURL)!)
     
     let baseURL: URL
@@ -113,222 +116,65 @@ class NetworkManager {
     typealias ImageSuccessHandler = (_ image: UIImage) -> Void
     typealias ErrorHandler = (_ error: Error) -> Void
     
-    lazy var defaultSession: URLSession = {
-        
-        let config = URLSessionConfiguration.default
-        config.httpAdditionalHeaders = ["Content-Type": "application/json; charset=UTF-8"]
-        return URLSession(configuration: config, delegate: nil, delegateQueue: nil)
-        
-    }()
-    
-    lazy var ephemeralSession: URLSession = {
-        let config = URLSessionConfiguration.ephemeral
-        return URLSession(configuration: config, delegate: nil, delegateQueue: nil)
-    }()
-    
-    lazy var backgroundSession: URLSession = {
-        let config = URLSessionConfiguration.background(withIdentifier: "background")
-        return URLSession(configuration: config, delegate: nil, delegateQueue: nil)
-    }()
-    
-    lazy var customSession: URLSession = {
-        let config = URLSessionConfiguration.default
-        config.urlCache = URLCache(memoryCapacity: 1000, diskCapacity: 10000, diskPath: "/")
-        config.allowsCellularAccess = false
-        config.httpAdditionalHeaders = ["Content-Type": "application/json; charset=UTF-8"]
-        return URLSession(configuration: config, delegate: nil, delegateQueue: nil)
-    }()
-    
     private init(baseURL: URL) {
         self.baseURL = baseURL
     }
     
-    func genericRequestToEndpoint<Model: Decodable>(endpoint: Endpoints, method: HTTPMethods, headers: [String: String]? = nil, body: Data? = nil, modelResponseType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
-        let url = self.baseURL.appendingPathComponent(endpoint.rawValue)
-        var urlRequest = URLRequest(url: url)
-        urlRequest.httpMethod = method.rawValue
+    func genericRequestToEndpoint<Model: Decodable>(
+        endpoint: Endpoints,
+        method: HTTPMethods,
+        headers: [String: String]? = nil,
+        body: Data? = nil,
+        modelResponseType: Model.Type,
+        success: @escaping (Model) -> Void,
+        failure: @escaping (Error) -> Void
+    ) {
+        let url = baseURL.appendingPathComponent(endpoint.rawValue)
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = method.rawValue
+        request.httpBody = body
         
         if let headers = headers {
             for (key, value) in headers {
-                urlRequest.setValue(value, forHTTPHeaderField: key)
+                request.setValue(value, forHTTPHeaderField: key)
             }
         }
         
-        if let body = body {
-            urlRequest.httpBody = body
-        }
-        
-        let task = defaultSession.dataTask(with: urlRequest) { (data, response, error) in
-            guard error == nil else {
-                failure(error!)
-                return
-            }
-            
-            if let httpResponse = response as? HTTPURLResponse {
-                if (200..<206).contains(httpResponse.statusCode) || httpResponse.statusCode == 202 {
+        AF.request(request).responseData { response in
+            switch response.result {
+            case .success(let data):
+                if let httpResponse = response.response,
+                   (200..<206).contains(httpResponse.statusCode) || httpResponse.statusCode == 202 {
                     if httpResponse.statusCode == 202 {
-                        let emptyDataResponse = Data("""
-                            {
-                                "message": "No data available",
-                                "data": []
-                            }
-                            """.utf8)
+                        let emptyDataResponse = """
+                        {
+                            "message": "No data available",
+                            "data": []
+                        }
+                        """.data(using: .utf8)!
                         
-                        do {
-                            let decoder = JSONDecoder()
-                            let model = try decoder.decode(Model.self, from: emptyDataResponse)
-                            success(model)
-                        } catch {
-                            failure(error)
-                        }
-                    } else if (200..<206).contains(httpResponse.statusCode) {
-                        guard let responseData = data else {
-                            failure(NSError(domain: "Response Data Error", code: 0, userInfo: nil))
-                            return
-                        }
-                        
-                        do {
-                            let decoder = JSONDecoder()
-                            let model = try decoder.decode(Model.self, from: responseData)
-                            success(model)
-                        } catch {
-                            failure(error)
-                        }
+                        self.decodeResponse(data: emptyDataResponse, modelType: Model.self, success: success, failure: failure)
                     } else {
-                        failure(NSError(domain: "Unknown HTTP Response", code: httpResponse.statusCode, userInfo: nil))
+                        self.decodeResponse(data: data, modelType: Model.self, success: success, failure: failure)
                     }
                 } else {
-                    failure(NSError(domain: "HTTP Response Error", code: httpResponse.statusCode, userInfo: nil))
+                    let statusCode = response.response?.statusCode ?? 0
+                    failure(NSError(domain: "HTTP Response Error", code: statusCode, userInfo: nil))
                 }
-            } else {
-                failure(NSError(domain: "Invalid HTTP Response", code: 0, userInfo: nil))
-            }
-        }
-        
-        task.resume()
-    }
-}
-
-enum DataType {
-    case verseOfTheDay
-    case todaysDevotional
-}
-
-extension NetworkManager {
-    
-    static var verseOfTheDay: [String: Any]?
-    static var todaysDevotional: [String: Any]?
-    
-    private static var votdSelector: Selector?
-    private static var votdTarget: AnyObject?
-    
-    private static var tdSelector: Selector?
-    private static var tdTarget: AnyObject?
-    
-    static func load() {
-       Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { (timer) in
-            print(self.verseOfTheDay == nil)
-            if self.verseOfTheDay == nil {
-                self.fetchVerseOfTheDay(regionCode: "en")
-            } else {
-                print("timer for verse of the day invalidated")
-                timer.invalidate()
-            }
-        }
-        Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { (timer) in
-            if self.todaysDevotional == nil {
-                self.fetchTodaysDevotional()
-            } else {
-                print("timer for today's devotional invalidated")
-                timer.invalidate()
+            case .failure(let error):
+                failure(error)
             }
         }
     }
     
-    static func register(target: AnyObject, selector: Selector, dataType: DataType) {
-        if dataType == .verseOfTheDay {
-            self.votdTarget = target
-            self.votdSelector = selector
-        } else if dataType == .todaysDevotional {
-            self.tdTarget = target
-            self.tdSelector = selector
-        }
-    }
-    
-    static func fetchTodaysDevotional() {
-        guard let url = URL.init(string: "https://raw.githubusercontent.com/pierrebeasley/HolyBibleData/master/TodaysDevotional.txt"), let source = try? String.init(contentsOf: url) else {
-            self.todaysDevotional = nil
-            return
-        }
-        let components = source.components(separatedBy: "]]]]]")
-        let content = components[0]
-        let title = components[1]
-        let author = components[2]
-        let aboutAuthor = components[3]
-        let citation = components[4]
-        self.todaysDevotional = [:]
-        self.todaysDevotional?["title HTML"] = title
-        self.todaysDevotional?["content HTML"] = content
-        self.todaysDevotional?["author HTML"] = author
-        self.todaysDevotional?["about author HTML"] = aboutAuthor
-        self.todaysDevotional?["citation HTML"] = citation
-        self.todaysDevotional?["date"] = Date.init()
-        if let target = self.tdTarget, let selector = self.tdSelector {
-            _ = target.perform(selector, with: self.todaysDevotional!)
-        }
-    }
-    
-    static func fetchVerseOfTheDay(regionCode: String) {
-        let dateFormatter = DateFormatter.init()
-        dateFormatter.dateFormat = "dd_MM_yyyy"
-        //print("https://raw.githubusercontent.com/pierrebeasley/HolyBibleData/master/\(regionCode)\(dateFormatter.string(from: Date.init())).txt")
-        guard let url = URL.init(string: "https://raw.githubusercontent.com/pierrebeasley/HolyBibleData/master/\(regionCode)\(dateFormatter.string(from: Date.init())).txt"), let source = try? String.init(contentsOf: url) else {
-            self.verseOfTheDay = nil
-            return
-        }
-        var verseString: String!
-        var thoughts: String!
-        var prayer: String!
-        let keys = source.components(separatedBy: "\n")
-        for key in keys {
-            if key.starts(with: "VERSE: ") {
-                verseString = key.components(separatedBy: "VERSE: ")[1]
-            } else if key.starts(with: "THOUGHTS: ") {
-                thoughts = key.components(separatedBy: "THOUGHTS: ")[1]
-            } else if key.starts(with: "PRAYER: ") {
-                prayer = key.components(separatedBy: "PRAYER: ")[1]
-            }
-        }
-        let verseComponents = verseString.components(separatedBy: " ")
-        let book = verseComponents[0]
-        var chapter = 0
-        var verseN = 0
-        if verseComponents[1].contains(":") {
-            var numbersComponents = verseComponents[1].components(separatedBy: ":")
-            chapter = Int(numbersComponents[0])!
-            if numbersComponents[1].contains("-") {
-                numbersComponents = numbersComponents[1].components(separatedBy: "-")
-                verseN = Int(numbersComponents[0])!
-            } else {
-                verseN = Int(numbersComponents[1])!
-            }
-        } else {
-            chapter = Int(verseComponents[1]) ?? 0
-        }
-        let verseTag = UMHVerseTag.init(book: book, chapter: chapter, verseNumber: verseN)
-        let imageName = "VerseOfTheDayImage\(dateFormatter.string(from: Date.init())).jpg"
-        let imageDownloadPath = "https://raw.githubusercontent.com/pierrebeasley/VerseOfTheDay/master/" + imageName
-        guard let imageURL = URL.init(string: imageDownloadPath) else {
-            self.verseOfTheDay = nil
-            return
-        }
-        self.verseOfTheDay = [:]
-        self.verseOfTheDay?["tag"] = verseTag
-        self.verseOfTheDay?["thoughts"] = thoughts
-        self.verseOfTheDay?["prayer"] = prayer
-        self.verseOfTheDay?["image URL"] = imageURL
-        if let target = self.votdTarget, let selector = self.votdSelector {
-            _ = target.perform(selector, with: self.verseOfTheDay!)
+    private func decodeResponse<Model: Decodable>(data: Data, modelType: Model.Type, success: @escaping (Model) -> Void, failure: @escaping (Error) -> Void) {
+        do {
+            let decoder = JSONDecoder()
+            let model = try decoder.decode(Model.self, from: data)
+            success(model)
+        } catch {
+            failure(error)
         }
     }
 }

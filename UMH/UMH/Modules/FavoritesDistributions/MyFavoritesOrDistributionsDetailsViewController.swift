@@ -117,7 +117,26 @@ extension MyFavoritesOrDistributionsDetailsViewController {
     }
     
     private func hasDataChanged() -> Bool {
-        return firstValue != firstTextField.text || secondValue != secondTextField.text || thirdvalue != thirdTextField.text || fourthValue != fourthTextField.text || fiveValue != fiveTextField.text
+        let trimmedFirstValue = firstValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedFirstText = firstTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedSecondValue = secondValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedSecondText = secondTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedThirdValue = thirdvalue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedThirdText = thirdTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedFourthValue = fourthValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedFourthText = fourthTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedFiveValue = fiveValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedFiveText = fiveTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        return trimmedFirstValue != trimmedFirstText ||
+               trimmedSecondValue != trimmedSecondText ||
+               trimmedThirdValue != trimmedThirdText ||
+               trimmedFourthValue != trimmedFourthText ||
+               trimmedFiveValue != trimmedFiveText
     }
     
     private func updateData() {

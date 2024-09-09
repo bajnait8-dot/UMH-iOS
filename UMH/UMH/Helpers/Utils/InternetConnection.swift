@@ -47,7 +47,7 @@ public class InternetConnection {
     }
     
     private func startRetryTimer() {
-        stopRetryTimer() // Para asegurarse de que no haya múltiples temporizadores
+        stopRetryTimer()
         timer = Timer.scheduledTimer(timeInterval: 2.0, target: self, selector: #selector(checkConnection), userInfo: nil, repeats: true)
     }
     

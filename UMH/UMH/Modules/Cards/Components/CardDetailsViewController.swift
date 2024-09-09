@@ -90,7 +90,22 @@ extension CardDetailsViewController {
     }
     
     private func hasDataChanged() -> Bool {
-        return originalFamiliarValue != cardFamiliar.text || originalCardTitle != titleTextField.text || originaURL != urlTextField.text || originalMessage != messageTextView.text
+        let trimmedOriginalFamiliarValue = originalFamiliarValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedCardFamiliarText = cardFamiliar.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalCardTitle = originalCardTitle?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedTitleText = titleTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalURL = originaURL?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedURLText = urlTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalMessage = originalMessage?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedMessageText = messageTextView.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        return trimmedOriginalFamiliarValue != trimmedCardFamiliarText ||
+               trimmedOriginalCardTitle != trimmedTitleText ||
+               trimmedOriginalURL != trimmedURLText ||
+               trimmedOriginalMessage != trimmedMessageText
     }
     
     private func updateData() {

@@ -117,7 +117,18 @@ extension DaillyRefectionsDetailsViewController {
     }
     
     private func hasDataChanged() -> Bool {
-        return originalMessage != textView.text || originalTitleText != titleHeader.text || originalFileURL != fileURL
+        
+        let currentMessage = textView.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let currentTitleText = titleHeader.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let currentFileURL = fileURL?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let originalMessageTrimmed = originalMessage?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let originalTitleTextTrimmed = originalTitleText?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let originalFileURLTrimmed = originalFileURL?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        return currentMessage != originalMessageTrimmed ||
+               currentTitleText != originalTitleTextTrimmed ||
+               currentFileURL != originalFileURLTrimmed
     }
     
     private func deleteNote() {
