@@ -14,9 +14,8 @@ class HomeTabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         viewModel = HomeMainViewModel()
-        setupTabBar()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
-        guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }
+        // guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }
         if userComesFromSignUp {
             biometricConfiguration()
         } else {
@@ -28,6 +27,11 @@ class HomeTabBarViewController: UITabBarController {
                 print("isUserCompleted is nil or data is not available yet")
             }
         }
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        setupTabBar()
     }
 }
 
@@ -41,6 +45,11 @@ extension HomeTabBarViewController {
         let legacy = ViewControllerFactory.distributionsTabBarView
         
         self.setViewControllers([profileMain, cardsOrGiftsSelector, homeMainView, favoritesOrNotesSelector, legacy], animated: false)
+        
+        // Selected view
+        if let homeIndex = self.viewControllers?.firstIndex(of: profileMain) {
+            self.selectedIndex = homeIndex
+        }
         
         guard let items = self.tabBar.items else { return }
         

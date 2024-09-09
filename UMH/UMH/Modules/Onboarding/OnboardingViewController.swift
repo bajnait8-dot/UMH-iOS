@@ -54,19 +54,21 @@ class OnboardingViewController: UIViewController {
     
     @IBAction func searchAccountAction(_ sender: Any) {
         self.navigationController?.pushViewController(ViewControllerFactory.genericWhiteModal(type: .searchFamiliarAccount, delegate: self), animated: true)
-        
-        // self.navigationController?.pushViewController(ViewControllerFactory.languageSwitcher, animated: true)
     }
 }
 
 extension OnboardingViewController {
     private func setupUI() {
         navigationItem.setHidesBackButton(true, animated: false)
-        pageControl.isHidden = true
+        
+        pageControl.isHidden = false
+        pageControl.numberOfPages = model.getSlides().count
+        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
+        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "#273B80")
+        
         slides = setupUISlides()
         setupSlideScrollView(slides: slides)
         pageControl.currentPage = 0
-        containerScroll.delegate = self
         
         createAccount.layer.cornerRadius = 20
         login.layer.cornerRadius = 20
@@ -99,8 +101,6 @@ extension OnboardingViewController {
             slideView.titleLabel.text = onboardingSlides.slideTitle
             slideView.subtitleLabel.text = onboardingSlides.slideDescription
             slideView.sliderImageView.image = onboardingSlides.slideImage
-            slideView.pageControl.currentPage = onboardingSlides.pageControl
-            slideView.pageControl.isHidden = true
             slides.append(slideView)
         }
         return slides
@@ -108,14 +108,14 @@ extension OnboardingViewController {
     
     private func setupSlideScrollView(slides: [OnboardingSlides]) {
         containerScroll.frame = CGRect(x: 0, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
-        if let firstSlide = slides.first {
-            firstSlide.frame = CGRect(x: 0, y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
-            containerScroll.addSubview(firstSlide)
-        }
+        containerScroll.contentSize = CGSize(width: ScreenSize.width * CGFloat(slides.count), height: containerScroll.frame.height)
+        containerScroll.isPagingEnabled = true
+        containerScroll.isScrollEnabled = true
         
-        containerScroll.contentSize = CGSize(width: ScreenSize.width, height: 0)
-        containerScroll.isPagingEnabled = false
-        containerScroll.isScrollEnabled = false
+        for (index, slide) in slides.enumerated() {
+            slide.frame = CGRect(x: ScreenSize.width * CGFloat(index), y: 0, width: ScreenSize.width, height: containerScroll.frame.height)
+            containerScroll.addSubview(slide)
+        }
     }
     
     @objc func pageControlSelectionAction(_ sender: UIPageControl) {
@@ -142,8 +142,6 @@ extension OnboardingViewController: UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let pageIndex = round(scrollView.contentOffset.x / ScreenSize.width)
         pageControl.currentPage = Int(pageIndex)
-        pageControl.pageIndicatorTintColor = UIColor(fromHex: "#D6D6D6")
-        pageControl.currentPageIndicatorTintColor = UIColor(fromHex: "#273B80")
     }
 }
 

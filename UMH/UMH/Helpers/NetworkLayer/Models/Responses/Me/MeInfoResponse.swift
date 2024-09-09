@@ -15,11 +15,24 @@ struct MeInfoResponse: Codable {
 
 struct MeInfoResponseData: Codable {
     
-    let birthDay, platform: String?
+    let birthDay, socialSecurityNumber, platform, uid: String?
     let photoURL: String?
-    let uid, password: String?
+    let password, pin, phone: String?
     let isBiometricActive: Bool?
-    let state, email, socialSecurityNumber, name: String?
-    let pin, phone: String?
+    let name: String?
+    let registrationDate: RegistrationDate?
+    let state: String?
+    let id: Int?
+    let email: String?
     
+}
+
+struct RegistrationDate: Codable {
+    
+    let seconds, nanoseconds: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case seconds = "_seconds"
+        case nanoseconds = "_nanoseconds"
+    }
 }

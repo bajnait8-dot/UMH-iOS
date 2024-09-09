@@ -11,6 +11,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ProfileMainViewController" customModule="UMH" customModuleProvider="target">
             <connections>
+                <outlet property="familiyTreeOutlet" destination="f7x-Mi-w08" id="oHF-sC-pbg"/>
                 <outlet property="familyInformationOutlet" destination="2FT-9k-g0Q" id="PQP-qk-EjE"/>
                 <outlet property="goProfileIcon" destination="eu3-qt-53N" id="Smm-rf-TKD"/>
                 <outlet property="importantContactsOutlet" destination="cU7-uv-sfy" id="1Ud-sL-k4m"/>
@@ -30,7 +31,7 @@
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <subviews>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="N7T-Zg-mEX" userLabel="1sthStack">
-                    <rect key="frame" x="16" y="96" width="343" height="275"/>
+                    <rect key="frame" x="16" y="96" width="343" height="300"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T8V-Zw-TTL">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="52"/>
@@ -89,14 +90,14 @@
                             </constraints>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BsB-nE-DXm">
-                            <rect key="frame" x="0.0" y="104" width="343" height="67"/>
+                            <rect key="frame" x="0.0" y="104" width="343" height="40"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="ftC-pF-FUo">
-                                    <rect key="frame" x="0.0" y="0.0" width="24" height="67"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="24" height="40"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                 </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xoJ-RL-ceJ">
-                                    <rect key="frame" x="24" y="0.0" width="306.5" height="67"/>
+                                    <rect key="frame" x="24" y="0.0" width="306.5" height="40"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                     <state key="normal" title="Button"/>
                                     <buttonConfiguration key="configuration" style="plain" title="PIN Provider">
@@ -107,7 +108,7 @@
                                     </connections>
                                 </button>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="xLc-M0-cib">
-                                    <rect key="frame" x="330.5" y="2" width="12.5" height="63.5"/>
+                                    <rect key="frame" x="330.5" y="2" width="12.5" height="36.5"/>
                                     <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
                                 </imageView>
                             </subviews>
@@ -116,7 +117,7 @@
                             </constraints>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wXA-1C-6za">
-                            <rect key="frame" x="0.0" y="171" width="343" height="52"/>
+                            <rect key="frame" x="0.0" y="144" width="343" height="52"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="pTa-QK-ofs">
                                     <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
@@ -144,7 +145,7 @@
                             </constraints>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tph-Fy-UC4">
-                            <rect key="frame" x="0.0" y="223" width="343" height="52"/>
+                            <rect key="frame" x="0.0" y="196" width="343" height="52"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="USZ-EW-Do3">
                                     <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
@@ -171,14 +172,42 @@
                                 <constraint firstAttribute="width" constant="343" id="sQU-lv-ssN"/>
                             </constraints>
                         </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="U0u-AZ-4Hc">
+                            <rect key="frame" x="0.0" y="248" width="343" height="52"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profileCircle" translatesAutoresizingMaskIntoConstraints="NO" id="tVX-54-sv3">
+                                    <rect key="frame" x="0.0" y="0.0" width="24" height="52"/>
+                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                </imageView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="f7x-Mi-w08">
+                                    <rect key="frame" x="24" y="0.0" width="306.5" height="52"/>
+                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="plain" title="Family tree">
+                                        <fontDescription key="titleFontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="familyTreeActiion:" destination="-1" eventType="touchUpInside" id="hcP-1b-pbk"/>
+                                    </connections>
+                                </button>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="36G-aL-VQW">
+                                    <rect key="frame" x="330.5" y="2" width="12.5" height="48.5"/>
+                                    <color key="tintColor" red="0.1058823529" green="0.1058823529" blue="0.2274509804" alpha="1" colorSpace="calibratedRGB"/>
+                                </imageView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="MpF-Td-cee"/>
+                                <constraint firstAttribute="width" constant="343" id="rNe-8b-aJQ"/>
+                            </constraints>
+                        </stackView>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="275" id="ZAt-OZ-jmP"/>
+                        <constraint firstAttribute="height" constant="300" id="ZAt-OZ-jmP"/>
                         <constraint firstAttribute="width" constant="343" id="gE0-0y-iUr"/>
                     </constraints>
                 </stackView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hex-E8-jgb" userLabel="DividerLine">
-                    <rect key="frame" x="16" y="395" width="238" height="1"/>
+                    <rect key="frame" x="16" y="420" width="238" height="1"/>
                     <color key="backgroundColor" red="0.83921568629999999" green="0.83921568629999999" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="1" id="FGo-ZE-mf2"/>

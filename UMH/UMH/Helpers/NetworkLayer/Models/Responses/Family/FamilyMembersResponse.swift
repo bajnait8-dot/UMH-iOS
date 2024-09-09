@@ -14,6 +14,13 @@ struct FamilyMembersResponse: Codable {
 }
 
 struct FamilyMembersResponseData: Codable {
-    let phone, name, relationship, email: String?
-    let dateAdded, memberID: String?
+    let birthPlaceID, gender: Int?
+    let partnerOf, childOf, description, parentOf: String?
+    let osisRef, dateAdded, alsoCalled, phone: String?
+    let birthYear, deathYear: Int?
+    let name: String?
+    let id: Int?
+    let writerOf, relationship: String?
+    let deathPlaceID: Int?
+    let email, memberID, knows: String?
 }

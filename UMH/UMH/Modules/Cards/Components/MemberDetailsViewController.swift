@@ -109,7 +109,26 @@ extension MemberDetailsViewController {
     }
     
     private func hasDataChanged() -> Bool {
-        return originalFullName != nameTextField.text || originalPhone != phoneTextField.text || originalMail != mailtextField.text || originalRelationship != relationship.text || originalAddressValue != directionTextField.text
+        let trimmedOriginalFullName = originalFullName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedNameText = nameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalPhone = originalPhone?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedPhoneText = phoneTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalMail = originalMail?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedMailText = mailtextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalRelationship = originalRelationship?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedRelationshipText = relationship.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        let trimmedOriginalAddress = originalAddressValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedAddressText = directionTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        
+        return trimmedOriginalFullName != trimmedNameText ||
+               trimmedOriginalPhone != trimmedPhoneText ||
+               trimmedOriginalMail != trimmedMailText ||
+               trimmedOriginalRelationship != trimmedRelationshipText ||
+               trimmedOriginalAddress != trimmedAddressText
     }
     
     private func updateData() {

@@ -15,18 +15,22 @@ class UMHMainViewController: UIViewController {
     
     private var model = MainViewModel()
     private var noInternetViewController: GenericSuccessWhiteModalViewController?
+    private let networkManager = NetworkManager.shared
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         model.firebaseManager.startListeningAuthState()
-        // Listen for connection status changes
         NotificationCenter.default.addObserver(self, selector: #selector(connectionStatusChanged(_:)), name: .connectionStatusChanged, object: nil)
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        initialConfiguration()
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        // Start main configuration after a delay to allow the view to appear
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             self.mainConfiguration()
         }
@@ -46,6 +50,28 @@ extension UMHMainViewController {
         animationView?.animationSpeed = 0.5
         animationView?.contentMode = .scaleAspectFit
         animationView?.play()
+    }
+    
+    // Just initial configuration in order to get the session API Token and fetching the information list for family tree
+    private func initialConfiguration() {
+        // MARK: - Manual adding id to user
+        model.setInitialValueForInternalFamilyTree(value: 10)
+        getAPIToken { result in
+            switch result {
+            case .success(_):
+                self.model.fetchFamilyTree(completion: { error in
+                    DispatchQueue.main.async {
+                        if let error = error {
+                            print(error)
+                        } else {
+                            UMHData.configurationToParsiFamilyMembersResponsengJSON(filename: "UMHFamilyTree")
+                        }
+                    }
+                })
+            case .failure(_):
+                break
+            }
+        }
     }
     
     // Method to handle connection status changes
@@ -101,6 +127,28 @@ extension UMHMainViewController {
             let vc = ViewControllerFactory.genericSuccessWhiteModal(type: .noInternet, delegate: self)
             noInternetViewController = vc
             self.navigationController?.pushViewController(vc, animated: true)
+        }
+    }
+    
+    private func getAPIToken(completion: @escaping (Result<String, Error>) -> Void) {
+        if InternetConnection.shared.connectionAvailable {
+            UserDefaults.standard.removeObject(forKey: Constants.UserDefaultsKeys.bearerToken)
+            let headers = [Constants.APIEnvironment.APIValuesHeaders.headerOCPMSubscriptionKey: Constants.APIEnvironment.Secrets.oocpmSubscriptionKey]
+            model.networkManager.genericRequestToEndpoint(endpoint: .newToken, method: .GET, headers: headers, body: nil, modelResponseType: TokenResponse.self, success: { tokenResponse in
+                guard let authorization = tokenResponse.authorization, !authorization.isEmpty else {
+                    completion(.failure(NSError(domain: "EmptyAuthorization", code: -1, userInfo: [NSLocalizedDescriptionKey: "Authorization token is empty."])))
+                    return
+                }
+                
+                UserDefaults.standard.set(authorization, forKey: Constants.UserDefaultsKeys.bearerToken)
+                UserDefaults.standard.synchronize()
+                CredentialManager.shared.bearerToken = authorization
+                completion(.success(authorization))
+            }, failure: { error in
+                completion(.failure(error))
+            })
+        } else {
+            completion(.failure(NSError(domain: "NoInternetConnection", code: -1009, userInfo: [NSLocalizedDescriptionKey: "No internet connection available."])))
         }
     }
 }

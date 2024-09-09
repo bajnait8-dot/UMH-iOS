@@ -46,7 +46,7 @@ extension AddCardHomeComponentCollectionViewCell {
         viewContainer.backgroundColor = UIColor(fromHex: "#E1E8FB")
         viewContainer.layer.cornerRadius = 20
         viewContainer.layer.masksToBounds = false
-        addLetterButton.setTitle("Agregar Carta +", for: .normal)
+        addLetterButton.setTitle(NSLocalizedString("addLetterBanner", comment: ""), for: .normal)
         addLetterButton.titleLabel?.font = UIFont.interFont(weight: .bold, ofSize: 18.0)
         addLetterButton.titleLabel?.textColor = UIColor(fromHex: "#273B80")
     }

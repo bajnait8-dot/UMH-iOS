@@ -184,6 +184,28 @@ open class CredentialManager {
         }
     }
     
+    // Used by family tree
+    open var idGeneratedToUseOnfamilyTree: Int? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.FamilyTree.userID) as? Int
+        }
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: Constants.UserDefaultsKeys.FamilyTree.userID)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
+    // Saves the URL of the JSON used by the Family Tree
+    open var familyTreeJSONURL: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.FamilyTree.jsonURL) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.FamilyTree.jsonURL)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
     open var userCompletesTheirProfile: Bool? {
         get {
             return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.userCompletesTheirProfile) as? Bool
@@ -213,6 +235,7 @@ open class CredentialManager {
     }
 }
 
+// MARK: This sign out the user
 extension CredentialManager {
     public func signOut() {
         let keys = [

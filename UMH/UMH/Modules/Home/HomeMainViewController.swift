@@ -35,9 +35,11 @@ class HomeMainViewController: UIViewController {
     @IBOutlet weak var myPlanLink: UILabel!
 
     var viewModel: HomeMainViewModel?
+    private var loaderView: UIView!
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupBasicLoader()
         setupUI()
     }
     
@@ -65,16 +67,24 @@ extension HomeMainViewController {
     private func setupUI() {
         cardsPlanConfiguration()
         configureCollectionView()
+        firstTitle.font = UIFont.interFont(weight: .bold, ofSize: 16.0)
+        firstTitle.textColor = UIColor(fromHex: "#050835")
         firstTitle.text = NSLocalizedString("lettersFirst", comment: "")
         umhPlanLabel.text = NSLocalizedString("umhPlanText", comment: "")
+        umhPlanLabel.font = UIFont.interFont(weight: .bold, ofSize: 16.0)
+        umhPlanLabel.textColor = UIColor(fromHex: "#050835")
         myPlanLink.text = NSLocalizedString("myUMHPlanURL", comment: "")
+        myPlanLink.font = UIFont.interFont(weight: .bold, ofSize: 16.0)
+        myPlanLink.textColor = UIColor(fromHex: "#050835")
     }
     
     private func fetchStatistics() {
+        showBasicLoader()
         viewModel?.getStatistics(completion: { [weak self] error in
             DispatchQueue.main.async {
                 if let error = error {
                     print("Error on request: \(error)")
+                    self?.hideBasicLoader()
                 } else {
                     self?.updateLabelsWithStatistics()
                 }
@@ -84,12 +94,32 @@ extension HomeMainViewController {
         viewModel?.getAllCards(completion: { [weak self] error in
             DispatchQueue.main.async {
                 if let error = error {
+                    self?.hideBasicLoader()
                     print("Error on request: \(error)")
                 } else {
                     self?.cardsCollectionView.reloadData()
                 }
             }
         })
+    }
+    
+    private func setupBasicLoader() {
+        loaderView = UIView(frame: UIScreen.main.bounds)
+        loaderView?.backgroundColor = UIColor.white.withAlphaComponent(1.0)
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = loaderView!.center
+        activityIndicator.startAnimating()
+        loaderView?.addSubview(activityIndicator)
+        UIApplication.shared.keyWindowInConnectedScenes?.addSubview(loaderView!)
+        loaderView?.isHidden = true
+    }
+    
+    private func showBasicLoader() {
+        loaderView?.isHidden = false
+    }
+    
+    private func hideBasicLoader() {
+        loaderView?.isHidden = true
     }
     
     @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
@@ -117,6 +147,7 @@ extension HomeMainViewController {
             self.giftsLabel.text = "\(NSLocalizedString("homeGiftsSection", comment: "")) \(statistics.gifts ?? 0)/5"
             self.notesLabel.text = "\(NSLocalizedString("homeNotesSection", comment: "")) \(statistics.notes ?? 0)/5"
         }
+        hideBasicLoader()
     }
     
     private func cardsPlanConfiguration() {

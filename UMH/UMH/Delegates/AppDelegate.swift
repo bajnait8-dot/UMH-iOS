@@ -34,10 +34,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Push notifications configuration
         setupPushNotifications(application: application)
         
-        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage) ?? "en"
-        print("El idioma actual de la aplicación es: \(selectedLanguageCode)")
-               
-        
         // Change main scene configuration
         let mainViewController = UMHMainViewController()
         if let delegate = UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate {

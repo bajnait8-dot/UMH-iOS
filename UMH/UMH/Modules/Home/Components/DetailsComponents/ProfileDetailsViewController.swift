@@ -47,13 +47,13 @@ class ProfileDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupBasicLoader()
-        fetchUserData()
         initialConfiguration()
         NotificationCenter.default.addObserver(self, selector: #selector(userDefaultsDidChange(_:)), name: UserDefaults.didChangeNotification, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        fetchUserData()
         setupNavigationBar()
         fetchStates()
         updateFields()
