@@ -33,9 +33,12 @@ extension UIImageView {
     }
     
     func makeCircular() {
-        self.layer.cornerRadius = min(self.frame.size.width, self.frame.size.height) / 2.0
-        self.clipsToBounds = true
-        self.contentMode = .scaleAspectFill
+        let size = min(frame.size.width, frame.size.height)
+        let newFrame = CGRect(x: frame.origin.x, y: frame.origin.y, width: size, height: size)
+        frame = newFrame
+        layer.cornerRadius = size / 2.0
+        clipsToBounds = true
+        contentMode = .scaleAspectFill
     }
     
     func loadImage(from url: URL) {

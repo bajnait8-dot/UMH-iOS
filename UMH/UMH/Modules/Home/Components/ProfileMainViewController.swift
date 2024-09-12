@@ -20,7 +20,9 @@ class ProfileMainViewController: UIViewController {
     @IBOutlet weak var importantContactsOutlet: UIButton!
     @IBOutlet weak var familiyTreeOutlet: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
-    @IBOutlet weak var navigationBarRightButton: UIButton!
+    @IBOutlet weak var profileImageView: UIImageView!
+    @IBOutlet weak var greetingsLabel: UILabel!
+    @IBOutlet weak var username: UILabel!
     
     private let firebaseManager = FirebaseManager()
     
@@ -38,6 +40,8 @@ class ProfileMainViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         fetchFamilyTree()
+        applyGradient()
+        fetchMeInfo()
     }
     
     // MARK: - Actions
@@ -94,6 +98,34 @@ extension ProfileMainViewController {
         importantContactsOutlet.setTitle(NSLocalizedString("profileContactSupport", comment: ""), for: .normal)
         logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
         logoutButton.layer.cornerRadius = 20
+        username.text = viewModel?.credentialManager.userName
+    }
+    
+    private func fetchMeInfo() {
+        viewModel?.getAndUpdateUserData(completion: { error in})
+        if let profileDownloadedImage = viewModel?.credentialManager.userProfileImage {
+            DispatchQueue.main.async {
+                self.profileImageView.image = profileDownloadedImage
+                self.profileImageView.makeCircular()
+            }
+        } else {
+            DispatchQueue.main.async {
+                self.profileImageView.image = UIImage(named: "AddProfileImage")
+            }
+        }
+    }
+    
+    private func applyGradient() {
+        let gradientLayer = CAGradientLayer()
+        gradientLayer.colors = [
+            UIColor(fromHex: "#ACC4E8").cgColor,
+            UIColor.white.cgColor
+        ]
+        gradientLayer.locations = [0.0, 0.5]
+        gradientLayer.startPoint = CGPoint(x: 0.0, y: 0.0)
+        gradientLayer.endPoint = CGPoint(x: 0.0, y: 1.0)
+        gradientLayer.frame = view.bounds
+        view.layer.insertSublayer(gradientLayer, at: 0)
     }
     
     private func signOutAndDeleteUserData() {

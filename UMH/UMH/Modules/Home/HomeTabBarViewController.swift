@@ -8,14 +8,13 @@
 import UIKit
 
 class HomeTabBarViewController: UITabBarController {
-    
     var viewModel: HomeMainViewModel?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         viewModel = HomeMainViewModel()
         guard let userComesFromSignUp = viewModel?.credentialManager.userComesFromSignUp else { return }
-        // guard let userComesFromOfflineMode = viewModel?.credentialManager.userComesFromOfflineMode else { return }
+        
         if userComesFromSignUp {
             biometricConfiguration()
         } else {
@@ -32,12 +31,12 @@ class HomeTabBarViewController: UITabBarController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupTabBar()
+        setTabBarHeight(height: 20)
     }
 }
 
 extension HomeTabBarViewController {
     private func setupTabBar() {
-        
         let profileMain = ViewControllerFactory.profileMain
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
         let homeMainView = ViewControllerFactory.homeMainView()
@@ -65,9 +64,48 @@ extension HomeTabBarViewController {
             }
         }
         
-        self.tabBar.backgroundColor = .white
-        self.tabBar.tintColor = UIColor(fromHex: "#273B80")
-        self.tabBar.unselectedItemTintColor = UIColor(fromHex: "#BEBEBE")
+        self.tabBar.backgroundColor = UIColor(fromHex: "#434E60")
+        self.tabBar.tintColor = UIColor(fromHex: "#7FA3D3")
+        self.tabBar.unselectedItemTintColor = UIColor(fromHex: "#FFFEFC")
+    }
+    
+    func setTabBarHeight(height: CGFloat) {
+        let tabBarHeight: CGFloat = height
+        
+        tabBar.frame.size.height = tabBarHeight
+        tabBar.frame.origin.y = view.frame.size.height - tabBarHeight
+        
+        view.setNeedsLayout()
+        view.layoutIfNeeded()
+        
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor(fromHex: "#434E60")
+        
+        let normalAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor(fromHex: "#FFFEFC")
+        ]
+        let selectedAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor(fromHex: "#7FA3D3")
+        ]
+        
+        appearance.stackedLayoutAppearance.normal.titleTextAttributes = normalAttributes
+        appearance.stackedLayoutAppearance.selected.titleTextAttributes = selectedAttributes
+        appearance.inlineLayoutAppearance.normal.titleTextAttributes = normalAttributes
+        appearance.inlineLayoutAppearance.selected.titleTextAttributes = selectedAttributes
+        appearance.compactInlineLayoutAppearance.normal.titleTextAttributes = normalAttributes
+        appearance.compactInlineLayoutAppearance.selected.titleTextAttributes = selectedAttributes
+        
+        tabBar.standardAppearance = appearance
+        if #available(iOS 15.0, *) {
+            tabBar.scrollEdgeAppearance = appearance
+        }
+        
+        tabBar.itemPositioning = .centered
+        tabBar.setNeedsLayout()
+        tabBar.layoutIfNeeded()
+        
+        additionalSafeAreaInsets.bottom = tabBarHeight - view.safeAreaInsets.bottom
     }
     
     private func biometricConfiguration() {
@@ -91,7 +129,6 @@ extension HomeTabBarViewController {
         viewModel?.getAndUpdateUserData(completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
-                    // Manage error
                     print("Error occurred: \(error.localizedDescription)")
                 } else {
                     // Manage success
