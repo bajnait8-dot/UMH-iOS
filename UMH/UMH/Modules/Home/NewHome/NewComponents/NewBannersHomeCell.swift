@@ -19,6 +19,15 @@ class NewBannersHomeCell: NibDesignableCollectionViewCell, CellConfigurable {
     
     weak var delegate: NewBannersHomeCellDelegate?
     
+    required init?(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
+    }
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupUI()
+    }
+    
     func configure(with object: Any?) {
         setupUI()
     }

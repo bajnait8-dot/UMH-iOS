@@ -20,28 +20,76 @@ class NewHomeViewController: UIViewController {
     
     var viewModel: HomeMainViewModel?
     
-    // Array de datos para las celdas de firstCollectionView
     var bannersData: [String] = ["Banner 1", "Banner 2", "Banner 3"]
+    
+    var cardTitles: [String] = ["Title 1", "Title 2", "Title 3", "Title 4"]
+    var backgroundImages: [UIImage] = [
+        UIImage(named: "daillyReflection")!,
+        UIImage(named: "daillyReflection")!,
+        UIImage(named: "daillyReflection")!,
+        UIImage(named: "daillyReflection")!
+    ]
+    var iconImages: [UIImage] = [
+        UIImage(named: "closeButton")!,
+        UIImage(named: "closeButton")!,
+        UIImage(named: "closeButton")!,
+        UIImage(named: "closeButton")!
+    ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         configureCollectionsView()
+        setupProfileImageTap()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         applyGradient()
+        fetchMeInfo()
     }
     
     @IBAction func helpAction(_ sender: Any) {
-        
+        // Implement help action
     }
 }
 
 extension NewHomeViewController {
     private func setupUI() {
+        username.text = viewModel?.credentialManager.userName
+    }
+    
+    private func fetchMeInfo() {
+        viewModel?.getAndUpdateUserData(completion: { error in})
+        if let profileDownloadedImage = viewModel?.credentialManager.userProfileImage {
+            DispatchQueue.main.async {
+                self.profileImage.image = profileDownloadedImage
+                self.profileImage.makeCircular()
+            }
+        } else {
+            DispatchQueue.main.async {
+                self.profileImage.image = UIImage(named: "AddProfileImage")
+            }
+        }
+    }
+    
+    private func setupProfileImageTap() {
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(profileImageTapped))
+        profileImage.isUserInteractionEnabled = true
+        profileImage.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc private func profileImageTapped() {
+        let vc = ViewControllerFactory.profileMain
+        vc.modalPresentationStyle = .pageSheet
         
+        if let sheet = vc.sheetPresentationController {
+            sheet.detents = [
+                .large()
+            ]
+            sheet.preferredCornerRadius = 10
+        }
+        self.present(vc, animated: true, completion: nil)
     }
     
     private func applyGradient() {
@@ -69,38 +117,68 @@ extension NewHomeViewController {
         pageControl.currentPageIndicatorTintColor = .black
         pageControl.pageIndicatorTintColor = .gray
         
-        let layout = UICollectionViewFlowLayout()
-        layout.scrollDirection = .horizontal
-        layout.minimumLineSpacing = 20
-        layout.sectionInset = UIEdgeInsets(top: 10, left: 20, bottom: 10, right: 20)
-        firstCollectionView.collectionViewLayout = layout
+        let firstLayout = UICollectionViewFlowLayout()
+        firstLayout.scrollDirection = .horizontal
+        firstLayout.minimumLineSpacing = 20
+        firstLayout.sectionInset = UIEdgeInsets(top: 10, left: 20, bottom: 10, right: 20)
+        firstCollectionView.collectionViewLayout = firstLayout
         firstCollectionView.isPagingEnabled = false
         
         firstCollectionView.backgroundColor = .clear
+        
+        secondCollectionView.delegate = self
+        secondCollectionView.dataSource = self
+        secondCollectionView.register(HomeUglyCards.self, forCellWithReuseIdentifier: "HomeUglyCards")
+        
+        let secondLayout = UICollectionViewFlowLayout()
+        secondLayout.scrollDirection = .vertical
+        secondLayout.minimumLineSpacing = 10
+        secondLayout.minimumInteritemSpacing = 10
+        secondLayout.sectionInset = UIEdgeInsets(top: 10, left: 10, bottom: 10, right: 10)
+        secondCollectionView.collectionViewLayout = secondLayout
+        
         secondCollectionView.backgroundColor = .clear
     }
 }
 
 extension NewHomeViewController: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+    
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return bannersData.count
+        if collectionView == firstCollectionView {
+            return bannersData.count
+        } else {
+            return min(8, cardTitles.count)
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "NewBannersHomeCell", for: indexPath) as! NewBannersHomeCell
-        cell.configure(with: bannersData[indexPath.row])
-        return cell
+        if collectionView == firstCollectionView {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "NewBannersHomeCell", for: indexPath) as! NewBannersHomeCell
+            cell.configure(with: bannersData[indexPath.row])
+            return cell
+        } else {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "HomeUglyCards", for: indexPath) as! HomeUglyCards
+            
+            cell.cardTitleValue = cardTitles[indexPath.item]
+            cell.backgroundImageValue = backgroundImages[indexPath.item]
+            cell.iconImageValue = iconImages[indexPath.item]
+            
+            return cell
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        let width = collectionView.frame.width - 40
-        let height = collectionView.frame.height - 20
-        return CGSize(width: width, height: height)
-    }
-    
-    func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        let pageWidth = scrollView.frame.width
-        let currentPage = Int(scrollView.contentOffset.x + (0.5 * pageWidth)) / Int(pageWidth)
-        pageControl.currentPage = currentPage
+        if collectionView == firstCollectionView {
+            let width = collectionView.frame.width - 40
+            let height = collectionView.frame.height - 20
+            return CGSize(width: width, height: height)
+        } else {
+            let totalWidth = collectionView.frame.width
+            let spacing: CGFloat = 20
+            let numberOfColumns: CGFloat = 2
+            let availableWidth = totalWidth - (spacing * (numberOfColumns + 1))
+            let cellWidth = availableWidth / numberOfColumns
+            return CGSize(width: cellWidth, height: cellWidth)
+        }
     }
 }

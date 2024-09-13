@@ -252,6 +252,8 @@
 		8CA6A2C82C88F0280012CCA6 /* UMHData.db in Resources */ = {isa = PBXBuildFile; fileRef = 8CA6A2C72C88F0280012CCA6 /* UMHData.db */; };
 		8CA6F4212C8F7A1800CC939E /* FamilyTreeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA6F4202C8F7A1800CC939E /* FamilyTreeResponse.swift */; };
 		8CAA4EB02BD21014004B6D28 /* UserInformationModelResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */; };
+		8CAA9C362C93DB260001273B /* HomeUglyCards.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CAA9C352C93DB260001273B /* HomeUglyCards.xib */; };
+		8CAA9C382C93DB330001273B /* HomeUglyCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAA9C372C93DB330001273B /* HomeUglyCards.swift */; };
 		8CAE20942C08BCCD000C416F /* LettersViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CAE20932C08BCCD000C416F /* LettersViewController.xib */; };
 		8CAE20952C08BCCD000C416F /* LettersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAE20922C08BCCD000C416F /* LettersViewController.swift */; };
 		8CAE20982C08BF63000C416F /* LegacyViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CAE20972C08BF63000C416F /* LegacyViewController.xib */; };
@@ -526,6 +528,8 @@
 		8CA6A2C72C88F0280012CCA6 /* UMHData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = UMHData.db; sourceTree = "<group>"; };
 		8CA6F4202C8F7A1800CC939E /* FamilyTreeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTreeResponse.swift; sourceTree = "<group>"; };
 		8CAA4EAF2BD21014004B6D28 /* UserInformationModelResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInformationModelResponse.swift; sourceTree = "<group>"; };
+		8CAA9C352C93DB260001273B /* HomeUglyCards.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeUglyCards.xib; sourceTree = "<group>"; };
+		8CAA9C372C93DB330001273B /* HomeUglyCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeUglyCards.swift; sourceTree = "<group>"; };
 		8CAE20922C08BCCD000C416F /* LettersViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LettersViewController.swift; sourceTree = "<group>"; };
 		8CAE20932C08BCCD000C416F /* LettersViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LettersViewController.xib; sourceTree = "<group>"; };
 		8CAE20962C08BF63000C416F /* LegacyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyViewController.swift; sourceTree = "<group>"; };
@@ -1333,6 +1337,8 @@
 			children = (
 				8C9B15E22C9334FB007325E7 /* NewBannersHomeCell.xib */,
 				8C9B15E42C93350C007325E7 /* NewBannersHomeCell.swift */,
+				8CAA9C352C93DB260001273B /* HomeUglyCards.xib */,
+				8CAA9C372C93DB330001273B /* HomeUglyCards.swift */,
 			);
 			path = NewComponents;
 			sourceTree = "<group>";
@@ -1666,6 +1672,7 @@
 				65D87E952B5ABC840088B5C6 /* ProfileDetailsViewController.xib in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 				651526AA2B5B77B1000176A0 /* NewCardInformationViewController.xib in Resources */,
+				8CAA9C362C93DB260001273B /* HomeUglyCards.xib in Resources */,
 				8C54339B2C8A3FF4004D5A51 /* UMHFamilyTree.json in Resources */,
 				6563A3532B6B506000171880 /* NewTaskViewController.xib in Resources */,
 				8CAE20942C08BCCD000C416F /* LettersViewController.xib in Resources */,
@@ -1951,6 +1958,7 @@
 				658775282BACFE850030643F /* MyFavouritesModel.swift in Sources */,
 				8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */,
 				8C9D35E32C2F980D00975164 /* DistributionDetailsViewController.swift in Sources */,
+				8CAA9C382C93DB330001273B /* HomeUglyCards.swift in Sources */,
 				654E99DD2B71751A00B6083E /* FirebaseManager.swift in Sources */,
 				659F93D72B73CA9A0048BE31 /* Constants.swift in Sources */,
 				8C3569552BD1B19D00FD3F39 /* ProfileMainViewModel.swift in Sources */,
