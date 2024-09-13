@@ -220,6 +220,10 @@
 		8C96ECCE2BDC583400FC5719 /* UIFont+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */; };
 		8C96ECD02BDC7C6700FC5719 /* CardsAndNotesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */; };
 		8C96ECD32BDC864300FC5719 /* DestinationsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */; };
+		8C9B15DF2C9331EA007325E7 /* NewHomeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C9B15DE2C9331EA007325E7 /* NewHomeViewController.xib */; };
+		8C9B15E02C9331EA007325E7 /* NewHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9B15DD2C9331EA007325E7 /* NewHomeViewController.swift */; };
+		8C9B15E32C9334FB007325E7 /* NewBannersHomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8C9B15E22C9334FB007325E7 /* NewBannersHomeCell.xib */; };
+		8C9B15E52C93350C007325E7 /* NewBannersHomeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9B15E42C93350C007325E7 /* NewBannersHomeCell.swift */; };
 		8C9CD4E62C2CA8B700B06486 /* LegacyContactData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */; };
 		8C9CD4E92C2CB83E00B06486 /* AddLegacyResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */; };
 		8C9CD4EE2C2DA2D400B06486 /* TaskResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CD4ED2C2DA2D400B06486 /* TaskResponse.swift */; };
@@ -490,6 +494,10 @@
 		8C96ECCD2BDC583400FC5719 /* UIFont+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIFont+Extensions.swift"; sourceTree = "<group>"; };
 		8C96ECCF2BDC7C6700FC5719 /* CardsAndNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsAndNotesViewModel.swift; sourceTree = "<group>"; };
 		8C96ECD22BDC864300FC5719 /* DestinationsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DestinationsModel.swift; sourceTree = "<group>"; };
+		8C9B15DD2C9331EA007325E7 /* NewHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewHomeViewController.swift; sourceTree = "<group>"; };
+		8C9B15DE2C9331EA007325E7 /* NewHomeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewHomeViewController.xib; sourceTree = "<group>"; };
+		8C9B15E22C9334FB007325E7 /* NewBannersHomeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewBannersHomeCell.xib; sourceTree = "<group>"; };
+		8C9B15E42C93350C007325E7 /* NewBannersHomeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewBannersHomeCell.swift; sourceTree = "<group>"; };
 		8C9CD4E52C2CA8B700B06486 /* LegacyContactData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyContactData.swift; sourceTree = "<group>"; };
 		8C9CD4E82C2CB83E00B06486 /* AddLegacyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLegacyResponse.swift; sourceTree = "<group>"; };
 		8C9CD4ED2C2DA2D400B06486 /* TaskResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskResponse.swift; sourceTree = "<group>"; };
@@ -739,6 +747,7 @@
 		656DC3942B4782B500817898 /* Home */ = {
 			isa = PBXGroup;
 			children = (
+				8C9B15DC2C9331E0007325E7 /* NewHome */,
 				656DC3952B4782BA00817898 /* Components */,
 				65F175202B596A1200B31373 /* HomeMainViewController.swift */,
 				65F175212B596A1200B31373 /* HomeMainViewController.xib */,
@@ -1309,6 +1318,25 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		8C9B15DC2C9331E0007325E7 /* NewHome */ = {
+			isa = PBXGroup;
+			children = (
+				8C9B15E12C9333B0007325E7 /* NewComponents */,
+				8C9B15DD2C9331EA007325E7 /* NewHomeViewController.swift */,
+				8C9B15DE2C9331EA007325E7 /* NewHomeViewController.xib */,
+			);
+			path = NewHome;
+			sourceTree = "<group>";
+		};
+		8C9B15E12C9333B0007325E7 /* NewComponents */ = {
+			isa = PBXGroup;
+			children = (
+				8C9B15E22C9334FB007325E7 /* NewBannersHomeCell.xib */,
+				8C9B15E42C93350C007325E7 /* NewBannersHomeCell.swift */,
+			);
+			path = NewComponents;
+			sourceTree = "<group>";
+		};
 		8C9CD4E72C2CB82500B06486 /* Legacy */ = {
 			isa = PBXGroup;
 			children = (
@@ -1597,6 +1625,7 @@
 				8C3BD54A2BCEBD6700C07876 /* PrivacyInfo.xcprivacy in Resources */,
 				659040432B45F41700B88105 /* OfflinePINModeViewController.xib in Resources */,
 				655A976F2B448DE8006C2718 /* Localizable.strings in Resources */,
+				8C9B15DF2C9331EA007325E7 /* NewHomeViewController.xib in Resources */,
 				655A97B42B44F910006C2718 /* SignUpViewController.xib in Resources */,
 				658AD0172B43233D000029D5 /* Inter-SemiBold.ttf in Resources */,
 				658AD00B2B43233D000029D5 /* Inter-ExtraLight.ttf in Resources */,
@@ -1619,6 +1648,7 @@
 				659040342B45BEDC00B88105 /* GenericErrorWhiteModalViewController.xib in Resources */,
 				656DC38F2B46FCC400817898 /* ProfileCreationNameViewController.xib in Resources */,
 				8CA6A2C82C88F0280012CCA6 /* UMHData.db in Resources */,
+				8C9B15E32C9334FB007325E7 /* NewBannersHomeCell.xib in Resources */,
 				8C29BE4B2C2C99AA0088D7DB /* LegacyContactGenericViewController.xib in Resources */,
 				8C5433952C89F46E004D5A51 /* DataToInsert.json in Resources */,
 				8CAE20982C08BF63000C416F /* LegacyViewController.xib in Resources */,
@@ -1799,6 +1829,7 @@
 				8C7494CC2BF7FE5B003E43A0 /* StatesModel.swift in Sources */,
 				8CA6A2B72C88D1FA0012CCA6 /* AdjacencyList.swift in Sources */,
 				8C3BD54E2BCEBF8600C07876 /* SearchAccountModelResponse.swift in Sources */,
+				8C9B15E02C9331EA007325E7 /* NewHomeViewController.swift in Sources */,
 				6580048F2B44FB49009A7E3C /* NibDesignable.swift in Sources */,
 				8C2A8BBB2C29D56600963A5F /* GiftDetailsViewController.swift in Sources */,
 				65E05CB42BB1BA4A002E97C1 /* SearchAccountViewModel.swift in Sources */,
@@ -1913,6 +1944,7 @@
 				659C71192B43A434009C375E /* OnboardingViewController.swift in Sources */,
 				6580049B2B459AF9009A7E3C /* SignUpVerificationCodeViewController.swift in Sources */,
 				658775242BACFDA80030643F /* RecordMemberModel.swift in Sources */,
+				8C9B15E52C93350C007325E7 /* NewBannersHomeCell.swift in Sources */,
 				655C7EF52B7D0653005B38BD /* SignUpModel.swift in Sources */,
 				658004A72B45A45A009A7E3C /* GenericInformationWhiteModalViewController.swift in Sources */,
 				8C96ECD32BDC864300FC5719 /* DestinationsModel.swift in Sources */,

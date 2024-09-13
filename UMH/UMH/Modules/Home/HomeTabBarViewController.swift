@@ -39,7 +39,7 @@ extension HomeTabBarViewController {
     private func setupTabBar() {
         let profileMain = ViewControllerFactory.profileMain
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
-        let homeMainView = ViewControllerFactory.homeMainView()
+        let homeMainView = ViewControllerFactory.newHomeView()
         let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
         let legacy = ViewControllerFactory.distributionsTabBarView
         

@@ -31,6 +31,7 @@ class ProfileMainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        fetchMeInfo()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -41,7 +42,6 @@ class ProfileMainViewController: UIViewController {
         super.viewWillAppear(animated)
         fetchFamilyTree()
         applyGradient()
-        fetchMeInfo()
     }
     
     // MARK: - Actions
