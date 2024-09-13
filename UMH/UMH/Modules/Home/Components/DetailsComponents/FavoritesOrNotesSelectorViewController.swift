@@ -9,11 +9,22 @@ import UIKit
 
 class FavoritesOrNotesSelectorViewController: UIViewController {
     
-    @IBOutlet weak var helpButton: UIButton!
-    @IBOutlet weak var mainStack: UIStackView!
-    @IBOutlet weak var firstStack: UIStackView!
-    @IBOutlet weak var favoritesOutlet: UIButton!
-    @IBOutlet weak var notesOutlet: UIButton!
+    @IBOutlet weak var buttonOutlet: UIButton!
+    @IBOutlet weak var bannerImage: UIImageView!
+    @IBOutlet weak var icon: UIImageView!
+    @IBOutlet weak var firstheadertitle: UILabel!
+    @IBOutlet weak var secondHeaderTitle: UILabel!
+    
+    @IBOutlet weak var firstImage: UIImageView!
+    @IBOutlet weak var firstTitle: UILabel!
+    @IBOutlet weak var firstSubTitle: UILabel!
+    
+    @IBOutlet weak var secondImage: UIImageView!
+    @IBOutlet weak var SecondTitle: UILabel!
+    @IBOutlet weak var secondDescription: UILabel!
+    
+    @IBOutlet weak var firstButtonAction: UIButton!
+    @IBOutlet weak var secondButtonOutlet: UIButton!
     
     var viewModel: CardsAndNotesViewModel?
     
