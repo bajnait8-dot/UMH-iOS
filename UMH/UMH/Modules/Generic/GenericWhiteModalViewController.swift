@@ -59,7 +59,7 @@ extension GenericWhiteModalViewController {
             descriptionLabel.text = NSLocalizedString("searchFamiliarAccountSubTitle", comment: "").localized
             descriptionLabel.textColor = UIColor(fromHex: "#273B80")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
-            imageView.image = UIImage(named: "SearchAccount")
+            imageView.image = UIImage(named: "searchForLovedAccount")
             imageView.contentMode = .scaleAspectFit
         case .signUserToAccessAtYourInformation:
             titleLabel.text = NSLocalizedString("signToUserAtYourAccount", comment: "").localized

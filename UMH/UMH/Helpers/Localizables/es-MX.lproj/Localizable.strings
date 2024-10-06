@@ -87,6 +87,8 @@
 "genericResetPasswordSuccessTile" = "¡Listo!";
 "genericResetPasswordSuccessMessage" = "Se ha enviado un correo para restablecer la contraseña";
 "genericModalCreateLegacyContactMessage" = "Registra un usuario que pueda solicitar acceso a tu información";
+"genericLimitedAccessTitle" = "¡Acceso limitado!";
+"genericLimitedAccessMessage" = "¡Si se encuentra en otro país, le agradecemos su comprensión!\nInténtelo nuevamente cuando se encuentre en los EE. UU.";
 
 // Search account
 "searchAccountEnterMail" = "Ingresa un correo";

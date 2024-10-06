@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -24,6 +24,7 @@
                 <outlet property="mailTextField" destination="Kr1-ES-Rao" id="geE-2Q-ip1"/>
                 <outlet property="passwordLabel" destination="qOj-EG-w3o" id="Nmm-RS-Kot"/>
                 <outlet property="passwordTextField" destination="Qko-qK-46F" id="FAM-r3-fwl"/>
+                <outlet property="pinProviderOutlet" destination="OD7-vQ-3qP" id="lWu-go-JuF"/>
                 <outlet property="resetPassword" destination="kba-y9-dgk" id="Qml-fO-6O5"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -35,6 +36,10 @@
             <subviews>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ResetPasswordLoginImage" translatesAutoresizingMaskIntoConstraints="NO" id="t5Q-gI-0mY">
                     <rect key="frame" x="87.5" y="79" width="200" height="151"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="151" id="mYh-a8-1Or"/>
+                        <constraint firstAttribute="width" constant="200" id="zfq-Rh-Snc"/>
+                    </constraints>
                 </imageView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAh-XR-8nz">
                     <rect key="frame" x="27" y="612" width="321" height="35"/>
@@ -101,6 +106,18 @@
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Iniciar Sesión"/>
                 </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OD7-vQ-3qP">
+                    <rect key="frame" x="16" y="266" width="343" height="35"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="35" id="ypq-q3-dfT"/>
+                    </constraints>
+                    <color key="tintColor" red="0.1529411765" green="0.23137254900000001" blue="0.50196078430000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="I´m Pin Provider"/>
+                    <connections>
+                        <action selector="pinProviderAction:" destination="-1" eventType="touchUpInside" id="gDM-eA-42T"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -109,24 +126,31 @@
                 <constraint firstItem="iAh-XR-8nz" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="1op-tk-qn8"/>
                 <constraint firstItem="qOj-EG-w3o" firstAttribute="trailing" secondItem="tBt-36-RlC" secondAttribute="trailing" id="2EW-9x-Yud"/>
                 <constraint firstItem="Qko-qK-46F" firstAttribute="leading" secondItem="Kr1-ES-Rao" secondAttribute="leading" id="7uP-gJ-guH"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="59" id="H4i-TY-p9K"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="Kr1-ES-Rao" secondAttribute="centerX" id="IbO-gT-nif"/>
+                <constraint firstItem="t5Q-gI-0mY" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="59" id="8BB-Bu-WnB"/>
                 <constraint firstItem="kba-y9-dgk" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Kqd-Ny-pv3"/>
                 <constraint firstItem="Kr1-ES-Rao" firstAttribute="top" secondItem="tBt-36-RlC" secondAttribute="bottom" constant="9" id="Lln-lx-adO"/>
                 <constraint firstItem="Qko-qK-46F" firstAttribute="trailing" secondItem="Kr1-ES-Rao" secondAttribute="trailing" id="PTy-rU-E4L"/>
+                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="OD7-vQ-3qP" secondAttribute="bottom" constant="8" id="Q0M-q5-gY6"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="iAh-XR-8nz" secondAttribute="bottom" constant="20" id="QHc-Cv-QZo"/>
+                <constraint firstItem="OD7-vQ-3qP" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="36" id="SdC-SI-CWT"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xeo-ES-7sV" secondAttribute="trailing" constant="27" id="Uba-GH-eEl"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="t5Q-gI-0mY" secondAttribute="trailing" constant="87.5" id="WNV-xQ-1yf"/>
                 <constraint firstItem="xeo-ES-7sV" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="27" id="XAc-xG-YDI"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Qko-qK-46F" secondAttribute="trailing" constant="16" id="XTc-XF-0ul"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kr1-ES-Rao" secondAttribute="trailing" constant="16" id="c6O-qV-gn3"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="kba-y9-dgk" secondAttribute="trailing" constant="16" id="c7j-Ka-1QJ"/>
+                <constraint firstItem="Qko-qK-46F" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="c9B-fA-5dw"/>
                 <constraint firstItem="iAh-XR-8nz" firstAttribute="top" secondItem="xeo-ES-7sV" secondAttribute="bottom" constant="8" id="hSb-We-kT1"/>
                 <constraint firstItem="tBt-36-RlC" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="ihe-bO-X3s"/>
-                <constraint firstItem="t5Q-gI-0mY" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="j00-bj-pXc"/>
+                <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="j1l-6q-xSy"/>
                 <constraint firstItem="Kr1-ES-Rao" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leadingMargin" id="lcf-ZS-qDn"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="OD7-vQ-3qP" secondAttribute="trailing" constant="16" id="mTb-jj-SNz"/>
                 <constraint firstItem="kba-y9-dgk" firstAttribute="top" secondItem="Qko-qK-46F" secondAttribute="bottom" constant="8" id="n6L-B7-2o2"/>
                 <constraint firstItem="qOj-EG-w3o" firstAttribute="top" secondItem="Kr1-ES-Rao" secondAttribute="bottom" constant="8" id="pDR-3N-9BJ"/>
+                <constraint firstItem="t5Q-gI-0mY" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="87.5" id="pZb-pQ-s7K"/>
                 <constraint firstItem="Qko-qK-46F" firstAttribute="top" secondItem="qOj-EG-w3o" secondAttribute="bottom" constant="9" id="srK-nk-Ad4"/>
+                <constraint firstItem="OD7-vQ-3qP" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="wa9-t7-o7g"/>
                 <constraint firstItem="qOj-EG-w3o" firstAttribute="leading" secondItem="tBt-36-RlC" secondAttribute="leading" id="ww6-B1-EfD"/>
-                <constraint firstItem="tBt-36-RlC" firstAttribute="top" secondItem="t5Q-gI-0mY" secondAttribute="bottom" constant="79" id="zBG-Of-98G"/>
             </constraints>
             <point key="canvasLocation" x="140" y="20.239880059970016"/>
         </view>

@@ -63,21 +63,21 @@ extension SearchAccountViewController {
             textField.placeholder = NSLocalizedString("searchAccountEmailPlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "SearchAccountEmail")
+            imageView.image = UIImage(named: "emailSignUp")
             textField.keyboardType = .emailAddress
         case .phone:
             label.text = NSLocalizedString("searchAccountEnterPhone", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterPhonePlaceholder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "SearchAccountPhone")
+            imageView.image = UIImage(named: "signUpPhoneOfici")
             textField.keyboardType = .numberPad
         case .name:
             label.text = NSLocalizedString("searchAccountEnterYourName", comment: "")
             textField.placeholder = NSLocalizedString("searchAccountEnterYourNamePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("searchButton", comment: ""), for: .normal)
             back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "SearchAccountBye")
+            imageView.image = UIImage(named: "fullNameAsset")
             textField.keyboardType = .default
         }
     }

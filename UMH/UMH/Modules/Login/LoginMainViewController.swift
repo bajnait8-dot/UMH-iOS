@@ -17,6 +17,7 @@ class LoginMainViewController: UIViewController {
     @IBOutlet weak var resetPassword: UIButton!
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var back: UIButton!
+    @IBOutlet weak var pinProviderOutlet: UIButton!
     
     var model: LoginViewModel!
     
@@ -24,6 +25,11 @@ class LoginMainViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
         setupLoaderView()
+    }
+    
+    @IBAction func pinProviderAction(_ sender: Any) {
+        let vc = ViewControllerFactory.pinProviderLogin
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func resetPasswordAction(_ sender: Any) {

@@ -87,6 +87,7 @@ enum Endpoints: String {
     case getContactTypes = "api/msconfigurations/get_contact_types"
     case getCategoryTypes = "api/msconfigurations/get_category_types"
     case getCategoriesOfSpecialOcassions = "api/msconfigurations/get_special_ocassion_types"
+    case getPinProvider = "api/msconfigurations/get_pin_provider"
     
     // Statistics
     case statisticsForhome = "apI/statistics/get_statistics"

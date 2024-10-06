@@ -36,7 +36,7 @@
 "signUpTerms" = "By continuing I accept the Terms and Conditions and Privacy Notice.";
 "signUpBiometricsTitle" = "Sign in faster and more securely";
 "signUpBiometricsSubTitle" = "Use your biometrics to sign in next time";
-"signUpSuccessTitle" = "You have created your account!";
+"signUpSuccessTitle" = "You've created your account!";
 "signUpSuccessSubTitle" = "You can now preserve and share your memories and legacies with your loved ones";
 "signUpErrorTitle" = "Something went wrong...";
 "signUpErrorSubTitle" = "Please try again or contact support for help.";
@@ -64,13 +64,13 @@
 "loginErrorButtonTitle" = "Ok";
 
 // SignUp profile creation
-"signUpProfileCreationNameTitle" = "What is your name?";
+"signUpProfileCreationNameTitle" = "What's your name?";
 "signUpProfileCreationNamePlaceholder" = "Enter your full name";
-"signUpProfileCreationBirthdayTitle" = "Your date of Birth?";
+"signUpProfileCreationBirthdayTitle" = "Your birth date? ";
 "signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yy";
-"signUpProfileCreationPhotoTitle" = "We want to meet you, upload a photo to your profile";
-"signUpProfileCreationPhotoSelectPhoto" = "Select from my Gallery";
-"signUpProfileCreationPhotoTakeSelfie" = "Take Selfie";
+"signUpProfileCreationPhotoTitle" = "We want to get to know you, upload a photo for your profile.";
+"signUpProfileCreationPhotoSelectPhoto" = "Select from my gallery";
+"signUpProfileCreationPhotoTakeSelfie" = "Take a Selfie";
 
 // Generic modals
 "genericNoInternetModalTitle" = "No Internet Connection!";
@@ -85,8 +85,10 @@
 "genericAccountCanAccessToYourInformationTitle" = "Done!";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 "genericResetPasswordSuccessTile" = "Done!";
-"genericResetPasswordSuccessMessage" = "A password reset email has been sent";
+"genericResetPasswordSuccessMessage" = "An email has been sent to reset your password";
 "genericModalCreateLegacyContactMessage" = "Register a user who can request access to your information";
+"genericLimitedAccessTitle" = "Limited Access!";
+"genericLimitedAccessMessage" = "If you're in another country, we appreciate your understanding!\nTry again when you're in the U.S.";
 
 // Search account
 "searchAccountEnterMail" = "Enter an email";
@@ -95,8 +97,8 @@
 "searchAccountEnterPhonePlaceholder" = "10 digits";
 "searchAccountEnterYourName" = "Enter your full name";
 "searchAccountEnterYourNamePlaceHolder" = "Full Name";
-"searchAccountAccountFoundTitle" = "An account has been found!";
-"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you";
+"searchAccountAccountFoundTitle" = "Account found!";
+"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you.";
 "searchAccountAccountNoResultsTitle" = "No Results...";
 "searchAccountAccountNoResultsMessage" = "Please try again\ndo\ncontact support for help.";
 
@@ -376,8 +378,8 @@
 "taskDetailsDelete" = "Delete";
 
 // Profile creation
-"profileCreationModalSuccessTitle" = "You have created your profile!";
-"profileCreationModalSuccessMessage" = "Your Personal Space is Ready! Start enjoying all the features.";
+"profileCreationModalSuccessTitle" = "Your Profile Created Successfully!";
+"profileCreationModalSuccessMessage" = "Your personal space is ready!\nStart enjoying all the features.";
 
 // CardsOrGiftsSelector
 "cardsOrGiftsSelectorLettersOption" = "Letters";

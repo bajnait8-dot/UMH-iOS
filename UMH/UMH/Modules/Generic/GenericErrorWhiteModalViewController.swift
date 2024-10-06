@@ -72,7 +72,7 @@ extension GenericErrorWhiteModalViewController {
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpErrorSubTitle", comment: "").localized
             tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)
-            errorImageView.image = UIImage(named: "GenericErrorModal")
+            errorImageView.image = UIImage(named: "genericerrorImageHe")
             supportContact.isHidden = true
         case .accountNotFound:
             titleLabel.text = NSLocalizedString("searchAccountAccountNoResultsTitle", comment: "")

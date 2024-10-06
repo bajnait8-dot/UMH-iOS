@@ -90,3 +90,10 @@ extension LoginViewModel {
         }
     }
 }
+
+// MARK: - Used on PINProviderViewController
+extension LoginViewModel {
+    final func getAndProcessPinProvider(completion: @escaping (Error?) -> Void) {
+        guard let bearerToken = credentialManager.bearerToken else { return }
+    }
+}

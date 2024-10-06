@@ -20,6 +20,7 @@ class RecordMemberViewController: UIViewController {
     @IBOutlet weak var relationshipTextField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
+    @IBOutlet weak var imageView: UIImageView!
     
     var viewModel: RecordMemberViewmodel?
     private let relationshipPickerView = UIPickerView()

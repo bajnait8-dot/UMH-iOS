@@ -63,6 +63,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var pinProviderLogin: PINProviderLoginViewController {
+        let returnable = controllerFromNib(type: PINProviderLoginViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = LoginViewModel()
+        return returnable
+    }
+    
     class var resetPassword: ResetPasswordViewController {
         let returnable = controllerFromNib(type: ResetPasswordViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.model = LoginViewModel()

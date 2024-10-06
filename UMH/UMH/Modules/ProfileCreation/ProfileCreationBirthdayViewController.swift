@@ -43,6 +43,7 @@ extension ProfileCreationBirthdayViewController {
         textField.placeholder = NSLocalizedString("signUpProfileCreationBirthdayPlaceholder", comment: "")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        imageView.image = UIImage(named: "signupBirthDayAccountCreation")
     }
     
     private func registerUser() {

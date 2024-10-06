@@ -40,7 +40,7 @@ extension ProfileCreationNameViewController {
         continueButton.layer.cornerRadius = 20
         superiorLabel.text = NSLocalizedString("signUpProfileCreationNameTitle", comment: "")
         textField.placeholder = NSLocalizedString("signUpProfileCreationNamePlaceholder", comment: "")
-        imageView.image = UIImage(named: "SignUpName")
+        imageView.image = UIImage(named: "fullNameAsset")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
     }
