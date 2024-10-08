@@ -15,10 +15,10 @@ class LegacyContactGenericViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var elementTextField: UITextField!
+    @IBOutlet weak var elementTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var secondTitleLabel: UILabel!
-    @IBOutlet weak var secondElementTextField: UITextField!
+    @IBOutlet weak var secondElementTextField: UMHCustomTextField!
     @IBOutlet weak var backButton: UIButton!
     
     var type: LegacyContactScreenType = .mail

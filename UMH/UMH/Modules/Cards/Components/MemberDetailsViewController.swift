@@ -13,16 +13,16 @@ class MemberDetailsViewController: UIViewController {
     @IBOutlet weak var contactInformation: UILabel!
     @IBOutlet weak var nameStack: UIStackView!
     @IBOutlet weak var name: UILabel!
-    @IBOutlet weak var nameTextField: UITextField!
+    @IBOutlet weak var nameTextField: UMHCustomTextField!
     @IBOutlet weak var phoneStack: UIStackView!
     @IBOutlet weak var phone: UILabel!
-    @IBOutlet weak var phoneTextField: UITextField!
+    @IBOutlet weak var phoneTextField: UMHCustomTextField!
     @IBOutlet weak var mailStack: UIStackView!
     @IBOutlet weak var mail: UILabel!
-    @IBOutlet weak var mailtextField: UITextField!
+    @IBOutlet weak var mailtextField: UMHCustomTextField!
     @IBOutlet weak var addressStack: UIStackView!
     @IBOutlet weak var directionLabel: UILabel!
-    @IBOutlet weak var directionTextField: UITextField!
+    @IBOutlet weak var directionTextField: UMHCustomTextField!
     @IBOutlet weak var buttonsStack: UIStackView!
     @IBOutlet weak var deleteOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!
@@ -83,6 +83,8 @@ class MemberDetailsViewController: UIViewController {
 
 extension MemberDetailsViewController {
     private func setupUI() {
+        phoneTextField.configureKeyboard(type: .phonePad)
+        mailtextField.configureKeyboard(type: .emailAddress)
         contactInformation.text = NSLocalizedString("memberDetailsContactInformation", comment: "")
         name.text = NSLocalizedString("memberDetailsName", comment: "")
         phone.text = NSLocalizedString("memberDetailsPhone", comment: "")

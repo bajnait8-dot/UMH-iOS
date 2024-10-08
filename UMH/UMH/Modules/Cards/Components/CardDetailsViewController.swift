@@ -13,10 +13,10 @@ class CardDetailsViewController: UIViewController {
     @IBOutlet weak var cardDetailsOutlet: UILabel!
     @IBOutlet weak var cardTitleStack: UIStackView!
     @IBOutlet weak var titleOutlet: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var linkStack: UIStackView!
     @IBOutlet weak var urlOutlet: UILabel!
-    @IBOutlet weak var urlTextField: UITextField!
+    @IBOutlet weak var urlTextField: UMHCustomTextField!
     @IBOutlet weak var messageStack: UIStackView!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var messageTextView: UITextView!

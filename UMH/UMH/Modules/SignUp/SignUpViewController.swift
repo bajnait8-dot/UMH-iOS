@@ -10,7 +10,7 @@ import UIKit
 class SignUpViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
-    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var textField: UMHCustomTextField!
     @IBOutlet weak var labelMail: UILabel!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!

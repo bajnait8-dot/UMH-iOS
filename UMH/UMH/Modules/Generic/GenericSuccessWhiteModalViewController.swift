@@ -70,7 +70,6 @@ class GenericSuccessWhiteModalViewController: UIViewController {
 
 extension GenericSuccessWhiteModalViewController {
     private func setupUI() {
-//        imageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
         backgroundView.backgroundColor = UIColor.white
         imageView.contentMode = .scaleAspectFill
     }
@@ -80,6 +79,7 @@ extension GenericSuccessWhiteModalViewController {
         laterButton.isHidden = true
         continueButtonOutlet.layer.cornerRadius = 20
         backgroundView.backgroundColor = UIColor(hex: "#273B80")
+        imageView.contentMode = .center
         switch type {
         case .signUpSuccess:
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized

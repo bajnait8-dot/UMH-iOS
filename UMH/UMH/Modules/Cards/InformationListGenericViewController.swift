@@ -30,7 +30,7 @@ class InformationListGenericViewController: UIViewController {
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var principalStackView: UIStackView!
     @IBOutlet weak var newElementStackView: UIStackView!
-    @IBOutlet weak var filterSelectionTextField: UITextField!
+    @IBOutlet weak var filterSelectionTextField: UMHCustomTextField!
     
     var type: InformationListGenericType = .familiarInformation
     weak var delegate: InformationListGenericViewControllerDelegate?

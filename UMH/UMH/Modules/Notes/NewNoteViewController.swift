@@ -14,7 +14,7 @@ class NewNoteViewController: UIViewController {
     @IBOutlet weak var titleHeader: UILabel!
     @IBOutlet weak var titleStack: UIStackView!
     @IBOutlet weak var titleLabelInStack: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var descriptionTextView: UITextView!
     @IBOutlet weak var addfileButton: UIButton!

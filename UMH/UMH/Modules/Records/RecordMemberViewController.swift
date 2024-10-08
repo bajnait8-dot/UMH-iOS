@@ -11,13 +11,13 @@ class RecordMemberViewController: UIViewController {
     
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var enterMailLabel: UILabel!
-    @IBOutlet weak var mailtextField: UITextField!
+    @IBOutlet weak var mailtextField: UMHCustomTextField!
     @IBOutlet weak var cellPhoneLabel: UILabel!
-    @IBOutlet weak var cellPhoneTextField: UITextField!
+    @IBOutlet weak var cellPhoneTextField: UMHCustomTextField!
     @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var nameTextField: UITextField!
+    @IBOutlet weak var nameTextField: UMHCustomTextField!
     @IBOutlet weak var relationshipLabel: UILabel!
-    @IBOutlet weak var relationshipTextField: UITextField!
+    @IBOutlet weak var relationshipTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     @IBOutlet weak var imageView: UIImageView!
@@ -52,6 +52,8 @@ class RecordMemberViewController: UIViewController {
     
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        mailtextField.configureKeyboard(type: .emailAddress)
+        cellPhoneTextField.configureKeyboard(type: .phonePad)
         setupTapGesture()
         let relationshipPickerView = UIPickerView()
         relationshipPickerView.delegate = self

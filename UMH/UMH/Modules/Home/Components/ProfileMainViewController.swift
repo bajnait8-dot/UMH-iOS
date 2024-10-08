@@ -28,6 +28,8 @@ class ProfileMainViewController: UIViewController {
     
     var viewModel: ProfileMainViewModel?
     
+    private var alertViewController: CustomGenericAlertViewController?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -75,17 +77,7 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func navigationBarRightAction(_ sender: Any) {
-        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions(delegate: self)
-        addChild(profileMainHelpOptionsVC)
-        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
-        self.view.addSubview(profileMainHelpOptionsVC.view)
-        profileMainHelpOptionsVC.didMove(toParent: self)
-        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
-        swipeUpGesture.direction = .up
-        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
-        UIView.animate(withDuration: 0.5, animations: {
-            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
-        })
+        showCustomHelpAlert()
     }
 }
 
@@ -99,6 +91,39 @@ extension ProfileMainViewController {
         logoutButton.setTitle(NSLocalizedString("profileLogout", comment: ""), for: .normal)
         logoutButton.layer.cornerRadius = 20
         username.text = viewModel?.credentialManager.userName
+    }
+    
+    private func showCustomHelpAlert() {
+        let vc = ViewControllerFactory.genericAlert(
+            title: "About: Gift of a lifetime",
+            message: "Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.",
+            delegate: self
+        )
+        
+        self.alertViewController = vc
+        
+        if let window = UIApplication.shared.keyWindowInConnectedScenes {
+            window.addSubview(vc.view)
+            vc.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+            UIView.animate(withDuration: 0.3) {
+                vc.view.frame = window.frame
+            }
+        }
+    }
+    
+    // Old present alert
+    private func navigationBarAction() {
+        let profileMainHelpOptionsVC = ViewControllerFactory.profileMainHelpOptions(delegate: self)
+        addChild(profileMainHelpOptionsVC)
+        profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: -self.view.frame.height, width: self.view.frame.width, height: self.view.frame.height)
+        self.view.addSubview(profileMainHelpOptionsVC.view)
+        profileMainHelpOptionsVC.didMove(toParent: self)
+        let swipeUpGesture = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipeUp(_:)))
+        swipeUpGesture.direction = .up
+        profileMainHelpOptionsVC.view.addGestureRecognizer(swipeUpGesture)
+        UIView.animate(withDuration: 0.5, animations: {
+            profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
+        })
     }
     
     private func fetchMeInfo() {
@@ -204,5 +229,17 @@ extension ProfileMainViewController: ProfileMainHelpOptionsDelegate {
                 profileMainHelpOptionsVC.removeFromParent()
             })
         }
+    }
+}
+
+extension ProfileMainViewController: CustomGenericAlertViewControllerDelegate {
+    func didClose() {
+        guard let alertVC = alertViewController, let window = UIApplication.shared.keyWindowInConnectedScenes else { return }
+        UIView.animate(withDuration: 0.3, animations: {
+            alertVC.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+        }, completion: { _ in
+            alertVC.view.removeFromSuperview()
+            self.alertViewController = nil
+        })
     }
 }

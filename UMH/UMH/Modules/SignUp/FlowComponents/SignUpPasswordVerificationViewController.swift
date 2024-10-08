@@ -11,9 +11,9 @@ class SignUpPasswordVerificationViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UMHCustomTextField!
     @IBOutlet weak var verificationCodeLabel: UILabel!
-    @IBOutlet weak var passwordVerificationTextField: UITextField!
+    @IBOutlet weak var passwordVerificationTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var checkBoxButton: UIButton!
     @IBOutlet weak var termnsLabel: UILabel!

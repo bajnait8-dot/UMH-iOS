@@ -14,7 +14,7 @@ class NewTaskViewController: UIViewController {
     @IBOutlet weak var titleHeader: UILabel!
     @IBOutlet weak var titleStack: UIStackView!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var descriptionStack: UIStackView!
     @IBOutlet weak var containerDescription: UIView!

@@ -11,9 +11,9 @@ class LoginMainViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var enterYourMail: UILabel!
-    @IBOutlet weak var mailTextField: UITextField!
+    @IBOutlet weak var mailTextField: UMHCustomTextField!
     @IBOutlet weak var passwordLabel: UILabel!
-    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UMHCustomTextField!
     @IBOutlet weak var resetPassword: UIButton!
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var back: UIButton!
@@ -43,6 +43,7 @@ class LoginMainViewController: UIViewController {
 
 extension LoginMainViewController {
     private func setupUI() {
+        passwordTextField.isPasswordField = true
         isButtonEnabled(login, isEnabled: false)
         mailTextField.addTarget(self, action: #selector(emailTextFieldDidChange(_:)), for: .editingChanged)
         passwordTextField.addTarget(self, action: #selector(passwordTextFieldDidChange(_:)), for: .editingChanged)

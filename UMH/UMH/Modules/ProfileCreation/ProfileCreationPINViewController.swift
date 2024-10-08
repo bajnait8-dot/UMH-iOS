@@ -16,9 +16,9 @@ class ProfileCreationPINViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var firsthLabel: UILabel!
-    @IBOutlet weak var firsthTextField: UITextField!
+    @IBOutlet weak var firsthTextField: UMHCustomTextField!
     @IBOutlet weak var secondLabel: UILabel!
-    @IBOutlet weak var secondTextField: UITextField!
+    @IBOutlet weak var secondTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
@@ -42,6 +42,8 @@ class ProfileCreationPINViewController: UIViewController {
 
 extension ProfileCreationPINViewController {
     private func setupUI() {
+        firsthTextField.isPasswordField = true
+        firsthTextField.configureKeyboard(type: .numberPad)
         continueButton.layer.cornerRadius = 20
         continueButton.backgroundColor = UIColor(fromHex: "#E1E8FB")
         continueButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)

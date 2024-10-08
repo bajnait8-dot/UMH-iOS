@@ -11,7 +11,7 @@ class OfflinePINModeViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var textField: UMHCustomTextField!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
     
@@ -34,6 +34,7 @@ class OfflinePINModeViewController: UIViewController {
 extension OfflinePINModeViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        textField.isPasswordField = true
         textField.delegate = self
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true

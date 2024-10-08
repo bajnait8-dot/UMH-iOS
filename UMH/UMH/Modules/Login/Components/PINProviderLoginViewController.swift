@@ -11,9 +11,9 @@ class PINProviderLoginViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var mailLabel: UILabel!
-    @IBOutlet weak var mailTextField: UITextField!
+    @IBOutlet weak var mailTextField: UMHCustomTextField!
     @IBOutlet weak var passwordLabel: UILabel!
-    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UMHCustomTextField!
     @IBOutlet weak var loginOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!
     
@@ -39,5 +39,7 @@ extension PINProviderLoginViewController {
         mailTextField.layer.cornerRadius = 25.0
         passwordTextField.layer.cornerRadius = 25.0
         loginOutlet.layer.cornerRadius = 20.0
+        mailTextField.configureKeyboard(type: .emailAddress)
+        passwordTextField.isPasswordField = true
     }
 }

@@ -44,7 +44,7 @@
                         <action selector="backAction:" destination="-1" eventType="touchUpInside" id="NK9-1b-vB4"/>
                     </connections>
                 </button>
-                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="yhU-EP-Gzs">
+                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email@mail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="yhU-EP-Gzs" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
                     <rect key="frame" x="16" y="298" width="343" height="34"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="343" id="B8g-9F-Ubv"/>
@@ -59,7 +59,7 @@
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="********" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Mc5-Pd-M32">
+                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="********" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Mc5-Pd-M32" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
                     <rect key="frame" x="16" y="373" width="343" height="34"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="343" id="bdh-FT-tAM"/>

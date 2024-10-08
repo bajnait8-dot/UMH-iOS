@@ -237,6 +237,14 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func genericAlert(title: String, message: String, delegate: CustomGenericAlertViewControllerDelegate?) -> CustomGenericAlertViewController {
+        let returnable = controllerFromNib(type: CustomGenericAlertViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.princpalTile = title
+        returnable.secondaryTitle = message
+        returnable.delegate = delegate
+        return returnable
+    }
+    
     // MARK: - Cards or loved ones type of modal
     class func informationListTypeSelector(type: InformationListGenericType, delegate: InformationListGenericViewControllerDelegate?) -> InformationListGenericViewController {
         let returnable = controllerFromNib(type: InformationListGenericViewController.self, isNavigationBarHidden: true, hidesBackButton: true)

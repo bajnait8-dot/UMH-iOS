@@ -17,19 +17,19 @@ class ProfileDetailsViewController: UIViewController {
     @IBOutlet weak var editButton: UIButton!
     @IBOutlet weak var nameStack: UIStackView!
     @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var nameTextField: UITextField!
+    @IBOutlet weak var nameTextField: UMHCustomTextField!
     @IBOutlet weak var emailStack: UIStackView!
     @IBOutlet weak var emailLabel: UILabel!
-    @IBOutlet weak var emailTextField: UITextField!
+    @IBOutlet weak var emailTextField: UMHCustomTextField!
     @IBOutlet weak var cellPhoneStack: UIStackView!
     @IBOutlet weak var cellPhoneLabel: UILabel!
-    @IBOutlet weak var cellPhoneTextField: UITextField!
+    @IBOutlet weak var cellPhoneTextField: UMHCustomTextField!
     @IBOutlet weak var socialSecurityNumberStack: UIStackView!
     @IBOutlet weak var socialSecurityNumberLabel: UILabel!
-    @IBOutlet weak var socialSecurityNumberTextField: UITextField!
+    @IBOutlet weak var socialSecurityNumberTextField: UMHCustomTextField!
     @IBOutlet weak var stateStack: UIStackView!
     @IBOutlet weak var stateLabel: UILabel!
-    @IBOutlet weak var statePicker: UITextField!
+    @IBOutlet weak var statePicker: UMHCustomTextField!
     @IBOutlet weak var profileImage: UIImageView!
     
     var viewModel: ProfileMainViewModel?
@@ -107,6 +107,10 @@ extension ProfileDetailsViewController {
     
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        
+        emailTextField.configureKeyboard(type: .emailAddress)
+        cellPhoneTextField.configureKeyboard(type: .numberPad)
+        
         scrollView.backgroundColor = .white
         scrollViewContainer.backgroundColor = .white
         mainView.backgroundColor = .white

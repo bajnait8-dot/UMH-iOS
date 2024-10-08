@@ -11,9 +11,9 @@ class NewCardInformationViewController: UIViewController {
 
     @IBOutlet weak var newCardHeader: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var destinationLabel: UILabel!
-    @IBOutlet weak var cardFirstPicker: UITextField!
+    @IBOutlet weak var cardFirstPicker: UMHCustomTextField!
     @IBOutlet weak var cardType: UILabel!
     @IBOutlet weak var cardTypeTextField: UITextField!
     @IBOutlet weak var continueButton: UIButton!

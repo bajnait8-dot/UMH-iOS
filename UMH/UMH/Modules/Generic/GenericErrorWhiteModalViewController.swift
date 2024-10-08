@@ -67,6 +67,7 @@ extension GenericErrorWhiteModalViewController {
     
     private func setupModal() {
         tryAgainButton.layer.cornerRadius = 20
+        errorImageView.backgroundColor = .clear
         switch type {
         case .modalErrorFaill:
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
