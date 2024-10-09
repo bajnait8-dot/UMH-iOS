@@ -18,6 +18,8 @@ class NewHomeViewController: UIViewController {
     @IBOutlet weak var pageControl: UIPageControl!
     @IBOutlet weak var secondCollectionView: UICollectionView!
     
+    private var alertViewController: CustomGenericAlertViewController?
+    
     var viewModel: HomeMainViewModel?
     
     var bannersData: [String] = ["Banner 1", "Banner 2", "Banner 3"]
@@ -69,6 +71,24 @@ extension NewHomeViewController {
         } else {
             DispatchQueue.main.async {
                 self.profileImage.image = UIImage(named: "AddProfileImage")
+            }
+        }
+    }
+    
+    private func showCustomHelpAlert() {
+        let vc = ViewControllerFactory.genericAlert(
+            title: "About: Gift of a lifetime",
+            message: "Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.",
+            delegate: self
+        )
+        
+        self.alertViewController = vc
+        
+        if let window = UIApplication.shared.keyWindowInConnectedScenes {
+            window.addSubview(vc.view)
+            vc.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+            UIView.animate(withDuration: 0.3) {
+                vc.view.frame = window.frame
             }
         }
     }
@@ -180,5 +200,17 @@ extension NewHomeViewController: UICollectionViewDelegate, UICollectionViewDataS
             let cellWidth = availableWidth / numberOfColumns
             return CGSize(width: cellWidth, height: cellWidth)
         }
+    }
+}
+
+extension NewHomeViewController: CustomGenericAlertViewControllerDelegate {
+    func didClose() {
+        guard let alertVC = alertViewController, let window = UIApplication.shared.keyWindowInConnectedScenes else { return }
+        UIView.animate(withDuration: 0.3, animations: {
+            alertVC.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+        }, completion: { _ in
+            alertVC.view.removeFromSuperview()
+            self.alertViewController = nil
+        })
     }
 }

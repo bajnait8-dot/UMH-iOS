@@ -27,14 +27,16 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
     @IBOutlet weak var secondButtonOutlet: UIButton!
     
     var viewModel: CardsAndNotesViewModel?
+    private var alertViewController: CustomGenericAlertViewController?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        configurationRecognizers()
     }
     
     @IBAction func helpAction(_ sender: Any) {
-        navigationbarOptions()
+        showCustomHelpAlert(title: "About: Your Essence", message: "")
     }
     
     @IBAction func favoritesAction(_ sender: Any) {
@@ -48,7 +50,47 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
 
 extension FavoritesOrNotesSelectorViewController {
     private func setupUI() {
-        // Do something here
+        let firstFullText = "What is your favorite book, movie, meal, or song. The more I know about yo.... more"
+        let firstColoredText = "more"
+        let firstAttributedString = createAttributedString(fullText: firstFullText, coloredText: firstColoredText)
+        
+        firstSubTitle.attributedText = firstAttributedString
+        
+        let secondFullText = "Write down your beliefs, thoughts, and dreams. Insights on divorce, education... more"
+        let secondColoredText = "more"
+        let secondAttributedString = createAttributedString(fullText: secondFullText, coloredText: secondColoredText)
+        
+        secondDescription.attributedText = secondAttributedString
+    }
+    
+    private func createAttributedString(fullText: String, coloredText: String) -> NSAttributedString {
+        let attributedString = NSMutableAttributedString(string: fullText)
+        let hexColor = UIColor(red: 0x6F/255.0, green: 0x96/255.0, blue: 0xD1/255.0, alpha: 1.0)
+        
+        if let range = fullText.range(of: coloredText, options: .backwards) {
+            let nsRange = NSRange(range, in: fullText)
+            attributedString.addAttribute(.foregroundColor, value: hexColor, range: nsRange)
+        }
+        
+        return attributedString
+    }
+    
+    private func configurationRecognizers() {
+        firstSubTitle.isUserInteractionEnabled = true
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(firstLabeltapped))
+        firstSubTitle.addGestureRecognizer(tapGesture)
+        
+        secondDescription.isUserInteractionEnabled = true
+        let secondTapGesture = UITapGestureRecognizer(target: self, action: #selector(secondLabeltapped))
+        secondDescription.addGestureRecognizer(secondTapGesture)
+    }
+    
+    @objc func firstLabeltapped() {
+        showCustomHelpAlert(title: "About: My favorites", message: "What is your favorite book, movie, meal, or song. The more I know about you the closer I feel to you.")
+    }
+    
+    @objc func secondLabeltapped() {
+        showCustomHelpAlert(title: "About: Notes, throughts, & beliefs", message: "Write down your beliefs, thoughts, and dreams. Insights on divorce, education, or career goals can guide me when I need it most.")
     }
     
     private func navigationbarOptions() {
@@ -72,6 +114,24 @@ extension FavoritesOrNotesSelectorViewController {
         }, completion: { _ in
             swipedView.removeFromSuperview()
         })
+    }
+    
+    private func showCustomHelpAlert(title: String, message: String) {
+        let vc = ViewControllerFactory.genericAlert(
+            title: title,
+            message: message,
+            delegate: self
+        )
+        
+        self.alertViewController = vc
+        
+        if let window = UIApplication.shared.keyWindowInConnectedScenes {
+            window.addSubview(vc.view)
+            vc.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+            UIView.animate(withDuration: 0.3) {
+                vc.view.frame = window.frame
+            }
+        }
     }
 }
 
@@ -113,5 +173,17 @@ extension FavoritesOrNotesSelectorViewController: ProfileMainHelpOptionsDelegate
                 profileMainHelpOptionsVC.removeFromParent()
             })
         }
+    }
+}
+
+extension FavoritesOrNotesSelectorViewController: CustomGenericAlertViewControllerDelegate {
+    func didClose() {
+        guard let alertVC = alertViewController, let window = UIApplication.shared.keyWindowInConnectedScenes else { return }
+        UIView.animate(withDuration: 0.3, animations: {
+            alertVC.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+        }, completion: { _ in
+            alertVC.view.removeFromSuperview()
+            self.alertViewController = nil
+        })
     }
 }

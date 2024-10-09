@@ -77,7 +77,8 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func navigationBarRightAction(_ sender: Any) {
-        showCustomHelpAlert()
+//        showCustomHelpAlert()
+        navigationBarAction()
     }
 }
 

@@ -28,13 +28,16 @@ class CardsOrGiftSelectorViewController: UIViewController {
     
     var viewModel: CardsAndNotesViewModel?
     
+    private var alertViewController: CustomGenericAlertViewController?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
     }
     
     @IBAction func navigationAction(_ sender: Any) {
-        navigationbarOptions()
+//        navigationbarOptions()
+        showCustomHelpAlert()
     }
     
     @IBAction func cardsAction(_ sender: Any) {
@@ -64,6 +67,24 @@ extension CardsOrGiftSelectorViewController {
         UIView.animate(withDuration: 0.5, animations: {
             profileMainHelpOptionsVC.view.frame = CGRect(x: 0, y: 0, width: self.view.frame.width, height: self.view.frame.height)
         })
+    }
+    
+    private func showCustomHelpAlert() {
+        let vc = ViewControllerFactory.genericAlert(
+            title: "About: Gift of a lifetime",
+            message: "Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.",
+            delegate: self
+        )
+        
+        self.alertViewController = vc
+        
+        if let window = UIApplication.shared.keyWindowInConnectedScenes {
+            window.addSubview(vc.view)
+            vc.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+            UIView.animate(withDuration: 0.3) {
+                vc.view.frame = window.frame
+            }
+        }
     }
     
     @objc func handleSwipeUp(_ gesture: UISwipeGestureRecognizer) {
@@ -113,5 +134,17 @@ extension CardsOrGiftSelectorViewController: ProfileMainHelpOptionsDelegate {
                 profileMainHelpOptionsVC.removeFromParent()
             })
         }
+    }
+}
+
+extension CardsOrGiftSelectorViewController: CustomGenericAlertViewControllerDelegate {
+    func didClose() {
+        guard let alertVC = alertViewController, let window = UIApplication.shared.keyWindowInConnectedScenes else { return }
+        UIView.animate(withDuration: 0.3, animations: {
+            alertVC.view.frame = CGRect(x: 0, y: window.frame.height, width: window.frame.width, height: window.frame.height)
+        }, completion: { _ in
+            alertVC.view.removeFromSuperview()
+            self.alertViewController = nil
+        })
     }
 }
