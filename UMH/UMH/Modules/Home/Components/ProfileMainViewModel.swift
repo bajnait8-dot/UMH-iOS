@@ -315,7 +315,7 @@ extension ProfileMainViewModel {
 
 // MARK: - MSLegacy
 extension ProfileMainViewModel {
-    final func addNewLegacyContact(legacyFullName: String, legacyEmail: String, legacyPIN: String, legacyPhone: String, completion: @escaping (Error?) -> Void) {
+    final func addNewLegacyContact(legacyFullName: String, legacyBirthDay: String, legacyEmail: String, legacyPIN: String, legacyPhone: String, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         let headers = [
             Constants.APIEnvironment.APIValuesHeaders.authorization: bearerToken,
@@ -333,6 +333,7 @@ extension ProfileMainViewModel {
                 [
                     Constants.APIEnvironment.Legacy.legacyFullName: legacyFullName,
                     Constants.APIEnvironment.Legacy.legacyEmail: legacyEmail,
+                    Constants.APIEnvironment.Legacy.legacyBirthDay: legacyBirthDay,
                     Constants.APIEnvironment.Legacy.legacyPhone: legacyPhone,
                     Constants.APIEnvironment.Legacy.legacyPIN: legacyPIN
                 ]

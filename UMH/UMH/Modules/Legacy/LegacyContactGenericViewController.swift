@@ -8,7 +8,7 @@
 import UIKit
 
 enum LegacyContactScreenType {
-    case name, mail, phone, pin
+    case name, birthday, mail, phone, pin
 }
 
 class LegacyContactGenericViewController: UIViewController {
@@ -67,6 +67,15 @@ extension LegacyContactGenericViewController {
             imageView.image = UIImage(named: "legacyContactName")
             elementTextField.keyboardType = .asciiCapable
             elementTextField.isUserInteractionEnabled = true
+        case .birthday:
+            backButton.isHidden = false
+            secondTitleLabel.isHidden = true
+            secondElementTextField.isHidden = true
+            titleLabel.text = NSLocalizedString("signUpProfileCreationBirthdayTitle", comment: "").localized
+            elementTextField.placeholder = NSLocalizedString("signUpProfileCreationBirthdayPlaceholder", comment: "")
+            continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
+            backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+            imageView.image = UIImage(named: "signupBirthDayAccountCreation")
         case .mail:
             backButton.isHidden = false
             secondTitleLabel.isHidden = true
@@ -113,6 +122,8 @@ extension LegacyContactGenericViewController {
         switch type {
         case .name:
             elementTextField.text = legacyContactData.legacyFullName
+        case .birthday:
+            elementTextField.text = legacyContactData.birthday
         case .mail:
             elementTextField.text = legacyContactData.legacyEmail
         case .phone:
@@ -126,12 +137,13 @@ extension LegacyContactGenericViewController {
         updateLegacyContactData()
         if type == .pin {
             guard let fullName = legacyContactData.legacyFullName else { return }
+            guard let birthDay = legacyContactData.birthday else { return }
             guard let email = legacyContactData.legacyEmail else { return }
             guard let phone = legacyContactData.legacyPhone else { return }
             guard let pin = legacyContactData.legacyPIN else { return }
             let formattedPhone = formatPhoneNumber(phone)
             showLoader()
-            viewModel?.addNewLegacyContact(legacyFullName: fullName, legacyEmail: email, legacyPIN: pin, legacyPhone: formattedPhone, completion: { error in
+            viewModel?.addNewLegacyContact(legacyFullName: fullName, legacyBirthDay: birthDay, legacyEmail: email, legacyPIN: pin, legacyPhone: formattedPhone, completion: { error in
                 DispatchQueue.main.async {
                     self.hideLoader()
                     if let error = error {
@@ -158,6 +170,8 @@ extension LegacyContactGenericViewController {
     private func getNextType() -> LegacyContactScreenType {
         switch type {
         case .name:
+            return .birthday
+        case .birthday:
             return .mail
         case .mail:
             return .phone
@@ -172,6 +186,8 @@ extension LegacyContactGenericViewController {
         switch type {
         case .name:
             legacyContactData.legacyFullName = elementTextField.text
+        case .birthday:
+            legacyContactData.birthday = elementTextField.text
         case .mail:
             legacyContactData.legacyEmail = elementTextField.text
         case .phone:
@@ -212,6 +228,24 @@ extension LegacyContactGenericViewController {
 extension LegacyContactGenericViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         switch type {
+        case .birthday:
+            let currentText = textField.text ?? ""
+            guard let range = Range(range, in: currentText) else { return false }
+            let newText = currentText.replacingCharacters(in: range, with: string)
+            let cleanedText = newText.components(separatedBy: CharacterSet.decimalDigits.inverted).joined()
+            if cleanedText.count > 8 {
+                return false
+            }
+            var formattedText = ""
+            for (index, char) in cleanedText.enumerated() {
+                if index == 2 || index == 4 {
+                    formattedText.append("/")
+                }
+                formattedText.append(char)
+            }
+
+            textField.text = formattedText
+            return false
         case .pin:
             guard let text = textField.text else { return true }
             let newLength = text.count + string.count - range.length

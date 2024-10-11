@@ -69,6 +69,7 @@ class NewHomeViewController: UIViewController {
 extension NewHomeViewController {
     private func setupUI() {
         username.text = viewModel?.credentialManager.userName
+        view.backgroundColor = UIColor(hex: "#F5F5F5")
     }
     
     private func fetchMeInfo() {

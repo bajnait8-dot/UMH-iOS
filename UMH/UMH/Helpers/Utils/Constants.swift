@@ -119,6 +119,7 @@ struct Constants {
             static let legacyID = "legacyID"
             static let legacyFullName = "legacyFullName"
             static let legacyEmail = "legacyEmail"
+            static let legacyBirthDay = "legacyBirthDay"
             static let legacyPhone = "legacyPhone"
             static let legacyPIN = "legacyPIN"
         }

@@ -10,6 +10,7 @@ import Foundation
 struct LegacyContactData {
     var legacyFullName: String?
     var legacyEmail: String?
+    var birthday: String?
     var legacyPhone: String?
     var legacyPIN: String?
 }
