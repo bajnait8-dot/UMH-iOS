@@ -60,8 +60,8 @@
                         <constraint firstAttribute="height" constant="70" id="yNX-ad-fkL"/>
                     </constraints>
                 </stackView>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="9" translatesAutoresizingMaskIntoConstraints="NO" id="3te-Ix-0rR">
-                    <rect key="frame" x="16" y="406" width="343" height="62.5"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="3te-Ix-0rR">
+                    <rect key="frame" x="16" y="406" width="343" height="70"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¿Cúal es tú nombre?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PhS-3u-sag">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="19.5"/>
@@ -70,13 +70,13 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ingresa tu nombre completo" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="0us-Zd-7P2" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="28.5" width="343" height="34"/>
+                            <rect key="frame" x="0.0" y="24.5" width="343" height="45.5"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <textInputTraits key="textInputTraits"/>
                         </textField>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="62.5" id="Vh3-b5-D0M"/>
+                        <constraint firstAttribute="height" constant="70" id="Vh3-b5-D0M"/>
                     </constraints>
                 </stackView>
             </subviews>

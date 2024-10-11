@@ -64,8 +64,8 @@
                         <constraint firstAttribute="height" constant="168" id="qAZ-ST-q6P"/>
                     </constraints>
                 </imageView>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="8sG-FY-9wS">
-                    <rect key="frame" x="16" y="218" width="343" height="65"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="8sG-FY-9wS">
+                    <rect key="frame" x="16" y="218" width="343" height="70"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingresa tu número celular" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tBt-36-RlC">
                             <rect key="frame" x="0.0" y="0.0" width="343" height="19.5"/>
@@ -74,13 +74,13 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" verticalCompressionResistancePriority="751" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="10 digitos" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kr1-ES-Rao" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="29.5" width="343" height="35.5"/>
+                            <rect key="frame" x="0.0" y="24.5" width="343" height="45.5"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <textInputTraits key="textInputTraits"/>
                         </textField>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="65" id="OTe-7c-vBW"/>
+                        <constraint firstAttribute="height" constant="70" id="OTe-7c-vBW"/>
                         <constraint firstAttribute="width" constant="343" id="UdB-RN-2uC"/>
                     </constraints>
                 </stackView>
