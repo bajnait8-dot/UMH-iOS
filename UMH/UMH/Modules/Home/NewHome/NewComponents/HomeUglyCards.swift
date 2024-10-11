@@ -40,7 +40,9 @@ class HomeUglyCards: NibDesignableCollectionViewCell, CellConfigurable {
 
 extension HomeUglyCards {
     private func setupUI() {
-        
+        iconImage.isHidden = true
+        cardTitle.isHidden = true
+        updateUI()
     }
     
     private func updateUI() {

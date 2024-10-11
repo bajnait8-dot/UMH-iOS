@@ -18,20 +18,30 @@ class NewHomeViewController: UIViewController {
     @IBOutlet weak var pageControl: UIPageControl!
     @IBOutlet weak var secondCollectionView: UICollectionView!
     
-    private var alertViewController: CustomGenericAlertViewController?
-    
     var viewModel: HomeMainViewModel?
-    
-    var bannersData: [String] = ["Banner 1", "Banner 2", "Banner 3"]
-    
-    var cardTitles: [String] = ["Title 1", "Title 2", "Title 3", "Title 4"]
-    var backgroundImages: [UIImage] = [
-        UIImage(named: "daillyReflection")!,
-        UIImage(named: "daillyReflection")!,
-        UIImage(named: "daillyReflection")!,
-        UIImage(named: "daillyReflection")!
+    private var alertViewController: CustomGenericAlertViewController?
+    private var cellActions: [IndexPath: String] = [:]
+    private var bannersData: [String] = ["1", "2"]
+    // Banner images
+    private var bannerImages: [UIImage] = [
+        UIImage(named: "bannerHomeFirst")!,
+        UIImage(named: "bannerHomeSecond")!
     ]
-    var iconImages: [UIImage] = [
+    
+    // Banner actions
+    private var bannerActions: [String] = [
+        "action1",
+        "action2"
+    ]
+    
+    private var cardTitles: [String] = ["", "", "", ""]
+    private var backgroundImages: [UIImage] = [
+        UIImage(named: "firstCardHome")!,
+        UIImage(named: "secondCardHome")!,
+        UIImage(named: "thirdCardHome")!,
+        UIImage(named: "fourthCardHome")!
+    ]
+    private var iconImages: [UIImage] = [
         UIImage(named: "closeButton")!,
         UIImage(named: "closeButton")!,
         UIImage(named: "closeButton")!,
@@ -174,23 +184,24 @@ extension NewHomeViewController: UICollectionViewDelegate, UICollectionViewDataS
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if collectionView == firstCollectionView {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "NewBannersHomeCell", for: indexPath) as! NewBannersHomeCell
-            cell.configure(with: bannersData[indexPath.row])
-            return cell
+              cell.configure(with: bannersData[indexPath.row])
+              cell.backgroundImageValue = bannerImages[indexPath.row]
+              cell.delegate = self
+              cellActions[indexPath] = bannerActions[indexPath.row]
+              return cell
         } else {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "HomeUglyCards", for: indexPath) as! HomeUglyCards
-            
             cell.cardTitleValue = cardTitles[indexPath.item]
             cell.backgroundImageValue = backgroundImages[indexPath.item]
             cell.iconImageValue = iconImages[indexPath.item]
-            
             return cell
         }
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         if collectionView == firstCollectionView {
-            let width = collectionView.frame.width - 40
-            let height = collectionView.frame.height - 20
+            let width = 321
+            let height = 112
             return CGSize(width: width, height: height)
         } else {
             let totalWidth = collectionView.frame.width
@@ -212,5 +223,24 @@ extension NewHomeViewController: CustomGenericAlertViewControllerDelegate {
             alertVC.view.removeFromSuperview()
             self.alertViewController = nil
         })
+    }
+}
+
+extension NewHomeViewController: NewBannersHomeCellDelegate {
+    func didTapBanner(_ cell: NewBannersHomeCell) {
+        guard let indexPath = firstCollectionView.indexPath(for: cell),
+              let action = cellActions[indexPath] else { return }
+        switch action {
+        case "action1":
+            if let url = URL(string: "https://www.google.com") {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+        case "action2":
+            if let url = URL(string: "https://www.facebook.com") {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+        default:
+            break
+        }
     }
 }

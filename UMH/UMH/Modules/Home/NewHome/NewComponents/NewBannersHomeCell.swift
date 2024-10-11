@@ -8,7 +8,7 @@
 import UIKit
 
 protocol NewBannersHomeCellDelegate: AnyObject {
-    func didTapBanner()
+    func didTapBanner(_ cell: NewBannersHomeCell)
 }
 
 class NewBannersHomeCell: NibDesignableCollectionViewCell, CellConfigurable {
@@ -18,6 +18,10 @@ class NewBannersHomeCell: NibDesignableCollectionViewCell, CellConfigurable {
     @IBOutlet weak var button: UIButton!
     
     weak var delegate: NewBannersHomeCellDelegate?
+    
+    var backgroundImageValue: UIImage? {
+        didSet { updateUI() }
+    }
     
     required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
@@ -33,7 +37,7 @@ class NewBannersHomeCell: NibDesignableCollectionViewCell, CellConfigurable {
     }
 
     @IBAction func buttonAction(_ sender: Any) {
-        delegate?.didTapBanner()
+        delegate?.didTapBanner(self)
     }
 }
 
@@ -43,5 +47,11 @@ extension NewBannersHomeCell {
         banner.contentMode = .scaleAspectFill
         mainBackground.backgroundColor = .clear
         banner.layer.cornerRadius = 10.0
+    }
+    
+    private func updateUI() {
+        banner.image = backgroundImageValue
+        banner.layer.cornerRadius = 10.0
+        banner.contentMode = .scaleAspectFit
     }
 }

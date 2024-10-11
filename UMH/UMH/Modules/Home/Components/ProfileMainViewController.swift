@@ -68,8 +68,9 @@ class ProfileMainViewController: UIViewController {
     }
     
     @IBAction func familyTreeActiion(_ sender: Any) {
-        let vc = FamilyTreeViewController()
-        self.navigationController?.pushViewController(vc, animated: true)
+//        let vc = FamilyTreeViewController()
+//        self.navigationController?.pushViewController(vc, animated: true)
+        navigationBarAction()
     }
     
     @IBAction func logoutAction(_ sender: Any) {
