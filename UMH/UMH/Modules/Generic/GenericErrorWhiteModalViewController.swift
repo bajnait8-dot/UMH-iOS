@@ -26,6 +26,7 @@ class GenericErrorWhiteModalViewController: UIViewController {
     @IBOutlet weak var errorImageView: UIImageView!
     @IBOutlet weak var buttonsStack: UIStackView!
     @IBOutlet weak var supportContact: UIButton!
+    @IBOutlet weak var backgroundImageView: UIView!
     
     var type: ErrorwhiteModalType = .modalErrorFaill
     weak var delegate: GenericErrorWhiteModalDelegate?
@@ -60,14 +61,15 @@ class GenericErrorWhiteModalViewController: UIViewController {
 
 extension GenericErrorWhiteModalViewController {
     private func setupUI() {
-//        errorImageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
         errorImageView.backgroundColor = UIColor(fromHex: "#273B80")
-        errorImageView.contentMode = .scaleAspectFill
+        errorImageView.contentMode = .center
+        errorImageView.backgroundColor = .clear
+        view.backgroundColor = UIColor(fromHex: "#273B80")
+        backgroundImageView.backgroundColor = .clear
     }
     
     private func setupModal() {
         tryAgainButton.layer.cornerRadius = 20
-        errorImageView.backgroundColor = .clear
         switch type {
         case .modalErrorFaill:
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
