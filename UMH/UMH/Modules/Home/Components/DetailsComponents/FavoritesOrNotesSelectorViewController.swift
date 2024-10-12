@@ -26,6 +26,8 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
     @IBOutlet weak var firstButtonAction: UIButton!
     @IBOutlet weak var secondButtonOutlet: UIButton!
     
+    @IBOutlet weak var profileImageView: UIImageView!
+    
     var viewModel: CardsAndNotesViewModel?
     private var alertViewController: CustomGenericAlertViewController?
     
@@ -50,6 +52,8 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
 
 extension FavoritesOrNotesSelectorViewController {
     private func setupUI() {
+        profileImageView.makeCircular()
+        profileImageView.image = viewModel?.credentialManager.userProfileImage
         let firstFullText = "What is your favorite book, movie, meal, or song. The more I know about yo.... more"
         let firstColoredText = "more"
         let firstAttributedString = createAttributedString(fullText: firstFullText, coloredText: firstColoredText)

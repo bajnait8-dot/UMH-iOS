@@ -134,6 +134,7 @@ extension ProfileMainViewController {
             DispatchQueue.main.async {
                 self.profileImageView.image = profileDownloadedImage
                 self.profileImageView.makeCircular()
+                self.viewModel?.credentialManager.userProfileImage = profileDownloadedImage
             }
         } else {
             DispatchQueue.main.async {

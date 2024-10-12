@@ -124,7 +124,7 @@
 
 // TabBar
 "profileTabBar" = "Me";
-"homeTabBar" = "Shaped Me";
+"essenceTabBarTitle" = "Essence";
 "homeMainView" = "Home";
 "lettersTabBar" = "Letters";
 "legacyTabBar" = "Legacy";
