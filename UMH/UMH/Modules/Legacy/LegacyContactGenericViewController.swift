@@ -64,7 +64,7 @@ extension LegacyContactGenericViewController {
             elementTextField.placeholder = NSLocalizedString("legacyFullnamePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "legacyContactName")
+            imageView.image = UIImage(named: "fullNameAsset")
             elementTextField.keyboardType = .asciiCapable
             elementTextField.isUserInteractionEnabled = true
         case .birthday:
@@ -84,7 +84,7 @@ extension LegacyContactGenericViewController {
             elementTextField.placeholder = NSLocalizedString("legacyMailPlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "legacyEmail")
+            imageView.image = UIImage(named: "emailSignUp")
             
             elementTextField.keyboardType = .emailAddress
         case .phone:
@@ -96,7 +96,7 @@ extension LegacyContactGenericViewController {
             elementTextField.placeholder = NSLocalizedString("legacyPhonePlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "legacyPhone")
+            imageView.image = UIImage(named: "signUpPhoneOfici")
             
             elementTextField.keyboardType = .phonePad
         case .pin:
@@ -109,7 +109,7 @@ extension LegacyContactGenericViewController {
             secondElementTextField.placeholder = NSLocalizedString("legacyPNPlaceHolder", comment: "")
             continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
             backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "legacyPIN")
+            imageView.image = UIImage(named: "signUpPasswordOficla")
             
             elementTextField.isSecureTextEntry = true
             elementTextField.keyboardType = .decimalPad

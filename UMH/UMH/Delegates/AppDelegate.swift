@@ -16,6 +16,7 @@ import IQKeyboardManagerSwift
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var window: UIWindow?
+    private var credentialsManager: CredentialManager?
     private let networkManager = NetworkManager.shared
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -30,6 +31,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // External keyboard configuration
         IQKeyboardManager.shared.enable = true
+        
+        let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage) ?? ""
+        credentialsManager?.languageSelected = selectedLanguageCode
         
         // Push notifications configuration
         setupPushNotifications(application: application)

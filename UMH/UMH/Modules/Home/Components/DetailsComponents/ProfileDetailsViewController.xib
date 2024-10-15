@@ -53,7 +53,7 @@
                     <rect key="frame" x="0.0" y="0.0" width="375" height="924"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fKY-z6-xeJ">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="924"/>
+                            <rect key="frame" x="0.0" y="8.5" width="375" height="907"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mi perfil" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SFn-92-AoC">
                                     <rect key="frame" x="22" y="82" width="195" height="28"/>
@@ -85,8 +85,8 @@
                                         <action selector="editAction:" destination="-1" eventType="touchUpInside" id="hmS-LY-W7b"/>
                                     </connections>
                                 </button>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="n8D-o8-sV9" userLabel="NameStack">
-                                    <rect key="frame" x="21" y="193" width="328" height="56"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="n8D-o8-sV9" userLabel="NameStack">
+                                    <rect key="frame" x="21" y="193" width="328" height="70"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nombre completo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GfY-94-Gka">
                                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
@@ -95,18 +95,18 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="k2k-0e-yB6" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="15" width="328" height="41"/>
+                                            <rect key="frame" x="0.0" y="20" width="328" height="50"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <textInputTraits key="textInputTraits"/>
                                         </textField>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="56" id="6Rn-tq-Suo"/>
+                                        <constraint firstAttribute="height" constant="70" id="6Rn-tq-Suo"/>
                                         <constraint firstAttribute="width" constant="328" id="6vy-fj-k5f"/>
                                     </constraints>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="YvN-Nn-1MG" userLabel="EmailStack">
-                                    <rect key="frame" x="22" y="279" width="328" height="56"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="YvN-Nn-1MG" userLabel="EmailStack">
+                                    <rect key="frame" x="22" y="278" width="328" height="70"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Correo electrónico" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hpD-GJ-8dj">
                                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
@@ -115,18 +115,18 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5sL-Cd-gui" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="15" width="328" height="41"/>
+                                            <rect key="frame" x="0.0" y="20" width="328" height="50"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <textInputTraits key="textInputTraits"/>
                                         </textField>
                                     </subviews>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="328" id="82G-oM-3OL"/>
-                                        <constraint firstAttribute="height" constant="56" id="JXV-hy-cRP"/>
+                                        <constraint firstAttribute="height" constant="70" id="JXV-hy-cRP"/>
                                     </constraints>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="xNK-pt-glG" userLabel="CellPhoneStack">
-                                    <rect key="frame" x="22" y="374" width="328" height="56"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="xNK-pt-glG" userLabel="CellPhoneStack">
+                                    <rect key="frame" x="22" y="363" width="328" height="70"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Celular a 10 dígitos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yvJ-cc-YNC">
                                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
@@ -135,18 +135,18 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="gOD-hH-IjL" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="15" width="328" height="41"/>
+                                            <rect key="frame" x="0.0" y="20" width="328" height="50"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <textInputTraits key="textInputTraits"/>
                                         </textField>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="56" id="luJ-4o-5p5"/>
+                                        <constraint firstAttribute="height" constant="70" id="luJ-4o-5p5"/>
                                         <constraint firstAttribute="width" constant="328" id="rU1-rM-FKb"/>
                                     </constraints>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="dFg-sV-pTf" userLabel="InsurancePolicy">
-                                    <rect key="frame" x="21" y="469" width="328" height="56"/>
+                                    <rect key="frame" x="21" y="448" width="328" height="70"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Poliza de Seguro" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PDQ-Z4-EDt">
                                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
@@ -155,18 +155,18 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="602-Xc-yqe" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="15" width="328" height="41"/>
+                                            <rect key="frame" x="0.0" y="15" width="328" height="55"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <textInputTraits key="textInputTraits"/>
                                         </textField>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="56" id="UOR-qe-wOF"/>
+                                        <constraint firstAttribute="height" constant="70" id="UOR-qe-wOF"/>
                                         <constraint firstAttribute="width" constant="328" id="gMs-tt-em5"/>
                                     </constraints>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="fPY-Wz-RPb" userLabel="InsurancePolicy">
-                                    <rect key="frame" x="21" y="564" width="328" height="56"/>
+                                    <rect key="frame" x="21" y="533" width="328" height="70"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Estado" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D1N-hL-60L">
                                             <rect key="frame" x="0.0" y="0.0" width="328" height="15"/>
@@ -175,13 +175,13 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="yXH-hb-3k3" customClass="UMHCustomTextField" customModule="UMH" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="20" width="328" height="36"/>
+                                            <rect key="frame" x="0.0" y="20" width="328" height="50"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <textInputTraits key="textInputTraits"/>
                                         </textField>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="56" id="ZOF-ws-VHh"/>
+                                        <constraint firstAttribute="height" constant="70" id="ZOF-ws-VHh"/>
                                         <constraint firstAttribute="width" constant="328" id="qDg-1t-Ks9"/>
                                     </constraints>
                                 </stackView>
@@ -197,16 +197,16 @@
                             <constraints>
                                 <constraint firstItem="n8D-o8-sV9" firstAttribute="leading" secondItem="fKY-z6-xeJ" secondAttribute="leading" constant="21" id="41Y-zZ-PsT"/>
                                 <constraint firstItem="n8D-o8-sV9" firstAttribute="top" secondItem="y1u-Vu-QCR" secondAttribute="bottom" constant="26.5" id="4eH-Pa-AIN"/>
-                                <constraint firstItem="dFg-sV-pTf" firstAttribute="top" secondItem="xNK-pt-glG" secondAttribute="bottom" constant="39" id="5NG-Na-zAD"/>
+                                <constraint firstItem="dFg-sV-pTf" firstAttribute="top" secondItem="xNK-pt-glG" secondAttribute="bottom" constant="15" id="5NG-Na-zAD"/>
                                 <constraint firstItem="dHE-rX-WVG" firstAttribute="leading" secondItem="SFn-92-AoC" secondAttribute="trailing" constant="79" id="6xZ-UQ-hsw"/>
                                 <constraint firstItem="SFn-92-AoC" firstAttribute="centerY" secondItem="dHE-rX-WVG" secondAttribute="centerY" id="9iD-bH-G1A"/>
                                 <constraint firstItem="SFn-92-AoC" firstAttribute="leading" secondItem="y1u-Vu-QCR" secondAttribute="leading" id="CbV-FA-tGh"/>
                                 <constraint firstItem="YvN-Nn-1MG" firstAttribute="leading" secondItem="xNK-pt-glG" secondAttribute="leading" id="Mjj-Wt-5yB"/>
-                                <constraint firstItem="xNK-pt-glG" firstAttribute="top" secondItem="YvN-Nn-1MG" secondAttribute="bottom" constant="39" id="OjH-S0-igm"/>
-                                <constraint firstItem="fPY-Wz-RPb" firstAttribute="top" secondItem="dFg-sV-pTf" secondAttribute="bottom" constant="39" id="Qjf-gk-Ocq"/>
+                                <constraint firstItem="xNK-pt-glG" firstAttribute="top" secondItem="YvN-Nn-1MG" secondAttribute="bottom" constant="15" id="OjH-S0-igm"/>
+                                <constraint firstItem="fPY-Wz-RPb" firstAttribute="top" secondItem="dFg-sV-pTf" secondAttribute="bottom" constant="15" id="Qjf-gk-Ocq"/>
                                 <constraint firstItem="dHE-rX-WVG" firstAttribute="top" secondItem="fKY-z6-xeJ" secondAttribute="top" constant="69" id="T41-jY-3yr"/>
                                 <constraint firstItem="n8D-o8-sV9" firstAttribute="leading" secondItem="dFg-sV-pTf" secondAttribute="leading" id="VE1-EK-eZV"/>
-                                <constraint firstItem="YvN-Nn-1MG" firstAttribute="top" secondItem="n8D-o8-sV9" secondAttribute="bottom" constant="30" id="Yx5-fW-VMB"/>
+                                <constraint firstItem="YvN-Nn-1MG" firstAttribute="top" secondItem="n8D-o8-sV9" secondAttribute="bottom" constant="15" id="Yx5-fW-VMB"/>
                                 <constraint firstItem="dFg-sV-pTf" firstAttribute="leading" secondItem="fPY-Wz-RPb" secondAttribute="leading" id="YyT-JN-4aw"/>
                                 <constraint firstItem="n8D-o8-sV9" firstAttribute="top" secondItem="UoS-hT-o2T" secondAttribute="bottom" constant="14" id="bdL-Ij-vnj"/>
                                 <constraint firstItem="UoS-hT-o2T" firstAttribute="leading" secondItem="y1u-Vu-QCR" secondAttribute="trailing" constant="22" id="j6g-NM-vEa"/>

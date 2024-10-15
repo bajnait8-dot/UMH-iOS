@@ -37,7 +37,7 @@
                     <rect key="frame" x="0.0" y="0.0" width="375" height="351"/>
                     <subviews>
                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="x5c-Ii-xzg">
-                            <rect key="frame" x="0.0" y="28" width="375" height="329"/>
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="357"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <userDefinedRuntimeAttributes>
                                 <userDefinedRuntimeAttribute type="color" keyPath="dividerColor">
@@ -48,18 +48,18 @@
                     </subviews>
                     <color key="backgroundColor" red="0.1529411765" green="0.23137254900000001" blue="0.50196078430000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <constraints>
+                        <constraint firstAttribute="bottom" secondItem="x5c-Ii-xzg" secondAttribute="bottom" constant="-6" id="0FO-sr-s4q"/>
                         <constraint firstAttribute="height" constant="351" id="Aka-tp-22Q"/>
-                        <constraint firstAttribute="trailing" secondItem="x5c-Ii-xzg" secondAttribute="trailing" id="GBh-pS-mSN"/>
-                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="leading" secondItem="YHi-ll-62S" secondAttribute="leading" id="GxT-m8-oTu"/>
-                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="top" constant="28" id="eT0-yG-CcE"/>
-                        <constraint firstAttribute="bottom" secondItem="x5c-Ii-xzg" secondAttribute="bottom" constant="-6" id="spg-q7-Pva"/>
+                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="top" id="YAC-OL-sKd"/>
+                        <constraint firstAttribute="trailing" secondItem="x5c-Ii-xzg" secondAttribute="trailing" id="aEa-Uq-peY"/>
+                        <constraint firstItem="x5c-Ii-xzg" firstAttribute="leading" secondItem="YHi-ll-62S" secondAttribute="leading" id="gNq-yo-ImJ"/>
                     </constraints>
                 </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¡Haz creado tu cuenta!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ucI-H0-p7g">
-                    <rect key="frame" x="16" y="359" width="343" height="91"/>
+                    <rect key="frame" x="16" y="368" width="343" height="82"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="343" id="70O-5L-WNR"/>
-                        <constraint firstAttribute="height" constant="91" id="k6d-0U-YQt"/>
+                        <constraint firstAttribute="height" constant="82" id="k6d-0U-YQt"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-SemiBold" family="Inter" pointSize="24"/>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -117,7 +117,7 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="ZIA-tU-tyR" secondAttribute="trailing" constant="38" id="HOi-fl-uw4"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RbP-RH-8hb" secondAttribute="trailing" constant="27" id="JXv-95-mU7"/>
                 <constraint firstItem="ucI-H0-p7g" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="LAH-VB-Rx9"/>
-                <constraint firstItem="ucI-H0-p7g" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="bottom" constant="8" id="SvW-ZM-rSL"/>
+                <constraint firstItem="ucI-H0-p7g" firstAttribute="top" secondItem="YHi-ll-62S" secondAttribute="bottom" constant="17" id="SvW-ZM-rSL"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="RbP-RH-8hb" secondAttribute="bottom" constant="20" id="a9d-Xw-w1U"/>
                 <constraint firstItem="ZIA-tU-tyR" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="37" id="jg6-6g-rTB"/>
                 <constraint firstItem="YHi-ll-62S" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="lCx-R0-oHi"/>

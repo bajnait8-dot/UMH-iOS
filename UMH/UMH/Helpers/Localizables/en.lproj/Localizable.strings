@@ -86,7 +86,8 @@
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 "genericResetPasswordSuccessTile" = "Done!";
 "genericResetPasswordSuccessMessage" = "An email has been sent to reset your password";
-"genericModalCreateLegacyContactMessage" = "Register a user who can request access to your information";
+"genericModalCreateLegacyContactMessage" = "Trusting someone with your heart is profound. This pin grants access to your personal notes and letters, ensuring your thoughts and feelings are cherished and understood,
+even when you’re gone.";
 "genericLimitedAccessTitle" = "Limited Access!";
 "genericLimitedAccessMessage" = "If you're in another country, we appreciate your understanding!\nTry again when you're in the U.S.";
 
@@ -358,7 +359,7 @@
 "pinCreationButtonTitle" = "Continue";
 
 // Legacy
-"legacyFullnameTitle" = "Enter their name of the person you trust";
+"legacyFullnameTitle" = "Enter their full name";
 "legacyFullnamePlaceHolder" = "Fullname";
 "legacyMailTitle" = "Enter their email of the person you trust";
 "legacyMailPlaceHolder" = "email@mail.com";

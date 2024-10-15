@@ -131,19 +131,20 @@ extension ProfileDetailsViewController {
         statesPickerView.dataSource = self
         statePicker.inputView = statesPickerView
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
-        configureStackView(nameStack, borderColor: "#EEEEF2")
+        // EEEEF2
+        configureStackView(nameStack, borderColor: "#FFFFF")
         configureTextField(nameTextField, placeholder: NSLocalizedString("nameAndLastNameProfile", comment: ""))
         
-        configureStackView(emailStack, borderColor: "#EEEEF2")
+        configureStackView(emailStack, borderColor: "#FFFFF")
         configureTextField(emailTextField, placeholder: NSLocalizedString("emailProfile", comment: ""))
         
-        configureStackView(cellPhoneStack, borderColor: "#EEEEF2")
+        configureStackView(cellPhoneStack, borderColor: "#FFFFF")
         configureTextField(cellPhoneTextField, placeholder: NSLocalizedString("phoneProfile", comment: ""))
         
-        configureStackView(socialSecurityNumberStack, borderColor: "#EEEEF2")
+        configureStackView(socialSecurityNumberStack, borderColor: "#FFFFF")
         configureTextField(socialSecurityNumberTextField, placeholder: "00000000")
         
-        configureStackView(stateStack, borderColor: "#EEEEF2")
+        configureStackView(stateStack, borderColor: "#FFFFF")
         configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
     
@@ -252,12 +253,13 @@ extension ProfileDetailsViewController {
     
     private func configureTextField(_ textField: UITextField, placeholder: String) {
         textField.borderStyle = .none
-        textField.backgroundColor = UIColor.clear
-        textField.layer.borderWidth = 0.0
-        textField.layer.borderColor = UIColor.clear.cgColor
-        textField.tintColor = UIColor.clear
+        textField.backgroundColor = UIColor.white
+        textField.layer.borderWidth = 1.0
+        textField.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
+        textField.layer.cornerRadius = 8.0
+        textField.tintColor = UIColor.black
         textField.placeholder = placeholder
-        textField.isEnabled = false
+        textField.isEnabled = true
     }
     
     private func toggleTextFieldEditing(_ textField: UITextField) {

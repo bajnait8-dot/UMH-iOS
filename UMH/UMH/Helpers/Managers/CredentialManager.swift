@@ -184,6 +184,16 @@ open class CredentialManager {
         }
     }
     
+    open var languageSelected: String? {
+        get {
+            return UserDefaults.standard.object(forKey: Constants.UserDefaultsKeys.selectedLanguage) as? String
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.UserDefaultsKeys.selectedLanguage)
+            UserDefaults.standard.synchronize()
+        }
+    }
+    
     // Used by family tree
     open var idGeneratedToUseOnfamilyTree: Int? {
         get {

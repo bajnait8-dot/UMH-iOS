@@ -71,7 +71,6 @@ class GenericSuccessWhiteModalViewController: UIViewController {
 extension GenericSuccessWhiteModalViewController {
     private func setupUI() {
         backgroundView.backgroundColor = UIColor.white
-        imageView.contentMode = .scaleAspectFill
     }
     
     private func setupModal() {
@@ -79,7 +78,7 @@ extension GenericSuccessWhiteModalViewController {
         laterButton.isHidden = true
         continueButtonOutlet.layer.cornerRadius = 20
         backgroundView.backgroundColor = UIColor(hex: "#273B80")
-        imageView.contentMode = .center
+        imageView.contentMode = .scaleAspectFill
         switch type {
         case .signUpSuccess:
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
@@ -98,7 +97,6 @@ extension GenericSuccessWhiteModalViewController {
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             continueButtonOutlet.isHidden = false
             imageView.image = UIImage(named: "newWelcome")
-            imageView.contentMode = .center
             backgroundView.backgroundColor = UIColor(hex: "#273B80")
         case .accountCanAccessToYourInformation:
             titleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "")
