@@ -40,6 +40,8 @@
 "signUpSuccessSubTitle" = "Ahora puedes preservar y compartir tus recuerdos y legados con tus seres queridos";
 "signUpErrorTitle" = "Algo Falló...";
 "signUpErrorSubTitle" = "Por favor, inténtalo nuevamente ó contacta a soporte para obtener ayuda.";
+"noInternetConnectionModalTitle" = "¡Sin conexión a internet!";
+"noInternetConnectionModalMessage" = "Puede iniciar sesión con funcionalidad limitada ingresando su PIN";
 
 // Login
 "loginEnterYourMail" = "Ingresa tu correo";

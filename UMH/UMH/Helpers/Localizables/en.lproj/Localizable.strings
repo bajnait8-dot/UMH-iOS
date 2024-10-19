@@ -40,6 +40,8 @@
 "signUpSuccessSubTitle" = "You can now preserve and share your memories and legacies with your loved ones";
 "signUpErrorTitle" = "Something went wrong...";
 "signUpErrorSubTitle" = "Please try again or contact support for help.";
+"noInternetConnectionModalTitle" = "No Internet Connection!";
+"noInternetConnectionModalMessage" = "You can log in with limited functionality by entering your PIN";
 
 // Login
 "loginEnterYourMail" = "Enter your email";
@@ -360,7 +362,7 @@ even when you’re gone.";
 
 // Legacy
 "legacyFullnameTitle" = "Enter their full name";
-"legacyFullnamePlaceHolder" = "Fullname";
+"legacyFullnamePlaceHolder" = "Full name";
 "legacyMailTitle" = "Enter their email of the person you trust";
 "legacyMailPlaceHolder" = "email@mail.com";
 "legacyPhone" = "Enter their phone of the person you trust";

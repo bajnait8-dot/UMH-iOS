@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -12,6 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HomeUglyCards" customModule="UMH" customModuleProvider="target">
             <connections>
                 <outlet property="backgroundImage" destination="QAC-IJ-fe1" id="odi-n8-cYC"/>
+                <outlet property="buttonOutlet" destination="C9w-Q9-VTx" id="DiT-na-skq"/>
                 <outlet property="cardTitle" destination="1x4-mU-B7P" id="Ido-wM-Bnk"/>
                 <outlet property="iconImage" destination="g0M-Do-9uL" id="pmp-gv-6Vm"/>
             </connections>
@@ -44,19 +45,31 @@
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="C9w-Q9-VTx">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                    <connections>
+                        <action selector="buttonAction:" destination="-1" eventType="touchUpInside" id="2Xt-Dj-a1e"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="C9w-Q9-VTx" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="35K-IF-usD"/>
                 <constraint firstItem="1x4-mU-B7P" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="88t-RC-jEU"/>
                 <constraint firstItem="QAC-IJ-fe1" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Ewr-5r-CDS"/>
+                <constraint firstItem="C9w-Q9-VTx" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="JmC-8b-orC"/>
                 <constraint firstItem="g0M-Do-9uL" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="15" id="KbH-Uj-5HJ"/>
                 <constraint firstItem="QAC-IJ-fe1" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="V1V-tO-grR"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="g0M-Do-9uL" secondAttribute="trailing" constant="38" id="WCj-me-nSP"/>
+                <constraint firstItem="C9w-Q9-VTx" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Wle-HM-MFp"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="1x4-mU-B7P" secondAttribute="trailing" constant="8" id="Xi3-sp-hJ1"/>
                 <constraint firstItem="g0M-Do-9uL" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="37" id="ZNV-j1-523"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="1x4-mU-B7P" secondAttribute="bottom" constant="14" id="d3I-Lx-4Nf"/>
                 <constraint firstItem="QAC-IJ-fe1" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="dOK-C5-tsM"/>
+                <constraint firstItem="C9w-Q9-VTx" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="ect-Va-wyK"/>
                 <constraint firstItem="QAC-IJ-fe1" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="jjT-ld-fef"/>
                 <constraint firstItem="1x4-mU-B7P" firstAttribute="top" secondItem="g0M-Do-9uL" secondAttribute="bottom" constant="17" id="mds-6i-XeG"/>
             </constraints>

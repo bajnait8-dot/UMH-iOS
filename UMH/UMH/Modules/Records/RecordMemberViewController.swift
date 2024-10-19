@@ -24,6 +24,7 @@ class RecordMemberViewController: UIViewController {
     
     var viewModel: RecordMemberViewmodel?
     private let relationshipPickerView = UIPickerView()
+    private var memberPhotoUrl: String = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -89,6 +90,32 @@ class RecordMemberViewController: UIViewController {
         continueButton.backgroundColor = UIColor(hex: "#E1E8FB")
         continueButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
         notNowButton.setTitleColor(UIColor(hex: "#273B80"), for: .normal)
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(didTapProfileImage(_:)))
+        imageView.isUserInteractionEnabled = true
+        imageView.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc private func didTapProfileImage(_ sender: UITapGestureRecognizer) {
+        let imagePickerController = UIImagePickerController()
+        imagePickerController.delegate = self
+        imagePickerController.sourceType = .photoLibrary
+        
+        let alertController = UIAlertController(title: "Choose Image", message: nil, preferredStyle: .actionSheet)
+        alertController.addAction(UIAlertAction(title: "Camera", style: .default, handler: { _ in
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                imagePickerController.sourceType = .camera
+                self.present(imagePickerController, animated: true, completion: nil)
+            } else {
+                print("Camera not available")
+            }
+        }))
+        alertController.addAction(UIAlertAction(title: "Photo Library", style: .default, handler: { _ in
+            self.present(imagePickerController, animated: true, completion: nil)
+        }))
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        present(alertController, animated: true, completion: nil)
     }
     
     private func fetchRelationShips() {
@@ -123,7 +150,7 @@ class RecordMemberViewController: UIViewController {
         guard let phone = cellPhoneTextField.text else { return }
         guard let relationShip = relationshipTextField.text else { return }
         showLoader()
-        viewModel?.addFamilyMember(email: email, name: name, phone: phone, relationship: relationShip, completion: { error in
+        viewModel?.addFamilyMember(email: email, name: name, phone: phone, relationship: relationShip, imageUrl: memberPhotoUrl, completion: { error in
             DispatchQueue.main.async {
                 if let error = error {
                     self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok") { action in
@@ -135,6 +162,18 @@ class RecordMemberViewController: UIViewController {
                         self.navigationController?.popViewController(animated: true)
                     }
                 }
+            }
+        })
+    }
+    
+    private func saveImage(selectedImage: UIImage) {
+        viewModel?.firebaseManager.uploadImageToFirestore(image: selectedImage, storageBucket: Constants.FirestoreKeys.FirestoreStorageKeys.profilePictures, completion: { [self] success, photoURLString, error in
+            if let error = error {
+                self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
+            } else if success, let photoURLString = photoURLString {
+                memberPhotoUrl = photoURLString
+            } else {
+                self.showSimpleErrorAlert(title: "Error", message: "Failed to upload photo", buttonTitle: "Ok")
             }
         })
     }
@@ -163,5 +202,20 @@ extension RecordMemberViewController: UIPickerViewDataSource, UIPickerViewDelega
         if pickerView == relationshipPickerView {
             relationshipTextField.text = viewModel?.familiarRelationships[row]
         }
+    }
+}
+
+extension RecordMemberViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        if let selectedImage = info[.originalImage] as? UIImage {
+            imageView.image = selectedImage
+            imageView.makeCircular()
+            saveImage(selectedImage: selectedImage)
+        }
+        dismiss(animated: true, completion: nil)
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        dismiss(animated: true, completion: nil)
     }
 }

@@ -53,6 +53,7 @@ struct Constants {
             static let partnerOf = "partnerOf"
             static let knows = "knows"
             static let dateAdded = "dateAdded"
+            static let imageUrl = "imageUrl"
         }
         
         struct ContactInformation {

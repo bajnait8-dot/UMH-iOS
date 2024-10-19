@@ -78,7 +78,7 @@ extension GenericSuccessWhiteModalViewController {
         laterButton.isHidden = true
         continueButtonOutlet.layer.cornerRadius = 20
         backgroundView.backgroundColor = UIColor(hex: "#273B80")
-        imageView.contentMode = .scaleAspectFill
+        imageView.contentMode = .center
         switch type {
         case .signUpSuccess:
             titleLabel.text = NSLocalizedString("signUpSuccessTitle", comment: "").localized
@@ -101,7 +101,7 @@ extension GenericSuccessWhiteModalViewController {
         case .accountCanAccessToYourInformation:
             titleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("genericAccountCanAccessToYourInformationMessage", comment: "").localized
-            imageView.image = UIImage(named: "SignUpSuccess")
+            imageView.image = UIImage(named: "passwordFinger")
         case .accountFoundAfterCheckAccountExistence:
             titleLabel.text = NSLocalizedString("searchAccountAccountFoundTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("searchAccountAccountFoundMessage", comment: "")
@@ -115,8 +115,8 @@ extension GenericSuccessWhiteModalViewController {
             laterButton.setTitle(NSLocalizedString("afterButton", comment: ""), for: .normal)
         case .noInternet:
             laterButton.isHidden = true
-            titleLabel.text = NSLocalizedString("signUpBiometricsTitle", comment: "").localized
-            subTitleLabel.text = NSLocalizedString("signUpBiometricsSubTitle", comment: "").localized
+            titleLabel.text = NSLocalizedString("noInternetConnectionModalTitle", comment: "").localized
+            subTitleLabel.text = NSLocalizedString("noInternetConnectionModalMessage", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("continueButton", comment: "").localized, for: .normal)
             imageView.image = UIImage(named: "noSignal")
             laterButton.setTitle(NSLocalizedString("afterButton", comment: ""), for: .normal)
@@ -132,7 +132,7 @@ extension GenericSuccessWhiteModalViewController {
             titleLabel.text = NSLocalizedString("contactCreatedTitle", comment: "")
             subTitleLabel.text = NSLocalizedString("contactCreatedMessage", comment: "")
             continueButtonOutlet.setTitle(NSLocalizedString("contactCreatedButtonTitle", comment: ""), for: .normal)
-            imageView.image = UIImage(named: "SignUpSuccess")
+            imageView.image = UIImage(named: "passwordFinger")
         case .pinCreated:
             laterButton.isHidden = true
             titleLabel.text = NSLocalizedString("pinCreationTitleModal", comment: "").localized

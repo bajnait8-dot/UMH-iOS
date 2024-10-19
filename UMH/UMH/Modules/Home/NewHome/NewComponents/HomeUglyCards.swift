@@ -7,11 +7,18 @@
 
 import UIKit
 
+protocol HomeUglyCardsDelegate: AnyObject {
+    func didTapCard(cell: HomeUglyCards)
+}
+
 class HomeUglyCards: NibDesignableCollectionViewCell, CellConfigurable {
     
     @IBOutlet weak var backgroundImage: UIImageView!
     @IBOutlet weak var iconImage: UIImageView!
     @IBOutlet weak var cardTitle: UILabel!
+    @IBOutlet weak var buttonOutlet: UIButton!
+    
+    weak var delegate: HomeUglyCardsDelegate?
     
     var iconImageValue: UIImage? {
         didSet { updateUI() }
@@ -36,6 +43,10 @@ class HomeUglyCards: NibDesignableCollectionViewCell, CellConfigurable {
     func configure(with object: Any?) {
         setupUI()
     }
+    
+    @IBAction func buttonAction(_ sender: Any) {
+        delegate?.didTapCard(cell: self)
+    }
 }
 
 extension HomeUglyCards {
@@ -43,6 +54,7 @@ extension HomeUglyCards {
         iconImage.isHidden = true
         cardTitle.isHidden = true
         updateUI()
+        buttonOutlet.setTitle("", for: .normal)
     }
     
     private func updateUI() {

@@ -34,6 +34,13 @@ class NewHomeViewController: UIViewController {
         "action2"
     ]
     
+    private var secondCellActions: [IndexPath: String] = [:]
+    private var cardsActions: [String] = [
+        "action1",
+        "action2",
+        "action3",
+        "action4",
+        ]
     private var cardTitles: [String] = ["", "", "", ""]
     private var backgroundImages: [UIImage] = [
         UIImage(named: "firstCardHome")!,
@@ -195,6 +202,8 @@ extension NewHomeViewController: UICollectionViewDelegate, UICollectionViewDataS
             cell.cardTitleValue = cardTitles[indexPath.item]
             cell.backgroundImageValue = backgroundImages[indexPath.item]
             cell.iconImageValue = iconImages[indexPath.item]
+            cell.delegate = self
+            secondCellActions[indexPath] = cardsActions[indexPath.item]
             return cell
         }
     }
@@ -243,5 +252,55 @@ extension NewHomeViewController: NewBannersHomeCellDelegate {
         default:
             break
         }
+    }
+}
+
+extension NewHomeViewController: HomeUglyCardsDelegate {
+    func didTapCard(cell: HomeUglyCards) {
+        guard let indexPath = secondCollectionView.indexPath(for: cell), let action = secondCellActions[indexPath] else { return }
+        switch action {
+        case "action1":
+            self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .importantContacts, delegate: self), animated: true)
+        case "action2":
+            self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .cardsList, delegate: self), animated: true)
+        case "action3":
+            self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .familiarInformation, delegate: self), animated: true)
+        case "action4":
+            if let url = URL(string: "https://www.youtube.com") {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+        default:
+            break
+        }
+    }
+}
+
+extension NewHomeViewController: InformationListGenericViewControllerDelegate {
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .newTask:
+            break
+        case .distributions:
+            break
+        case .favorites:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .familiarInformation:
+            self.navigationController?.pushViewController(ViewControllerFactory.recordMemberLoved, animated: true)
+        case .importantContacts:
+            self.navigationController?.pushViewController(ViewControllerFactory.newContact, animated: true)
+        case .cardsList:
+            print("add more things")
+        }
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        if let tabBarController = self.tabBarController as? HomeTabBarViewController {
+            tabBarController.selectedIndex = 2
+        }
+        self.navigationController?.popViewController(animated: true)
     }
 }
