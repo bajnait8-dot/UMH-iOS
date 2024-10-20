@@ -20,7 +20,6 @@ class LocalSecurityManager {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrService as String: offlinePin,
             kSecAttrAccount as String: "pin",
             kSecValueData as String: pinData ?? Data()
         ]
@@ -40,7 +39,6 @@ class LocalSecurityManager {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrService as String: offlinePin,
             kSecAttrAccount as String: "pin",
             kSecMatchLimit as String: kSecMatchLimitOne,
             kSecReturnData as String: true

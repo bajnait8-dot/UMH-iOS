@@ -138,7 +138,7 @@ extension GenericSuccessWhiteModalViewController {
             titleLabel.text = NSLocalizedString("pinCreationTitleModal", comment: "").localized
             subTitleLabel.text = NSLocalizedString("pinCreationMessage", comment: "").localized
             continueButtonOutlet.setTitle(NSLocalizedString("pinCreationButtonTitle", comment: "").localized, for: .normal)
-            imageView.image = UIImage(named: "SignUpSuccess")
+            imageView.image = UIImage(named: "passwordFinger")
         case .profileCreated:
             laterButton.isHidden = true
             titleLabel.text = "\(NSLocalizedString("profileCreationModalSuccessTitle", comment: "").localized) \(userName)!"

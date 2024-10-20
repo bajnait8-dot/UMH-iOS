@@ -355,8 +355,8 @@
 "profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
 
 // PIN
-"pinCreationTitleModal" = "¡Listo!";
-"pinCreationMessage" = "Se ha creado con éxito, ahora puedes acceder offline con este PIN";
+"pinCreationTitleModal" = "¡Creado correctamente!";
+"pinCreationMessage" = "Comparte este pin y disfruta de acceso de emergencia durante 24 a 48 horas. Esto garantiza que puedas compartirlo de forma segura y sin problemas cuando sea necesario.";
 "pinCreationButtonTitle" = "Continuar";
 
 // Legacy
@@ -399,3 +399,8 @@
 "homeGiftsSection" = "Regalos";
 "homeNotesSection" = "Notas";
 "addLetterBanner" = "Agregar carta +";
+
+// Offline PIN
+"errorPinNoGenerated" = "No ha generado un PIN, necesita iniciar sesión y generar un PIN para poder usar esta función";
+"errorPINEnterAPIN" = "Por favor, introduzca un PIN válido";
+"errorWrongPIN" = "El PIN introducido es incorrecto";

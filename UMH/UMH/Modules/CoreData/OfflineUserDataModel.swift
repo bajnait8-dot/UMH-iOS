@@ -8,15 +8,11 @@
 import Foundation
 
 struct OfflineUserDataModel {
-    var email: String
-    var offlinePin: String
-    var phone: String
+    var offlinePIN: Int64
 }
 
 extension OfflineUserDataModel: CoreDataSynchronizable {
-    func updateEntity(_ entity: OfflineUserData) {
-        entity.email = email
-        entity.offlinePin = offlinePin
-        entity.phone = phone
+    func updateEntity(_ entity: OfflineData) {
+        entity.offlinePIN = offlinePIN
      }
 }

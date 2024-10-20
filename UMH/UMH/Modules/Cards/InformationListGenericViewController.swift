@@ -155,7 +155,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.elementsCollectionView.reloadData()
@@ -168,7 +168,7 @@ extension InformationListGenericViewController {
                     self?.hideBasicLoader()
                     if let error = error {
                         self?.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self?.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         guard let distributions = self?.viewModel?.distributionModel, !distributions.isEmpty else {
@@ -204,7 +204,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.elementsCollectionView.reloadData()
@@ -217,7 +217,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.filteredFavorites = self.viewModel?.favoritesModel ?? []
@@ -231,7 +231,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else{
                         self.elementsCollectionView.reloadData()
@@ -244,7 +244,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.elementsCollectionView.reloadData()
@@ -257,7 +257,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.elementsCollectionView.reloadData()
@@ -270,7 +270,7 @@ extension InformationListGenericViewController {
                     self.hideBasicLoader()
                     if let error = error {
                         self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok", okActionHandler: { _ in
-                            self.navigationController?.popViewController(animated: true)
+                            // Do nothing
                         })
                     } else {
                         self.elementsCollectionView.reloadData()

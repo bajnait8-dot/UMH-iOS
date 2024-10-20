@@ -160,7 +160,7 @@ even when you’re gone.";
 "profileDetailState" = "State";
 
 // Cards
-"yourCardsMainTitle" = "Your Cards";
+"yourCardsMainTitle" = "Your Letters";
 "yourCardsNewCard" = "New Card";
 "yourCardsEnterTitle" = "Enter a title:";
 "yourCardsSelectDestination" = "Select who it is addressed to:";
@@ -356,8 +356,8 @@ even when you’re gone.";
 "profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
 
 // PIN
-"pinCreationTitleModal" = "Done!";
-"pinCreationMessage" = "It has been created successfully, you can now log in offline with this PIN";
+"pinCreationTitleModal" = "Successfully created!";
+"pinCreationMessage" = "Share this pin for 24-48 hours of emergency access. It ensures smooth, secure sharing when needed.";
 "pinCreationButtonTitle" = "Continue";
 
 // Legacy
@@ -400,3 +400,8 @@ even when you’re gone.";
 "homeGiftsSection" = "Gifts";
 "homeNotesSection" = "Notes";
 "addLetterBanner" = "Add letter +";
+
+// Offline PIN
+"errorPinNoGenerated" = "You have not generated a PIN, you need to log in and generate a PIN to be able to use this feature";
+"errorPINEnterAPIN" = "Please enter a valid PIN";
+"errorWrongPIN" = "The PIN entered is incorrect";

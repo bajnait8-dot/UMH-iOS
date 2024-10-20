@@ -86,7 +86,7 @@ extension LoginMainViewController {
                 self.model.getAndUpdateUserData { [weak self] error in
                     guard let self = self else { return }
                     DispatchQueue.main.async {
-                        if let error = error {
+                        if error != nil {
                             self.hideLoader()
                             self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: "", delegate: self), animated: true)
                         } else {

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreData
 
 enum PINCreationType {
     case ownPin
@@ -24,6 +25,7 @@ class ProfileCreationPINViewController: UIViewController {
     
     var viewModel: ProfileMainViewModel?
     var type: PINCreationType = .ownPin
+    private let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -75,29 +77,48 @@ extension ProfileCreationPINViewController {
         case .ownPin:
             guard let firstPin = firsthTextField.text, let secondPin = secondTextField.text else { return }
             if firstPin == secondPin {
-                self.viewModel?.updateOwnPIN(pin: secondPin, completion: { error in
-                    DispatchQueue.main.async {
-                        self.hideLoader()
-                        if let error = error {
-                            self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
-                        } else {
-                            let localSecurityManager = LocalSecurityManager()
-                            if localSecurityManager.savePIN(secondPin) {
-                                self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .pinCreated, delegate: self), animated: true)
+                if let pinInt = Int64(secondPin) {
+                    self.saveOfflinePIN(pin: pinInt)
+                    self.viewModel?.updateOwnPIN(pin: secondPin, completion: { error in
+                        DispatchQueue.main.async {
+                            self.hideLoader()
+                            if let error = error {
+                                self.showSimpleErrorAlert(title: "Error", message: error.localizedDescription, buttonTitle: "Ok")
                             } else {
-                                self.showSimpleErrorAlert(title: "Error", message: "Failed to save PIN", buttonTitle: "Ok")
+                                let localSecurityManager = LocalSecurityManager()
+                                if localSecurityManager.savePIN(secondPin) {
+                                    self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .pinCreated, delegate: self), animated: true)
+                                } else {
+                                    self.showSimpleErrorAlert(title: "Error", message: "Failed to save PIN", buttonTitle: "Ok")
+                                }
                             }
                         }
-                    }
-                })
+                    })
+                } else {
+                    self.hideLoader()
+                    self.showSimpleErrorAlert(title: "Error", message: "Invalid PIN format", buttonTitle: "Ok")
+                }
             } else {
                 self.hideLoader()
-                self.showSimpleErrorAlert(title: "Error", message: "PIN Are not equal", buttonTitle: "Ok")
+                self.showSimpleErrorAlert(title: "Error", message: "PINs do not match", buttonTitle: "Ok")
             }
         case .otherPersonPin:
             break
         }
     }
+    
+    private func saveOfflinePIN(pin: Int64) {
+        let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+        let newOfflineData = OfflineData(context: context)
+        newOfflineData.offlinePIN = pin
+        do {
+            try context.save()
+            print("PIN guardado correctamente en Core Data.")
+        } catch {
+            print("Error al guardar el PIN: \(error)")
+        }
+    }
+
 }
 
 extension ProfileCreationPINViewController: UITextFieldDelegate {
