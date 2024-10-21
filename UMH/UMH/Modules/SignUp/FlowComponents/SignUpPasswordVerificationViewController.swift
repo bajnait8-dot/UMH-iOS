@@ -108,6 +108,8 @@ extension SignUpPasswordVerificationViewController {
                     if let uid = uid {
                         UserDefaults.standard.setValue(uid, forKey: Constants.UserDefaultsKeys.firebaseUID)
                         self.model.firebaseManager.startListeningAuthState()
+                        let localSecurityManager = LocalSecurityManager()
+                        if localSecurityManager.saveUID(uid) { }
                         DispatchQueue.main.async {
                             self.model?.credentialsManager.userComesFromSignUp = true
                             self.model.credentialsManager.userCompletesTheirProfile = false

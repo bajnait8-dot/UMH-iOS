@@ -91,6 +91,8 @@ extension ProfileCreationPINViewController {
                                 } else {
                                     self.showSimpleErrorAlert(title: "Error", message: "Failed to save PIN", buttonTitle: "Ok")
                                 }
+                                let uid = self.viewModel?.firebaseManager.auth.currentUser?.uid
+                                if localSecurityManager.saveUID(uid ?? "") { }
                             }
                         }
                     })

@@ -86,6 +86,9 @@ extension LoginMainViewController {
                 self.model.getAndUpdateUserData { [weak self] error in
                     guard let self = self else { return }
                     DispatchQueue.main.async {
+                        let localSecurityManager = LocalSecurityManager()
+                        let uid = self.model?.firebaseManager.auth.currentUser?.uid
+                        if localSecurityManager.saveUID(uid ?? "") { }
                         if error != nil {
                             self.hideLoader()
                             self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: "", delegate: self), animated: true)
