@@ -53,6 +53,8 @@ extension NewFavoriteSelectionViewController {
         noteTextView.layer.borderWidth = 2.0
         noteTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         
+        
+        titleLabel.text = NSLocalizedString("newFavoriteEnterTitle", comment: "")
         linkLabel.text = NSLocalizedString("newFavoriteLink", comment: "")
         elementTypeLabel.text = NSLocalizedString("newFavoriteFavouriteElementType", comment: "")
         myFavoritesHeaderLabel.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")

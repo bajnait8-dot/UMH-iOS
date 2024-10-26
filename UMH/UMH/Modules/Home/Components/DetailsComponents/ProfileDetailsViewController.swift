@@ -144,6 +144,8 @@ extension ProfileDetailsViewController {
         configureStackView(socialSecurityNumberStack, borderColor: "#FFFFF")
         configureTextField(socialSecurityNumberTextField, placeholder: "00000000")
         
+        socialSecurityNumberTextField.delegate = self
+        
         configureStackView(stateStack, borderColor: "#FFFFF")
         configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
@@ -444,9 +446,7 @@ extension ProfileDetailsViewController: UIPickerViewDataSource, UIPickerViewDele
                     return false
                 }
                 let nonDigitCharacters = CharacterSet.decimalDigits.inverted
-                if updatedText.rangeOfCharacter(from: nonDigitCharacters) != nil {
-                    return false
-                }
+                return updatedText.rangeOfCharacter(from: nonDigitCharacters) == nil
             }
         }
         return true

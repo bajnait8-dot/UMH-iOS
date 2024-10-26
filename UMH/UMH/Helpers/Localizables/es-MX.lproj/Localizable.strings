@@ -198,7 +198,7 @@
 "yourRegisteredContactsPhone" = "Ingresa su número celular";
 "yourRegisteredContactsPhonePlaceholder" = "10 digitos";
 "yourRegisteredContactsEmail" = "Ingresa su correo";
-"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsEmailPlaceholder" = "email@mail.com";
 "yourRegisteredContactsAddress" = "Domicilio:";
 "yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Adress 2";
 "yourRegisteredContactsContactType" = "Tipo de Contacto";
@@ -213,7 +213,7 @@
 "newFavoriteEnterTitlePlaceholder" = "Titulo";
 "newFavoriteFavouriteSample" = "Autor/Cantante/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Autor/Cantante/Director:";
-"newFavoriteLink" = "Note:";
+"newFavoriteLink" = "Nota:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "Mis Favoritos";
 "favoriteDetailFirstOptionTitle" = "Titulo:";

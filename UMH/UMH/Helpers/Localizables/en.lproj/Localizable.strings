@@ -156,25 +156,25 @@ even when you’re gone.";
 "profileDetailName" = "Full name";
 "profileDetailEmail" = "Email";
 "profileDetailPhone" = "10-digit cell phone";
-"profileDetailSocialSecurityNumber" = "Last 4  Number SS";
+"profileDetailSocialSecurityNumber" = "Last 4 number SS";
 "profileDetailState" = "State";
 
 // Cards
 "yourCardsMainTitle" = "Your Letters";
-"yourCardsNewCard" = "New Card";
+"yourCardsNewCard" = "New Letter";
 "yourCardsEnterTitle" = "Enter a title:";
 "yourCardsSelectDestination" = "Select who it is addressed to:";
 "yourCardsTitle" = "Title";
 "yourCardsDestination" = "Recipient";
-"yourCardsCardFor" = "Card for ";
+"yourCardsCardFor" = "Letter for ";
 "yourCardsAddFile" = "Add file";
-"yourCardsCardType" = "Card type:";
+"yourCardsCardType" = "Letter type:";
 "yourCardsCreateCardUploadDocument" = "Compose letter / Upload document";
 "yourCardsUploadFile" = "Upload File";
 "yourCardsYourLovedOnesTitle" = "Your loved ones";
 "yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
 "dedicationCard" = "To";
-"cardDetailsCardDetailsHeaderTitle" = "Card details";
+"cardDetailsCardDetailsHeaderTitle" = "Letter details";
 "cardDetailsTitleText" = "Title";
 "cardDetailsURL" = "URL";
 "cardDetailsMessage" = "Message";
@@ -190,7 +190,7 @@ even when you’re gone.";
 "recordMemberRelationship" = "Enter relationship";
 "recordMemberRelationshipPlaceholder" = "Ex. Child";
 
-//ContactsRegistered
+// ContactsRegistered
 "yourRegisteredContactsTitle" = "Your registered contacts";
 "yourRegisteredContactsAddContact" = "Add Contact";
 "yourRegisteredContactsNewContactTitle" = "New contact";
@@ -198,8 +198,8 @@ even when you’re gone.";
 "yourRegisteredContactsEnterNamePlaceholder" = "Full Name";
 "yourRegisteredContactsPhone" = "Enter your cell phone number";
 "yourRegisteredContactsPhonePlaceholder" = "10 digits";
-"yourRegisteredContactsEmail" = "Enter your email";
-"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsEmail" = "Enter their email";
+"yourRegisteredContactsEmailPlaceholder" = "email@mail.com";
 "yourRegisteredContactsAddress" = "Address:";
 "yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Address 2";
 "yourRegisteredContactsContactType" = "Contact Type";
@@ -214,7 +214,7 @@ even when you’re gone.";
 "newFavoriteEnterTitlePlaceholder" = "Title";
 "newFavoriteFavouriteSample" = "Author/Singer/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Author/Singer/Director:";
-"newFavoriteLink" = "Nota:";
+"newFavoriteLink" = "Note:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "My Favorites";
 "favoriteDetailFirstOptionTitle" = "Title:";
@@ -313,7 +313,7 @@ even when you’re gone.";
 "contactCreatedButtonTitle" = "Continue";
 
 // Cards types
-"cardType1" = "Card";
+"cardType1" = "Letter";
 "cardType2" = "Will";
 "cardType3" = "Other";
 
@@ -328,7 +328,7 @@ even when you’re gone.";
 "memberDetailsPhone" = "Phone:";
 "memberDetailsEmail" = "Email:";
 "memberDetailsDelete" = "Delete";
-"memberDetailsBack" = "Return";
+"memberDetailsBack" = "Back";
 "memberDetailsAreYouSureToDeleteWarning" = "Warning";
 "memberDetailsAreYouSureToDelete" = "Are you sure you want to delete it?";
 "memberDetailsmemberDetailsAreYouSureToDeleteYes" = "Yes";
@@ -376,7 +376,7 @@ even when you’re gone.";
 "taskDetailsDetail" = "Detail:";
 "taskDetailsMarkHasDone" = "Indicate that it was done";
 "taskDetailsSelectFile" = "Select File";
-"taskDetailsBack" = "Return";
+"taskDetailsBack" = "Back";
 "taskDetailsDone" = "Done";
 "taskDetailsDelete" = "Delete";
 

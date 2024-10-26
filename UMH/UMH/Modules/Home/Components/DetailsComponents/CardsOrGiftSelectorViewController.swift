@@ -42,11 +42,11 @@ class CardsOrGiftSelectorViewController: UIViewController {
     }
     
     @IBAction func cardsAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .cardsList, delegate: self), animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .newGift, delegate: self), animated: true)
     }
     
     @IBAction func giftAction(_ sender: Any) {
-        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .newGift, delegate: self), animated: true)
+        self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .cardsList, delegate: self), animated: true)
     }
 }
 

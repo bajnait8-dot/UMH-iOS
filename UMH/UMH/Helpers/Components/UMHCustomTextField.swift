@@ -33,7 +33,6 @@ class UMHCustomTextField: UITextField, UITextFieldDelegate {
         layer.borderWidth = 1
         layer.borderColor = UIColor(red: 0.933, green: 0.933, blue: 0.949, alpha: 1).cgColor
         
-        // Adjusted padding
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: frame.height))
         leftView = paddingView
         leftViewMode = .always

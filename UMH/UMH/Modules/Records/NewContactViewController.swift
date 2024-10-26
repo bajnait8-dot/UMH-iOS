@@ -59,6 +59,8 @@ extension NewContactViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
         
+        emailLabel.text = NSLocalizedString("yourRegisteredContactsEmail", comment: "")
+        
         emailTextField.configureKeyboard(type: .emailAddress)
         cellPhoneTextField.configureKeyboard(type: .numberPad)
         
@@ -88,7 +90,6 @@ extension NewContactViewController {
         fullNameTextField.placeholder = NSLocalizedString("yourRegisteredContactsEnterNamePlaceholder", comment: "")
         cellPhoneLabel.text = NSLocalizedString("yourRegisteredContactsPhone", comment: "")
         cellPhoneTextField.placeholder = NSLocalizedString("yourRegisteredContactsPhonePlaceholder", comment: "")
-        emailTextField.placeholder = NSLocalizedString("yourRegisteredContactsEmail", comment: "")
         emailTextField.placeholder = NSLocalizedString("yourRegisteredContactsEmailPlaceholder", comment: "")
         addressLabel.text = NSLocalizedString("yourRegisteredContactsAddress", comment: "")
         addressTextField.placeholder = NSLocalizedString("yourRegisteredContactsAddressPlaceholder", comment: "")

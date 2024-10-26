@@ -78,14 +78,14 @@
                         <action selector="helpAction:" destination="-1" eventType="touchUpInside" id="v3I-Al-UAF"/>
                     </connections>
                 </button>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cardImageLock" translatesAutoresizingMaskIntoConstraints="NO" id="wHF-e8-ZZC">
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="distributionsicon" translatesAutoresizingMaskIntoConstraints="NO" id="wHF-e8-ZZC">
                     <rect key="frame" x="16" y="246" width="100" height="100"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="100" id="Crf-Fi-1Hs"/>
                         <constraint firstAttribute="width" constant="100" id="lzs-lR-GRF"/>
                     </constraints>
                 </imageView>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cardImageLock" translatesAutoresizingMaskIntoConstraints="NO" id="bco-UI-PoU">
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dreamsIcon" translatesAutoresizingMaskIntoConstraints="NO" id="bco-UI-PoU">
                     <rect key="frame" x="16" y="385" width="100" height="100"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="100" id="U52-gt-9v2"/>
@@ -212,7 +212,8 @@
         </view>
     </objects>
     <resources>
-        <image name="cardImageLock" width="30" height="30"/>
+        <image name="distributionsicon" width="110" height="110"/>
+        <image name="dreamsIcon" width="110" height="110"/>
         <image name="helpNavigation" width="24" height="24"/>
         <image name="legacyNewImage" width="363" height="233"/>
         <image name="onlylogo" width="119" height="119"/>
