@@ -181,36 +181,26 @@ extension ProfileDetailsViewController {
     
     private func toogleEditButton() {
         if !isEditingMode {
-            // Almacena los valores originales
             originalName = nameTextField.text
             originalEmail = emailTextField.text
             originalCellPhone = cellPhoneTextField.text
             originalSocialSecurityNumber = socialSecurityNumberTextField.text
             originalState = statePicker.text
-            
-            // Habilita la edición de los campos de texto
             toggleTextFieldEditing(nameTextField)
             toggleTextFieldEditing(emailTextField)
             toggleTextFieldEditing(cellPhoneTextField)
             toggleTextFieldEditing(socialSecurityNumberTextField)
             toggleTextFieldEditing(statePicker)
-            
-            // Cambia el título del botón y la imagen
             editButton.setTitle("Save", for: .normal)
             editButton.setImage(UIImage(named: "SaveProfile"), for: .normal)
             isEditingMode = true
         } else {
-            if hasUnsavedChanges() {
-                saveData()
-            }
-            // Desactiva la edición de los campos de texto
+            saveData()
             toggleTextFieldEditing(nameTextField)
             toggleTextFieldEditing(emailTextField)
             toggleTextFieldEditing(cellPhoneTextField)
             toggleTextFieldEditing(socialSecurityNumberTextField)
             toggleTextFieldEditing(statePicker)
-            
-            // Cambia el título del botón y la imagen de nuevo a "Edit"
             editButton.setTitle("Edit", for: .normal)
             editButton.setImage(UIImage(named: "EditProfile"), for: .normal)
             isEditingMode = false
@@ -261,7 +251,7 @@ extension ProfileDetailsViewController {
         textField.layer.cornerRadius = 8.0
         textField.tintColor = UIColor.black
         textField.placeholder = placeholder
-        textField.isEnabled = true
+        textField.isEnabled = false
     }
     
     private func toggleTextFieldEditing(_ textField: UITextField) {
