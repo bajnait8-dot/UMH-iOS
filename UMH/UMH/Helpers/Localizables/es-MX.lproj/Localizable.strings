@@ -40,6 +40,8 @@
 "signUpSuccessSubTitle" = "Ahora puedes preservar y compartir tus recuerdos y legados con tus seres queridos";
 "signUpErrorTitle" = "Algo Falló...";
 "signUpErrorSubTitle" = "Por favor, inténtalo nuevamente ó contacta a soporte para obtener ayuda.";
+"noInternetConnectionModalTitle" = "¡Sin conexión a internet!";
+"noInternetConnectionModalMessage" = "Puede iniciar sesión con funcionalidad limitada ingresando su PIN";
 
 // Login
 "loginEnterYourMail" = "Ingresa tu correo";
@@ -86,7 +88,9 @@
 "genericAccountCanAccessToYourInformationMessage" = "Este contacto podrá solicitar acceso a tu\ninformación";
 "genericResetPasswordSuccessTile" = "¡Listo!";
 "genericResetPasswordSuccessMessage" = "Se ha enviado un correo para restablecer la contraseña";
-"genericModalCreateLegacyContactMessage" = "Registra un usuario que pueda solicitar acceso a tu información";
+"genericModalCreateLegacyContactMessage" = "Confiar a alguien tu corazón es algo profundo. Este pin otorga acceso a tus notas personales y cartas, asegurando que tus pensamientos y sentimientos sean apreciados y comprendidos, incluso cuando ya no estés.";
+"genericLimitedAccessTitle" = "¡Acceso limitado!";
+"genericLimitedAccessMessage" = "¡Si se encuentra en otro país, le agradecemos su comprensión!\nInténtelo nuevamente cuando se encuentre en los EE. UU.";
 
 // Search account
 "searchAccountEnterMail" = "Ingresa un correo";
@@ -122,7 +126,7 @@
 
 // TabBar
 "profileTabBar" = "Yo";
-"homeTabBar" = "¿Quien y que?";
+"essenceTabBarTitle" = "Esencia";
 "homeMainView" = "Home";
 "lettersTabBar" = "Cartas";
 "legacyTabBar" = "Legado";
@@ -194,7 +198,7 @@
 "yourRegisteredContactsPhone" = "Ingresa su número celular";
 "yourRegisteredContactsPhonePlaceholder" = "10 digitos";
 "yourRegisteredContactsEmail" = "Ingresa su correo";
-"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsEmailPlaceholder" = "email@mail.com";
 "yourRegisteredContactsAddress" = "Domicilio:";
 "yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Adress 2";
 "yourRegisteredContactsContactType" = "Tipo de Contacto";
@@ -209,7 +213,7 @@
 "newFavoriteEnterTitlePlaceholder" = "Titulo";
 "newFavoriteFavouriteSample" = "Autor/Cantante/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Autor/Cantante/Director:";
-"newFavoriteLink" = "Note:";
+"newFavoriteLink" = "Nota:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "Mis Favoritos";
 "favoriteDetailFirstOptionTitle" = "Titulo:";
@@ -351,12 +355,12 @@
 "profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
 
 // PIN
-"pinCreationTitleModal" = "¡Listo!";
-"pinCreationMessage" = "Se ha creado con éxito, ahora puedes acceder offline con este PIN";
+"pinCreationTitleModal" = "¡Creado correctamente!";
+"pinCreationMessage" = "Comparte este pin y disfruta de acceso de emergencia durante 24 a 48 horas. Esto garantiza que puedas compartirlo de forma segura y sin problemas cuando sea necesario.";
 "pinCreationButtonTitle" = "Continuar";
 
 // Legacy
-"legacyFullnameTitle" = "Ingrese el nombre de la persona en quien confía";
+"legacyFullnameTitle" = "Ingresa su nombre completo";
 "legacyFullnamePlaceHolder" = "Nombre completo";
 "legacyMailTitle" = "Ingrese el mail de la persona en quien confía";
 "legacyMailPlaceHolder" = "email@mail.com";
@@ -395,3 +399,8 @@
 "homeGiftsSection" = "Regalos";
 "homeNotesSection" = "Notas";
 "addLetterBanner" = "Agregar carta +";
+
+// Offline PIN
+"errorPinNoGenerated" = "No ha generado un PIN, necesita iniciar sesión y generar un PIN para poder usar esta función";
+"errorPINEnterAPIN" = "Por favor, introduzca un PIN válido";
+"errorWrongPIN" = "El PIN introducido es incorrecto";

@@ -13,14 +13,14 @@ class OfflineUserDataManager {
     
     func saveUserData(_ userData: OfflineUserDataModel) {
         let context = CoreDataManager.shared.managedObjectContext
-        let fetchRequest: NSFetchRequest<OfflineUserData> = OfflineUserData.fetchRequest()
+        let fetchRequest: NSFetchRequest<OfflineData> = OfflineData.fetchRequest()
         
         do {
             let entities = try context.fetch(fetchRequest)
             if let existingEntity = entities.first {
                 userData.updateEntity(existingEntity)
             } else {
-                let newEntity = OfflineUserData(context: context)
+                let newEntity = OfflineData(context: context)
                 userData.updateEntity(newEntity)
             }
             

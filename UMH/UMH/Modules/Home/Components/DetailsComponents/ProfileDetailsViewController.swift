@@ -17,19 +17,19 @@ class ProfileDetailsViewController: UIViewController {
     @IBOutlet weak var editButton: UIButton!
     @IBOutlet weak var nameStack: UIStackView!
     @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var nameTextField: UITextField!
+    @IBOutlet weak var nameTextField: UMHCustomTextField!
     @IBOutlet weak var emailStack: UIStackView!
     @IBOutlet weak var emailLabel: UILabel!
-    @IBOutlet weak var emailTextField: UITextField!
+    @IBOutlet weak var emailTextField: UMHCustomTextField!
     @IBOutlet weak var cellPhoneStack: UIStackView!
     @IBOutlet weak var cellPhoneLabel: UILabel!
-    @IBOutlet weak var cellPhoneTextField: UITextField!
+    @IBOutlet weak var cellPhoneTextField: UMHCustomTextField!
     @IBOutlet weak var socialSecurityNumberStack: UIStackView!
     @IBOutlet weak var socialSecurityNumberLabel: UILabel!
-    @IBOutlet weak var socialSecurityNumberTextField: UITextField!
+    @IBOutlet weak var socialSecurityNumberTextField: UMHCustomTextField!
     @IBOutlet weak var stateStack: UIStackView!
     @IBOutlet weak var stateLabel: UILabel!
-    @IBOutlet weak var statePicker: UITextField!
+    @IBOutlet weak var statePicker: UMHCustomTextField!
     @IBOutlet weak var profileImage: UIImageView!
     
     var viewModel: ProfileMainViewModel?
@@ -107,6 +107,10 @@ extension ProfileDetailsViewController {
     
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        
+        emailTextField.configureKeyboard(type: .emailAddress)
+        cellPhoneTextField.configureKeyboard(type: .numberPad)
+        
         scrollView.backgroundColor = .white
         scrollViewContainer.backgroundColor = .white
         mainView.backgroundColor = .white
@@ -127,19 +131,22 @@ extension ProfileDetailsViewController {
         statesPickerView.dataSource = self
         statePicker.inputView = statesPickerView
         mainView.backgroundColor = UIColor(fromHex: "#F6F7F8")
-        configureStackView(nameStack, borderColor: "#EEEEF2")
+        // EEEEF2
+        configureStackView(nameStack, borderColor: "#FFFFF")
         configureTextField(nameTextField, placeholder: NSLocalizedString("nameAndLastNameProfile", comment: ""))
         
-        configureStackView(emailStack, borderColor: "#EEEEF2")
+        configureStackView(emailStack, borderColor: "#FFFFF")
         configureTextField(emailTextField, placeholder: NSLocalizedString("emailProfile", comment: ""))
         
-        configureStackView(cellPhoneStack, borderColor: "#EEEEF2")
+        configureStackView(cellPhoneStack, borderColor: "#FFFFF")
         configureTextField(cellPhoneTextField, placeholder: NSLocalizedString("phoneProfile", comment: ""))
         
-        configureStackView(socialSecurityNumberStack, borderColor: "#EEEEF2")
+        configureStackView(socialSecurityNumberStack, borderColor: "#FFFFF")
         configureTextField(socialSecurityNumberTextField, placeholder: "00000000")
         
-        configureStackView(stateStack, borderColor: "#EEEEF2")
+        socialSecurityNumberTextField.delegate = self
+        
+        configureStackView(stateStack, borderColor: "#FFFFF")
         configureTextField(statePicker, placeholder: NSLocalizedString("yesnoProfileOptions", comment: ""))
     }
     
@@ -174,36 +181,26 @@ extension ProfileDetailsViewController {
     
     private func toogleEditButton() {
         if !isEditingMode {
-            // Almacena los valores originales
             originalName = nameTextField.text
             originalEmail = emailTextField.text
             originalCellPhone = cellPhoneTextField.text
             originalSocialSecurityNumber = socialSecurityNumberTextField.text
             originalState = statePicker.text
-            
-            // Habilita la edición de los campos de texto
             toggleTextFieldEditing(nameTextField)
             toggleTextFieldEditing(emailTextField)
             toggleTextFieldEditing(cellPhoneTextField)
             toggleTextFieldEditing(socialSecurityNumberTextField)
             toggleTextFieldEditing(statePicker)
-            
-            // Cambia el título del botón y la imagen
             editButton.setTitle("Save", for: .normal)
             editButton.setImage(UIImage(named: "SaveProfile"), for: .normal)
             isEditingMode = true
         } else {
-            if hasUnsavedChanges() {
-                saveData()
-            }
-            // Desactiva la edición de los campos de texto
+            saveData()
             toggleTextFieldEditing(nameTextField)
             toggleTextFieldEditing(emailTextField)
             toggleTextFieldEditing(cellPhoneTextField)
             toggleTextFieldEditing(socialSecurityNumberTextField)
             toggleTextFieldEditing(statePicker)
-            
-            // Cambia el título del botón y la imagen de nuevo a "Edit"
             editButton.setTitle("Edit", for: .normal)
             editButton.setImage(UIImage(named: "EditProfile"), for: .normal)
             isEditingMode = false
@@ -248,10 +245,11 @@ extension ProfileDetailsViewController {
     
     private func configureTextField(_ textField: UITextField, placeholder: String) {
         textField.borderStyle = .none
-        textField.backgroundColor = UIColor.clear
-        textField.layer.borderWidth = 0.0
-        textField.layer.borderColor = UIColor.clear.cgColor
-        textField.tintColor = UIColor.clear
+        textField.backgroundColor = UIColor.white
+        textField.layer.borderWidth = 1.0
+        textField.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
+        textField.layer.cornerRadius = 8.0
+        textField.tintColor = UIColor.black
         textField.placeholder = placeholder
         textField.isEnabled = false
     }
@@ -438,9 +436,7 @@ extension ProfileDetailsViewController: UIPickerViewDataSource, UIPickerViewDele
                     return false
                 }
                 let nonDigitCharacters = CharacterSet.decimalDigits.inverted
-                if updatedText.rangeOfCharacter(from: nonDigitCharacters) != nil {
-                    return false
-                }
+                return updatedText.rangeOfCharacter(from: nonDigitCharacters) == nil
             }
         }
         return true

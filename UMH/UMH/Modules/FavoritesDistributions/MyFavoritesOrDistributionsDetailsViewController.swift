@@ -12,16 +12,16 @@ class MyFavoritesOrDistributionsDetailsViewController: UIViewController {
     @IBOutlet weak var titleHeader: UILabel!
     @IBOutlet weak var firstStack: UIStackView!
     @IBOutlet weak var firstTitle: UILabel!
-    @IBOutlet weak var firstTextField: UITextField!
+    @IBOutlet weak var firstTextField: UMHCustomTextField!
     @IBOutlet weak var secondStack: UIStackView!
     @IBOutlet weak var secondTitle: UILabel!
-    @IBOutlet weak var secondTextField: UITextField!
+    @IBOutlet weak var secondTextField: UMHCustomTextField!
     @IBOutlet weak var thirdStack: UIStackView!
     @IBOutlet weak var thirdTitle: UILabel!
-    @IBOutlet weak var thirdTextField: UITextField!
+    @IBOutlet weak var thirdTextField: UMHCustomTextField!
     @IBOutlet weak var fourthStack: UIStackView!
     @IBOutlet weak var fourthTitle: UILabel!
-    @IBOutlet weak var fourthTextField: UITextField!
+    @IBOutlet weak var fourthTextField: UMHCustomTextField!
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var fiveStack: UIStackView!

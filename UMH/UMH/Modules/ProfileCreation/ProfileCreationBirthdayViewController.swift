@@ -11,7 +11,7 @@ class ProfileCreationBirthdayViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var textField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
@@ -43,6 +43,7 @@ extension ProfileCreationBirthdayViewController {
         textField.placeholder = NSLocalizedString("signUpProfileCreationBirthdayPlaceholder", comment: "")
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         backButton.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
+        imageView.image = UIImage(named: "signupBirthDayAccountCreation")
     }
     
     private func registerUser() {

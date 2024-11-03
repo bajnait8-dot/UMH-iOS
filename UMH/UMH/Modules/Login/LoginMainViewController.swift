@@ -11,12 +11,13 @@ class LoginMainViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var enterYourMail: UILabel!
-    @IBOutlet weak var mailTextField: UITextField!
+    @IBOutlet weak var mailTextField: UMHCustomTextField!
     @IBOutlet weak var passwordLabel: UILabel!
-    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UMHCustomTextField!
     @IBOutlet weak var resetPassword: UIButton!
     @IBOutlet weak var login: UIButton!
     @IBOutlet weak var back: UIButton!
+    @IBOutlet weak var pinProviderOutlet: UIButton!
     
     var model: LoginViewModel!
     
@@ -24,6 +25,11 @@ class LoginMainViewController: UIViewController {
         super.viewDidLoad()
         setupUI()
         setupLoaderView()
+    }
+    
+    @IBAction func pinProviderAction(_ sender: Any) {
+        let vc = ViewControllerFactory.pinProviderLogin
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func resetPasswordAction(_ sender: Any) {
@@ -37,6 +43,7 @@ class LoginMainViewController: UIViewController {
 
 extension LoginMainViewController {
     private func setupUI() {
+        passwordTextField.isPasswordField = true
         isButtonEnabled(login, isEnabled: false)
         mailTextField.addTarget(self, action: #selector(emailTextFieldDidChange(_:)), for: .editingChanged)
         passwordTextField.addTarget(self, action: #selector(passwordTextFieldDidChange(_:)), for: .editingChanged)
@@ -79,7 +86,10 @@ extension LoginMainViewController {
                 self.model.getAndUpdateUserData { [weak self] error in
                     guard let self = self else { return }
                     DispatchQueue.main.async {
-                        if let error = error {
+                        let localSecurityManager = LocalSecurityManager()
+                        let uid = self.model?.firebaseManager.auth.currentUser?.uid
+                        if localSecurityManager.saveUID(uid ?? "") { }
+                        if error != nil {
                             self.hideLoader()
                             self.navigationController?.pushViewController(ViewControllerFactory.genericSuccessWhiteModal(type: .accountWelcome, userName: "", delegate: self), animated: true)
                         } else {

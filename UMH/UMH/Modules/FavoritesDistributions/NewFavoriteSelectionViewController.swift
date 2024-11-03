@@ -11,11 +11,11 @@ class NewFavoriteSelectionViewController: UIViewController {
     
     @IBOutlet weak var myFavoritesHeaderLabel: UILabel!
     @IBOutlet weak var elementTypeLabel: UILabel!
-    @IBOutlet weak var elementTypePicker: UITextField!
+    @IBOutlet weak var elementTypePicker: UMHCustomTextField!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var descriptionLabel: UILabel!
-    @IBOutlet weak var descriptionTextField: UITextField!
+    @IBOutlet weak var descriptionTextField: UMHCustomTextField!
     @IBOutlet weak var linkLabel: UILabel!
     @IBOutlet weak var noteTextView: UITextView!
     @IBOutlet weak var continueOutlet: UIButton!
@@ -53,6 +53,8 @@ extension NewFavoriteSelectionViewController {
         noteTextView.layer.borderWidth = 2.0
         noteTextView.layer.borderColor = UIColor(fromHex: "#EEEEF2").cgColor
         
+        
+        titleLabel.text = NSLocalizedString("newFavoriteEnterTitle", comment: "")
         linkLabel.text = NSLocalizedString("newFavoriteLink", comment: "")
         elementTypeLabel.text = NSLocalizedString("newFavoriteFavouriteElementType", comment: "")
         myFavoritesHeaderLabel.text = NSLocalizedString("newFavoriteTitleHeader", comment: "")

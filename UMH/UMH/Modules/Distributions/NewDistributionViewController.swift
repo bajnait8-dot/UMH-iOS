@@ -12,13 +12,13 @@ class NewDistributionViewController: UIViewController {
     @IBOutlet weak var titleHeader: UILabel!
     @IBOutlet weak var firstStack: UIStackView!
     @IBOutlet weak var firstLabel: UILabel!
-    @IBOutlet weak var firstTextField: UITextField!
+    @IBOutlet weak var firstTextField: UMHCustomTextField!
     @IBOutlet weak var secondStack: UIStackView!
     @IBOutlet weak var secondLabel: UILabel!
-    @IBOutlet weak var secondTextField: UITextField!
+    @IBOutlet weak var secondTextField: UMHCustomTextField!
     @IBOutlet weak var thirdStack: UIStackView!
     @IBOutlet weak var thirdLabel: UILabel!
-    @IBOutlet weak var thirdTextfield: UITextField!
+    @IBOutlet weak var thirdTextfield: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     
@@ -46,6 +46,7 @@ class NewDistributionViewController: UIViewController {
 
 extension NewDistributionViewController {
     private func setupUI() {
+        secondTextField.configureKeyboard(type: .numberPad)
         let firstPickerView = UIPickerView()
         firstPickerView.delegate = self
         firstPickerView.dataSource = self

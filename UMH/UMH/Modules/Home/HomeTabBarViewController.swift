@@ -39,7 +39,7 @@ extension HomeTabBarViewController {
     private func setupTabBar() {
         let profileMain = ViewControllerFactory.profileMain
         let cardsOrGiftsSelector = ViewControllerFactory.cardsOrGiftsSelector
-        let homeMainView = ViewControllerFactory.homeMainView()
+        let homeMainView = ViewControllerFactory.newHomeView()
         let favoritesOrNotesSelector = ViewControllerFactory.favoritesOrNotes
         let legacy = ViewControllerFactory.distributionsTabBarView
         
@@ -52,8 +52,8 @@ extension HomeTabBarViewController {
         
         guard let items = self.tabBar.items else { return }
         
-        let images = ["profileImageHome", "lettersImage", "homeTabBarIcon", "homeImage", "legacyImage"]
-        let titles = ["profileTabBar", "lettersTabBar", "homeMainView", "homeTabBar", "legacyTabBar"].map { NSLocalizedString($0, comment: "") }
+        let images = ["profileImageHome", "lettersImage", "homeTabBarIcon", "essenceIcon", "legacyImage"]
+        let titles = ["profileTabBar", "lettersTabBar", "homeMainView", "essenceTabBarTitle", "legacyTabBar"].map { NSLocalizedString($0, comment: "") }
         
         for (index, item) in items.enumerated() {
             if index < images.count {
@@ -64,9 +64,26 @@ extension HomeTabBarViewController {
             }
         }
         
+        // Style
         self.tabBar.backgroundColor = UIColor(fromHex: "#434E60")
-        self.tabBar.tintColor = UIColor(fromHex: "#7FA3D3")
-        self.tabBar.unselectedItemTintColor = UIColor(fromHex: "#FFFEFC")
+        self.tabBar.tintColor = UIColor(fromHex: "#273B80")
+        self.tabBar.unselectedItemTintColor = UIColor(fromHex: "#999999")
+        
+        // Corner Radius
+        self.tabBar.layer.cornerRadius = 20
+        self.tabBar.layer.masksToBounds = true
+        self.tabBar.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        
+        // Border
+        self.tabBar.layer.borderWidth = 0.5
+        self.tabBar.layer.borderColor = UIColor(fromHex: "#EFEFF0").cgColor
+        
+        // Shawod
+        self.tabBar.layer.shadowColor = UIColor.black.cgColor
+        self.tabBar.layer.shadowOffset = CGSize(width: 0, height: 3)
+        self.tabBar.layer.shadowOpacity = 0.25
+        self.tabBar.layer.shadowRadius = 25
+        tabBar.clipsToBounds = false
     }
     
     func setTabBarHeight(height: CGFloat) {
@@ -80,13 +97,13 @@ extension HomeTabBarViewController {
         
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(fromHex: "#434E60")
+        appearance.backgroundColor = UIColor.white
         
         let normalAttributes: [NSAttributedString.Key: Any] = [
-            .foregroundColor: UIColor(fromHex: "#FFFEFC")
+            .foregroundColor: UIColor(hex: "#999999")
         ]
         let selectedAttributes: [NSAttributedString.Key: Any] = [
-            .foregroundColor: UIColor(fromHex: "#7FA3D3")
+            .foregroundColor: UIColor(fromHex: "#273B80")
         ]
         
         appearance.stackedLayoutAppearance.normal.titleTextAttributes = normalAttributes

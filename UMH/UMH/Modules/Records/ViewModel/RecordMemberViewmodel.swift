@@ -19,7 +19,7 @@ final class RecordMemberViewmodel {
 
 // MARK: - Add family member
 extension RecordMemberViewmodel {
-    final func addFamilyMember(email: String?, name: String?, phone: String?, relationship: String?, completion: @escaping (Error?) -> Void) {
+    final func addFamilyMember(email: String?, name: String?, phone: String?, relationship: String?, imageUrl: String?, completion: @escaping (Error?) -> Void) {
         guard let bearerToken = credentialManager.bearerToken else { return }
         guard let familyTreeInternalValue = credentialManager.idGeneratedToUseOnfamilyTree else { return }
         let headers = [
@@ -57,7 +57,8 @@ extension RecordMemberViewmodel {
                     Constants.APIEnvironment.AddFamilyMembersInformation.writerOf: "",
                     Constants.APIEnvironment.AddFamilyMembersInformation.partnerOf: "\(familyTreeInternalValue)",
                     Constants.APIEnvironment.AddFamilyMembersInformation.knows: "",
-                    Constants.APIEnvironment.AddFamilyMembersInformation.dateAdded: ""
+                    Constants.APIEnvironment.AddFamilyMembersInformation.dateAdded: "",
+                    Constants.APIEnvironment.AddFamilyMembersInformation.imageUrl: imageUrl ?? ""
                 ]
             ]
         ]

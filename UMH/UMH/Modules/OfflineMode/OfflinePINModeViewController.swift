@@ -11,7 +11,7 @@ class OfflinePINModeViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var textField: UITextField!
+    @IBOutlet weak var textField: UMHCustomTextField!
     @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
     
@@ -34,6 +34,7 @@ class OfflinePINModeViewController: UIViewController {
 extension OfflinePINModeViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        textField.isPasswordField = true
         textField.delegate = self
         textField.layer.cornerRadius = 25
         textField.layer.masksToBounds = true
@@ -52,20 +53,21 @@ extension OfflinePINModeViewController {
     }
     
     private func validateOfflinePin() {
-        guard let enteredPinString = textField.text, let enteredPin = Int(enteredPinString) else {
+        guard let enteredPin = textField.text, !enteredPin.isEmpty else {
+            showAlert(message: NSLocalizedString("Error", comment: NSLocalizedString("errorPINEnterAPIN", comment: "")))
             return
         }
         
-        guard let savedPinString = localSecurityManager.readPIN(), let savedPin = Int(savedPinString) else {
+        guard let savedPin = localSecurityManager.readPIN(), !savedPin.isEmpty else {
+            showAlert(message: NSLocalizedString("Error", comment: NSLocalizedString("errorPinNoGenerated", comment: "")))
             return
         }
         
         if enteredPin == savedPin {
-            CredentialManager.shared.userComesFromSignUp = true
-            CredentialManager.shared.userComesFromOfflineMode = true
-            self.navigationController?.pushViewController(ViewControllerFactory.homeTabBar(), animated: true)
+            // Navigation
+            self.navigationController?.pushViewController(ViewControllerFactory.informationListTypeSelector(type: .cardsList, delegate: self), animated: true)
         } else {
-            showAlert(message: NSLocalizedString("wrongPin", comment: ""))
+            showAlert(message: NSLocalizedString("Error", comment: NSLocalizedString("errorWrongPIN", comment: "")))
         }
     }
     
@@ -82,5 +84,32 @@ extension OfflinePINModeViewController: UITextFieldDelegate {
         let currentText = textField.text ?? ""
         let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
         return newText.count <= 4
+    }
+}
+
+extension OfflinePINModeViewController: InformationListGenericViewControllerDelegate {
+    func newCard(_ viewController: InformationListGenericViewController, type: InformationListGenericType) {
+        switch type {
+        case .newTask:
+            break
+        case .distributions:
+            break
+        case .favorites:
+            break
+        case .newGift:
+            break
+        case .notesAndMoreStuff:
+            break
+        case .familiarInformation:
+            break
+        case .importantContacts:
+            break
+        case .cardsList:
+            self.navigationController?.pushViewController(ViewControllerFactory.newCard1sthStep, animated: true)
+        }
+    }
+    
+    func backButton(_ viewController: InformationListGenericViewController) {
+        self.navigationController?.popViewController(animated: true)
     }
 }

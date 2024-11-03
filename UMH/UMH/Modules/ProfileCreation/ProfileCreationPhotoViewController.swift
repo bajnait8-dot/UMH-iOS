@@ -55,7 +55,7 @@ extension ProfileCreationPhotoViewController {
         selfie.setTitle(NSLocalizedString("signUpProfileCreationPhotoTakeSelfie", comment: ""), for: .normal)
         continueButton.setTitle(NSLocalizedString("continueButton", comment: ""), for: .normal)
         back.setTitle(NSLocalizedString("backButton", comment: ""), for: .normal)
-        imageView.image = UIImage(named: "SignUpProfilePhoto")
+        imageView.image = UIImage(named: "signupProfileCreationPhoto")
         imageView.contentMode = .scaleAspectFill
         imageView.makeCircular()
     }

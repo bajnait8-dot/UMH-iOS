@@ -6,14 +6,15 @@
 //
 
 import UIKit
+import CoreData
 
 class NewCardInformationViewController: UIViewController {
 
     @IBOutlet weak var newCardHeader: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var titleTextField: UMHCustomTextField!
     @IBOutlet weak var destinationLabel: UILabel!
-    @IBOutlet weak var cardFirstPicker: UITextField!
+    @IBOutlet weak var cardFirstPicker: UMHCustomTextField!
     @IBOutlet weak var cardType: UILabel!
     @IBOutlet weak var cardTypeTextField: UITextField!
     @IBOutlet weak var continueButton: UIButton!
@@ -35,11 +36,13 @@ class NewCardInformationViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        let cardTitle = titleTextField.text
-        let cardDestination = cardFirstPicker.text
-        if let cardTitleComprobation = cardTitle, !cardTitleComprobation.isEmpty {
-            self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep(cardTitle: cardTitle ?? "", cardDestinationName: cardDestination ?? ""), animated: true)
+        guard let cardTitle = titleTextField.text, !cardTitle.isEmpty,
+              let cardDestination = cardFirstPicker.text,
+              let cardType = cardTypeTextField.text else {
+            return
         }
+        saveCard(title: cardTitle, destination: cardDestination, type: cardType)
+        self.navigationController?.pushViewController(ViewControllerFactory.newCardSecondStep(cardTitle: cardTitle, cardDestinationName: cardDestination), animated: true)
     }
     
     @IBAction func afterAction(_ sender: Any) {
@@ -87,6 +90,24 @@ extension NewCardInformationViewController {
         cardTypeTextField.placeholder = NSLocalizedString("yourCardsCreateCardUploadDocument", comment: "")
         
         setupTapGesture()
+    }
+    
+    private func saveCard(title: String, destination: String, type: String) {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let uid = viewModel?.firebaseManager.auth.currentUser?.uid
+        let context = appDelegate.persistentContainer.viewContext
+        let newCard = OfflineLetter(context: context)
+        newCard.title = title
+        newCard.destination = destination
+        newCard.type = type
+        newCard.uid = uid
+        
+        do {
+            try context.save()
+            print("Card saved successfully")
+        } catch {
+            print("Failed to save card: \(error)")
+        }
     }
     
     private func createPickerToolbar(selector: Selector) -> UIToolbar {

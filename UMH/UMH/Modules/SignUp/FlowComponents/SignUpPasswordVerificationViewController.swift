@@ -11,9 +11,9 @@ class SignUpPasswordVerificationViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UMHCustomTextField!
     @IBOutlet weak var verificationCodeLabel: UILabel!
-    @IBOutlet weak var passwordVerificationTextField: UITextField!
+    @IBOutlet weak var passwordVerificationTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var checkBoxButton: UIButton!
     @IBOutlet weak var termnsLabel: UILabel!
@@ -108,6 +108,8 @@ extension SignUpPasswordVerificationViewController {
                     if let uid = uid {
                         UserDefaults.standard.setValue(uid, forKey: Constants.UserDefaultsKeys.firebaseUID)
                         self.model.firebaseManager.startListeningAuthState()
+                        let localSecurityManager = LocalSecurityManager()
+                        if localSecurityManager.saveUID(uid) { }
                         DispatchQueue.main.async {
                             self.model?.credentialsManager.userComesFromSignUp = true
                             self.model.credentialsManager.userCompletesTheirProfile = false

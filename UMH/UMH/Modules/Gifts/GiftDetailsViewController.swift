@@ -12,10 +12,10 @@ class GiftDetailsViewController: UIViewController {
     @IBOutlet weak var lovedPersonToGift: UILabel!
     @IBOutlet weak var reasonStackView: UIStackView!
     @IBOutlet weak var reasonLabel: UILabel!
-    @IBOutlet weak var lovedPersonTextField: UITextField!
+    @IBOutlet weak var lovedPersonTextField: UMHCustomTextField!
     @IBOutlet weak var specialOcassionStack: UIStackView!
     @IBOutlet weak var specialOcassionLabel: UILabel!
-    @IBOutlet weak var specialOcassionTextField: UITextField!
+    @IBOutlet weak var specialOcassionTextField: UMHCustomTextField!
     @IBOutlet weak var messageStack: UIStackView!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var messageTextView: UITextView!

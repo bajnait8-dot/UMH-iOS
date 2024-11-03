@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -20,6 +20,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenericErrorWhiteModalViewController" customModule="UMH" customModuleProvider="target">
             <connections>
+                <outlet property="backgroundImageView" destination="P6P-05-YuV" id="ojb-rW-XQN"/>
                 <outlet property="buttonsStack" destination="TU8-l1-vPH" id="VAa-R2-krH"/>
                 <outlet property="errorImageView" destination="C9S-yW-8la" id="i9R-Jy-iG2"/>
                 <outlet property="subTitleLabel" destination="WXe-PH-HFq" id="jUw-2a-TrD"/>
@@ -58,21 +59,20 @@
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Algo Falló..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uoW-ts-BGq">
                     <rect key="frame" x="16" y="23" width="343" height="55"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="55" id="Jwm-Tc-Zl8"/>
-                        <constraint firstAttribute="width" constant="343" id="sGa-EE-36b"/>
+                        <constraint firstAttribute="height" constant="55" id="7ax-Bf-SfY"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="Inter-SemiBold" family="Inter" pointSize="24"/>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WXe-PH-HFq">
-                    <rect key="frame" x="34" y="86" width="306" height="58.5"/>
+                    <rect key="frame" x="16" y="86" width="343" height="59"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="306" id="bSc-PB-TwN"/>
+                        <constraint firstAttribute="height" constant="59" id="ly7-lS-vgO"/>
                     </constraints>
                     <string key="text">Por favor, inténtalo nuevamente 
 ó 
-contacta a soporte para obtener ayuda."</string>
+contacta a soporte para obtener ayuda.</string>
                     <fontDescription key="fontDescription" name="Inter-Regular" family="Inter" pointSize="16"/>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
@@ -115,14 +115,15 @@ contacta a soporte para obtener ayuda."</string>
             <constraints>
                 <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="TU8-l1-vPH" secondAttribute="trailing" constant="27" id="Axy-XF-EsB"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="bottom" secondItem="rjP-9L-cGH" secondAttribute="bottom" constant="37" id="Ht6-NY-mf0"/>
+                <constraint firstItem="WXe-PH-HFq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="16" id="LNw-3l-WK0"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="trailing" secondItem="rjP-9L-cGH" secondAttribute="trailing" constant="18" id="RDd-dl-ZT9"/>
-                <constraint firstItem="WXe-PH-HFq" firstAttribute="top" secondItem="uoW-ts-BGq" secondAttribute="bottom" constant="8" id="XtM-6Y-wJg"/>
+                <constraint firstItem="WXe-PH-HFq" firstAttribute="top" secondItem="uoW-ts-BGq" secondAttribute="bottom" constant="8" id="Uiz-8P-Szq"/>
+                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="WXe-PH-HFq" secondAttribute="trailing" constant="16" id="Zd2-nc-wR0"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="top" secondItem="TU8-l1-vPH" secondAttribute="bottom" constant="14" id="Zjn-Zm-46V"/>
+                <constraint firstItem="uoW-ts-BGq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="16" id="b3v-J0-lV1"/>
+                <constraint firstItem="uoW-ts-BGq" firstAttribute="top" secondItem="rjP-9L-cGH" secondAttribute="top" constant="3" id="csI-Dm-LiZ"/>
                 <constraint firstItem="P6P-05-YuV" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" id="ff8-lK-O8i"/>
-                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="WXe-PH-HFq" secondAttribute="trailing" constant="35" id="g8r-uv-VVh"/>
-                <constraint firstItem="WXe-PH-HFq" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="34" id="iJ7-Sf-4HA"/>
-                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="uoW-ts-BGq" secondAttribute="trailing" constant="16" id="jPQ-qF-53M"/>
-                <constraint firstItem="uoW-ts-BGq" firstAttribute="top" secondItem="rjP-9L-cGH" secondAttribute="top" constant="3" id="mV5-PY-dZ0"/>
+                <constraint firstItem="rjP-9L-cGH" firstAttribute="trailing" secondItem="uoW-ts-BGq" secondAttribute="trailing" constant="16" id="h3B-Oh-uHp"/>
                 <constraint firstItem="TU8-l1-vPH" firstAttribute="leading" secondItem="rjP-9L-cGH" secondAttribute="leading" constant="27" id="qkO-cg-gbL"/>
             </constraints>
             <point key="canvasLocation" x="135.19999999999999" y="19.340329835082461"/>

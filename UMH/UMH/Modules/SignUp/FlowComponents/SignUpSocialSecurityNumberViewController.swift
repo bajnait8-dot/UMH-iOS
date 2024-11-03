@@ -11,9 +11,9 @@ class SignUpSocialSecurityNumberViewController: UIViewController {
     
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var superiorLabel: UILabel!
-    @IBOutlet weak var socialSecurityNumberTextField: UITextField!
+    @IBOutlet weak var socialSecurityNumberTextField: UMHCustomTextField!
     @IBOutlet weak var statesLabel: UILabel!
-    @IBOutlet weak var statePicker: UITextField!
+    @IBOutlet weak var statePicker: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var backButton: UIButton!
     

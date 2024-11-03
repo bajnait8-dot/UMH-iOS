@@ -26,6 +26,7 @@ class GenericErrorWhiteModalViewController: UIViewController {
     @IBOutlet weak var errorImageView: UIImageView!
     @IBOutlet weak var buttonsStack: UIStackView!
     @IBOutlet weak var supportContact: UIButton!
+    @IBOutlet weak var backgroundImageView: UIView!
     
     var type: ErrorwhiteModalType = .modalErrorFaill
     weak var delegate: GenericErrorWhiteModalDelegate?
@@ -60,9 +61,11 @@ class GenericErrorWhiteModalViewController: UIViewController {
 
 extension GenericErrorWhiteModalViewController {
     private func setupUI() {
-//        errorImageView.roundCorners([.bottomLeft, .bottomRight], radius: 20)
         errorImageView.backgroundColor = UIColor(fromHex: "#273B80")
-        errorImageView.contentMode = .scaleAspectFill
+        errorImageView.contentMode = .center
+        errorImageView.backgroundColor = .clear
+        view.backgroundColor = UIColor(fromHex: "#273B80")
+        backgroundImageView.backgroundColor = .clear
     }
     
     private func setupModal() {
@@ -72,7 +75,7 @@ extension GenericErrorWhiteModalViewController {
             titleLabel.text = NSLocalizedString("signUpErrorTitle", comment: "").localized
             subTitleLabel.text = NSLocalizedString("signUpErrorSubTitle", comment: "").localized
             tryAgainButton.setTitle(NSLocalizedString("tryAgainButton", comment: "").localized, for: .normal)
-            errorImageView.image = UIImage(named: "GenericErrorModal")
+            errorImageView.image = UIImage(named: "genericerrorImageHe")
             supportContact.isHidden = true
         case .accountNotFound:
             titleLabel.text = NSLocalizedString("searchAccountAccountNoResultsTitle", comment: "")

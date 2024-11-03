@@ -7,6 +7,7 @@
 
 import UIKit
 import PhotosUI
+import CoreData
 import MobileCoreServices
 import UniformTypeIdentifiers
 
@@ -24,11 +25,16 @@ class NewCardViewController: UIViewController {
     var cardTitle: String?
     var cardDestinationName: String?
     var selectedImage: UIImage?
+    var managedObjectContext: NSManagedObjectContext?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         cardTextView.delegate = self
         setupUI()
+        
+        if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+            managedObjectContext = appDelegate.persistentContainer.viewContext
+        }
     }
     
     @IBAction func addFileAction(_ sender: Any) {
@@ -81,6 +87,7 @@ extension NewCardViewController {
                                 self.uploadInformation()
                             })
                         } else {
+                            self.saveCardToCoreData(cardTitle: self.cardTitle ?? "", cardFamiliar: self.cardDestinationName ?? "", cardFileURL: photoURLString, cardMessage: description)
                             self.backToCardsLists()
                         }
                     })
@@ -96,9 +103,27 @@ extension NewCardViewController {
                         self.uploadInformation()
                     })
                 } else {
+                    self.saveCardToCoreData(cardTitle: self.cardTitle ?? "", cardFamiliar: self.cardDestinationName ?? "", cardFileURL: "", cardMessage: description)
                     self.backToCardsLists()
                 }
             })
+        }
+    }
+
+    private func saveCardToCoreData(cardTitle: String, cardFamiliar: String, cardFileURL: String?, cardMessage: String) {
+        guard let context = managedObjectContext else { return }
+        let uid = viewModel?.firebaseManager.auth.currentUser?.uid
+        let card = OfflineLetter(context: context)
+        card.title = cardTitle
+        card.destinationName = cardFamiliar
+        card.fileURL = cardFileURL
+        card.message = cardMessage
+        card.uid = uid
+
+        do {
+            try managedObjectContext?.save()
+        } catch {
+            print("Failed to save card: \(error.localizedDescription)")
         }
     }
     

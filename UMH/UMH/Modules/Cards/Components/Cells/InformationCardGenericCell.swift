@@ -104,6 +104,7 @@ extension InformationCardGenericCell {
             if let distribution = object as? DistributionResponseData {
                 titleLabel.text = distribution.distributionTo
                 subTitleLabel.text = "$\(distribution.distributionAmmount ?? "")"
+                initialsLabel.text = distribution.distributionTo?.first?.uppercased()
             }
         case .notesAndMoreStuff:
             break

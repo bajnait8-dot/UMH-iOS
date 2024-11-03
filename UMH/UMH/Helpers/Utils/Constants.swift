@@ -53,6 +53,7 @@ struct Constants {
             static let partnerOf = "partnerOf"
             static let knows = "knows"
             static let dateAdded = "dateAdded"
+            static let imageUrl = "imageUrl"
         }
         
         struct ContactInformation {
@@ -119,6 +120,7 @@ struct Constants {
             static let legacyID = "legacyID"
             static let legacyFullName = "legacyFullName"
             static let legacyEmail = "legacyEmail"
+            static let legacyBirthDay = "legacyBirthDay"
             static let legacyPhone = "legacyPhone"
             static let legacyPIN = "legacyPIN"
         }

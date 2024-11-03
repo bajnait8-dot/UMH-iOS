@@ -36,10 +36,12 @@
 "signUpTerms" = "By continuing I accept the Terms and Conditions and Privacy Notice.";
 "signUpBiometricsTitle" = "Sign in faster and more securely";
 "signUpBiometricsSubTitle" = "Use your biometrics to sign in next time";
-"signUpSuccessTitle" = "You have created your account!";
+"signUpSuccessTitle" = "You've created your account!";
 "signUpSuccessSubTitle" = "You can now preserve and share your memories and legacies with your loved ones";
 "signUpErrorTitle" = "Something went wrong...";
 "signUpErrorSubTitle" = "Please try again or contact support for help.";
+"noInternetConnectionModalTitle" = "No Internet Connection!";
+"noInternetConnectionModalMessage" = "You can log in with limited functionality by entering your PIN";
 
 // Login
 "loginEnterYourMail" = "Enter your email";
@@ -64,13 +66,13 @@
 "loginErrorButtonTitle" = "Ok";
 
 // SignUp profile creation
-"signUpProfileCreationNameTitle" = "What is your name?";
+"signUpProfileCreationNameTitle" = "What's your name?";
 "signUpProfileCreationNamePlaceholder" = "Enter your full name";
-"signUpProfileCreationBirthdayTitle" = "Your date of Birth?";
+"signUpProfileCreationBirthdayTitle" = "Your birth date? ";
 "signUpProfileCreationBirthdayPlaceholder" = "dd/mm/yy";
-"signUpProfileCreationPhotoTitle" = "We want to meet you, upload a photo to your profile";
-"signUpProfileCreationPhotoSelectPhoto" = "Select from my Gallery";
-"signUpProfileCreationPhotoTakeSelfie" = "Take Selfie";
+"signUpProfileCreationPhotoTitle" = "We want to get to know you, upload a photo for your profile.";
+"signUpProfileCreationPhotoSelectPhoto" = "Select from my gallery";
+"signUpProfileCreationPhotoTakeSelfie" = "Take a Selfie";
 
 // Generic modals
 "genericNoInternetModalTitle" = "No Internet Connection!";
@@ -85,8 +87,11 @@
 "genericAccountCanAccessToYourInformationTitle" = "Done!";
 "genericAccountCanAccessToYourInformationMessage" = "This contact may request access to your\ninformation";
 "genericResetPasswordSuccessTile" = "Done!";
-"genericResetPasswordSuccessMessage" = "A password reset email has been sent";
-"genericModalCreateLegacyContactMessage" = "Register a user who can request access to your information";
+"genericResetPasswordSuccessMessage" = "An email has been sent to reset your password";
+"genericModalCreateLegacyContactMessage" = "Trusting someone with your heart is profound. This pin grants access to your personal notes and letters, ensuring your thoughts and feelings are cherished and understood,
+even when you’re gone.";
+"genericLimitedAccessTitle" = "Limited Access!";
+"genericLimitedAccessMessage" = "If you're in another country, we appreciate your understanding!\nTry again when you're in the U.S.";
 
 // Search account
 "searchAccountEnterMail" = "Enter an email";
@@ -95,8 +100,8 @@
 "searchAccountEnterPhonePlaceholder" = "10 digits";
 "searchAccountEnterYourName" = "Enter your full name";
 "searchAccountEnterYourNamePlaceHolder" = "Full Name";
-"searchAccountAccountFoundTitle" = "An account has been found!";
-"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you";
+"searchAccountAccountFoundTitle" = "Account found!";
+"searchAccountAccountFoundMessage" = "Now you can check if there is any information for you.";
 "searchAccountAccountNoResultsTitle" = "No Results...";
 "searchAccountAccountNoResultsMessage" = "Please try again\ndo\ncontact support for help.";
 
@@ -122,7 +127,7 @@
 
 // TabBar
 "profileTabBar" = "Me";
-"homeTabBar" = "Shaped Me";
+"essenceTabBarTitle" = "Essence";
 "homeMainView" = "Home";
 "lettersTabBar" = "Letters";
 "legacyTabBar" = "Legacy";
@@ -151,25 +156,25 @@
 "profileDetailName" = "Full name";
 "profileDetailEmail" = "Email";
 "profileDetailPhone" = "10-digit cell phone";
-"profileDetailSocialSecurityNumber" = "Last 4  Number SS";
+"profileDetailSocialSecurityNumber" = "Last 4 number SS";
 "profileDetailState" = "State";
 
 // Cards
-"yourCardsMainTitle" = "Your Cards";
-"yourCardsNewCard" = "New Card";
+"yourCardsMainTitle" = "Your Letters";
+"yourCardsNewCard" = "New Letter";
 "yourCardsEnterTitle" = "Enter a title:";
 "yourCardsSelectDestination" = "Select who it is addressed to:";
 "yourCardsTitle" = "Title";
 "yourCardsDestination" = "Recipient";
-"yourCardsCardFor" = "Card for ";
+"yourCardsCardFor" = "Letter for ";
 "yourCardsAddFile" = "Add file";
-"yourCardsCardType" = "Card type:";
+"yourCardsCardType" = "Letter type:";
 "yourCardsCreateCardUploadDocument" = "Compose letter / Upload document";
 "yourCardsUploadFile" = "Upload File";
 "yourCardsYourLovedOnesTitle" = "Your loved ones";
 "yourCardsYourLovedOnesAddLovedOne" = "Add Loved One";
 "dedicationCard" = "To";
-"cardDetailsCardDetailsHeaderTitle" = "Card details";
+"cardDetailsCardDetailsHeaderTitle" = "Letter details";
 "cardDetailsTitleText" = "Title";
 "cardDetailsURL" = "URL";
 "cardDetailsMessage" = "Message";
@@ -185,7 +190,7 @@
 "recordMemberRelationship" = "Enter relationship";
 "recordMemberRelationshipPlaceholder" = "Ex. Child";
 
-//ContactsRegistered
+// ContactsRegistered
 "yourRegisteredContactsTitle" = "Your registered contacts";
 "yourRegisteredContactsAddContact" = "Add Contact";
 "yourRegisteredContactsNewContactTitle" = "New contact";
@@ -193,8 +198,8 @@
 "yourRegisteredContactsEnterNamePlaceholder" = "Full Name";
 "yourRegisteredContactsPhone" = "Enter your cell phone number";
 "yourRegisteredContactsPhonePlaceholder" = "10 digits";
-"yourRegisteredContactsEmail" = "Enter your email";
-"yourRegisteredContactsEmailPlaceholder" = "Email@mail.com";
+"yourRegisteredContactsEmail" = "Enter their email";
+"yourRegisteredContactsEmailPlaceholder" = "email@mail.com";
 "yourRegisteredContactsAddress" = "Address:";
 "yourRegisteredContactsAddressPlaceholder" = "1959 NE 153 ST. Address 2";
 "yourRegisteredContactsContactType" = "Contact Type";
@@ -209,7 +214,7 @@
 "newFavoriteEnterTitlePlaceholder" = "Title";
 "newFavoriteFavouriteSample" = "Author/Singer/Director:";
 "newFavoriteFavouriteSamplePlaceholder" = "Author/Singer/Director:";
-"newFavoriteLink" = "Nota:";
+"newFavoriteLink" = "Note:";
 "newFavoriteLinkPlaceholder" = "https://youtu.be/SW6L_lTrIFg";
 "favoriteDetailTitle" = "My Favorites";
 "favoriteDetailFirstOptionTitle" = "Title:";
@@ -308,7 +313,7 @@
 "contactCreatedButtonTitle" = "Continue";
 
 // Cards types
-"cardType1" = "Card";
+"cardType1" = "Letter";
 "cardType2" = "Will";
 "cardType3" = "Other";
 
@@ -323,7 +328,7 @@
 "memberDetailsPhone" = "Phone:";
 "memberDetailsEmail" = "Email:";
 "memberDetailsDelete" = "Delete";
-"memberDetailsBack" = "Return";
+"memberDetailsBack" = "Back";
 "memberDetailsAreYouSureToDeleteWarning" = "Warning";
 "memberDetailsAreYouSureToDelete" = "Are you sure you want to delete it?";
 "memberDetailsmemberDetailsAreYouSureToDeleteYes" = "Yes";
@@ -351,13 +356,13 @@
 "profileCreationPINFCreateOwnPinConfirmationPlaceHolder" = "****";
 
 // PIN
-"pinCreationTitleModal" = "Done!";
-"pinCreationMessage" = "It has been created successfully, you can now log in offline with this PIN";
+"pinCreationTitleModal" = "Successfully created!";
+"pinCreationMessage" = "Share this pin for 24-48 hours of emergency access. It ensures smooth, secure sharing when needed.";
 "pinCreationButtonTitle" = "Continue";
 
 // Legacy
-"legacyFullnameTitle" = "Enter their name of the person you trust";
-"legacyFullnamePlaceHolder" = "Fullname";
+"legacyFullnameTitle" = "Enter their full name";
+"legacyFullnamePlaceHolder" = "Full name";
 "legacyMailTitle" = "Enter their email of the person you trust";
 "legacyMailPlaceHolder" = "email@mail.com";
 "legacyPhone" = "Enter their phone of the person you trust";
@@ -371,13 +376,13 @@
 "taskDetailsDetail" = "Detail:";
 "taskDetailsMarkHasDone" = "Indicate that it was done";
 "taskDetailsSelectFile" = "Select File";
-"taskDetailsBack" = "Return";
+"taskDetailsBack" = "Back";
 "taskDetailsDone" = "Done";
 "taskDetailsDelete" = "Delete";
 
 // Profile creation
-"profileCreationModalSuccessTitle" = "You have created your profile!";
-"profileCreationModalSuccessMessage" = "Your Personal Space is Ready! Start enjoying all the features.";
+"profileCreationModalSuccessTitle" = "Your Profile Created Successfully!";
+"profileCreationModalSuccessMessage" = "Your personal space is ready!\nStart enjoying all the features.";
 
 // CardsOrGiftsSelector
 "cardsOrGiftsSelectorLettersOption" = "Letters";
@@ -395,3 +400,8 @@
 "homeGiftsSection" = "Gifts";
 "homeNotesSection" = "Notes";
 "addLetterBanner" = "Add letter +";
+
+// Offline PIN
+"errorPinNoGenerated" = "You have not generated a PIN, you need to log in and generate a PIN to be able to use this feature";
+"errorPINEnterAPIN" = "Please enter a valid PIN";
+"errorWrongPIN" = "The PIN entered is incorrect";

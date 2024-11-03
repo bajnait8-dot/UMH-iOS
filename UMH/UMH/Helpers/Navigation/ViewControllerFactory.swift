@@ -63,6 +63,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class var pinProviderLogin: PINProviderLoginViewController {
+        let returnable = controllerFromNib(type: PINProviderLoginViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.model = LoginViewModel()
+        return returnable
+    }
+    
     class var resetPassword: ResetPasswordViewController {
         let returnable = controllerFromNib(type: ResetPasswordViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
         returnable.model = LoginViewModel()
@@ -195,6 +201,12 @@ class ViewControllerFactory {
         return returnable
     }
     
+    class func newHomeView() -> NewHomeViewController {
+        let returnable = controllerFromNib(type: NewHomeViewController.self)
+        returnable.viewModel = HomeMainViewModel()
+        return returnable
+    }
+    
     // MARK: - Profile
     class var profileMain: ProfileMainViewController {
         let returnable = controllerFromNib(type: ProfileMainViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
@@ -222,6 +234,14 @@ class ViewControllerFactory {
         returnable.type = type
         returnable.viewModel = ProfileMainViewModel()
         returnable.legacyContactData = legacyContactData
+        return returnable
+    }
+    
+    class func genericAlert(title: String, message: String, delegate: CustomGenericAlertViewControllerDelegate?) -> CustomGenericAlertViewController {
+        let returnable = controllerFromNib(type: CustomGenericAlertViewController.self, isNavigationBarHidden: true, hidesBackButton: true)
+        returnable.princpalTile = title
+        returnable.secondaryTitle = message
+        returnable.delegate = delegate
         return returnable
     }
     

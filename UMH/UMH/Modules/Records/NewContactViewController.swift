@@ -11,15 +11,15 @@ class NewContactViewController: UIViewController {
     
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var fullNameTextField: UITextField!
+    @IBOutlet weak var fullNameTextField: UMHCustomTextField!
     @IBOutlet weak var cellPhoneLabel: UILabel!
-    @IBOutlet weak var cellPhoneTextField: UITextField!
+    @IBOutlet weak var cellPhoneTextField: UMHCustomTextField!
     @IBOutlet weak var emailLabel: UILabel!
-    @IBOutlet weak var emailTextField: UITextField!
+    @IBOutlet weak var emailTextField: UMHCustomTextField!
     @IBOutlet weak var addressLabel: UILabel!
-    @IBOutlet weak var addressTextField: UITextField!
+    @IBOutlet weak var addressTextField: UMHCustomTextField!
     @IBOutlet weak var contactTypeLabel: UILabel!
-    @IBOutlet weak var contactTypeTextField: UITextField!
+    @IBOutlet weak var contactTypeTextField: UMHCustomTextField!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var notNowButton: UIButton!
     
@@ -58,6 +58,12 @@ class NewContactViewController: UIViewController {
 extension NewContactViewController {
     private func setupUI() {
         view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:))))
+        
+        emailLabel.text = NSLocalizedString("yourRegisteredContactsEmail", comment: "")
+        
+        emailTextField.configureKeyboard(type: .emailAddress)
+        cellPhoneTextField.configureKeyboard(type: .numberPad)
+        
         setupTapGesture()
         let relationshipPickerView = UIPickerView()
         relationshipPickerView.delegate = self
@@ -84,7 +90,6 @@ extension NewContactViewController {
         fullNameTextField.placeholder = NSLocalizedString("yourRegisteredContactsEnterNamePlaceholder", comment: "")
         cellPhoneLabel.text = NSLocalizedString("yourRegisteredContactsPhone", comment: "")
         cellPhoneTextField.placeholder = NSLocalizedString("yourRegisteredContactsPhonePlaceholder", comment: "")
-        emailTextField.placeholder = NSLocalizedString("yourRegisteredContactsEmail", comment: "")
         emailTextField.placeholder = NSLocalizedString("yourRegisteredContactsEmailPlaceholder", comment: "")
         addressLabel.text = NSLocalizedString("yourRegisteredContactsAddress", comment: "")
         addressTextField.placeholder = NSLocalizedString("yourRegisteredContactsAddressPlaceholder", comment: "")

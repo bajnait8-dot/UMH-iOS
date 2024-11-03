@@ -13,7 +13,7 @@ class ResetPasswordViewController: UIViewController {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var mailStack: UIStackView!
     @IBOutlet weak var mailLabel: UILabel!
-    @IBOutlet weak var mailTextField: UITextField!
+    @IBOutlet weak var mailTextField: UMHCustomTextField!
     @IBOutlet weak var loginStack: UIStackView!
     @IBOutlet weak var continueOutlet: UIButton!
     @IBOutlet weak var backOutlet: UIButton!

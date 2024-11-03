@@ -22,5 +22,5 @@ struct FamilyMembersResponseData: Codable {
     let id: Int?
     let writerOf, relationship: String?
     let deathPlaceID: Int?
-    let email, memberID, knows: String?
+    let email, memberID, imageUrl, knows: String?
 }
