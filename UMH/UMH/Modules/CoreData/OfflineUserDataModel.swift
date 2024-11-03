@@ -13,6 +13,6 @@ struct OfflineUserDataModel {
 
 extension OfflineUserDataModel: CoreDataSynchronizable {
     func updateEntity(_ entity: OfflineData) {
-        entity.offlinePIN = offlinePIN
+        entity.pin = offlinePIN
      }
 }

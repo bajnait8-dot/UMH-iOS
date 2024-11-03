@@ -218,6 +218,10 @@ extension ProfileDetailsViewController {
         viewModel?.credentialManager.socialSecurityNumber = socialSecurityNumber
         guard let state = statePicker.text else { return }
         viewModel?.credentialManager.state = state
+        if let currentImage = profileImage.image, currentImage != UIImage(named: "AddProfileImage") {
+            viewModel?.credentialManager.userProfileImage = currentImage
+        }
+        
         viewModel?.updateDataOnUserDefaultsAndFirestore()
     }
     

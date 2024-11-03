@@ -112,7 +112,7 @@ extension ProfileCreationPINViewController {
     private func saveOfflinePIN(pin: Int64) {
         let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
         let newOfflineData = OfflineData(context: context)
-        newOfflineData.offlinePIN = pin
+        newOfflineData.pin = pin
         do {
             try context.save()
             print("PIN guardado correctamente en Core Data.")
