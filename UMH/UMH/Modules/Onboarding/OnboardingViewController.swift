@@ -96,11 +96,15 @@ extension OnboardingViewController {
     private func setupUISlides() -> [OnboardingSlides] {
         let modalStyles = model.getSlides()
         var slides: [OnboardingSlides] = []
+        
         for onboardingSlides in modalStyles {
             let slideView = OnboardingSlides.loadFromNib()
             slideView.titleLabel.text = onboardingSlides.slideTitle
             slideView.subtitleLabel.text = onboardingSlides.slideDescription
-            slideView.sliderImageView.image = onboardingSlides.slideImage
+            if let gifName = onboardingSlides.slideImageName {
+                slideView.sliderImageView.loadGIF(name: gifName)
+            }
+            
             slides.append(slideView)
         }
         return slides

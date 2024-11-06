@@ -275,6 +275,8 @@
 		8CF54C412C23B3CD005AE10A /* ResetPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */; };
 		8CF54C422C23B3CD005AE10A /* ResetPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */; };
 		8CF6C9BE2C18BBC500EF424E /* MeInfoResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */; };
+		8CF973892CDAF11500CA4F84 /* UIImage+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF973882CDAF11200CA4F84 /* UIImage+Extensions.swift */; };
+		8CF9738D2CDAF29600CA4F84 /* onboardingGift1.gif in Resources */ = {isa = PBXBuildFile; fileRef = 8CF9738C2CDAF29600CA4F84 /* onboardingGift1.gif */; };
 		8CFCD03E2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */; };
 		8CFCD03F2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */; };
 		8CFED2242C3C84F600F95D40 /* RelationShipsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */; };
@@ -553,6 +555,8 @@
 		8CF54C3F2C23B3CD005AE10A /* ResetPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewController.swift; sourceTree = "<group>"; };
 		8CF54C402C23B3CD005AE10A /* ResetPasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ResetPasswordViewController.xib; sourceTree = "<group>"; };
 		8CF6C9BD2C18BBC500EF424E /* MeInfoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeInfoResponse.swift; sourceTree = "<group>"; };
+		8CF973882CDAF11200CA4F84 /* UIImage+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extensions.swift"; sourceTree = "<group>"; };
+		8CF9738C2CDAF29600CA4F84 /* onboardingGift1.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = onboardingGift1.gif; sourceTree = "<group>"; };
 		8CFCD03C2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionsTabBarOptionsViewController.swift; sourceTree = "<group>"; };
 		8CFCD03D2C2A5E93006BF9B9 /* DistributionsTabBarOptionsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DistributionsTabBarOptionsViewController.xib; sourceTree = "<group>"; };
 		8CFED2232C3C84F600F95D40 /* RelationShipsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelationShipsResponse.swift; sourceTree = "<group>"; };
@@ -969,6 +973,7 @@
 		65D055302B43145900735938 /* UMH */ = {
 			isa = PBXGroup;
 			children = (
+				8CF9738A2CDAF27C00CA4F84 /* Resources */,
 				659F93D52B728A720048BE31 /* UMH.entitlements */,
 				653869512B7152CE00F4F88B /* Config */,
 				65FBB85A2B43190B0051208B /* Delegates */,
@@ -1147,6 +1152,7 @@
 		65FBB8602B43217A0051208B /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				8CF973882CDAF11200CA4F84 /* UIImage+Extensions.swift */,
 				658AD0202B4326B8000029D5 /* Bundle+Extensions.swift */,
 				658AD02B2B435DAB000029D5 /* String+Extensions.swift */,
 				653667F32B436A110072F27C /* UIViewController+Extensions.swift */,
@@ -1464,6 +1470,22 @@
 			path = NetworkLayer;
 			sourceTree = "<group>";
 		};
+		8CF9738A2CDAF27C00CA4F84 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8CF9738B2CDAF28800CA4F84 /* GIFT */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8CF9738B2CDAF28800CA4F84 /* GIFT */ = {
+			isa = PBXGroup;
+			children = (
+				8CF9738C2CDAF29600CA4F84 /* onboardingGift1.gif */,
+			);
+			path = GIFT;
+			sourceTree = "<group>";
+		};
 		8CFA0C762C823D130093A48D /* FamilyTree */ = {
 			isa = PBXGroup;
 			children = (
@@ -1699,6 +1721,7 @@
 				8C5433972C89F970004D5A51 /* Database.db in Resources */,
 				655A97A82B44F3F3006C2718 /* UMHMainViewController.storyboard in Resources */,
 				6580049C2B459AF9009A7E3C /* SignUpVerificationCodeViewController.xib in Resources */,
+				8CF9738D2CDAF29600CA4F84 /* onboardingGift1.gif in Resources */,
 				65D87E952B5ABC840088B5C6 /* ProfileDetailsViewController.xib in Resources */,
 				658AD0112B43233D000029D5 /* Inter-Medium.ttf in Resources */,
 				651526AA2B5B77B1000176A0 /* NewCardInformationViewController.xib in Resources */,
@@ -1959,6 +1982,7 @@
 				659C711C2B43A4CE009C375E /* OmboardingViewModel.swift in Sources */,
 				65FA65482B653478008AF80E /* NewDistributionViewController.swift in Sources */,
 				8C06D0292C29F9F200A53BCB /* AddGiftResponse.swift in Sources */,
+				8CF973892CDAF11500CA4F84 /* UIImage+Extensions.swift in Sources */,
 				8CAE20992C08BF63000C416F /* LegacyViewController.swift in Sources */,
 				8C8732D72C2079A6003E20A4 /* MemberDetailsViewController.swift in Sources */,
 				6563A3522B6B506000171880 /* NewTaskViewController.swift in Sources */,

@@ -11,35 +11,35 @@ import Foundation
 protocol OnboardingSlidesStyle {
     var slideTitle: String { get }
     var slideDescription: String { get }
-    var slideImage: UIImage? { get }
+    var slideImageName: String? { get }
     var pageControl: Int { get }
 }
 
 extension OnboardingSlidesStyle {
     var slideTitle: String { "" }
     var slideDescription: String { "" }
-    var slideImage: UIImage? { UIImage(named: "") }
+    var slideImageName: String? { nil }
     var pageControl: Int { 0 }
 }
 
 struct OnboardingSlideOne: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingGeneralTitle", comment: "") }
     var slideDescription: String { NSLocalizedString("onboardingSlideOneMessage", comment: "") }
-    var slideImage: UIImage? { UIImage(named: "OnboardingThree") }
+    var slideImageName: String? { "onboardingGift1" }
     var pageControl: Int { 0 }
 }
 
 struct OnboardingSlideTwo: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingSlideTwoTitle", comment: "") }
     var slideDescription: String { NSLocalizedString("onboardingSlideTwoMessage", comment: "") }
-    var slideImage: UIImage? { UIImage(named: "OnboardingTwo") }
+    var slideImageName: String? { "onboardingGift1" }
     var pageControl: Int { 1 }
 }
 
 struct OnboardingSlideThree: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingSlideThreeTitle", comment: "") }
     var slideDescription: String { NSLocalizedString("onboardingSlideThreeMessage", comment: "") }
-    var slideImage: UIImage? { UIImage(named: "OnboardingThree") }
+    var slideImageName: String? { "onboardingGift1" }
     var pageControl: Int { 2 }
 }
 
@@ -56,8 +56,7 @@ class OnboardingViewModel {
     var onboardingModel = PrivacyLinksModel()
 
     func getSlides() -> [OnboardingSlidesStyle] {
-        let style: [OnboardingSlidesStyle] = [slides.slideOne, slides.slideTwo, slides.slideThree]
-        return style
+        return [slides.slideOne, slides.slideTwo, slides.slideThree]
     }
     
     func fetchPrivacyLinks() {
@@ -66,7 +65,7 @@ class OnboardingViewModel {
             if let onboardingModel = onboardingModel {
                 self?.onboardingModel = onboardingModel
             } else {
-                // Manage error here
+                
             }
         }
     }

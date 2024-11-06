@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "no-señal-.png",
+      "filename" : "no-señal- 1.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "no-señal-@2x.png",
+      "filename" : "no-señal-@2x 1.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "no-señal-@3x.png",
+      "filename" : "no-señal-@3x 1.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

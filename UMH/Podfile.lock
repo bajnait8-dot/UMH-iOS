@@ -1231,6 +1231,9 @@ PODS:
     - PromisesObjC (= 2.4.0)
   - ReachabilitySwift (5.2.3)
   - RecaptchaInterop (100.0.0)
+  - SDWebImage (5.19.7):
+    - SDWebImage/Core (= 5.19.7)
+  - SDWebImage/Core (5.19.7)
 
 DEPENDENCIES:
   - Alamofire (~> 5.8)
@@ -1249,6 +1252,7 @@ DEPENDENCIES:
   - Material
   - Motion
   - ReachabilitySwift (~> 5.0)
+  - SDWebImage
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
@@ -1284,6 +1288,7 @@ SPEC REPOS:
     - PromisesSwift
     - ReachabilitySwift
     - RecaptchaInterop
+    - SDWebImage
   trunk:
     - abseil
     - FirebaseAnalytics
@@ -1337,7 +1342,8 @@ SPEC CHECKSUMS:
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
   ReachabilitySwift: 7f151ff156cea1481a8411701195ac6a984f4979
   RecaptchaInterop: 7d1a4a01a6b2cb1610a47ef3f85f0c411434cb21
+  SDWebImage: 8a6b7b160b4d710e2a22b6900e25301075c34cb3
 
-PODFILE CHECKSUM: e73a9097c85a1d0d16b13faea3c47baeb7dc0ca7
+PODFILE CHECKSUM: 67457d29b1c11e9547aa0f6f66e76d79de6e8a9f
 
 COCOAPODS: 1.16.2

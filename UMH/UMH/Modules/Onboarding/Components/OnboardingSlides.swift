@@ -18,6 +18,16 @@ class OnboardingSlides: UIView {
         super.awakeFromNib()
         setupUI()
     }
+    
+    func configure(with style: OnboardingSlidesStyle) {
+        titleLabel.text = style.slideTitle
+        subtitleLabel.text = style.slideDescription
+        pageControl.currentPage = style.pageControl
+        
+        if let gifName = style.slideImageName {
+            sliderImageView.loadGIF(name: gifName)
+        }
+    }
 }
 
 extension OnboardingSlides {
