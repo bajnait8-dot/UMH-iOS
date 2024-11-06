@@ -35,18 +35,35 @@ class LanguageSwitchViewController: UIViewController {
 
 extension LanguageSwitchViewController {
     private func setupUI() {
+        addGradientToBackground()
         navigationItem.setHidesBackButton(true, animated: false)
         englishButton.layer.cornerRadius = 20
-        imageView.isHidden = true
+        imageView.isHidden = false
         spanishButton.layer.cornerRadius = 20
-        view.backgroundColor = UIColor(fromHex: "#E1E8FB")
         welcomeLabel.textColor = UIColor(fromHex: "#273B80")
         selectYourLanguageES.textColor = UIColor(fromHex: "#273B80")
         selectYourLanguageEN.textColor = UIColor(fromHex: "#273B80")
-        englishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
-        englishButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
-        spanishButton.backgroundColor = UIColor(fromHex: "#ADC4E8")
-        spanishButton.setTitleColor(UIColor(fromHex: "#273B80"), for: .normal)
+        
+        englishButton.backgroundColor = UIColor(fromHex: "#273B80")
+        englishButton.setTitleColor(UIColor(fromHex: "#FFFFFF"), for: .normal)
+        spanishButton.backgroundColor = UIColor(fromHex: "#273B80")
+        spanishButton.setTitleColor(UIColor(fromHex: "#FFFFFF"), for: .normal)
+    }
+    
+    private func addGradientToBackground() {
+        let gradientLayer = CAGradientLayer()
+        let topColor = UIColor(hex: "#82A5D4")
+        let bottomColor = UIColor(hex: "#FFFFFF")
+        gradientLayer.colors = [topColor.cgColor, bottomColor.cgColor]
+        gradientLayer.locations = [0.0, 0.9]
+        let extraWidth: CGFloat = 40
+        gradientLayer.frame = CGRect(
+            x: -extraWidth,
+            y: 0,
+            width: view.frame.width + (extraWidth * 2),
+            height: view.frame.height / 2
+        )
+        view.layer.insertSublayer(gradientLayer, at: 0)
     }
     
     private func updateLanguageLabels() {

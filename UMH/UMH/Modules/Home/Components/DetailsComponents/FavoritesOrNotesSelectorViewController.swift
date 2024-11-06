@@ -38,7 +38,7 @@ class FavoritesOrNotesSelectorViewController: UIViewController {
     }
     
     @IBAction func helpAction(_ sender: Any) {
-        showCustomHelpAlert(title: "About: Your Essence", message: "")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourEssenceTitle", comment: ""), message: NSLocalizedString("aboutYourEssenceMessage", comment: ""))
     }
     
     @IBAction func favoritesAction(_ sender: Any) {
@@ -54,14 +54,14 @@ extension FavoritesOrNotesSelectorViewController {
     private func setupUI() {
         profileImageView.makeCircular()
         profileImageView.image = viewModel?.credentialManager.userProfileImage
-        let firstFullText = "What is your favorite book, movie, meal, or song. The more I know about yo.... more"
-        let firstColoredText = "more"
+        let firstFullText = NSLocalizedString("whatIsYourFavoriteBook", comment: "")
+        let firstColoredText = firstFullText.contains("more") ? "more" : "más"
         let firstAttributedString = createAttributedString(fullText: firstFullText, coloredText: firstColoredText)
         
         firstSubTitle.attributedText = firstAttributedString
         
-        let secondFullText = "Write down your beliefs, thoughts, and dreams. Insights on divorce, education... more"
-        let secondColoredText = "more"
+        let secondFullText = NSLocalizedString("writeDownYourBelife", comment: "")
+        let secondColoredText = secondFullText.contains("more") ? "more" : "más"
         let secondAttributedString = createAttributedString(fullText: secondFullText, coloredText: secondColoredText)
         
         secondDescription.attributedText = secondAttributedString
@@ -90,11 +90,11 @@ extension FavoritesOrNotesSelectorViewController {
     }
     
     @objc func firstLabeltapped() {
-        showCustomHelpAlert(title: "About: My favorites", message: "What is your favorite book, movie, meal, or song. The more I know about you the closer I feel to you.")
+        showCustomHelpAlert(title: NSLocalizedString("aboutMyFavoritesTitle", comment: ""), message: NSLocalizedString("aboutMyFavoritesMessage", comment: ""))
     }
     
     @objc func secondLabeltapped() {
-        showCustomHelpAlert(title: "About: Notes, throughts, & beliefs", message: "Write down your beliefs, thoughts, and dreams. Insights on divorce, education, or career goals can guide me when I need it most.")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourNotesTitle", comment: ""), message: NSLocalizedString("aboutYourNotesMessage", comment: ""))
     }
     
     private func navigationbarOptions() {

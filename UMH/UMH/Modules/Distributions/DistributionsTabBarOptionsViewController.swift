@@ -38,7 +38,7 @@ class DistributionsTabBarOptionsViewController: UIViewController {
     
     @IBAction func helpAction(_ sender: Any) {
 //        navigationbarOptions()
-        showCustomHelpAlert(title: "About: Your Legacy", message: "")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourLegacyTitle", comment: ""), message: NSLocalizedString("aboutYourLegacyMessage", comment: ""))
     }
     
     @IBAction func distributionActon(_ sender: Any) {
@@ -83,11 +83,11 @@ extension DistributionsTabBarOptionsViewController {
     }
     
     @objc func firstLabeltapped() {
-        showCustomHelpAlert(title: "About: Your distributions", message: "What matters most is the values we leave behind. But we worked hard to build assets with the hope that they bring joy and togetherness. Assets should create connection rather than division. Jot down anything you’d like your family/friends to receive in terms of value.")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourDistributionsTitle", comment: ""), message: NSLocalizedString("aboutYourDistributionsMessage", comment: ""))
     }
     
     @objc func secondLabeltapped() {
-        showCustomHelpAlert(title: "About: Your dreams", message: "The day has come that you are not with us in body. What does that day look like as you watch us from above?.")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourDreamsTitle", comment: ""), message: NSLocalizedString("aboutYourDreamsMessage", comment: ""))
     }
     
     private func labelsConfiguration() {

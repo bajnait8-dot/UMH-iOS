@@ -405,3 +405,27 @@ even when you’re gone.";
 "errorPinNoGenerated" = "You have not generated a PIN, you need to log in and generate a PIN to be able to use this feature";
 "errorPINEnterAPIN" = "Please enter a valid PIN";
 "errorWrongPIN" = "The PIN entered is incorrect";
+
+// Help options
+"aboutYourLegacyTitle" = "About: Your Legacy";
+"aboutYourLegacyMessage" = "A legacy is what we leave behind to be remembered by—a special impact, meaningful gifts, monetary or family traditions. For example, since my best friends and I love shoes, I’d want each of them to get a pair of shoes from me. My husband and I have a Christmas tradition to have a tree for each kid. I want to make sure that’s possible every year and leave the money behind as a gift from me. Write down everyone close to you-friends, family, and those who cared for you -to receive something personal from you.";
+"aboutYourDistributionsTitle" = "About: Your distributions";
+"aboutYourDistributionsMessage" = "What matters most is the values we leave behind. But we worked hard to build assets with the hope that they bring joy and togetherness. Assets should create connection rather than division. Jot down anything you’d like your family/friends to receive in terms of value.";
+"aboutYourDreamsTitle" = "About: Your dreams";
+"aboutYourDreamsMessage" = "The day has come that you are not with us in body. What does that day look like as you watch us from above?.";
+"aboutYourLettersTitle" = "About: Letters";
+"aboutYourLettersMessage" = "Write letters to your kids' guardians, Family and Friends. When you're not around, your personal words are meaningful. No one can express your thoughts and feelings better than you!";
+"aboutYourGiftTitle" = "About: Gift of a lifetime";
+"aboutYourGiftMessage" = "Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.";
+"oneTimeLetterTitle" = "About: One time letter";
+"oneTimeLetterMessage" = "Write a one-time letter to a friend/family member. Telling them how much you love them or instructions on something you would like for them to do.";
+"onGoingLetters" = "On-going letters. Think about writing letters for your kids or significant other to keep... more";
+"writeAOneTimeLetter" = "Write a one-time letter to a friend/family member. Telling them how much you l... more";
+"aboutYourEssenceTitle" = "About: Your Essence";
+"aboutYourEssenceMessage" = "What are your core characteristics? What’s your philosophy in life? What’s your philosophy in parenting? What music makes you dance what books inspire you? let your essence shine through.";
+"whatIsYoufFavoriteBook" = "What is your favorite book, movie, meal, or song. The more I know about yo.... more";
+"writeDownYourBelife" = "Write down your beliefs, thoughts, and dreams. Insights on divorce, education... more";
+"aboutMyFavoritesTitle" = "About: My favorites";
+"aboutMyFavoritesMessage" = "What is your favorite book, movie, meal, or song. The more I know about you the closer I feel to you.";
+"aboutYourNotesTitle" = "About: Notes, throughts, & beliefs";
+"aboutYourNotesMessage" = "About: Notes, throughts, & beliefs";

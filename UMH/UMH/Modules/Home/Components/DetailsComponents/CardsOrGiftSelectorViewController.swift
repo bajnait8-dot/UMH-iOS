@@ -38,7 +38,7 @@ class CardsOrGiftSelectorViewController: UIViewController {
     
     @IBAction func navigationAction(_ sender: Any) {
 //        navigationbarOptions()
-        showCustomHelpAlert(title: "About: Letters", message: "Write letters to your kids' guardians, Family and Friends. When you're not around, your personal words are meaningful. No one can express your thoughts and feelings better than you!")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourLettersTitle", comment: ""), message: NSLocalizedString("aboutYourLettersMessage", comment: ""))
     }
     
     @IBAction func cardsAction(_ sender: Any) {
@@ -71,22 +71,21 @@ extension CardsOrGiftSelectorViewController {
     }
     
     @objc func firstLabeltapped() {
-        showCustomHelpAlert(title: "About: Gift of a lifetime", message: "Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.")
+        showCustomHelpAlert(title: NSLocalizedString("aboutYourGiftTitle", comment: ""), message: NSLocalizedString("aboutYourGiftMessage", comment: ""))
     }
     
     @objc func secondLabeltapped() {
-        showCustomHelpAlert(title: "About: One time letter", message: "Write a one-time letter to a friend/family member. Telling them how much you love them or instructions on something you would like for them to do.")
+        showCustomHelpAlert(title: NSLocalizedString("oneTimeLetterTitle", comment: ""), message: NSLocalizedString("oneTimeLetterMessage", comment: ""))
     }
     
     private func labelsConfiguration() {
-        let firstFullText = "On-going letters. Think about writing letters for your kids or significant other to ke... more"
-        let firstColoredText = "more"
+        let firstFullText = NSLocalizedString("onGoingLetters", comment: "")
+        let firstColoredText = firstFullText.contains("more") ? "more" : "más"
         let firstAttributedString = createAttributedString(fullText: firstFullText, coloredText: firstColoredText)
         
         firstSubTitle.attributedText = firstAttributedString
-        
-        let secondFullText = "Write a one-time letter to a friend/family member. Telling them how much you l... more"
-        let secondColoredText = "more"
+        let secondFullText = NSLocalizedString("writeAOneTimeLetter", comment: "")
+        let secondColoredText = secondFullText.contains("more") ? "more" : "más"
         let secondAttributedString = createAttributedString(fullText: secondFullText, coloredText: secondColoredText)
         
         secondDescription.attributedText = secondAttributedString

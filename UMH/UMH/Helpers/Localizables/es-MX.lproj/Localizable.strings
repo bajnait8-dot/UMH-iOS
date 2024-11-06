@@ -404,3 +404,29 @@
 "errorPinNoGenerated" = "No ha generado un PIN, necesita iniciar sesión y generar un PIN para poder usar esta función";
 "errorPINEnterAPIN" = "Por favor, introduzca un PIN válido";
 "errorWrongPIN" = "El PIN introducido es incorrecto";
+
+// Help options
+"aboutYourLegacyTitle" = "Acerca de: Tu Legado";
+"aboutYourLegacyMessage" = "Un legado es lo que dejamos atrás para ser recordados: un impacto especial, regalos significativos, tradiciones monetarias o familiares. Por ejemplo, como a mis mejores amigos y a mí nos encantan los zapatos, quiero que cada uno de ellos reciba un par de zapatos de mi parte. Mi esposo y yo tenemos una tradición navideña de tener un árbol para cada niño. Quiero asegurarme de que eso sea posible cada año y dejar el dinero como un regalo de mi parte. Anota a todos los que estén cerca de ti: amigos, familiares y aquellos que se preocuparon por ti, para que reciban algo personal de tu parte.";
+"aboutYourDistributionsTitle" = "Acerca de: Tus distribuciones";
+"aboutYourDistributionsMessage" = "Lo que más importa son los valores que dejamos atrás. Pero trabajamos arduamente para construir bienes con la esperanza de que traigan alegría y unión. Los bienes deben crear conexión en lugar de división. Anota cualquier cosa que te gustaría que tu familia/amigos recibieran en términos de valor.";
+"aboutYourDreamsTitle" = "Acerca de: Tus sueños";
+"aboutYourDreamsMessage" = "Ha llegado el día en que no estás con nosotros en cuerpo. ¿Cómo se ve ese día mientras nos observas desde arriba?";
+"aboutYourLettersTitle" = "Acerca de: Cartas";
+"aboutYourLettersMessage" = "Escribe cartas a los guardianes de tus hijos, familia y amigos. Cuando no estés cerca, tus palabras personales tienen un gran valor. ¡Nadie puede expresar tus pensamientos y sentimientos mejor que tú!";
+
+"aboutYourGiftTitle" = "Acerca de: El regalo de una vida";
+"aboutYourGiftMessage" = "Escribe cartas continuas para tus hijos o pareja, marcando los grandes momentos de la vida: cumpleaños, graduaciones, bodas y más. Tus palabras serán un regalo duradero en cada etapa importante.";
+"oneTimeLetterTitle" = "Acerca de: Carta única";
+"oneTimeLetterMessage" = "Escribe una carta única para un amigo o familiar. Diles cuánto los quieres o dales instrucciones sobre algo que te gustaría que hicieran.";
+
+"onGoingLetters" = "Cartas continuas. Piensa en escribir cartas para tus hijos o tu pareja significativa para conservar... más";
+"writeAOneTimeLetter" = "Escribe una carta única a un amigo/familiar. Diles cuánto los quieres... más";
+"aboutYourEssenceTitle" = "Acerca de: Tu Esencia";
+"aboutYourEssenceMessage" = "¿Cuáles son tus características fundamentales? ¿Cuál es tu filosofía de vida? ¿Cuál es tu filosofía en la crianza? ¿Qué música te hace bailar? ¿Qué libros te inspiran? Deja que tu esencia brille.";
+"whatIsYourFavoriteBook" = "¿Cuál es tu libro, película, comida o canción favorita? Cuanto más sepa sobre ti... más";
+"writeDownYourBelife" = "Escribe tus creencias, pensamientos y sueños. Reflexiones sobre el divorcio, la educación... más";
+"aboutMyFavoritesTitle" = "Acerca de: Mis favoritos";
+"aboutMyFavoritesMessage" = "¿Cuál es tu libro, película, comida o canción favorita? Cuanto más sepa sobre ti, más cerca me siento de ti.";
+"aboutYourNotesTitle" = "Acerca de: Notas, pensamientos y creencias";
+"aboutYourNotesMessage" = "Acerca de: Notas, pensamientos y creencias";

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -25,7 +25,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Zgb-FZ-kMW">
-                    <rect key="frame" x="53.5" y="181" width="268" height="305"/>
+                    <rect key="frame" x="47.5" y="88.5" width="280" height="490"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="About: Gift of a lifetime" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ry8-gJ-yec">
                             <rect key="frame" x="8" y="16" width="252" height="65"/>
@@ -38,10 +38,10 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sqT-8D-ta6">
-                            <rect key="frame" x="8" y="89" width="252" height="151"/>
+                            <rect key="frame" x="8" y="89" width="252" height="330"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="252" id="bsG-rP-7Sp"/>
-                                <constraint firstAttribute="height" constant="151" id="fqo-g1-2aZ"/>
+                                <constraint firstAttribute="height" constant="330" id="fqo-g1-2aZ"/>
                             </constraints>
                             <string key="text">Write ongoing letters for your kids or partner, marking life's big moments—birthdays, graduations, weddings, and more. Your words will be a lasting gift through every milestone.</string>
                             <fontDescription key="fontDescription" type="system" pointSize="16"/>
@@ -49,7 +49,7 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tDF-wO-s8u">
-                            <rect key="frame" x="110" y="255" width="48" height="38"/>
+                            <rect key="frame" x="116" y="435" width="48" height="38"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="48" id="b9Q-TJ-QJ3"/>
                                 <constraint firstAttribute="height" constant="38" id="xeo-tc-Zn3"/>
@@ -64,12 +64,12 @@
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstItem="sqT-8D-ta6" firstAttribute="top" secondItem="Ry8-gJ-yec" secondAttribute="bottom" constant="8" id="304-ny-olc"/>
-                        <constraint firstAttribute="trailing" secondItem="sqT-8D-ta6" secondAttribute="trailing" constant="8" id="Afr-LC-LY5"/>
-                        <constraint firstAttribute="bottom" secondItem="tDF-wO-s8u" secondAttribute="bottom" constant="12" id="MjB-rY-IYe"/>
-                        <constraint firstAttribute="trailing" secondItem="Ry8-gJ-yec" secondAttribute="trailing" constant="8" id="PfI-BG-09j"/>
-                        <constraint firstItem="tDF-wO-s8u" firstAttribute="leading" secondItem="Zgb-FZ-kMW" secondAttribute="leading" constant="110" id="YP3-GP-RPt"/>
-                        <constraint firstItem="tDF-wO-s8u" firstAttribute="top" secondItem="sqT-8D-ta6" secondAttribute="bottom" constant="15" id="dBp-Ok-ElT"/>
-                        <constraint firstAttribute="trailing" secondItem="tDF-wO-s8u" secondAttribute="trailing" constant="110" id="fBu-cO-mdH"/>
+                        <constraint firstAttribute="trailing" secondItem="sqT-8D-ta6" secondAttribute="trailing" constant="20" id="Afr-LC-LY5"/>
+                        <constraint firstAttribute="bottom" secondItem="tDF-wO-s8u" secondAttribute="bottom" constant="17" id="MjB-rY-IYe"/>
+                        <constraint firstAttribute="trailing" secondItem="Ry8-gJ-yec" secondAttribute="trailing" constant="20" id="PfI-BG-09j"/>
+                        <constraint firstItem="tDF-wO-s8u" firstAttribute="leading" secondItem="Zgb-FZ-kMW" secondAttribute="leading" constant="116" id="YP3-GP-RPt"/>
+                        <constraint firstItem="tDF-wO-s8u" firstAttribute="top" secondItem="sqT-8D-ta6" secondAttribute="bottom" constant="16" id="dBp-Ok-ElT"/>
+                        <constraint firstAttribute="trailing" secondItem="tDF-wO-s8u" secondAttribute="trailing" constant="116" id="fBu-cO-mdH"/>
                         <constraint firstItem="Ry8-gJ-yec" firstAttribute="leading" secondItem="Zgb-FZ-kMW" secondAttribute="leading" constant="8" id="hWX-Vc-JCg"/>
                         <constraint firstItem="sqT-8D-ta6" firstAttribute="leading" secondItem="Zgb-FZ-kMW" secondAttribute="leading" constant="8" id="pW7-Fj-EqB"/>
                         <constraint firstItem="Ry8-gJ-yec" firstAttribute="top" secondItem="Zgb-FZ-kMW" secondAttribute="top" constant="16" id="qOT-8r-hUA"/>
