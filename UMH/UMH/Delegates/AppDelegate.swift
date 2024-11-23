@@ -41,7 +41,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         checkFirstTimeUser()
         
         // External keyboard configuration
-        IQKeyboardManager.shared.enable = true
+        IQKeyboardManager.shared.isEnabled = true
         
         let selectedLanguageCode = UserDefaults.standard.string(forKey: Constants.UserDefaultsKeys.selectedLanguage) ?? ""
         credentialsManager?.languageSelected = selectedLanguageCode

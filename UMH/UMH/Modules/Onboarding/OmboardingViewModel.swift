@@ -32,14 +32,14 @@ struct OnboardingSlideOne: OnboardingSlidesStyle {
 struct OnboardingSlideTwo: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingSlideTwoTitle", comment: "") }
     var slideDescription: String { NSLocalizedString("onboardingSlideTwoMessage", comment: "") }
-    var slideImageName: String? { "onboardingGift1" }
+    var slideImageName: String? { "onboardingGift2" }
     var pageControl: Int { 1 }
 }
 
 struct OnboardingSlideThree: OnboardingSlidesStyle {
     var slideTitle: String { NSLocalizedString("onboardingSlideThreeTitle", comment: "") }
     var slideDescription: String { NSLocalizedString("onboardingSlideThreeMessage", comment: "") }
-    var slideImageName: String? { "onboardingGift1" }
+    var slideImageName: String? { "onboardingGift3" }
     var pageControl: Int { 2 }
 }
 
